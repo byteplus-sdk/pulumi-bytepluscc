@@ -58,7 +58,7 @@ require (
 	github.com/bgentry/go-netrc v0.0.0-20140422174119-9fd32a8b3d3d // indirect
 	github.com/bgentry/speakeasy v0.1.0 // indirect
 	github.com/blang/semver v3.5.1+incompatible // indirect
-	github.com/byteplus-sdk/byteplus-go-sdk-v2 v1.0.68 // indirect
+	github.com/byteplus-sdk/byteplus-go-sdk-v2 v1.0.88 // indirect
 	github.com/byteplus-sdk/byteplus-sdk-golang v1.0.16 // indirect
 	github.com/byteplus-sdk/terraform-provider-bytepluscc v0.0.67 // indirect
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect

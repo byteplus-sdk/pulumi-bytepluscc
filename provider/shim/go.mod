@@ -8,7 +8,7 @@ require (
 )
 
 require (
-	github.com/byteplus-sdk/byteplus-go-sdk-v2 v1.0.68 // indirect
+	github.com/byteplus-sdk/byteplus-go-sdk-v2 v1.0.88 // indirect
 	github.com/byteplus-sdk/byteplus-sdk-golang v1.0.16 // indirect
 	github.com/fatih/color v1.18.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
