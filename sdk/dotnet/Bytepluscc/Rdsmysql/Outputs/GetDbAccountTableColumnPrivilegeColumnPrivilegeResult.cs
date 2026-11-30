@@ -23,7 +23,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql.Outputs
         /// </summary>
         public readonly string ColumnName;
         /// <summary>
-        /// Name of the database to which the table belongs for setting column permissions for the account.
+        /// Name of the table for setting column privileges for the account.
         /// </summary>
         public readonly string TableName;
 

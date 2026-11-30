@@ -29,194 +29,164 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cdn.NewDomain(ctx, "CDNDomainDemo", &cdn.DomainArgs{
-//				AreaAccessRule: &cdn.DomainAreaAccessRuleArgs{
-//					Rule_type: "",
-//					Switch:    pulumi.Bool(false),
+//				Domain:        pulumi.String("cdn-bp.example.com"),
+//				Project:       pulumi.String("default"),
+//				ServiceType:   pulumi.String("web"),
+//				ServiceRegion: pulumi.String("outside_chinese_mainland"),
+//				Origins: cdn.DomainOriginArray{
+//					&cdn.DomainOriginArgs{
+//						Origin_action: map[string]interface{}{
+//							"originLines": []map[string]interface{}{
+//								map[string]interface{}{
+//									"address":      "192.0.2.30",
+//									"instanceType": "ip",
+//									"originType":   "primary",
+//									"weight":       "1",
+//								},
+//								map[string]interface{}{
+//									"address":      "origin-bp.example.com",
+//									"instanceType": "domain",
+//									"originType":   "primary",
+//									"originHost":   "origin-bp.example.com",
+//									"weight":       "1",
+//								},
+//								map[string]interface{}{
+//									"address":             "bucket-bp.example.com",
+//									"instanceType":        "tos",
+//									"originType":          "primary",
+//									"privateBucketAccess": true,
+//									"weight":              "1",
+//								},
+//								map[string]interface{}{
+//									"address":      "192.0.2.40",
+//									"instanceType": "ip",
+//									"originType":   "backup",
+//									"weight":       "1",
+//								},
+//							},
+//						},
+//					},
 //				},
+//				OriginProtocol: pulumi.String("followclient"),
+//				FollowRedirect: pulumi.Bool(true),
+//				OriginRange:    pulumi.Bool(true),
 //				Caches: cdn.DomainCacheArray{
 //					&cdn.DomainCacheArgs{
+//						Condition: &cdn.DomainCacheConditionArgs{
+//							Connective: pulumi.String("OR"),
+//							ConditionRule: []map[string]interface{}{
+//								map[string]interface{}{
+//									"type":     "url",
+//									"object":   "path",
+//									"operator": "match",
+//									"value":    "/index.html;/",
+//								},
+//							},
+//						},
 //						Cache_action: map[string]interface{}{
 //							"action":        "cache",
 //							"defaultPolicy": "force_cache",
-//							"ttl":           2,
-//						},
-//						Condition: &cdn.DomainCacheConditionArgs{
-//							ConditionRule: []map[string]interface{}{
-//								map[string]interface{}{
-//									"name":     "",
-//									"object":   "path",
-//									"operator": "match",
-//									"type":     "url",
-//									"value":    "/index.shtml;/index.html;/index.php;/index.aspx;/index.htm;/;/C",
-//								},
-//							},
-//							Connective: pulumi.String("OR"),
+//							"ttl":           60,
 //						},
 //					},
 //					&cdn.DomainCacheArgs{
+//						Condition: &cdn.DomainCacheConditionArgs{
+//							Connective: pulumi.String("OR"),
+//							ConditionRule: []map[string]interface{}{
+//								map[string]interface{}{
+//									"type":     "url",
+//									"object":   "filetype",
+//									"operator": "match",
+//									"value":    "php;jsp;asp;aspx",
+//								},
+//							},
+//						},
 //						Cache_action: map[string]interface{}{
 //							"action":        "cache",
 //							"defaultPolicy": "default",
 //							"ttl":           0,
 //						},
-//						Condition: &cdn.DomainCacheConditionArgs{
-//							ConditionRule: []map[string]interface{}{
-//								map[string]interface{}{
-//									"name":     "",
-//									"object":   "filetype",
-//									"operator": "match",
-//									"type":     "url",
-//									"value":    "php;jsp;asp;aspx",
-//								},
-//							},
-//							Connective: pulumi.String("OR"),
-//						},
 //					},
 //					&cdn.DomainCacheArgs{
-//						Cache_action: map[string]interface{}{
-//							"action":        "cache",
-//							"defaultPolicy": "default",
-//							"ttl":           2592000,
-//						},
 //						Condition: &cdn.DomainCacheConditionArgs{
+//							Connective: pulumi.String("OR"),
 //							ConditionRule: []map[string]interface{}{
 //								map[string]interface{}{
-//									"name":     "",
+//									"type":     "url",
 //									"object":   "directory",
 //									"operator": "match",
-//									"type":     "url",
 //									"value":    "/",
 //								},
 //							},
-//							Connective: pulumi.String("OR"),
+//						},
+//						Cache_action: map[string]interface{}{
+//							"action":        "cache",
+//							"defaultPolicy": "default",
+//							"ttl":           86400,
 //						},
 //					},
 //				},
 //				CacheKeys: cdn.DomainCacheKeyArray{
 //					&cdn.DomainCacheKeyArgs{
-//						Cache_key_action: map[string]interface{}{
-//							"cacheKeyComponents": []map[string]interface{}{
-//								map[string]interface{}{
-//									"action":     "exclude",
-//									"ignoreCase": false,
-//									"object":     "queryString",
-//									"subobject":  "*",
-//								},
-//							},
-//						},
 //						Condition: &cdn.DomainCacheKeyConditionArgs{
-//							ConditionRule: []map[string]interface{}{
-//								map[string]interface{}{
-//									"name":     "",
-//									"object":   "path",
-//									"operator": "match",
-//									"type":     "url",
-//									"value":    "/A",
-//								},
-//							},
 //							Connective: pulumi.String("OR"),
-//						},
-//					},
-//					&cdn.DomainCacheKeyArgs{
-//						Cache_key_action: map[string]interface{}{
-//							"cacheKeyComponents": []map[string]interface{}{
-//								map[string]interface{}{
-//									"action":     "includePart",
-//									"ignoreCase": true,
-//									"object":     "queryString",
-//									"subobject":  "A",
-//								},
-//							},
-//						},
-//						Condition: &cdn.DomainCacheKeyConditionArgs{
 //							ConditionRule: []map[string]interface{}{
 //								map[string]interface{}{
-//									"name":     "",
-//									"object":   "filetype",
-//									"operator": "match",
 //									"type":     "url",
-//									"value":    "jpg;jpeg;png;gif;webp;bmp;ico;tiff;htm;shtml;html;css;js;xml;json;bin;zip;rar;ipa;apk;sis;xap;msi;exe;cab;7z;txt;wmv;mp3;wma;ogg;flv;mp4;avi;mpg;mpeg;f4v;hlv;rmvb;rm;3pg;img;m3u8;ts;swf;A",
-//								},
-//							},
-//							Connective: pulumi.String("OR"),
-//						},
-//					},
-//					&cdn.DomainCacheKeyArgs{
-//						Cache_key_action: map[string]interface{}{
-//							"cacheKeyComponents": []map[string]interface{}{
-//								map[string]interface{}{
-//									"action":     "include",
-//									"ignoreCase": false,
-//									"object":     "queryString",
-//									"subobject":  "*",
-//								},
-//							},
-//						},
-//						Condition: &cdn.DomainCacheKeyConditionArgs{
-//							ConditionRule: []map[string]interface{}{
-//								map[string]interface{}{
-//									"name":     "",
 //									"object":   "directory",
 //									"operator": "match",
+//									"value":    "/static/",
+//								},
+//							},
+//						},
+//						Cache_key_action: map[string]interface{}{
+//							"cacheKeyComponents": []map[string]interface{}{
+//								map[string]interface{}{
+//									"action":    "includePart",
+//									"object":    "queryString",
+//									"subobject": "v",
+//								},
+//							},
+//						},
+//					},
+//					&cdn.DomainCacheKeyArgs{
+//						Condition: &cdn.DomainCacheKeyConditionArgs{
+//							Connective: pulumi.String("OR"),
+//							ConditionRule: []map[string]interface{}{
+//								map[string]interface{}{
 //									"type":     "url",
+//									"object":   "directory",
+//									"operator": "match",
 //									"value":    "/",
 //								},
 //							},
-//							Connective: pulumi.String("OR"),
+//						},
+//						Cache_key_action: map[string]interface{}{
+//							"cacheKeyComponents": []map[string]interface{}{
+//								map[string]interface{}{
+//									"action":    "include",
+//									"object":    "queryString",
+//									"subobject": "*",
+//								},
+//							},
 //						},
 //					},
 //				},
 //				Compression: &cdn.DomainCompressionArgs{
-//					Compression_rules: []interface{}{
+//					Switch: pulumi.Bool(true),
+//					Compression_rules: []map[string]interface{}{
 //						map[string]interface{}{
-//							"compressionAction": map[string]interface{}{
-//								"compressionFormat": "all",
-//								"compressionTarget": "*",
-//								"compressionType": []string{
-//									"gzip",
-//									"br",
-//								},
-//								"maxFileSizeKb": 2048,
-//								"minFileSizeKb": 0,
-//							},
 //							"condition": map[string]interface{}{
-//								"conditionRule": []map[string]interface{}{
-//									map[string]interface{}{
-//										"name":     "",
-//										"object":   "path",
-//										"operator": "match",
-//										"type":     "url",
-//										"value":    "/F",
-//									},
-//								},
 //								"connective": "OR",
-//							},
-//						},
-//						map[string]interface{}{
-//							"compressionAction": map[string]interface{}{
-//								"compressionFormat": "all",
-//								"compressionTarget": "*",
-//								"compressionType": []string{
-//									"gzip",
-//									"br",
-//								},
-//								"maxFileSizeKb": 2048,
-//								"minFileSizeKb": 0,
-//							},
-//							"condition": map[string]interface{}{
 //								"conditionRule": []map[string]interface{}{
 //									map[string]interface{}{
-//										"name":     "",
+//										"type":     "url",
 //										"object":   "directory",
 //										"operator": "match",
-//										"type":     "url",
-//										"value":    "/E/",
+//										"value":    "/static/",
 //									},
 //								},
-//								"connective": "OR",
 //							},
-//						},
-//						map[string]interface{}{
 //							"compressionAction": map[string]interface{}{
 //								"compressionFormat": "all",
 //								"compressionTarget": "*",
@@ -224,209 +194,38 @@ import (
 //									"gzip",
 //									"br",
 //								},
-//								"maxFileSizeKb": 2048,
 //								"minFileSizeKb": 0,
-//							},
-//							"condition": map[string]interface{}{
-//								"conditionRule": []map[string]interface{}{
-//									map[string]interface{}{
-//										"name":     "",
-//										"object":   "filetype",
-//										"operator": "match",
-//										"type":     "url",
-//										"value":    "D",
-//									},
-//								},
-//								"connective": "OR",
-//							},
-//						},
-//						map[string]interface{}{
-//							"compressionAction": map[string]interface{}{
-//								"compressionFormat": "default",
-//								"compressionTarget": "*",
-//								"compressionType": []string{
-//									"gzip",
-//								},
 //								"maxFileSizeKb": 2048,
-//								"minFileSizeKb": 0,
 //							},
 //						},
 //					},
-//					Switch: pulumi.Bool(true),
 //				},
 //				ConditionalOrigin: &cdn.DomainConditionalOriginArgs{
+//					Switch: pulumi.Bool(true),
 //					Origin_rules: []map[string]interface{}{
 //						map[string]interface{}{
-//							"actions": map[string]interface{}{
-//								"originLines": []map[string]interface{}{
-//									map[string]interface{}{
-//										"address":      "192.168.0.4",
-//										"httpPort":     "80",
-//										"httpsPort":    "443",
-//										"instanceType": "ip",
-//										"originHost":   "192.168.0.5",
-//									},
-//									map[string]interface{}{
-//										"address":      "192.168.0.5",
-//										"httpPort":     "80",
-//										"httpsPort":    "443",
-//										"instanceType": "ip",
-//										"originHost":   "192.168.0.6",
-//									},
-//								},
-//							},
 //							"condition": map[string]interface{}{
+//								"connective": "and",
+//								"isGroup":    true,
 //								"conditionGroups": []map[string]interface{}{
-//									map[string]interface{}{
-//										"condition": map[string]interface{}{
-//											"object":   "path",
-//											"operator": "equal",
-//											"value": []string{
-//												"/a",
-//											},
-//										},
-//									},
 //									map[string]interface{}{
 //										"condition": map[string]interface{}{
 //											"object":   "directory",
 //											"operator": "equal",
 //											"value": []string{
-//												"/b/",
-//											},
-//										},
-//									},
-//									map[string]interface{}{
-//										"condition": map[string]interface{}{
-//											"object":   "filetype",
-//											"operator": "equal",
-//											"value": []string{
-//												"c",
-//											},
-//										},
-//									},
-//									map[string]interface{}{
-//										"condition": map[string]interface{}{
-//											"object":   "client_ip",
-//											"operator": "equal",
-//											"value": []string{
-//												"192.168.0.3",
-//											},
-//										},
-//									},
-//									map[string]interface{}{
-//										"condition": map[string]interface{}{
-//											"object":   "client_ip_operator",
-//											"operator": "belong",
-//											"value": []string{
-//												"CT",
-//												"CM",
-//												"CU",
-//												"CMTIETONG",
-//												"CBN",
-//												"CERNET",
-//												"DRPENG",
+//												"/api/",
 //											},
 //										},
 //									},
 //								},
-//								"connective": "and",
-//								"isGroup":    true,
 //							},
-//						},
-//					},
-//					Switch: pulumi.Bool(true),
-//				},
-//				CustomErrorPage: &cdn.DomainCustomErrorPageArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				CustomizeAccessRule: &cdn.DomainCustomizeAccessRuleArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				Domain: pulumi.String("ccapi-test-web.com"),
-//				DownloadSpeedLimit: &cdn.DomainDownloadSpeedLimitArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				FollowRedirect: pulumi.Bool(true),
-//				Https: &cdn.DomainHttpsArgs{
-//					Disable_http: false,
-//					Forced_redirect: map[string]interface{}{
-//						"enableForcedRedirect": false,
-//						"statusCode":           "301",
-//					},
-//					Http2: pulumi.Bool(false),
-//					Hsts: &cdn.DomainHttpsHstsArgs{
-//						Switch: pulumi.Bool(false),
-//						Ttl:    pulumi.Int(0),
-//					},
-//					Ocsp:   pulumi.Bool(false),
-//					Switch: pulumi.Bool(false),
-//				},
-//				HttpForcedRedirect: &cdn.DomainHttpForcedRedirectArgs{
-//					Enable_forced_redirect: false,
-//					Status_code:            "301",
-//				},
-//				IPv6: &cdn.DomainIPv6Args{
-//					Switch: pulumi.Bool(false),
-//				},
-//				MethodDeniedRule: &cdn.DomainMethodDeniedRuleArgs{
-//					Methods: pulumi.String(""),
-//					Switch:  pulumi.Bool(false),
-//				},
-//				MultiRange: &cdn.DomainMultiRangeArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				OfflineCache: &cdn.DomainOfflineCacheArgs{
-//					Object:      pulumi.String(""),
-//					Status_code: "",
-//					Switch:      pulumi.Bool(false),
-//				},
-//				Origins: cdn.DomainOriginArray{
-//					&cdn.DomainOriginArgs{
-//						Origin_action: map[string]interface{}{
-//							"originLines": []interface{}{
-//								map[string]interface{}{
-//									"address":             "192.168.0.1",
-//									"httpPort":            "80",
-//									"httpsPort":           "443",
-//									"instanceType":        "ip",
-//									"originHost":          "a.com",
-//									"originType":          "primary",
-//									"privateBucketAccess": false,
-//									"weight":              "1",
-//								},
-//								map[string]interface{}{
-//									"address":             "b.com",
-//									"httpPort":            "80",
-//									"httpsPort":           "443",
-//									"instanceType":        "domain",
-//									"originHost":          "c.com",
-//									"originType":          "primary",
-//									"privateBucketAccess": false,
-//									"weight":              "1",
-//								},
-//								map[string]interface{}{
-//									"address":             "ccapi-test-red.tos-cn-beijing.volces.com",
-//									"httpPort":            "",
-//									"httpsPort":           "",
-//									"instanceType":        "tos",
-//									"originHost":          "ccapi-test-red.tos-cn-beijing.volces.com",
-//									"originType":          "primary",
-//									"privateBucketAccess": true,
-//									"privateBucketAuth": map[string]interface{}{
-//										"authType": "tos",
-//										"switch":   true,
+//							"actions": map[string]interface{}{
+//								"originLines": []map[string]interface{}{
+//									map[string]interface{}{
+//										"address":      "api-origin-bp.example.com",
+//										"instanceType": "domain",
+//										"originHost":   "api-origin-bp.example.com",
 //									},
-//									"weight": "1",
-//								},
-//								map[string]interface{}{
-//									"address":             "192.168.0.2",
-//									"httpPort":            "80",
-//									"httpsPort":           "443",
-//									"instanceType":        "ip",
-//									"originHost":          "d.com",
-//									"originType":          "backup",
-//									"privateBucketAccess": false,
-//									"weight":              "1",
 //								},
 //							},
 //						},
@@ -435,16 +234,15 @@ import (
 //				OriginArgs: cdn.DomainOriginArgArray{
 //					&cdn.DomainOriginArgArgs{
 //						Condition: &cdn.DomainOriginArgConditionArgs{
+//							Connective: pulumi.String("OR"),
 //							ConditionRule: []map[string]interface{}{
 //								map[string]interface{}{
-//									"name":     "",
+//									"type":     "url",
 //									"object":   "directory",
 //									"operator": "match",
-//									"type":     "url",
 //									"value":    "/",
 //								},
 //							},
-//							Connective: pulumi.String("OR"),
 //						},
 //						Origin_arg_action: map[string]interface{}{
 //							"originArgComponents": []map[string]interface{}{
@@ -457,62 +255,19 @@ import (
 //						},
 //					},
 //				},
-//				OriginCertCheck: &cdn.DomainOriginCertCheckArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				OriginHost:     pulumi.String(""),
-//				OriginIPv6:     pulumi.String("followclient"),
-//				OriginProtocol: pulumi.String("followclient"),
-//				OriginRange:    pulumi.Bool(true),
-//				OriginRetry: &cdn.DomainOriginRetryArgs{
-//					Status_code: "",
-//					Switch:      pulumi.Bool(false),
-//				},
-//				OriginRewrite: &cdn.DomainOriginRewriteArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				OriginSni: &cdn.DomainOriginSniArgs{
-//					Sni_domain: "",
-//					Switch:     pulumi.Bool(false),
-//				},
 //				PageOptimization: &cdn.DomainPageOptimizationArgs{
+//					Switch: pulumi.Bool(true),
 //					Optimization_type: []string{
 //						"html",
 //						"js",
 //						"css",
 //					},
-//					Switch: pulumi.Bool(true),
 //				},
-//				Project: pulumi.String("default"),
-//				RedirectionRewrite: &cdn.DomainRedirectionRewriteArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				RemoteAuth: &cdn.DomainRemoteAuthArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				RequestBlockRule: &cdn.DomainRequestBlockRuleArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				RewriteHls: &cdn.DomainRewriteHlsArgs{
-//					Sign_name: "",
-//					Switch:    pulumi.Bool(false),
-//				},
-//				ServiceRegion: pulumi.String("outside_chinese_mainland"),
-//				ServiceType:   pulumi.String("web"),
 //				Tags: cdn.DomainTagArray{
 //					&cdn.DomainTagArgs{
 //						Key:   pulumi.String("env"),
-//						Value: pulumi.String("test"),
+//						Value: pulumi.String("demo"),
 //					},
-//				},
-//				Timeout: &cdn.DomainTimeoutArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				UrlNormalize: &cdn.DomainUrlNormalizeArgs{
-//					Switch: pulumi.Bool(false),
-//				},
-//				VideoDrag: &cdn.DomainVideoDragArgs{
-//					Switch: pulumi.Bool(false),
 //				},
 //			})
 //			if err != nil {

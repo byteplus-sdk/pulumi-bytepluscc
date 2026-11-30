@@ -73,39 +73,17 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.byteplus.bytepluscc.cdn.Domain;
  * import com.byteplus.bytepluscc.cdn.DomainArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainAreaAccessRuleArgs;
+ * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainCacheArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainCacheConditionArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainCacheKeyArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainCacheKeyConditionArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainCompressionArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainConditionalOriginArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainCustomErrorPageArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainCustomizeAccessRuleArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainDownloadSpeedLimitArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainHttpsArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainHttpsHstsArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainHttpForcedRedirectArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainIPv6Args;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainMethodDeniedRuleArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainMultiRangeArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainOfflineCacheArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginArgArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginArgConditionArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginCertCheckArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginRetryArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginRewriteArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainOriginSniArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainPageOptimizationArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainRedirectionRewriteArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainRemoteAuthArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainRequestBlockRuleArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainRewriteHlsArgs;
  * import com.pulumi.bytepluscc.cdn.inputs.DomainTagArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainTimeoutArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainUrlNormalizeArgs;
- * import com.pulumi.bytepluscc.cdn.inputs.DomainVideoDragArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -120,349 +98,175 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var cDNDomainDemo = new Domain("cDNDomainDemo", DomainArgs.builder()
- *             .areaAccessRule(DomainAreaAccessRuleArgs.builder()
- *                 .rule_type("")
- *                 .switch_(false)
+ *             .domain("cdn-bp.example.com")
+ *             .project("default")
+ *             .serviceType("web")
+ *             .serviceRegion("outside_chinese_mainland")
+ *             .origins(DomainOriginArgs.builder()
+ *                 .origin_action(Map.of("originLines", Arrays.asList(                
+ *                     Map.ofEntries(
+ *                         Map.entry("address", "192.0.2.30"),
+ *                         Map.entry("instanceType", "ip"),
+ *                         Map.entry("originType", "primary"),
+ *                         Map.entry("weight", "1")
+ *                     ),
+ *                     Map.ofEntries(
+ *                         Map.entry("address", "origin-bp.example.com"),
+ *                         Map.entry("instanceType", "domain"),
+ *                         Map.entry("originType", "primary"),
+ *                         Map.entry("originHost", "origin-bp.example.com"),
+ *                         Map.entry("weight", "1")
+ *                     ),
+ *                     Map.ofEntries(
+ *                         Map.entry("address", "bucket-bp.example.com"),
+ *                         Map.entry("instanceType", "tos"),
+ *                         Map.entry("originType", "primary"),
+ *                         Map.entry("privateBucketAccess", true),
+ *                         Map.entry("weight", "1")
+ *                     ),
+ *                     Map.ofEntries(
+ *                         Map.entry("address", "192.0.2.40"),
+ *                         Map.entry("instanceType", "ip"),
+ *                         Map.entry("originType", "backup"),
+ *                         Map.entry("weight", "1")
+ *                     ))))
  *                 .build())
+ *             .originProtocol("followclient")
+ *             .followRedirect(true)
+ *             .originRange(true)
  *             .caches(            
  *                 DomainCacheArgs.builder()
+ *                     .condition(DomainCacheConditionArgs.builder()
+ *                         .connective("OR")
+ *                         .conditionRule(Arrays.asList(Map.ofEntries(
+ *                             Map.entry("type", "url"),
+ *                             Map.entry("object", "path"),
+ *                             Map.entry("operator", "match"),
+ *                             Map.entry("value", "/index.html;/")
+ *                         )))
+ *                         .build())
  *                     .cache_action(Map.ofEntries(
  *                         Map.entry("action", "cache"),
  *                         Map.entry("defaultPolicy", "force_cache"),
- *                         Map.entry("ttl", 2)
+ *                         Map.entry("ttl", 60)
  *                     ))
- *                     .condition(DomainCacheConditionArgs.builder()
- *                         .conditionRule(Arrays.asList(Map.ofEntries(
- *                             Map.entry("name", ""),
- *                             Map.entry("object", "path"),
- *                             Map.entry("operator", "match"),
- *                             Map.entry("type", "url"),
- *                             Map.entry("value", "/index.shtml;/index.html;/index.php;/index.aspx;/index.htm;/;/C")
- *                         )))
- *                         .connective("OR")
- *                         .build())
  *                     .build(),
  *                 DomainCacheArgs.builder()
+ *                     .condition(DomainCacheConditionArgs.builder()
+ *                         .connective("OR")
+ *                         .conditionRule(Arrays.asList(Map.ofEntries(
+ *                             Map.entry("type", "url"),
+ *                             Map.entry("object", "filetype"),
+ *                             Map.entry("operator", "match"),
+ *                             Map.entry("value", "php;jsp;asp;aspx")
+ *                         )))
+ *                         .build())
  *                     .cache_action(Map.ofEntries(
  *                         Map.entry("action", "cache"),
  *                         Map.entry("defaultPolicy", "default"),
  *                         Map.entry("ttl", 0)
  *                     ))
- *                     .condition(DomainCacheConditionArgs.builder()
- *                         .conditionRule(Arrays.asList(Map.ofEntries(
- *                             Map.entry("name", ""),
- *                             Map.entry("object", "filetype"),
- *                             Map.entry("operator", "match"),
- *                             Map.entry("type", "url"),
- *                             Map.entry("value", "php;jsp;asp;aspx")
- *                         )))
- *                         .connective("OR")
- *                         .build())
  *                     .build(),
  *                 DomainCacheArgs.builder()
+ *                     .condition(DomainCacheConditionArgs.builder()
+ *                         .connective("OR")
+ *                         .conditionRule(Arrays.asList(Map.ofEntries(
+ *                             Map.entry("type", "url"),
+ *                             Map.entry("object", "directory"),
+ *                             Map.entry("operator", "match"),
+ *                             Map.entry("value", "/")
+ *                         )))
+ *                         .build())
  *                     .cache_action(Map.ofEntries(
  *                         Map.entry("action", "cache"),
  *                         Map.entry("defaultPolicy", "default"),
- *                         Map.entry("ttl", 2592000)
+ *                         Map.entry("ttl", 86400)
  *                     ))
- *                     .condition(DomainCacheConditionArgs.builder()
- *                         .conditionRule(Arrays.asList(Map.ofEntries(
- *                             Map.entry("name", ""),
- *                             Map.entry("object", "directory"),
- *                             Map.entry("operator", "match"),
- *                             Map.entry("type", "url"),
- *                             Map.entry("value", "/")
- *                         )))
- *                         .connective("OR")
- *                         .build())
  *                     .build())
  *             .cacheKeys(            
  *                 DomainCacheKeyArgs.builder()
- *                     .cache_key_action(Map.of("cacheKeyComponents", Arrays.asList(Map.ofEntries(
- *                         Map.entry("action", "exclude"),
- *                         Map.entry("ignoreCase", false),
- *                         Map.entry("object", "queryString"),
- *                         Map.entry("subobject", "*")
- *                     ))))
  *                     .condition(DomainCacheKeyConditionArgs.builder()
- *                         .conditionRule(Arrays.asList(Map.ofEntries(
- *                             Map.entry("name", ""),
- *                             Map.entry("object", "path"),
- *                             Map.entry("operator", "match"),
- *                             Map.entry("type", "url"),
- *                             Map.entry("value", "/A")
- *                         )))
  *                         .connective("OR")
- *                         .build())
- *                     .build(),
- *                 DomainCacheKeyArgs.builder()
- *                     .cache_key_action(Map.of("cacheKeyComponents", Arrays.asList(Map.ofEntries(
- *                         Map.entry("action", "includePart"),
- *                         Map.entry("ignoreCase", true),
- *                         Map.entry("object", "queryString"),
- *                         Map.entry("subobject", "A")
- *                     ))))
- *                     .condition(DomainCacheKeyConditionArgs.builder()
  *                         .conditionRule(Arrays.asList(Map.ofEntries(
- *                             Map.entry("name", ""),
- *                             Map.entry("object", "filetype"),
- *                             Map.entry("operator", "match"),
  *                             Map.entry("type", "url"),
- *                             Map.entry("value", "jpg;jpeg;png;gif;webp;bmp;ico;tiff;htm;shtml;html;css;js;xml;json;bin;zip;rar;ipa;apk;sis;xap;msi;exe;cab;7z;txt;wmv;mp3;wma;ogg;flv;mp4;avi;mpg;mpeg;f4v;hlv;rmvb;rm;3pg;img;m3u8;ts;swf;A")
- *                         )))
- *                         .connective("OR")
- *                         .build())
- *                     .build(),
- *                 DomainCacheKeyArgs.builder()
- *                     .cache_key_action(Map.of("cacheKeyComponents", Arrays.asList(Map.ofEntries(
- *                         Map.entry("action", "include"),
- *                         Map.entry("ignoreCase", false),
- *                         Map.entry("object", "queryString"),
- *                         Map.entry("subobject", "*")
- *                     ))))
- *                     .condition(DomainCacheKeyConditionArgs.builder()
- *                         .conditionRule(Arrays.asList(Map.ofEntries(
- *                             Map.entry("name", ""),
  *                             Map.entry("object", "directory"),
  *                             Map.entry("operator", "match"),
+ *                             Map.entry("value", "/static/")
+ *                         )))
+ *                         .build())
+ *                     .cache_key_action(Map.of("cacheKeyComponents", Arrays.asList(Map.ofEntries(
+ *                         Map.entry("action", "includePart"),
+ *                         Map.entry("object", "queryString"),
+ *                         Map.entry("subobject", "v")
+ *                     ))))
+ *                     .build(),
+ *                 DomainCacheKeyArgs.builder()
+ *                     .condition(DomainCacheKeyConditionArgs.builder()
+ *                         .connective("OR")
+ *                         .conditionRule(Arrays.asList(Map.ofEntries(
  *                             Map.entry("type", "url"),
+ *                             Map.entry("object", "directory"),
+ *                             Map.entry("operator", "match"),
  *                             Map.entry("value", "/")
  *                         )))
- *                         .connective("OR")
  *                         .build())
+ *                     .cache_key_action(Map.of("cacheKeyComponents", Arrays.asList(Map.ofEntries(
+ *                         Map.entry("action", "include"),
+ *                         Map.entry("object", "queryString"),
+ *                         Map.entry("subobject", "*")
+ *                     ))))
  *                     .build())
  *             .compression(DomainCompressionArgs.builder()
- *                 .compression_rules(Arrays.asList(                
- *                     Map.ofEntries(
- *                         Map.entry("compressionAction", Map.ofEntries(
- *                             Map.entry("compressionFormat", "all"),
- *                             Map.entry("compressionTarget", "*"),
- *                             Map.entry("compressionType", Arrays.asList(                            
- *                                 "gzip",
- *                                 "br")),
- *                             Map.entry("maxFileSizeKb", 2048),
- *                             Map.entry("minFileSizeKb", 0)
- *                         )),
- *                         Map.entry("condition", Map.ofEntries(
- *                             Map.entry("conditionRule", Arrays.asList(Map.ofEntries(
- *                                 Map.entry("name", ""),
- *                                 Map.entry("object", "path"),
- *                                 Map.entry("operator", "match"),
- *                                 Map.entry("type", "url"),
- *                                 Map.entry("value", "/F")
- *                             ))),
- *                             Map.entry("connective", "OR")
- *                         ))
- *                     ),
- *                     Map.ofEntries(
- *                         Map.entry("compressionAction", Map.ofEntries(
- *                             Map.entry("compressionFormat", "all"),
- *                             Map.entry("compressionTarget", "*"),
- *                             Map.entry("compressionType", Arrays.asList(                            
- *                                 "gzip",
- *                                 "br")),
- *                             Map.entry("maxFileSizeKb", 2048),
- *                             Map.entry("minFileSizeKb", 0)
- *                         )),
- *                         Map.entry("condition", Map.ofEntries(
- *                             Map.entry("conditionRule", Arrays.asList(Map.ofEntries(
- *                                 Map.entry("name", ""),
- *                                 Map.entry("object", "directory"),
- *                                 Map.entry("operator", "match"),
- *                                 Map.entry("type", "url"),
- *                                 Map.entry("value", "/E/")
- *                             ))),
- *                             Map.entry("connective", "OR")
- *                         ))
- *                     ),
- *                     Map.ofEntries(
- *                         Map.entry("compressionAction", Map.ofEntries(
- *                             Map.entry("compressionFormat", "all"),
- *                             Map.entry("compressionTarget", "*"),
- *                             Map.entry("compressionType", Arrays.asList(                            
- *                                 "gzip",
- *                                 "br")),
- *                             Map.entry("maxFileSizeKb", 2048),
- *                             Map.entry("minFileSizeKb", 0)
- *                         )),
- *                         Map.entry("condition", Map.ofEntries(
- *                             Map.entry("conditionRule", Arrays.asList(Map.ofEntries(
- *                                 Map.entry("name", ""),
- *                                 Map.entry("object", "filetype"),
- *                                 Map.entry("operator", "match"),
- *                                 Map.entry("type", "url"),
- *                                 Map.entry("value", "D")
- *                             ))),
- *                             Map.entry("connective", "OR")
- *                         ))
- *                     ),
- *                     Map.of("compressionAction", Map.ofEntries(
- *                         Map.entry("compressionFormat", "default"),
- *                         Map.entry("compressionTarget", "*"),
- *                         Map.entry("compressionType", Arrays.asList("gzip")),
- *                         Map.entry("maxFileSizeKb", 2048),
- *                         Map.entry("minFileSizeKb", 0)
- *                     ))))
  *                 .switch_(true)
- *                 .build())
- *             .conditionalOrigin(DomainConditionalOriginArgs.builder()
- *                 .origin_rules(Arrays.asList(Map.ofEntries(
- *                     Map.entry("actions", Map.of("originLines", Arrays.asList(                    
- *                         Map.ofEntries(
- *                             Map.entry("address", "192.168.0.4"),
- *                             Map.entry("httpPort", "80"),
- *                             Map.entry("httpsPort", "443"),
- *                             Map.entry("instanceType", "ip"),
- *                             Map.entry("originHost", "192.168.0.5")
- *                         ),
- *                         Map.ofEntries(
- *                             Map.entry("address", "192.168.0.5"),
- *                             Map.entry("httpPort", "80"),
- *                             Map.entry("httpsPort", "443"),
- *                             Map.entry("instanceType", "ip"),
- *                             Map.entry("originHost", "192.168.0.6")
- *                         )))),
+ *                 .compression_rules(Arrays.asList(Map.ofEntries(
  *                     Map.entry("condition", Map.ofEntries(
- *                         Map.entry("conditionGroups", Arrays.asList(                        
- *                             Map.of("condition", Map.ofEntries(
- *                                 Map.entry("object", "path"),
- *                                 Map.entry("operator", "equal"),
- *                                 Map.entry("value", Arrays.asList("/a"))
- *                             )),
- *                             Map.of("condition", Map.ofEntries(
- *                                 Map.entry("object", "directory"),
- *                                 Map.entry("operator", "equal"),
- *                                 Map.entry("value", Arrays.asList("/b/"))
- *                             )),
- *                             Map.of("condition", Map.ofEntries(
- *                                 Map.entry("object", "filetype"),
- *                                 Map.entry("operator", "equal"),
- *                                 Map.entry("value", Arrays.asList("c"))
- *                             )),
- *                             Map.of("condition", Map.ofEntries(
- *                                 Map.entry("object", "client_ip"),
- *                                 Map.entry("operator", "equal"),
- *                                 Map.entry("value", Arrays.asList("192.168.0.3"))
- *                             )),
- *                             Map.of("condition", Map.ofEntries(
- *                                 Map.entry("object", "client_ip_operator"),
- *                                 Map.entry("operator", "belong"),
- *                                 Map.entry("value", Arrays.asList(                                
- *                                     "CT",
- *                                     "CM",
- *                                     "CU",
- *                                     "CMTIETONG",
- *                                     "CBN",
- *                                     "CERNET",
- *                                     "DRPENG"))
- *                             )))),
- *                         Map.entry("connective", "and"),
- *                         Map.entry("isGroup", true)
+ *                         Map.entry("connective", "OR"),
+ *                         Map.entry("conditionRule", Arrays.asList(Map.ofEntries(
+ *                             Map.entry("type", "url"),
+ *                             Map.entry("object", "directory"),
+ *                             Map.entry("operator", "match"),
+ *                             Map.entry("value", "/static/")
+ *                         )))
+ *                     )),
+ *                     Map.entry("compressionAction", Map.ofEntries(
+ *                         Map.entry("compressionFormat", "all"),
+ *                         Map.entry("compressionTarget", "*"),
+ *                         Map.entry("compressionType", Arrays.asList(                        
+ *                             "gzip",
+ *                             "br")),
+ *                         Map.entry("minFileSizeKb", 0),
+ *                         Map.entry("maxFileSizeKb", 2048)
  *                     ))
  *                 )))
+ *                 .build())
+ *             .conditionalOrigin(DomainConditionalOriginArgs.builder()
  *                 .switch_(true)
- *                 .build())
- *             .customErrorPage(DomainCustomErrorPageArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .customizeAccessRule(DomainCustomizeAccessRuleArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .domain("ccapi-test-web.com")
- *             .downloadSpeedLimit(DomainDownloadSpeedLimitArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .followRedirect(true)
- *             .https(DomainHttpsArgs.builder()
- *                 .disable_http(false)
- *                 .forced_redirect(Map.ofEntries(
- *                     Map.entry("enableForcedRedirect", false),
- *                     Map.entry("statusCode", "301")
- *                 ))
- *                 .http2(false)
- *                 .hsts(DomainHttpsHstsArgs.builder()
- *                     .switch_(false)
- *                     .ttl(0)
- *                     .build())
- *                 .ocsp(false)
- *                 .switch_(false)
- *                 .build())
- *             .httpForcedRedirect(DomainHttpForcedRedirectArgs.builder()
- *                 .enable_forced_redirect(false)
- *                 .status_code("301")
- *                 .build())
- *             .iPv6(DomainIPv6Args.builder()
- *                 .switch_(false)
- *                 .build())
- *             .methodDeniedRule(DomainMethodDeniedRuleArgs.builder()
- *                 .methods("")
- *                 .switch_(false)
- *                 .build())
- *             .multiRange(DomainMultiRangeArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .offlineCache(DomainOfflineCacheArgs.builder()
- *                 .object("")
- *                 .status_code("")
- *                 .switch_(false)
- *                 .build())
- *             .origins(DomainOriginArgs.builder()
- *                 .origin_action(Map.of("originLines", Arrays.asList(                
- *                     Map.ofEntries(
- *                         Map.entry("address", "192.168.0.1"),
- *                         Map.entry("httpPort", "80"),
- *                         Map.entry("httpsPort", "443"),
- *                         Map.entry("instanceType", "ip"),
- *                         Map.entry("originHost", "a.com"),
- *                         Map.entry("originType", "primary"),
- *                         Map.entry("privateBucketAccess", false),
- *                         Map.entry("weight", "1")
- *                     ),
- *                     Map.ofEntries(
- *                         Map.entry("address", "b.com"),
- *                         Map.entry("httpPort", "80"),
- *                         Map.entry("httpsPort", "443"),
+ *                 .origin_rules(Arrays.asList(Map.ofEntries(
+ *                     Map.entry("condition", Map.ofEntries(
+ *                         Map.entry("connective", "and"),
+ *                         Map.entry("isGroup", true),
+ *                         Map.entry("conditionGroups", Arrays.asList(Map.of("condition", Map.ofEntries(
+ *                             Map.entry("object", "directory"),
+ *                             Map.entry("operator", "equal"),
+ *                             Map.entry("value", Arrays.asList("/api/"))
+ *                         ))))
+ *                     )),
+ *                     Map.entry("actions", Map.of("originLines", Arrays.asList(Map.ofEntries(
+ *                         Map.entry("address", "api-origin-bp.example.com"),
  *                         Map.entry("instanceType", "domain"),
- *                         Map.entry("originHost", "c.com"),
- *                         Map.entry("originType", "primary"),
- *                         Map.entry("privateBucketAccess", false),
- *                         Map.entry("weight", "1")
- *                     ),
- *                     Map.ofEntries(
- *                         Map.entry("address", "ccapi-test-red.tos-cn-beijing.volces.com"),
- *                         Map.entry("httpPort", ""),
- *                         Map.entry("httpsPort", ""),
- *                         Map.entry("instanceType", "tos"),
- *                         Map.entry("originHost", "ccapi-test-red.tos-cn-beijing.volces.com"),
- *                         Map.entry("originType", "primary"),
- *                         Map.entry("privateBucketAccess", true),
- *                         Map.entry("privateBucketAuth", Map.ofEntries(
- *                             Map.entry("authType", "tos"),
- *                             Map.entry("switch", true)
- *                         )),
- *                         Map.entry("weight", "1")
- *                     ),
- *                     Map.ofEntries(
- *                         Map.entry("address", "192.168.0.2"),
- *                         Map.entry("httpPort", "80"),
- *                         Map.entry("httpsPort", "443"),
- *                         Map.entry("instanceType", "ip"),
- *                         Map.entry("originHost", "d.com"),
- *                         Map.entry("originType", "backup"),
- *                         Map.entry("privateBucketAccess", false),
- *                         Map.entry("weight", "1")
+ *                         Map.entry("originHost", "api-origin-bp.example.com")
  *                     ))))
+ *                 )))
  *                 .build())
  *             .originArgs(DomainOriginArgArgs.builder()
  *                 .condition(DomainOriginArgConditionArgs.builder()
+ *                     .connective("OR")
  *                     .conditionRule(Arrays.asList(Map.ofEntries(
- *                         Map.entry("name", ""),
+ *                         Map.entry("type", "url"),
  *                         Map.entry("object", "directory"),
  *                         Map.entry("operator", "match"),
- *                         Map.entry("type", "url"),
  *                         Map.entry("value", "/")
  *                     )))
- *                     .connective("OR")
  *                     .build())
  *                 .origin_arg_action(Map.of("originArgComponents", Arrays.asList(Map.ofEntries(
  *                     Map.entry("action", "include"),
@@ -470,59 +274,16 @@ import javax.annotation.Nullable;
  *                     Map.entry("subobject", "*")
  *                 ))))
  *                 .build())
- *             .originCertCheck(DomainOriginCertCheckArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .originHost("")
- *             .originIPv6("followclient")
- *             .originProtocol("followclient")
- *             .originRange(true)
- *             .originRetry(DomainOriginRetryArgs.builder()
- *                 .status_code("")
- *                 .switch_(false)
- *                 .build())
- *             .originRewrite(DomainOriginRewriteArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .originSni(DomainOriginSniArgs.builder()
- *                 .sni_domain("")
- *                 .switch_(false)
- *                 .build())
  *             .pageOptimization(DomainPageOptimizationArgs.builder()
+ *                 .switch_(true)
  *                 .optimization_type(Arrays.asList(                
  *                     "html",
  *                     "js",
  *                     "css"))
- *                 .switch_(true)
  *                 .build())
- *             .project("default")
- *             .redirectionRewrite(DomainRedirectionRewriteArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .remoteAuth(DomainRemoteAuthArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .requestBlockRule(DomainRequestBlockRuleArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .rewriteHls(DomainRewriteHlsArgs.builder()
- *                 .sign_name("")
- *                 .switch_(false)
- *                 .build())
- *             .serviceRegion("outside_chinese_mainland")
- *             .serviceType("web")
  *             .tags(DomainTagArgs.builder()
  *                 .key("env")
- *                 .value("test")
- *                 .build())
- *             .timeout(DomainTimeoutArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .urlNormalize(DomainUrlNormalizeArgs.builder()
- *                 .switch_(false)
- *                 .build())
- *             .videoDrag(DomainVideoDragArgs.builder()
- *                 .switch_(false)
+ *                 .value("demo")
  *                 .build())
  *             .build());
  * 

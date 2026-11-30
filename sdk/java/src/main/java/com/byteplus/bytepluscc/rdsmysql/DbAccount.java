@@ -47,30 +47,25 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var rDSMySQLDBAccountDemo = new DbAccount("rDSMySQLDBAccountDemo", DbAccountArgs.builder()
  *             .accountDesc("RDSMySQLDBAccountDemo desc")
- *             .instanceId("mysql-a5b5caexxxxx")
+ *             .instanceId("mysql-xxxxxxxxxxxx")
  *             .accountName("RDSMySQLDBAccountDemo")
  *             .accountPassword("********")
  *             .accountType("Normal")
- *             .accountPrivileges(            
- *                 DbAccountAccountPrivilegeArgs.builder()
- *                     .account_privilege("Custom")
- *                     .account_privilege_detail(Arrays.asList(                    
- *                         "CREATE",
- *                         "DROP",
- *                         "REFERENCES",
- *                         "INDEX"))
- *                     .db_name("test")
- *                     .build(),
- *                 DbAccountAccountPrivilegeArgs.builder()
- *                     .account_privilege("Global")
- *                     .account_privilege_detail(Arrays.asList(                    
- *                         "PROCESS",
- *                         "REPLICATION SLAVE",
- *                         "REPLICATION CLIENT",
- *                         "DROP",
- *                         "ALTER"))
- *                     .db_name("")
- *                     .build())
+ *             .accountPrivileges(DbAccountAccountPrivilegeArgs.builder()
+ *                 .db_name("test")
+ *                 .account_privilege("Custom")
+ *                 .account_privilege_detail(Arrays.asList(                
+ *                     "CREATE",
+ *                     "DROP",
+ *                     "REFERENCES",
+ *                     "INDEX"))
+ *                 .build())
+ *             .globalAccountPrivileges(            
+ *                 "PROCESS",
+ *                 "REPLICATION SLAVE",
+ *                 "REPLICATION CLIENT",
+ *                 "DROP",
+ *                 "ALTER")
  *             .host("%")
  *             .tableColumnPrivileges()
  *             .build());
@@ -133,7 +128,7 @@ public class DbAccount extends com.pulumi.resources.CustomResource {
         return this.accountPassword;
     }
     /**
-     * Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+     * Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -141,7 +136,7 @@ public class DbAccount extends com.pulumi.resources.CustomResource {
     private Output<List<DbAccountAccountPrivilege>> accountPrivileges;
 
     /**
-     * @return Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+     * @return Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -177,18 +172,32 @@ public class DbAccount extends com.pulumi.resources.CustomResource {
         return this.accountStatus;
     }
     /**
-     * Account type. Value options: Super: high-privilege account. Normal: regular account.
+     * Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
      * 
      */
     @Export(name="accountType", refs={String.class}, tree="[0]")
     private Output<String> accountType;
 
     /**
-     * @return Account type. Value options: Super: high-privilege account. Normal: regular account.
+     * @return Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
      * 
      */
     public Output<String> accountType() {
         return this.accountType;
+    }
+    /**
+     * Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+     * 
+     */
+    @Export(name="globalAccountPrivileges", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> globalAccountPrivileges;
+
+    /**
+     * @return Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+     * 
+     */
+    public Output<List<String>> globalAccountPrivileges() {
+        return this.globalAccountPrivileges;
     }
     /**
      * The database to which the account&#39;s table/column privileges belong. Note: If the account does not have table/column privileges, this field will not be returned.
@@ -205,14 +214,14 @@ public class DbAccount extends com.pulumi.resources.CustomResource {
         return this.hasTableColumnPrivilegeDbNames;
     }
     /**
-     * IP address from which the specified database account can access the database.
+     * The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
      * 
      */
     @Export(name="host", refs={String.class}, tree="[0]")
     private Output<String> host;
 
     /**
-     * @return IP address from which the specified database account can access the database.
+     * @return The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
      * 
      */
     public Output<String> host() {
@@ -233,7 +242,7 @@ public class DbAccount extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * Account table column permission settings.
+     * Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -241,7 +250,7 @@ public class DbAccount extends com.pulumi.resources.CustomResource {
     private Output<List<DbAccountTableColumnPrivilege>> tableColumnPrivileges;
 
     /**
-     * @return Account table column permission settings.
+     * @return Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */

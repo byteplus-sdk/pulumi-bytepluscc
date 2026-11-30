@@ -43,7 +43,7 @@ export interface GetDbAccountResult {
      */
     readonly accountPassword: string;
     /**
-     * Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+     * Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
      */
     readonly accountPrivileges: outputs.rdsmysql.GetDbAccountAccountPrivilege[];
     /**
@@ -55,15 +55,19 @@ export interface GetDbAccountResult {
      */
     readonly accountStatus: string;
     /**
-     * Account type. Value options: Super: high-privilege account. Normal: regular account.
+     * Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
      */
     readonly accountType: string;
+    /**
+     * Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+     */
+    readonly globalAccountPrivileges: string[];
     /**
      * The database to which the account's table/column privileges belong. Note: If the account does not have table/column privileges, this field will not be returned.
      */
     readonly hasTableColumnPrivilegeDbNames: string[];
     /**
-     * IP address from which the specified database account can access the database.
+     * The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
      */
     readonly host: string;
     /**
@@ -75,7 +79,7 @@ export interface GetDbAccountResult {
      */
     readonly instanceId: string;
     /**
-     * Account table column permission settings.
+     * Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
      */
     readonly tableColumnPrivileges: outputs.rdsmysql.GetDbAccountTableColumnPrivilege[];
 }

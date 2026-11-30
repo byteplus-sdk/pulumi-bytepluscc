@@ -22,7 +22,7 @@ public final class GetDbAccountTableColumnPrivilegeColumnPrivilege {
      */
     private String columnName;
     /**
-     * @return Name of the database to which the table belongs for setting column permissions for the account.
+     * @return Name of the table for setting column privileges for the account.
      * 
      */
     private String tableName;
@@ -43,7 +43,7 @@ public final class GetDbAccountTableColumnPrivilegeColumnPrivilege {
         return this.columnName;
     }
     /**
-     * @return Name of the database to which the table belongs for setting column permissions for the account.
+     * @return Name of the table for setting column privileges for the account.
      * 
      */
     public String tableName() {

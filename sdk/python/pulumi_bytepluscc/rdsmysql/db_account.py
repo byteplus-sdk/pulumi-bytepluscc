@@ -27,6 +27,7 @@ class DbAccountArgs:
                  instance_id: pulumi.Input[_builtins.str],
                  account_desc: pulumi.Input[Optional[_builtins.str]] = None,
                  account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input['DbAccountAccountPrivilegeArgs']]]] = None,
+                 global_account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  table_column_privileges: pulumi.Input[Optional[Sequence[pulumi.Input['DbAccountTableColumnPrivilegeArgs']]]] = None):
         """
@@ -34,13 +35,14 @@ class DbAccountArgs:
 
         :param pulumi.Input[_builtins.str] account_name: Database account name. Naming rules: Must be 2–32 characters long. Must start with a letter and end with a letter or number. Can contain letters, numbers, underscores (_), and hyphens (-). The account name must be unique within the instance. Certain reserved words cannot be used; for disabled reserved words, see the disabled word list. Note: The keywords root and admin can be used in high-privilege account names.
         :param pulumi.Input[_builtins.str] account_password: Database account password. Rules: Length must be 8–32 characters. Must include at least three of the following: uppercase letters, lowercase letters, numbers, special characters. Allowed special characters: !@#$%^&*()_+-=,.&?|/.
-        :param pulumi.Input[_builtins.str] account_type: Account type. Value options: Super: high-privilege account. Normal: regular account.
+        :param pulumi.Input[_builtins.str] account_type: Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
         :param pulumi.Input[_builtins.str] account_desc: Account information description, maximum length 256 characters.
-        :param pulumi.Input[Sequence[pulumi.Input['DbAccountAccountPrivilegeArgs']]] account_privileges: Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        :param pulumi.Input[Sequence[pulumi.Input['DbAccountAccountPrivilegeArgs']]] account_privileges: Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] host: IP address from which the specified database account can access the database.
-        :param pulumi.Input[Sequence[pulumi.Input['DbAccountTableColumnPrivilegeArgs']]] table_column_privileges: Account table column permission settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_account_privileges: Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        :param pulumi.Input[_builtins.str] host: The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
+        :param pulumi.Input[Sequence[pulumi.Input['DbAccountTableColumnPrivilegeArgs']]] table_column_privileges: Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         pulumi.set(__self__, "account_name", account_name)
@@ -51,6 +53,8 @@ class DbAccountArgs:
             pulumi.set(__self__, "account_desc", account_desc)
         if account_privileges is not None:
             pulumi.set(__self__, "account_privileges", account_privileges)
+        if global_account_privileges is not None:
+            pulumi.set(__self__, "global_account_privileges", global_account_privileges)
         if host is not None:
             pulumi.set(__self__, "host", host)
         if table_column_privileges is not None:
@@ -84,7 +88,7 @@ class DbAccountArgs:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Account type. Value options: Super: high-privilege account. Normal: regular account.
+        Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         """
         return pulumi.get(self, "account_type")
 
@@ -120,7 +124,7 @@ class DbAccountArgs:
     @pulumi.getter(name="accountPrivileges")
     def account_privileges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbAccountAccountPrivilegeArgs']]]]:
         """
-        Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "account_privileges")
@@ -130,10 +134,22 @@ class DbAccountArgs:
         pulumi.set(self, "account_privileges", value)
 
     @_builtins.property
+    @pulumi.getter(name="globalAccountPrivileges")
+    def global_account_privileges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        """
+        return pulumi.get(self, "global_account_privileges")
+
+    @global_account_privileges.setter
+    def global_account_privileges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "global_account_privileges", value)
+
+    @_builtins.property
     @pulumi.getter
     def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IP address from which the specified database account can access the database.
+        The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         """
         return pulumi.get(self, "host")
 
@@ -145,7 +161,7 @@ class DbAccountArgs:
     @pulumi.getter(name="tableColumnPrivileges")
     def table_column_privileges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbAccountTableColumnPrivilegeArgs']]]]:
         """
-        Account table column permission settings.
+        Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "table_column_privileges")
@@ -165,6 +181,7 @@ class _DbAccountState:
                  account_privileges_sqls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  account_status: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 global_account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  has_table_column_privilege_db_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -175,15 +192,16 @@ class _DbAccountState:
         :param pulumi.Input[_builtins.str] account_desc: Account information description, maximum length 256 characters.
         :param pulumi.Input[_builtins.str] account_name: Database account name. Naming rules: Must be 2–32 characters long. Must start with a letter and end with a letter or number. Can contain letters, numbers, underscores (_), and hyphens (-). The account name must be unique within the instance. Certain reserved words cannot be used; for disabled reserved words, see the disabled word list. Note: The keywords root and admin can be used in high-privilege account names.
         :param pulumi.Input[_builtins.str] account_password: Database account password. Rules: Length must be 8–32 characters. Must include at least three of the following: uppercase letters, lowercase letters, numbers, special characters. Allowed special characters: !@#$%^&*()_+-=,.&?|/.
-        :param pulumi.Input[Sequence[pulumi.Input['DbAccountAccountPrivilegeArgs']]] account_privileges: Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        :param pulumi.Input[Sequence[pulumi.Input['DbAccountAccountPrivilegeArgs']]] account_privileges: Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] account_privileges_sqls: SQL statement for the account's specified database permission information.
         :param pulumi.Input[_builtins.str] account_status: Account status. Values: Unavailable: unavailable. Available: available.
-        :param pulumi.Input[_builtins.str] account_type: Account type. Value options: Super: high-privilege account. Normal: regular account.
+        :param pulumi.Input[_builtins.str] account_type: Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_account_privileges: Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] has_table_column_privilege_db_names: The database to which the account's table/column privileges belong. Note: If the account does not have table/column privileges, this field will not be returned.
-        :param pulumi.Input[_builtins.str] host: IP address from which the specified database account can access the database.
+        :param pulumi.Input[_builtins.str] host: The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
-        :param pulumi.Input[Sequence[pulumi.Input['DbAccountTableColumnPrivilegeArgs']]] table_column_privileges: Account table column permission settings.
+        :param pulumi.Input[Sequence[pulumi.Input['DbAccountTableColumnPrivilegeArgs']]] table_column_privileges: Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         if account_desc is not None:
@@ -200,6 +218,8 @@ class _DbAccountState:
             pulumi.set(__self__, "account_status", account_status)
         if account_type is not None:
             pulumi.set(__self__, "account_type", account_type)
+        if global_account_privileges is not None:
+            pulumi.set(__self__, "global_account_privileges", global_account_privileges)
         if has_table_column_privilege_db_names is not None:
             pulumi.set(__self__, "has_table_column_privilege_db_names", has_table_column_privilege_db_names)
         if host is not None:
@@ -249,7 +269,7 @@ class _DbAccountState:
     @pulumi.getter(name="accountPrivileges")
     def account_privileges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbAccountAccountPrivilegeArgs']]]]:
         """
-        Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "account_privileges")
@@ -286,13 +306,25 @@ class _DbAccountState:
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Account type. Value options: Super: high-privilege account. Normal: regular account.
+        Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         """
         return pulumi.get(self, "account_type")
 
     @account_type.setter
     def account_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="globalAccountPrivileges")
+    def global_account_privileges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        """
+        return pulumi.get(self, "global_account_privileges")
+
+    @global_account_privileges.setter
+    def global_account_privileges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "global_account_privileges", value)
 
     @_builtins.property
     @pulumi.getter(name="hasTableColumnPrivilegeDbNames")
@@ -310,7 +342,7 @@ class _DbAccountState:
     @pulumi.getter
     def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IP address from which the specified database account can access the database.
+        The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         """
         return pulumi.get(self, "host")
 
@@ -334,7 +366,7 @@ class _DbAccountState:
     @pulumi.getter(name="tableColumnPrivileges")
     def table_column_privileges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbAccountTableColumnPrivilegeArgs']]]]:
         """
-        Account table column permission settings.
+        Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "table_column_privileges")
@@ -355,6 +387,7 @@ class DbAccount(pulumi.CustomResource):
                  account_password: pulumi.Input[Optional[_builtins.str]] = None,
                  account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbAccountAccountPrivilegeArgs', 'DbAccountAccountPrivilegeArgsDict']]]]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 global_account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  table_column_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbAccountTableColumnPrivilegeArgs', 'DbAccountTableColumnPrivilegeArgsDict']]]]] = None,
@@ -370,32 +403,26 @@ class DbAccount(pulumi.CustomResource):
 
         r_ds_my_sqldb_account_demo = bytepluscc.rdsmysql.DbAccount("RDSMySQLDBAccountDemo",
             account_desc="RDSMySQLDBAccountDemo desc",
-            instance_id="mysql-a5b5caexxxxx",
+            instance_id="mysql-xxxxxxxxxxxx",
             account_name="RDSMySQLDBAccountDemo",
             account_password="********",
             account_type="Normal",
-            account_privileges=[
-                {
-                    "account_privilege": "Custom",
-                    "account_privilege_detail": [
-                        "CREATE",
-                        "DROP",
-                        "REFERENCES",
-                        "INDEX",
-                    ],
-                    "db_name": "test",
-                },
-                {
-                    "account_privilege": "Global",
-                    "account_privilege_detail": [
-                        "PROCESS",
-                        "REPLICATION SLAVE",
-                        "REPLICATION CLIENT",
-                        "DROP",
-                        "ALTER",
-                    ],
-                    "db_name": "",
-                },
+            account_privileges=[{
+                "db_name": "test",
+                "account_privilege": "Custom",
+                "account_privilege_detail": [
+                    "CREATE",
+                    "DROP",
+                    "REFERENCES",
+                    "INDEX",
+                ],
+            }],
+            global_account_privileges=[
+                "PROCESS",
+                "REPLICATION SLAVE",
+                "REPLICATION CLIENT",
+                "DROP",
+                "ALTER",
             ],
             host="%",
             table_column_privileges=[])
@@ -413,12 +440,13 @@ class DbAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_desc: Account information description, maximum length 256 characters.
         :param pulumi.Input[_builtins.str] account_name: Database account name. Naming rules: Must be 2–32 characters long. Must start with a letter and end with a letter or number. Can contain letters, numbers, underscores (_), and hyphens (-). The account name must be unique within the instance. Certain reserved words cannot be used; for disabled reserved words, see the disabled word list. Note: The keywords root and admin can be used in high-privilege account names.
         :param pulumi.Input[_builtins.str] account_password: Database account password. Rules: Length must be 8–32 characters. Must include at least three of the following: uppercase letters, lowercase letters, numbers, special characters. Allowed special characters: !@#$%^&*()_+-=,.&?|/.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountAccountPrivilegeArgs', 'DbAccountAccountPrivilegeArgsDict']]]] account_privileges: Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountAccountPrivilegeArgs', 'DbAccountAccountPrivilegeArgsDict']]]] account_privileges: Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] account_type: Account type. Value options: Super: high-privilege account. Normal: regular account.
-        :param pulumi.Input[_builtins.str] host: IP address from which the specified database account can access the database.
+        :param pulumi.Input[_builtins.str] account_type: Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_account_privileges: Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        :param pulumi.Input[_builtins.str] host: The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountTableColumnPrivilegeArgs', 'DbAccountTableColumnPrivilegeArgsDict']]]] table_column_privileges: Account table column permission settings.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountTableColumnPrivilegeArgs', 'DbAccountTableColumnPrivilegeArgsDict']]]] table_column_privileges: Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         ...
@@ -438,32 +466,26 @@ class DbAccount(pulumi.CustomResource):
 
         r_ds_my_sqldb_account_demo = bytepluscc.rdsmysql.DbAccount("RDSMySQLDBAccountDemo",
             account_desc="RDSMySQLDBAccountDemo desc",
-            instance_id="mysql-a5b5caexxxxx",
+            instance_id="mysql-xxxxxxxxxxxx",
             account_name="RDSMySQLDBAccountDemo",
             account_password="********",
             account_type="Normal",
-            account_privileges=[
-                {
-                    "account_privilege": "Custom",
-                    "account_privilege_detail": [
-                        "CREATE",
-                        "DROP",
-                        "REFERENCES",
-                        "INDEX",
-                    ],
-                    "db_name": "test",
-                },
-                {
-                    "account_privilege": "Global",
-                    "account_privilege_detail": [
-                        "PROCESS",
-                        "REPLICATION SLAVE",
-                        "REPLICATION CLIENT",
-                        "DROP",
-                        "ALTER",
-                    ],
-                    "db_name": "",
-                },
+            account_privileges=[{
+                "db_name": "test",
+                "account_privilege": "Custom",
+                "account_privilege_detail": [
+                    "CREATE",
+                    "DROP",
+                    "REFERENCES",
+                    "INDEX",
+                ],
+            }],
+            global_account_privileges=[
+                "PROCESS",
+                "REPLICATION SLAVE",
+                "REPLICATION CLIENT",
+                "DROP",
+                "ALTER",
             ],
             host="%",
             table_column_privileges=[])
@@ -496,6 +518,7 @@ class DbAccount(pulumi.CustomResource):
                  account_password: pulumi.Input[Optional[_builtins.str]] = None,
                  account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbAccountAccountPrivilegeArgs', 'DbAccountAccountPrivilegeArgsDict']]]]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 global_account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  table_column_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbAccountTableColumnPrivilegeArgs', 'DbAccountTableColumnPrivilegeArgsDict']]]]] = None,
@@ -519,6 +542,7 @@ class DbAccount(pulumi.CustomResource):
             if account_type is None and not opts.urn:
                 raise TypeError("Missing required property 'account_type'")
             __props__.__dict__["account_type"] = account_type
+            __props__.__dict__["global_account_privileges"] = global_account_privileges
             __props__.__dict__["host"] = host
             if instance_id is None and not opts.urn:
                 raise TypeError("Missing required property 'instance_id'")
@@ -544,6 +568,7 @@ class DbAccount(pulumi.CustomResource):
             account_privileges_sqls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             account_status: pulumi.Input[Optional[_builtins.str]] = None,
             account_type: pulumi.Input[Optional[_builtins.str]] = None,
+            global_account_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             has_table_column_privilege_db_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             host: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -558,15 +583,16 @@ class DbAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_desc: Account information description, maximum length 256 characters.
         :param pulumi.Input[_builtins.str] account_name: Database account name. Naming rules: Must be 2–32 characters long. Must start with a letter and end with a letter or number. Can contain letters, numbers, underscores (_), and hyphens (-). The account name must be unique within the instance. Certain reserved words cannot be used; for disabled reserved words, see the disabled word list. Note: The keywords root and admin can be used in high-privilege account names.
         :param pulumi.Input[_builtins.str] account_password: Database account password. Rules: Length must be 8–32 characters. Must include at least three of the following: uppercase letters, lowercase letters, numbers, special characters. Allowed special characters: !@#$%^&*()_+-=,.&?|/.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountAccountPrivilegeArgs', 'DbAccountAccountPrivilegeArgsDict']]]] account_privileges: Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountAccountPrivilegeArgs', 'DbAccountAccountPrivilegeArgsDict']]]] account_privileges: Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] account_privileges_sqls: SQL statement for the account's specified database permission information.
         :param pulumi.Input[_builtins.str] account_status: Account status. Values: Unavailable: unavailable. Available: available.
-        :param pulumi.Input[_builtins.str] account_type: Account type. Value options: Super: high-privilege account. Normal: regular account.
+        :param pulumi.Input[_builtins.str] account_type: Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_account_privileges: Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] has_table_column_privilege_db_names: The database to which the account's table/column privileges belong. Note: If the account does not have table/column privileges, this field will not be returned.
-        :param pulumi.Input[_builtins.str] host: IP address from which the specified database account can access the database.
+        :param pulumi.Input[_builtins.str] host: The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountTableColumnPrivilegeArgs', 'DbAccountTableColumnPrivilegeArgsDict']]]] table_column_privileges: Account table column permission settings.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbAccountTableColumnPrivilegeArgs', 'DbAccountTableColumnPrivilegeArgsDict']]]] table_column_privileges: Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -580,6 +606,7 @@ class DbAccount(pulumi.CustomResource):
         __props__.__dict__["account_privileges_sqls"] = account_privileges_sqls
         __props__.__dict__["account_status"] = account_status
         __props__.__dict__["account_type"] = account_type
+        __props__.__dict__["global_account_privileges"] = global_account_privileges
         __props__.__dict__["has_table_column_privilege_db_names"] = has_table_column_privilege_db_names
         __props__.__dict__["host"] = host
         __props__.__dict__["instance_id"] = instance_id
@@ -614,7 +641,7 @@ class DbAccount(pulumi.CustomResource):
     @pulumi.getter(name="accountPrivileges")
     def account_privileges(self) -> pulumi.Output[Sequence['outputs.DbAccountAccountPrivilege']]:
         """
-        Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "account_privileges")
@@ -639,9 +666,17 @@ class DbAccount(pulumi.CustomResource):
     @pulumi.getter(name="accountType")
     def account_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Account type. Value options: Super: high-privilege account. Normal: regular account.
+        Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         """
         return pulumi.get(self, "account_type")
+
+    @_builtins.property
+    @pulumi.getter(name="globalAccountPrivileges")
+    def global_account_privileges(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        """
+        return pulumi.get(self, "global_account_privileges")
 
     @_builtins.property
     @pulumi.getter(name="hasTableColumnPrivilegeDbNames")
@@ -655,7 +690,7 @@ class DbAccount(pulumi.CustomResource):
     @pulumi.getter
     def host(self) -> pulumi.Output[_builtins.str]:
         """
-        IP address from which the specified database account can access the database.
+        The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         """
         return pulumi.get(self, "host")
 
@@ -671,7 +706,7 @@ class DbAccount(pulumi.CustomResource):
     @pulumi.getter(name="tableColumnPrivileges")
     def table_column_privileges(self) -> pulumi.Output[Sequence['outputs.DbAccountTableColumnPrivilege']]:
         """
-        Account table column permission settings.
+        Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "table_column_privileges")

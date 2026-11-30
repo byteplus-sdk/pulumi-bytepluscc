@@ -25,454 +25,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Cdn
     /// {
     ///     var cDNDomainDemo = new Bytepluscc.Cdn.Domain("CDNDomainDemo", new()
     ///     {
-    ///         AreaAccessRule = new Bytepluscc.Cdn.Inputs.DomainAreaAccessRuleArgs
-    ///         {
-    ///             Rule_type = "",
-    ///             Switch = false,
-    ///         },
-    ///         Caches = new[]
-    ///         {
-    ///             new Bytepluscc.Cdn.Inputs.DomainCacheArgs
-    ///             {
-    ///                 Cache_action = 
-    ///                 {
-    ///                     { "action", "cache" },
-    ///                     { "defaultPolicy", "force_cache" },
-    ///                     { "ttl", 2 },
-    ///                 },
-    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "path" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/index.shtml;/index.html;/index.php;/index.aspx;/index.htm;/;/C" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Bytepluscc.Cdn.Inputs.DomainCacheArgs
-    ///             {
-    ///                 Cache_action = 
-    ///                 {
-    ///                     { "action", "cache" },
-    ///                     { "defaultPolicy", "default" },
-    ///                     { "ttl", 0 },
-    ///                 },
-    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "filetype" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "php;jsp;asp;aspx" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Bytepluscc.Cdn.Inputs.DomainCacheArgs
-    ///             {
-    ///                 Cache_action = 
-    ///                 {
-    ///                     { "action", "cache" },
-    ///                     { "defaultPolicy", "default" },
-    ///                     { "ttl", 2592000 },
-    ///                 },
-    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "directory" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///         },
-    ///         CacheKeys = new[]
-    ///         {
-    ///             new Bytepluscc.Cdn.Inputs.DomainCacheKeyArgs
-    ///             {
-    ///                 Cache_key_action = 
-    ///                 {
-    ///                     { "cacheKeyComponents", new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "action", "exclude" },
-    ///                             { "ignoreCase", false },
-    ///                             { "object", "queryString" },
-    ///                             { "subobject", "*" },
-    ///                         },
-    ///                     } },
-    ///                 },
-    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheKeyConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "path" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/A" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Bytepluscc.Cdn.Inputs.DomainCacheKeyArgs
-    ///             {
-    ///                 Cache_key_action = 
-    ///                 {
-    ///                     { "cacheKeyComponents", new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "action", "includePart" },
-    ///                             { "ignoreCase", true },
-    ///                             { "object", "queryString" },
-    ///                             { "subobject", "A" },
-    ///                         },
-    ///                     } },
-    ///                 },
-    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheKeyConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "filetype" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "jpg;jpeg;png;gif;webp;bmp;ico;tiff;htm;shtml;html;css;js;xml;json;bin;zip;rar;ipa;apk;sis;xap;msi;exe;cab;7z;txt;wmv;mp3;wma;ogg;flv;mp4;avi;mpg;mpeg;f4v;hlv;rmvb;rm;3pg;img;m3u8;ts;swf;A" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Bytepluscc.Cdn.Inputs.DomainCacheKeyArgs
-    ///             {
-    ///                 Cache_key_action = 
-    ///                 {
-    ///                     { "cacheKeyComponents", new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "action", "include" },
-    ///                             { "ignoreCase", false },
-    ///                             { "object", "queryString" },
-    ///                             { "subobject", "*" },
-    ///                         },
-    ///                     } },
-    ///                 },
-    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheKeyConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "directory" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///         },
-    ///         Compression = new Bytepluscc.Cdn.Inputs.DomainCompressionArgs
-    ///         {
-    ///             Compression_rules = new[]
-    ///             {
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "all" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                             "br",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionRule", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "name", "" },
-    ///                                 { "object", "path" },
-    ///                                 { "operator", "match" },
-    ///                                 { "type", "url" },
-    ///                                 { "value", "/F" },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "OR" },
-    ///                     } },
-    ///                 },
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "all" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                             "br",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionRule", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "name", "" },
-    ///                                 { "object", "directory" },
-    ///                                 { "operator", "match" },
-    ///                                 { "type", "url" },
-    ///                                 { "value", "/E/" },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "OR" },
-    ///                     } },
-    ///                 },
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "all" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                             "br",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionRule", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "name", "" },
-    ///                                 { "object", "filetype" },
-    ///                                 { "operator", "match" },
-    ///                                 { "type", "url" },
-    ///                                 { "value", "D" },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "OR" },
-    ///                     } },
-    ///                 },
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "default" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                 },
-    ///             },
-    ///             Switch = true,
-    ///         },
-    ///         ConditionalOrigin = new Bytepluscc.Cdn.Inputs.DomainConditionalOriginArgs
-    ///         {
-    ///             Origin_rules = new[]
-    ///             {
-    ///                 
-    ///                 {
-    ///                     { "actions", 
-    ///                     {
-    ///                         { "originLines", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "address", "192.168.0.4" },
-    ///                                 { "httpPort", "80" },
-    ///                                 { "httpsPort", "443" },
-    ///                                 { "instanceType", "ip" },
-    ///                                 { "originHost", "192.168.0.5" },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "address", "192.168.0.5" },
-    ///                                 { "httpPort", "80" },
-    ///                                 { "httpsPort", "443" },
-    ///                                 { "instanceType", "ip" },
-    ///                                 { "originHost", "192.168.0.6" },
-    ///                             },
-    ///                         } },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionGroups", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "path" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "/a",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "directory" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "/b/",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "filetype" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "c",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "client_ip" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "192.168.0.3",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "client_ip_operator" },
-    ///                                     { "operator", "belong" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "CT",
-    ///                                         "CM",
-    ///                                         "CU",
-    ///                                         "CMTIETONG",
-    ///                                         "CBN",
-    ///                                         "CERNET",
-    ///                                         "DRPENG",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "and" },
-    ///                         { "isGroup", true },
-    ///                     } },
-    ///                 },
-    ///             },
-    ///             Switch = true,
-    ///         },
-    ///         CustomErrorPage = new Bytepluscc.Cdn.Inputs.DomainCustomErrorPageArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         CustomizeAccessRule = new Bytepluscc.Cdn.Inputs.DomainCustomizeAccessRuleArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         DomainValue = "ccapi-test-web.com",
-    ///         DownloadSpeedLimit = new Bytepluscc.Cdn.Inputs.DomainDownloadSpeedLimitArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         FollowRedirect = true,
-    ///         Https = new Bytepluscc.Cdn.Inputs.DomainHttpsArgs
-    ///         {
-    ///             Disable_http = false,
-    ///             Forced_redirect = 
-    ///             {
-    ///                 { "enableForcedRedirect", false },
-    ///                 { "statusCode", "301" },
-    ///             },
-    ///             Http2 = false,
-    ///             Hsts = new Bytepluscc.Cdn.Inputs.DomainHttpsHstsArgs
-    ///             {
-    ///                 Switch = false,
-    ///                 Ttl = 0,
-    ///             },
-    ///             Ocsp = false,
-    ///             Switch = false,
-    ///         },
-    ///         HttpForcedRedirect = new Bytepluscc.Cdn.Inputs.DomainHttpForcedRedirectArgs
-    ///         {
-    ///             Enable_forced_redirect = false,
-    ///             Status_code = "301",
-    ///         },
-    ///         IPv6 = new Bytepluscc.Cdn.Inputs.DomainIPv6Args
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         MethodDeniedRule = new Bytepluscc.Cdn.Inputs.DomainMethodDeniedRuleArgs
-    ///         {
-    ///             Methods = "",
-    ///             Switch = false,
-    ///         },
-    ///         MultiRange = new Bytepluscc.Cdn.Inputs.DomainMultiRangeArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         OfflineCache = new Bytepluscc.Cdn.Inputs.DomainOfflineCacheArgs
-    ///         {
-    ///             Object = "",
-    ///             Status_code = "",
-    ///             Switch = false,
-    ///         },
+    ///         DomainValue = "cdn-bp.example.com",
+    ///         Project = "default",
+    ///         ServiceType = "web",
+    ///         ServiceRegion = "outside_chinese_mainland",
     ///         Origins = new[]
     ///         {
     ///             new Bytepluscc.Cdn.Inputs.DomainOriginArgs
@@ -483,53 +39,248 @@ namespace Byteplus.Pulumi.Bytepluscc.Cdn
     ///                     {
     ///                         
     ///                         {
-    ///                             { "address", "192.168.0.1" },
-    ///                             { "httpPort", "80" },
-    ///                             { "httpsPort", "443" },
+    ///                             { "address", "192.0.2.30" },
     ///                             { "instanceType", "ip" },
-    ///                             { "originHost", "a.com" },
     ///                             { "originType", "primary" },
-    ///                             { "privateBucketAccess", false },
     ///                             { "weight", "1" },
     ///                         },
     ///                         
     ///                         {
-    ///                             { "address", "b.com" },
-    ///                             { "httpPort", "80" },
-    ///                             { "httpsPort", "443" },
+    ///                             { "address", "origin-bp.example.com" },
     ///                             { "instanceType", "domain" },
-    ///                             { "originHost", "c.com" },
     ///                             { "originType", "primary" },
-    ///                             { "privateBucketAccess", false },
+    ///                             { "originHost", "origin-bp.example.com" },
     ///                             { "weight", "1" },
     ///                         },
     ///                         
     ///                         {
-    ///                             { "address", "ccapi-test-red.tos-cn-beijing.volces.com" },
-    ///                             { "httpPort", "" },
-    ///                             { "httpsPort", "" },
+    ///                             { "address", "bucket-bp.example.com" },
     ///                             { "instanceType", "tos" },
-    ///                             { "originHost", "ccapi-test-red.tos-cn-beijing.volces.com" },
     ///                             { "originType", "primary" },
     ///                             { "privateBucketAccess", true },
-    ///                             { "privateBucketAuth", 
-    ///                             {
-    ///                                 { "authType", "tos" },
-    ///                                 { "switch", true },
-    ///                             } },
     ///                             { "weight", "1" },
     ///                         },
     ///                         
     ///                         {
-    ///                             { "address", "192.168.0.2" },
-    ///                             { "httpPort", "80" },
-    ///                             { "httpsPort", "443" },
+    ///                             { "address", "192.0.2.40" },
     ///                             { "instanceType", "ip" },
-    ///                             { "originHost", "d.com" },
     ///                             { "originType", "backup" },
-    ///                             { "privateBucketAccess", false },
     ///                             { "weight", "1" },
     ///                         },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///         },
+    ///         OriginProtocol = "followclient",
+    ///         FollowRedirect = true,
+    ///         OriginRange = true,
+    ///         Caches = new[]
+    ///         {
+    ///             new Bytepluscc.Cdn.Inputs.DomainCacheArgs
+    ///             {
+    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "path" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/index.html;/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_action = 
+    ///                 {
+    ///                     { "action", "cache" },
+    ///                     { "defaultPolicy", "force_cache" },
+    ///                     { "ttl", 60 },
+    ///                 },
+    ///             },
+    ///             new Bytepluscc.Cdn.Inputs.DomainCacheArgs
+    ///             {
+    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "filetype" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "php;jsp;asp;aspx" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_action = 
+    ///                 {
+    ///                     { "action", "cache" },
+    ///                     { "defaultPolicy", "default" },
+    ///                     { "ttl", 0 },
+    ///                 },
+    ///             },
+    ///             new Bytepluscc.Cdn.Inputs.DomainCacheArgs
+    ///             {
+    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "directory" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_action = 
+    ///                 {
+    ///                     { "action", "cache" },
+    ///                     { "defaultPolicy", "default" },
+    ///                     { "ttl", 86400 },
+    ///                 },
+    ///             },
+    ///         },
+    ///         CacheKeys = new[]
+    ///         {
+    ///             new Bytepluscc.Cdn.Inputs.DomainCacheKeyArgs
+    ///             {
+    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheKeyConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "directory" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/static/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_key_action = 
+    ///                 {
+    ///                     { "cacheKeyComponents", new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "action", "includePart" },
+    ///                             { "object", "queryString" },
+    ///                             { "subobject", "v" },
+    ///                         },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///             new Bytepluscc.Cdn.Inputs.DomainCacheKeyArgs
+    ///             {
+    ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainCacheKeyConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "directory" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_key_action = 
+    ///                 {
+    ///                     { "cacheKeyComponents", new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "action", "include" },
+    ///                             { "object", "queryString" },
+    ///                             { "subobject", "*" },
+    ///                         },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///         },
+    ///         Compression = new Bytepluscc.Cdn.Inputs.DomainCompressionArgs
+    ///         {
+    ///             Switch = true,
+    ///             Compression_rules = new[]
+    ///             {
+    ///                 
+    ///                 {
+    ///                     { "condition", 
+    ///                     {
+    ///                         { "connective", "OR" },
+    ///                         { "conditionRule", new[]
+    ///                         {
+    ///                             
+    ///                             {
+    ///                                 { "type", "url" },
+    ///                                 { "object", "directory" },
+    ///                                 { "operator", "match" },
+    ///                                 { "value", "/static/" },
+    ///                             },
+    ///                         } },
+    ///                     } },
+    ///                     { "compressionAction", 
+    ///                     {
+    ///                         { "compressionFormat", "all" },
+    ///                         { "compressionTarget", "*" },
+    ///                         { "compressionType", new[]
+    ///                         {
+    ///                             "gzip",
+    ///                             "br",
+    ///                         } },
+    ///                         { "minFileSizeKb", 0 },
+    ///                         { "maxFileSizeKb", 2048 },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///         },
+    ///         ConditionalOrigin = new Bytepluscc.Cdn.Inputs.DomainConditionalOriginArgs
+    ///         {
+    ///             Switch = true,
+    ///             Origin_rules = new[]
+    ///             {
+    ///                 
+    ///                 {
+    ///                     { "condition", 
+    ///                     {
+    ///                         { "connective", "and" },
+    ///                         { "isGroup", true },
+    ///                         { "conditionGroups", new[]
+    ///                         {
+    ///                             
+    ///                             {
+    ///                                 { "condition", 
+    ///                                 {
+    ///                                     { "object", "directory" },
+    ///                                     { "operator", "equal" },
+    ///                                     { "value", new[]
+    ///                                     {
+    ///                                         "/api/",
+    ///                                     } },
+    ///                                 } },
+    ///                             },
+    ///                         } },
+    ///                     } },
+    ///                     { "actions", 
+    ///                     {
+    ///                         { "originLines", new[]
+    ///                         {
+    ///                             
+    ///                             {
+    ///                                 { "address", "api-origin-bp.example.com" },
+    ///                                 { "instanceType", "domain" },
+    ///                                 { "originHost", "api-origin-bp.example.com" },
+    ///                             },
+    ///                         } },
     ///                     } },
     ///                 },
     ///             },
@@ -540,18 +291,17 @@ namespace Byteplus.Pulumi.Bytepluscc.Cdn
     ///             {
     ///                 Condition = new Bytepluscc.Cdn.Inputs.DomainOriginArgConditionArgs
     ///                 {
+    ///                     Connective = "OR",
     ///                     ConditionRule = new[]
     ///                     {
     ///                         
     ///                         {
-    ///                             { "name", "" },
+    ///                             { "type", "url" },
     ///                             { "object", "directory" },
     ///                             { "operator", "match" },
-    ///                             { "type", "url" },
     ///                             { "value", "/" },
     ///                         },
     ///                     },
-    ///                     Connective = "OR",
     ///                 },
     ///                 Origin_arg_action = 
     ///                 {
@@ -567,77 +317,23 @@ namespace Byteplus.Pulumi.Bytepluscc.Cdn
     ///                 },
     ///             },
     ///         },
-    ///         OriginCertCheck = new Bytepluscc.Cdn.Inputs.DomainOriginCertCheckArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         OriginHost = "",
-    ///         OriginIPv6 = "followclient",
-    ///         OriginProtocol = "followclient",
-    ///         OriginRange = true,
-    ///         OriginRetry = new Bytepluscc.Cdn.Inputs.DomainOriginRetryArgs
-    ///         {
-    ///             Status_code = "",
-    ///             Switch = false,
-    ///         },
-    ///         OriginRewrite = new Bytepluscc.Cdn.Inputs.DomainOriginRewriteArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         OriginSni = new Bytepluscc.Cdn.Inputs.DomainOriginSniArgs
-    ///         {
-    ///             Sni_domain = "",
-    ///             Switch = false,
-    ///         },
     ///         PageOptimization = new Bytepluscc.Cdn.Inputs.DomainPageOptimizationArgs
     ///         {
+    ///             Switch = true,
     ///             Optimization_type = new[]
     ///             {
     ///                 "html",
     ///                 "js",
     ///                 "css",
     ///             },
-    ///             Switch = true,
     ///         },
-    ///         Project = "default",
-    ///         RedirectionRewrite = new Bytepluscc.Cdn.Inputs.DomainRedirectionRewriteArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         RemoteAuth = new Bytepluscc.Cdn.Inputs.DomainRemoteAuthArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         RequestBlockRule = new Bytepluscc.Cdn.Inputs.DomainRequestBlockRuleArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         RewriteHls = new Bytepluscc.Cdn.Inputs.DomainRewriteHlsArgs
-    ///         {
-    ///             Sign_name = "",
-    ///             Switch = false,
-    ///         },
-    ///         ServiceRegion = "outside_chinese_mainland",
-    ///         ServiceType = "web",
     ///         Tags = new[]
     ///         {
     ///             new Bytepluscc.Cdn.Inputs.DomainTagArgs
     ///             {
     ///                 Key = "env",
-    ///                 Value = "test",
+    ///                 Value = "demo",
     ///             },
-    ///         },
-    ///         Timeout = new Bytepluscc.Cdn.Inputs.DomainTimeoutArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         UrlNormalize = new Bytepluscc.Cdn.Inputs.DomainUrlNormalizeArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         VideoDrag = new Bytepluscc.Cdn.Inputs.DomainVideoDragArgs
-    ///         {
-    ///             Switch = false,
     ///         },
     ///     });
     /// 
