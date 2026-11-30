@@ -36,23 +36,25 @@ type LookupDbAccountResult struct {
 	AccountName string `pulumi:"accountName"`
 	// Database account password. Rules: Length must be 8–32 characters. Must include at least three of the following: uppercase letters, lowercase letters, numbers, special characters. Allowed special characters: !@#$%^&*()_+-=,.&?|/.
 	AccountPassword string `pulumi:"accountPassword"`
-	// Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+	// Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
 	AccountPrivileges []GetDbAccountAccountPrivilege `pulumi:"accountPrivileges"`
 	// SQL statement for the account's specified database permission information.
 	AccountPrivilegesSqls []string `pulumi:"accountPrivilegesSqls"`
 	// Account status. Values: Unavailable: unavailable. Available: available.
 	AccountStatus string `pulumi:"accountStatus"`
-	// Account type. Value options: Super: high-privilege account. Normal: regular account.
+	// Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
 	AccountType string `pulumi:"accountType"`
+	// Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+	GlobalAccountPrivileges []string `pulumi:"globalAccountPrivileges"`
 	// The database to which the account's table/column privileges belong. Note: If the account does not have table/column privileges, this field will not be returned.
 	HasTableColumnPrivilegeDbNames []string `pulumi:"hasTableColumnPrivilegeDbNames"`
-	// IP address from which the specified database account can access the database.
+	// The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
 	Host string `pulumi:"host"`
 	// Uniquely identifies the resource.
 	Id string `pulumi:"id"`
 	// Instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// Account table column permission settings.
+	// Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
 	TableColumnPrivileges []GetDbAccountTableColumnPrivilege `pulumi:"tableColumnPrivileges"`
 }
 
@@ -105,7 +107,7 @@ func (o LookupDbAccountResultOutput) AccountPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) string { return v.AccountPassword }).(pulumi.StringOutput)
 }
 
-// Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+// Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
 func (o LookupDbAccountResultOutput) AccountPrivileges() GetDbAccountAccountPrivilegeArrayOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) []GetDbAccountAccountPrivilege { return v.AccountPrivileges }).(GetDbAccountAccountPrivilegeArrayOutput)
 }
@@ -120,9 +122,14 @@ func (o LookupDbAccountResultOutput) AccountStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) string { return v.AccountStatus }).(pulumi.StringOutput)
 }
 
-// Account type. Value options: Super: high-privilege account. Normal: regular account.
+// Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
 func (o LookupDbAccountResultOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) string { return v.AccountType }).(pulumi.StringOutput)
+}
+
+// Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+func (o LookupDbAccountResultOutput) GlobalAccountPrivileges() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupDbAccountResult) []string { return v.GlobalAccountPrivileges }).(pulumi.StringArrayOutput)
 }
 
 // The database to which the account's table/column privileges belong. Note: If the account does not have table/column privileges, this field will not be returned.
@@ -130,7 +137,7 @@ func (o LookupDbAccountResultOutput) HasTableColumnPrivilegeDbNames() pulumi.Str
 	return o.ApplyT(func(v LookupDbAccountResult) []string { return v.HasTableColumnPrivilegeDbNames }).(pulumi.StringArrayOutput)
 }
 
-// IP address from which the specified database account can access the database.
+// The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
 func (o LookupDbAccountResultOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) string { return v.Host }).(pulumi.StringOutput)
 }
@@ -145,7 +152,7 @@ func (o LookupDbAccountResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Account table column permission settings.
+// Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
 func (o LookupDbAccountResultOutput) TableColumnPrivileges() GetDbAccountTableColumnPrivilegeArrayOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) []GetDbAccountTableColumnPrivilege { return v.TableColumnPrivileges }).(GetDbAccountTableColumnPrivilegeArrayOutput)
 }

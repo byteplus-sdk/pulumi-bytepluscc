@@ -23,7 +23,7 @@ public final class DbAccountTableColumnPrivilegeColumnPrivilege {
      */
     private @Nullable String columnName;
     /**
-     * @return Name of the database to which the table belongs for setting column permissions for the account.
+     * @return Name of the table for setting column privileges for the account.
      * 
      */
     private @Nullable String tableName;
@@ -44,7 +44,7 @@ public final class DbAccountTableColumnPrivilegeColumnPrivilege {
         return Optional.ofNullable(this.columnName);
     }
     /**
-     * @return Name of the database to which the table belongs for setting column permissions for the account.
+     * @return Name of the table for setting column privileges for the account.
      * 
      */
     public Optional<String> tableName() {

@@ -27,7 +27,7 @@ class GetDbAccountResult:
     """
     A collection of values returned by getDbAccount.
     """
-    def __init__(__self__, account_desc=None, account_name=None, account_password=None, account_privileges=None, account_privileges_sqls=None, account_status=None, account_type=None, has_table_column_privilege_db_names=None, host=None, id=None, instance_id=None, table_column_privileges=None):
+    def __init__(__self__, account_desc=None, account_name=None, account_password=None, account_privileges=None, account_privileges_sqls=None, account_status=None, account_type=None, global_account_privileges=None, has_table_column_privilege_db_names=None, host=None, id=None, instance_id=None, table_column_privileges=None):
         if account_desc and not isinstance(account_desc, str):
             raise TypeError("Expected argument 'account_desc' to be a str")
         pulumi.set(__self__, "account_desc", account_desc)
@@ -49,6 +49,9 @@ class GetDbAccountResult:
         if account_type and not isinstance(account_type, str):
             raise TypeError("Expected argument 'account_type' to be a str")
         pulumi.set(__self__, "account_type", account_type)
+        if global_account_privileges and not isinstance(global_account_privileges, list):
+            raise TypeError("Expected argument 'global_account_privileges' to be a list")
+        pulumi.set(__self__, "global_account_privileges", global_account_privileges)
         if has_table_column_privilege_db_names and not isinstance(has_table_column_privilege_db_names, list):
             raise TypeError("Expected argument 'has_table_column_privilege_db_names' to be a list")
         pulumi.set(__self__, "has_table_column_privilege_db_names", has_table_column_privilege_db_names)
@@ -93,7 +96,7 @@ class GetDbAccountResult:
     @pulumi.getter(name="accountPrivileges")
     def account_privileges(self) -> Sequence['outputs.GetDbAccountAccountPrivilegeResult']:
         """
-        Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
         """
         return pulumi.get(self, "account_privileges")
 
@@ -117,9 +120,17 @@ class GetDbAccountResult:
     @pulumi.getter(name="accountType")
     def account_type(self) -> _builtins.str:
         """
-        Account type. Value options: Super: high-privilege account. Normal: regular account.
+        Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         """
         return pulumi.get(self, "account_type")
+
+    @_builtins.property
+    @pulumi.getter(name="globalAccountPrivileges")
+    def global_account_privileges(self) -> Sequence[_builtins.str]:
+        """
+        Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        """
+        return pulumi.get(self, "global_account_privileges")
 
     @_builtins.property
     @pulumi.getter(name="hasTableColumnPrivilegeDbNames")
@@ -133,7 +144,7 @@ class GetDbAccountResult:
     @pulumi.getter
     def host(self) -> _builtins.str:
         """
-        IP address from which the specified database account can access the database.
+        The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         """
         return pulumi.get(self, "host")
 
@@ -157,7 +168,7 @@ class GetDbAccountResult:
     @pulumi.getter(name="tableColumnPrivileges")
     def table_column_privileges(self) -> Sequence['outputs.GetDbAccountTableColumnPrivilegeResult']:
         """
-        Account table column permission settings.
+        Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
         """
         return pulumi.get(self, "table_column_privileges")
 
@@ -175,6 +186,7 @@ class AwaitableGetDbAccountResult(GetDbAccountResult):
             account_privileges_sqls=self.account_privileges_sqls,
             account_status=self.account_status,
             account_type=self.account_type,
+            global_account_privileges=self.global_account_privileges,
             has_table_column_privilege_db_names=self.has_table_column_privilege_db_names,
             host=self.host,
             id=self.id,
@@ -203,6 +215,7 @@ def get_db_account(id: Optional[_builtins.str] = None,
         account_privileges_sqls=pulumi.get(__ret__, 'account_privileges_sqls'),
         account_status=pulumi.get(__ret__, 'account_status'),
         account_type=pulumi.get(__ret__, 'account_type'),
+        global_account_privileges=pulumi.get(__ret__, 'global_account_privileges'),
         has_table_column_privilege_db_names=pulumi.get(__ret__, 'has_table_column_privilege_db_names'),
         host=pulumi.get(__ret__, 'host'),
         id=pulumi.get(__ret__, 'id'),
@@ -228,6 +241,7 @@ def get_db_account_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         account_privileges_sqls=pulumi.get(__response__, 'account_privileges_sqls'),
         account_status=pulumi.get(__response__, 'account_status'),
         account_type=pulumi.get(__response__, 'account_type'),
+        global_account_privileges=pulumi.get(__response__, 'global_account_privileges'),
         has_table_column_privilege_db_names=pulumi.get(__response__, 'has_table_column_privilege_db_names'),
         host=pulumi.get(__response__, 'host'),
         id=pulumi.get(__response__, 'id'),

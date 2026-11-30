@@ -1912,381 +1912,189 @@ class Domain(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         c_dn_domain_demo = bytepluscc.cdn.Domain("CDNDomainDemo",
-            area_access_rule={
-                "rule_type": "",
-                "switch": False,
-            },
-            caches=[
-                {
-                    "cache_action": {
-                        "action": "cache",
-                        "defaultPolicy": "force_cache",
-                        "ttl": 2,
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "path",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/index.shtml;/index.html;/index.php;/index.aspx;/index.htm;/;/C",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_action": {
-                        "action": "cache",
-                        "defaultPolicy": "default",
-                        "ttl": 0,
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "filetype",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "php;jsp;asp;aspx",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_action": {
-                        "action": "cache",
-                        "defaultPolicy": "default",
-                        "ttl": 2592000,
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "directory",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-            ],
-            cache_keys=[
-                {
-                    "cache_key_action": {
-                        "cacheKeyComponents": [{
-                            "action": "exclude",
-                            "ignoreCase": False,
-                            "object": "queryString",
-                            "subobject": "*",
-                        }],
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "path",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/A",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_key_action": {
-                        "cacheKeyComponents": [{
-                            "action": "includePart",
-                            "ignoreCase": True,
-                            "object": "queryString",
-                            "subobject": "A",
-                        }],
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "filetype",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "jpg;jpeg;png;gif;webp;bmp;ico;tiff;htm;shtml;html;css;js;xml;json;bin;zip;rar;ipa;apk;sis;xap;msi;exe;cab;7z;txt;wmv;mp3;wma;ogg;flv;mp4;avi;mpg;mpeg;f4v;hlv;rmvb;rm;3pg;img;m3u8;ts;swf;A",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_key_action": {
-                        "cacheKeyComponents": [{
-                            "action": "include",
-                            "ignoreCase": False,
-                            "object": "queryString",
-                            "subobject": "*",
-                        }],
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "directory",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-            ],
-            compression={
-                "compression_rules": [
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "all",
-                            "compressionTarget": "*",
-                            "compressionType": [
-                                "gzip",
-                                "br",
-                            ],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                        "condition": {
-                            "conditionRule": [{
-                                "name": "",
-                                "object": "path",
-                                "operator": "match",
-                                "type": "url",
-                                "value": "/F",
-                            }],
-                            "connective": "OR",
-                        },
-                    },
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "all",
-                            "compressionTarget": "*",
-                            "compressionType": [
-                                "gzip",
-                                "br",
-                            ],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                        "condition": {
-                            "conditionRule": [{
-                                "name": "",
-                                "object": "directory",
-                                "operator": "match",
-                                "type": "url",
-                                "value": "/E/",
-                            }],
-                            "connective": "OR",
-                        },
-                    },
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "all",
-                            "compressionTarget": "*",
-                            "compressionType": [
-                                "gzip",
-                                "br",
-                            ],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                        "condition": {
-                            "conditionRule": [{
-                                "name": "",
-                                "object": "filetype",
-                                "operator": "match",
-                                "type": "url",
-                                "value": "D",
-                            }],
-                            "connective": "OR",
-                        },
-                    },
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "default",
-                            "compressionTarget": "*",
-                            "compressionType": ["gzip"],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                    },
-                ],
-                "switch": True,
-            },
-            conditional_origin={
-                "origin_rules": [{
-                    "actions": {
-                        "originLines": [
-                            {
-                                "address": "192.168.0.4",
-                                "httpPort": "80",
-                                "httpsPort": "443",
-                                "instanceType": "ip",
-                                "originHost": "192.168.0.5",
-                            },
-                            {
-                                "address": "192.168.0.5",
-                                "httpPort": "80",
-                                "httpsPort": "443",
-                                "instanceType": "ip",
-                                "originHost": "192.168.0.6",
-                            },
-                        ],
-                    },
-                    "condition": {
-                        "conditionGroups": [
-                            {
-                                "condition": {
-                                    "object": "path",
-                                    "operator": "equal",
-                                    "value": ["/a"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "directory",
-                                    "operator": "equal",
-                                    "value": ["/b/"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "filetype",
-                                    "operator": "equal",
-                                    "value": ["c"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "client_ip",
-                                    "operator": "equal",
-                                    "value": ["192.168.0.3"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "client_ip_operator",
-                                    "operator": "belong",
-                                    "value": [
-                                        "CT",
-                                        "CM",
-                                        "CU",
-                                        "CMTIETONG",
-                                        "CBN",
-                                        "CERNET",
-                                        "DRPENG",
-                                    ],
-                                },
-                            },
-                        ],
-                        "connective": "and",
-                        "isGroup": True,
-                    },
-                }],
-                "switch": True,
-            },
-            custom_error_page={
-                "switch": False,
-            },
-            customize_access_rule={
-                "switch": False,
-            },
-            domain="ccapi-test-web.com",
-            download_speed_limit={
-                "switch": False,
-            },
-            follow_redirect=True,
-            https={
-                "disable_http": False,
-                "forced_redirect": {
-                    "enableForcedRedirect": False,
-                    "statusCode": "301",
-                },
-                "http2": False,
-                "hsts": {
-                    "switch": False,
-                    "ttl": 0,
-                },
-                "ocsp": False,
-                "switch": False,
-            },
-            http_forced_redirect={
-                "enable_forced_redirect": False,
-                "status_code": "301",
-            },
-            i_pv6={
-                "switch": False,
-            },
-            method_denied_rule={
-                "methods": "",
-                "switch": False,
-            },
-            multi_range={
-                "switch": False,
-            },
-            offline_cache={
-                "object": "",
-                "status_code": "",
-                "switch": False,
-            },
+            domain="cdn-bp.example.com",
+            project="default",
+            service_type="web",
+            service_region="outside_chinese_mainland",
             origins=[{
                 "origin_action": {
                     "originLines": [
                         {
-                            "address": "192.168.0.1",
-                            "httpPort": "80",
-                            "httpsPort": "443",
+                            "address": "192.0.2.30",
                             "instanceType": "ip",
-                            "originHost": "a.com",
                             "originType": "primary",
-                            "privateBucketAccess": False,
                             "weight": "1",
                         },
                         {
-                            "address": "b.com",
-                            "httpPort": "80",
-                            "httpsPort": "443",
+                            "address": "origin-bp.example.com",
                             "instanceType": "domain",
-                            "originHost": "c.com",
                             "originType": "primary",
-                            "privateBucketAccess": False,
+                            "originHost": "origin-bp.example.com",
                             "weight": "1",
                         },
                         {
-                            "address": "ccapi-test-red.tos-cn-beijing.volces.com",
-                            "httpPort": "",
-                            "httpsPort": "",
+                            "address": "bucket-bp.example.com",
                             "instanceType": "tos",
-                            "originHost": "ccapi-test-red.tos-cn-beijing.volces.com",
                             "originType": "primary",
                             "privateBucketAccess": True,
-                            "privateBucketAuth": {
-                                "authType": "tos",
-                                "switch": True,
-                            },
                             "weight": "1",
                         },
                         {
-                            "address": "192.168.0.2",
-                            "httpPort": "80",
-                            "httpsPort": "443",
+                            "address": "192.0.2.40",
                             "instanceType": "ip",
-                            "originHost": "d.com",
                             "originType": "backup",
-                            "privateBucketAccess": False,
                             "weight": "1",
                         },
                     ],
                 },
             }],
+            origin_protocol="followclient",
+            follow_redirect=True,
+            origin_range=True,
+            caches=[
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "path",
+                            "operator": "match",
+                            "value": "/index.html;/",
+                        }],
+                    },
+                    "cache_action": {
+                        "action": "cache",
+                        "defaultPolicy": "force_cache",
+                        "ttl": 60,
+                    },
+                },
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "filetype",
+                            "operator": "match",
+                            "value": "php;jsp;asp;aspx",
+                        }],
+                    },
+                    "cache_action": {
+                        "action": "cache",
+                        "defaultPolicy": "default",
+                        "ttl": 0,
+                    },
+                },
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/",
+                        }],
+                    },
+                    "cache_action": {
+                        "action": "cache",
+                        "defaultPolicy": "default",
+                        "ttl": 86400,
+                    },
+                },
+            ],
+            cache_keys=[
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/static/",
+                        }],
+                    },
+                    "cache_key_action": {
+                        "cacheKeyComponents": [{
+                            "action": "includePart",
+                            "object": "queryString",
+                            "subobject": "v",
+                        }],
+                    },
+                },
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/",
+                        }],
+                    },
+                    "cache_key_action": {
+                        "cacheKeyComponents": [{
+                            "action": "include",
+                            "object": "queryString",
+                            "subobject": "*",
+                        }],
+                    },
+                },
+            ],
+            compression={
+                "switch": True,
+                "compression_rules": [{
+                    "condition": {
+                        "connective": "OR",
+                        "conditionRule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/static/",
+                        }],
+                    },
+                    "compressionAction": {
+                        "compressionFormat": "all",
+                        "compressionTarget": "*",
+                        "compressionType": [
+                            "gzip",
+                            "br",
+                        ],
+                        "minFileSizeKb": 0,
+                        "maxFileSizeKb": 2048,
+                    },
+                }],
+            },
+            conditional_origin={
+                "switch": True,
+                "origin_rules": [{
+                    "condition": {
+                        "connective": "and",
+                        "isGroup": True,
+                        "conditionGroups": [{
+                            "condition": {
+                                "object": "directory",
+                                "operator": "equal",
+                                "value": ["/api/"],
+                            },
+                        }],
+                    },
+                    "actions": {
+                        "originLines": [{
+                            "address": "api-origin-bp.example.com",
+                            "instanceType": "domain",
+                            "originHost": "api-origin-bp.example.com",
+                        }],
+                    },
+                }],
+            },
             origin_args=[{
                 "condition": {
+                    "connective": "OR",
                     "condition_rule": [{
-                        "name": "",
+                        "type": "url",
                         "object": "directory",
                         "operator": "match",
-                        "type": "url",
                         "value": "/",
                     }],
-                    "connective": "OR",
                 },
                 "origin_arg_action": {
                     "originArgComponents": [{
@@ -2296,61 +2104,18 @@ class Domain(pulumi.CustomResource):
                     }],
                 },
             }],
-            origin_cert_check={
-                "switch": False,
-            },
-            origin_host="",
-            origin_i_pv6="followclient",
-            origin_protocol="followclient",
-            origin_range=True,
-            origin_retry={
-                "status_code": "",
-                "switch": False,
-            },
-            origin_rewrite={
-                "switch": False,
-            },
-            origin_sni={
-                "sni_domain": "",
-                "switch": False,
-            },
             page_optimization={
+                "switch": True,
                 "optimization_type": [
                     "html",
                     "js",
                     "css",
                 ],
-                "switch": True,
             },
-            project="default",
-            redirection_rewrite={
-                "switch": False,
-            },
-            remote_auth={
-                "switch": False,
-            },
-            request_block_rule={
-                "switch": False,
-            },
-            rewrite_hls={
-                "sign_name": "",
-                "switch": False,
-            },
-            service_region="outside_chinese_mainland",
-            service_type="web",
             tags=[{
                 "key": "env",
-                "value": "test",
-            }],
-            timeout={
-                "switch": False,
-            },
-            url_normalize={
-                "switch": False,
-            },
-            video_drag={
-                "switch": False,
-            })
+                "value": "demo",
+            }])
         ```
 
         ## Import
@@ -2438,381 +2203,189 @@ class Domain(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         c_dn_domain_demo = bytepluscc.cdn.Domain("CDNDomainDemo",
-            area_access_rule={
-                "rule_type": "",
-                "switch": False,
-            },
-            caches=[
-                {
-                    "cache_action": {
-                        "action": "cache",
-                        "defaultPolicy": "force_cache",
-                        "ttl": 2,
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "path",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/index.shtml;/index.html;/index.php;/index.aspx;/index.htm;/;/C",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_action": {
-                        "action": "cache",
-                        "defaultPolicy": "default",
-                        "ttl": 0,
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "filetype",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "php;jsp;asp;aspx",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_action": {
-                        "action": "cache",
-                        "defaultPolicy": "default",
-                        "ttl": 2592000,
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "directory",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-            ],
-            cache_keys=[
-                {
-                    "cache_key_action": {
-                        "cacheKeyComponents": [{
-                            "action": "exclude",
-                            "ignoreCase": False,
-                            "object": "queryString",
-                            "subobject": "*",
-                        }],
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "path",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/A",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_key_action": {
-                        "cacheKeyComponents": [{
-                            "action": "includePart",
-                            "ignoreCase": True,
-                            "object": "queryString",
-                            "subobject": "A",
-                        }],
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "filetype",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "jpg;jpeg;png;gif;webp;bmp;ico;tiff;htm;shtml;html;css;js;xml;json;bin;zip;rar;ipa;apk;sis;xap;msi;exe;cab;7z;txt;wmv;mp3;wma;ogg;flv;mp4;avi;mpg;mpeg;f4v;hlv;rmvb;rm;3pg;img;m3u8;ts;swf;A",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-                {
-                    "cache_key_action": {
-                        "cacheKeyComponents": [{
-                            "action": "include",
-                            "ignoreCase": False,
-                            "object": "queryString",
-                            "subobject": "*",
-                        }],
-                    },
-                    "condition": {
-                        "condition_rule": [{
-                            "name": "",
-                            "object": "directory",
-                            "operator": "match",
-                            "type": "url",
-                            "value": "/",
-                        }],
-                        "connective": "OR",
-                    },
-                },
-            ],
-            compression={
-                "compression_rules": [
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "all",
-                            "compressionTarget": "*",
-                            "compressionType": [
-                                "gzip",
-                                "br",
-                            ],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                        "condition": {
-                            "conditionRule": [{
-                                "name": "",
-                                "object": "path",
-                                "operator": "match",
-                                "type": "url",
-                                "value": "/F",
-                            }],
-                            "connective": "OR",
-                        },
-                    },
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "all",
-                            "compressionTarget": "*",
-                            "compressionType": [
-                                "gzip",
-                                "br",
-                            ],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                        "condition": {
-                            "conditionRule": [{
-                                "name": "",
-                                "object": "directory",
-                                "operator": "match",
-                                "type": "url",
-                                "value": "/E/",
-                            }],
-                            "connective": "OR",
-                        },
-                    },
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "all",
-                            "compressionTarget": "*",
-                            "compressionType": [
-                                "gzip",
-                                "br",
-                            ],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                        "condition": {
-                            "conditionRule": [{
-                                "name": "",
-                                "object": "filetype",
-                                "operator": "match",
-                                "type": "url",
-                                "value": "D",
-                            }],
-                            "connective": "OR",
-                        },
-                    },
-                    {
-                        "compressionAction": {
-                            "compressionFormat": "default",
-                            "compressionTarget": "*",
-                            "compressionType": ["gzip"],
-                            "maxFileSizeKb": 2048,
-                            "minFileSizeKb": 0,
-                        },
-                    },
-                ],
-                "switch": True,
-            },
-            conditional_origin={
-                "origin_rules": [{
-                    "actions": {
-                        "originLines": [
-                            {
-                                "address": "192.168.0.4",
-                                "httpPort": "80",
-                                "httpsPort": "443",
-                                "instanceType": "ip",
-                                "originHost": "192.168.0.5",
-                            },
-                            {
-                                "address": "192.168.0.5",
-                                "httpPort": "80",
-                                "httpsPort": "443",
-                                "instanceType": "ip",
-                                "originHost": "192.168.0.6",
-                            },
-                        ],
-                    },
-                    "condition": {
-                        "conditionGroups": [
-                            {
-                                "condition": {
-                                    "object": "path",
-                                    "operator": "equal",
-                                    "value": ["/a"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "directory",
-                                    "operator": "equal",
-                                    "value": ["/b/"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "filetype",
-                                    "operator": "equal",
-                                    "value": ["c"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "client_ip",
-                                    "operator": "equal",
-                                    "value": ["192.168.0.3"],
-                                },
-                            },
-                            {
-                                "condition": {
-                                    "object": "client_ip_operator",
-                                    "operator": "belong",
-                                    "value": [
-                                        "CT",
-                                        "CM",
-                                        "CU",
-                                        "CMTIETONG",
-                                        "CBN",
-                                        "CERNET",
-                                        "DRPENG",
-                                    ],
-                                },
-                            },
-                        ],
-                        "connective": "and",
-                        "isGroup": True,
-                    },
-                }],
-                "switch": True,
-            },
-            custom_error_page={
-                "switch": False,
-            },
-            customize_access_rule={
-                "switch": False,
-            },
-            domain="ccapi-test-web.com",
-            download_speed_limit={
-                "switch": False,
-            },
-            follow_redirect=True,
-            https={
-                "disable_http": False,
-                "forced_redirect": {
-                    "enableForcedRedirect": False,
-                    "statusCode": "301",
-                },
-                "http2": False,
-                "hsts": {
-                    "switch": False,
-                    "ttl": 0,
-                },
-                "ocsp": False,
-                "switch": False,
-            },
-            http_forced_redirect={
-                "enable_forced_redirect": False,
-                "status_code": "301",
-            },
-            i_pv6={
-                "switch": False,
-            },
-            method_denied_rule={
-                "methods": "",
-                "switch": False,
-            },
-            multi_range={
-                "switch": False,
-            },
-            offline_cache={
-                "object": "",
-                "status_code": "",
-                "switch": False,
-            },
+            domain="cdn-bp.example.com",
+            project="default",
+            service_type="web",
+            service_region="outside_chinese_mainland",
             origins=[{
                 "origin_action": {
                     "originLines": [
                         {
-                            "address": "192.168.0.1",
-                            "httpPort": "80",
-                            "httpsPort": "443",
+                            "address": "192.0.2.30",
                             "instanceType": "ip",
-                            "originHost": "a.com",
                             "originType": "primary",
-                            "privateBucketAccess": False,
                             "weight": "1",
                         },
                         {
-                            "address": "b.com",
-                            "httpPort": "80",
-                            "httpsPort": "443",
+                            "address": "origin-bp.example.com",
                             "instanceType": "domain",
-                            "originHost": "c.com",
                             "originType": "primary",
-                            "privateBucketAccess": False,
+                            "originHost": "origin-bp.example.com",
                             "weight": "1",
                         },
                         {
-                            "address": "ccapi-test-red.tos-cn-beijing.volces.com",
-                            "httpPort": "",
-                            "httpsPort": "",
+                            "address": "bucket-bp.example.com",
                             "instanceType": "tos",
-                            "originHost": "ccapi-test-red.tos-cn-beijing.volces.com",
                             "originType": "primary",
                             "privateBucketAccess": True,
-                            "privateBucketAuth": {
-                                "authType": "tos",
-                                "switch": True,
-                            },
                             "weight": "1",
                         },
                         {
-                            "address": "192.168.0.2",
-                            "httpPort": "80",
-                            "httpsPort": "443",
+                            "address": "192.0.2.40",
                             "instanceType": "ip",
-                            "originHost": "d.com",
                             "originType": "backup",
-                            "privateBucketAccess": False,
                             "weight": "1",
                         },
                     ],
                 },
             }],
+            origin_protocol="followclient",
+            follow_redirect=True,
+            origin_range=True,
+            caches=[
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "path",
+                            "operator": "match",
+                            "value": "/index.html;/",
+                        }],
+                    },
+                    "cache_action": {
+                        "action": "cache",
+                        "defaultPolicy": "force_cache",
+                        "ttl": 60,
+                    },
+                },
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "filetype",
+                            "operator": "match",
+                            "value": "php;jsp;asp;aspx",
+                        }],
+                    },
+                    "cache_action": {
+                        "action": "cache",
+                        "defaultPolicy": "default",
+                        "ttl": 0,
+                    },
+                },
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/",
+                        }],
+                    },
+                    "cache_action": {
+                        "action": "cache",
+                        "defaultPolicy": "default",
+                        "ttl": 86400,
+                    },
+                },
+            ],
+            cache_keys=[
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/static/",
+                        }],
+                    },
+                    "cache_key_action": {
+                        "cacheKeyComponents": [{
+                            "action": "includePart",
+                            "object": "queryString",
+                            "subobject": "v",
+                        }],
+                    },
+                },
+                {
+                    "condition": {
+                        "connective": "OR",
+                        "condition_rule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/",
+                        }],
+                    },
+                    "cache_key_action": {
+                        "cacheKeyComponents": [{
+                            "action": "include",
+                            "object": "queryString",
+                            "subobject": "*",
+                        }],
+                    },
+                },
+            ],
+            compression={
+                "switch": True,
+                "compression_rules": [{
+                    "condition": {
+                        "connective": "OR",
+                        "conditionRule": [{
+                            "type": "url",
+                            "object": "directory",
+                            "operator": "match",
+                            "value": "/static/",
+                        }],
+                    },
+                    "compressionAction": {
+                        "compressionFormat": "all",
+                        "compressionTarget": "*",
+                        "compressionType": [
+                            "gzip",
+                            "br",
+                        ],
+                        "minFileSizeKb": 0,
+                        "maxFileSizeKb": 2048,
+                    },
+                }],
+            },
+            conditional_origin={
+                "switch": True,
+                "origin_rules": [{
+                    "condition": {
+                        "connective": "and",
+                        "isGroup": True,
+                        "conditionGroups": [{
+                            "condition": {
+                                "object": "directory",
+                                "operator": "equal",
+                                "value": ["/api/"],
+                            },
+                        }],
+                    },
+                    "actions": {
+                        "originLines": [{
+                            "address": "api-origin-bp.example.com",
+                            "instanceType": "domain",
+                            "originHost": "api-origin-bp.example.com",
+                        }],
+                    },
+                }],
+            },
             origin_args=[{
                 "condition": {
+                    "connective": "OR",
                     "condition_rule": [{
-                        "name": "",
+                        "type": "url",
                         "object": "directory",
                         "operator": "match",
-                        "type": "url",
                         "value": "/",
                     }],
-                    "connective": "OR",
                 },
                 "origin_arg_action": {
                     "originArgComponents": [{
@@ -2822,61 +2395,18 @@ class Domain(pulumi.CustomResource):
                     }],
                 },
             }],
-            origin_cert_check={
-                "switch": False,
-            },
-            origin_host="",
-            origin_i_pv6="followclient",
-            origin_protocol="followclient",
-            origin_range=True,
-            origin_retry={
-                "status_code": "",
-                "switch": False,
-            },
-            origin_rewrite={
-                "switch": False,
-            },
-            origin_sni={
-                "sni_domain": "",
-                "switch": False,
-            },
             page_optimization={
+                "switch": True,
                 "optimization_type": [
                     "html",
                     "js",
                     "css",
                 ],
-                "switch": True,
             },
-            project="default",
-            redirection_rewrite={
-                "switch": False,
-            },
-            remote_auth={
-                "switch": False,
-            },
-            request_block_rule={
-                "switch": False,
-            },
-            rewrite_hls={
-                "sign_name": "",
-                "switch": False,
-            },
-            service_region="outside_chinese_mainland",
-            service_type="web",
             tags=[{
                 "key": "env",
-                "value": "test",
-            }],
-            timeout={
-                "switch": False,
-            },
-            url_normalize={
-                "switch": False,
-            },
-            video_drag={
-                "switch": False,
-            })
+                "value": "demo",
+            }])
         ```
 
         ## Import

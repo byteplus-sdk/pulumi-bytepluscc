@@ -26,7 +26,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
     ///     var rDSMySQLDBAccountDemo = new Bytepluscc.Rdsmysql.DbAccount("RDSMySQLDBAccountDemo", new()
     ///     {
     ///         AccountDesc = "RDSMySQLDBAccountDemo desc",
-    ///         InstanceId = "mysql-a5b5caexxxxx",
+    ///         InstanceId = "mysql-xxxxxxxxxxxx",
     ///         AccountName = "RDSMySQLDBAccountDemo",
     ///         AccountPassword = "********",
     ///         AccountType = "Normal",
@@ -34,6 +34,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
     ///         {
     ///             new Bytepluscc.Rdsmysql.Inputs.DbAccountAccountPrivilegeArgs
     ///             {
+    ///                 Db_name = "test",
     ///                 Account_privilege = "Custom",
     ///                 Account_privilege_detail = new[]
     ///                 {
@@ -42,21 +43,15 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
     ///                     "REFERENCES",
     ///                     "INDEX",
     ///                 },
-    ///                 Db_name = "test",
     ///             },
-    ///             new Bytepluscc.Rdsmysql.Inputs.DbAccountAccountPrivilegeArgs
-    ///             {
-    ///                 Account_privilege = "Global",
-    ///                 Account_privilege_detail = new[]
-    ///                 {
-    ///                     "PROCESS",
-    ///                     "REPLICATION SLAVE",
-    ///                     "REPLICATION CLIENT",
-    ///                     "DROP",
-    ///                     "ALTER",
-    ///                 },
-    ///                 Db_name = "",
-    ///             },
+    ///         },
+    ///         GlobalAccountPrivileges = new[]
+    ///         {
+    ///             "PROCESS",
+    ///             "REPLICATION SLAVE",
+    ///             "REPLICATION CLIENT",
+    ///             "DROP",
+    ///             "ALTER",
     ///         },
     ///         Host = "%",
     ///         TableColumnPrivileges = new[] {},
@@ -93,7 +88,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         public Output<string> AccountPassword { get; private set; } = null!;
 
         /// <summary>
-        /// Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        /// Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         [Output("accountPrivileges")]
@@ -112,10 +107,16 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         public Output<string> AccountStatus { get; private set; } = null!;
 
         /// <summary>
-        /// Account type. Value options: Super: high-privilege account. Normal: regular account.
+        /// Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         /// </summary>
         [Output("accountType")]
         public Output<string> AccountType { get; private set; } = null!;
+
+        /// <summary>
+        /// Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        /// </summary>
+        [Output("globalAccountPrivileges")]
+        public Output<ImmutableArray<string>> GlobalAccountPrivileges { get; private set; } = null!;
 
         /// <summary>
         /// The database to which the account's table/column privileges belong. Note: If the account does not have table/column privileges, this field will not be returned.
@@ -124,7 +125,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         public Output<ImmutableArray<string>> HasTableColumnPrivilegeDbNames { get; private set; } = null!;
 
         /// <summary>
-        /// IP address from which the specified database account can access the database.
+        /// The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         /// </summary>
         [Output("host")]
         public Output<string> Host { get; private set; } = null!;
@@ -136,7 +137,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Account table column permission settings.
+        /// Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         [Output("tableColumnPrivileges")]
@@ -211,7 +212,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         private InputList<Inputs.DbAccountAccountPrivilegeArgs>? _accountPrivileges;
 
         /// <summary>
-        /// Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        /// Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         public InputList<Inputs.DbAccountAccountPrivilegeArgs> AccountPrivileges
@@ -221,13 +222,25 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         }
 
         /// <summary>
-        /// Account type. Value options: Super: high-privilege account. Normal: regular account.
+        /// Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         /// </summary>
         [Input("accountType", required: true)]
         public Input<string> AccountType { get; set; } = null!;
 
+        [Input("globalAccountPrivileges")]
+        private InputList<string>? _globalAccountPrivileges;
+
         /// <summary>
-        /// IP address from which the specified database account can access the database.
+        /// Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        /// </summary>
+        public InputList<string> GlobalAccountPrivileges
+        {
+            get => _globalAccountPrivileges ?? (_globalAccountPrivileges = new InputList<string>());
+            set => _globalAccountPrivileges = value;
+        }
+
+        /// <summary>
+        /// The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
@@ -242,7 +255,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         private InputList<Inputs.DbAccountTableColumnPrivilegeArgs>? _tableColumnPrivileges;
 
         /// <summary>
-        /// Account table column permission settings.
+        /// Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         public InputList<Inputs.DbAccountTableColumnPrivilegeArgs> TableColumnPrivileges
@@ -281,7 +294,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         private InputList<Inputs.DbAccountAccountPrivilegeGetArgs>? _accountPrivileges;
 
         /// <summary>
-        /// Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+        /// Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         public InputList<Inputs.DbAccountAccountPrivilegeGetArgs> AccountPrivileges
@@ -309,10 +322,22 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         public Input<string>? AccountStatus { get; set; }
 
         /// <summary>
-        /// Account type. Value options: Super: high-privilege account. Normal: regular account.
+        /// Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
         /// </summary>
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
+
+        [Input("globalAccountPrivileges")]
+        private InputList<string>? _globalAccountPrivileges;
+
+        /// <summary>
+        /// Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+        /// </summary>
+        public InputList<string> GlobalAccountPrivileges
+        {
+            get => _globalAccountPrivileges ?? (_globalAccountPrivileges = new InputList<string>());
+            set => _globalAccountPrivileges = value;
+        }
 
         [Input("hasTableColumnPrivilegeDbNames")]
         private InputList<string>? _hasTableColumnPrivilegeDbNames;
@@ -327,7 +352,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         }
 
         /// <summary>
-        /// IP address from which the specified database account can access the database.
+        /// The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
@@ -342,7 +367,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql
         private InputList<Inputs.DbAccountTableColumnPrivilegeGetArgs>? _tableColumnPrivileges;
 
         /// <summary>
-        /// Account table column permission settings.
+        /// Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         public InputList<Inputs.DbAccountTableColumnPrivilegeGetArgs> TableColumnPrivileges

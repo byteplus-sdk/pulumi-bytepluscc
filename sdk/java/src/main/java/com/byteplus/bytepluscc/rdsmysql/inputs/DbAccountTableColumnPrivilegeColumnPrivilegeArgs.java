@@ -47,14 +47,14 @@ public final class DbAccountTableColumnPrivilegeColumnPrivilegeArgs extends com.
     }
 
     /**
-     * Name of the database to which the table belongs for setting column permissions for the account.
+     * Name of the table for setting column privileges for the account.
      * 
      */
     @Import(name="tableName")
     private @Nullable Output<String> tableName;
 
     /**
-     * @return Name of the database to which the table belongs for setting column permissions for the account.
+     * @return Name of the table for setting column privileges for the account.
      * 
      */
     public Optional<Output<String>> tableName() {
@@ -140,7 +140,7 @@ public final class DbAccountTableColumnPrivilegeColumnPrivilegeArgs extends com.
         }
 
         /**
-         * @param tableName Name of the database to which the table belongs for setting column permissions for the account.
+         * @param tableName Name of the table for setting column privileges for the account.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class DbAccountTableColumnPrivilegeColumnPrivilegeArgs extends com.
         }
 
         /**
-         * @param tableName Name of the database to which the table belongs for setting column permissions for the account.
+         * @param tableName Name of the table for setting column privileges for the account.
          * 
          * @return builder
          * 

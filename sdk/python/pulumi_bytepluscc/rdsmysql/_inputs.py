@@ -347,15 +347,15 @@ class DatabaseDatabasePrivilegeArgs:
 class DbAccountAccountPrivilegeArgsDict(TypedDict):
     account_privilege: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type of database permission. Value options: ReadWrite: read and write permission. ReadOnly: read-only permission. DDLOnly: DDL permission only. DMLOnly: DML permission only. Custom: custom permission. Global: global permission. None: clear account permission. Note: When used as a request parameter, pay attention to the following: Only Global and None are allowed as values when used as request parameters. Permission type is single-select; passing multiple values will result in an error. Only the GrantDBAccountPrivilege API supports None as a value for AccountPrivilege. When AccountPrivilege is set to None and DBName is an empty string, all global permissions for the account are cleared. If DBName is set to a specific database, all permissions for the account in that database are cleared.
+    Type of database privilege. Allowed values: ReadWrite: read and write privileges. ReadOnly: read-only privileges. DDLOnly: DDL privileges only. DMLOnly: DML privileges only. Custom: custom privileges. To revoke privileges, remove the corresponding database entry or set an empty list. None is not supported as a target privilege. Global privileges are set separately via GlobalAccountPrivileges; Global is not supported.
     """
     account_privilege_details: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Account privilege information. When AccountPrivilege is set to Custom, the valid values for this field are: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. When AccountPrivilege is set to Global, the valid values for this field are: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. Note: When used as a request parameter, this field is required if AccountPrivilege is set to Custom. In the CreateDBAccount API, REPLICATION SLAVE, PROCESS, and REPLICATION CLIENT global privileges are automatically granted to the account. Multiple values can be specified, separated by commas (,). The write mode is overwrite.
+    Detailed database privileges for the account. Required when AccountPrivilege is Custom; multiple values allowed: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. Global privileges are set separately via GlobalAccountPrivileges.
     """
     db_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the database for which account authorization needs to be modified or for which the account already has privileges. Note: When used as a request parameter in the CreateDBAccount and GrantDBAccountPrivilege APIs, ensure that the database corresponding to DBName already exists. For global privilege modifications, set DBName to an empty string.
+    Name of the database for which account authorization needs to be modified or for which the account already has privileges. Ensure the database exists when creating or updating. Global privileges are set separately via GlobalAccountPrivileges; do not use an empty string in this field to indicate global privileges.
     """
 
 @pulumi.input_type
@@ -365,9 +365,9 @@ class DbAccountAccountPrivilegeArgs:
                  account_privilege_details: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  db_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] account_privilege: Type of database permission. Value options: ReadWrite: read and write permission. ReadOnly: read-only permission. DDLOnly: DDL permission only. DMLOnly: DML permission only. Custom: custom permission. Global: global permission. None: clear account permission. Note: When used as a request parameter, pay attention to the following: Only Global and None are allowed as values when used as request parameters. Permission type is single-select; passing multiple values will result in an error. Only the GrantDBAccountPrivilege API supports None as a value for AccountPrivilege. When AccountPrivilege is set to None and DBName is an empty string, all global permissions for the account are cleared. If DBName is set to a specific database, all permissions for the account in that database are cleared.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] account_privilege_details: Account privilege information. When AccountPrivilege is set to Custom, the valid values for this field are: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. When AccountPrivilege is set to Global, the valid values for this field are: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. Note: When used as a request parameter, this field is required if AccountPrivilege is set to Custom. In the CreateDBAccount API, REPLICATION SLAVE, PROCESS, and REPLICATION CLIENT global privileges are automatically granted to the account. Multiple values can be specified, separated by commas (,). The write mode is overwrite.
-        :param pulumi.Input[_builtins.str] db_name: The name of the database for which account authorization needs to be modified or for which the account already has privileges. Note: When used as a request parameter in the CreateDBAccount and GrantDBAccountPrivilege APIs, ensure that the database corresponding to DBName already exists. For global privilege modifications, set DBName to an empty string.
+        :param pulumi.Input[_builtins.str] account_privilege: Type of database privilege. Allowed values: ReadWrite: read and write privileges. ReadOnly: read-only privileges. DDLOnly: DDL privileges only. DMLOnly: DML privileges only. Custom: custom privileges. To revoke privileges, remove the corresponding database entry or set an empty list. None is not supported as a target privilege. Global privileges are set separately via GlobalAccountPrivileges; Global is not supported.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] account_privilege_details: Detailed database privileges for the account. Required when AccountPrivilege is Custom; multiple values allowed: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. Global privileges are set separately via GlobalAccountPrivileges.
+        :param pulumi.Input[_builtins.str] db_name: Name of the database for which account authorization needs to be modified or for which the account already has privileges. Ensure the database exists when creating or updating. Global privileges are set separately via GlobalAccountPrivileges; do not use an empty string in this field to indicate global privileges.
         """
         if account_privilege is not None:
             pulumi.set(__self__, "account_privilege", account_privilege)
@@ -380,7 +380,7 @@ class DbAccountAccountPrivilegeArgs:
     @pulumi.getter(name="accountPrivilege")
     def account_privilege(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of database permission. Value options: ReadWrite: read and write permission. ReadOnly: read-only permission. DDLOnly: DDL permission only. DMLOnly: DML permission only. Custom: custom permission. Global: global permission. None: clear account permission. Note: When used as a request parameter, pay attention to the following: Only Global and None are allowed as values when used as request parameters. Permission type is single-select; passing multiple values will result in an error. Only the GrantDBAccountPrivilege API supports None as a value for AccountPrivilege. When AccountPrivilege is set to None and DBName is an empty string, all global permissions for the account are cleared. If DBName is set to a specific database, all permissions for the account in that database are cleared.
+        Type of database privilege. Allowed values: ReadWrite: read and write privileges. ReadOnly: read-only privileges. DDLOnly: DDL privileges only. DMLOnly: DML privileges only. Custom: custom privileges. To revoke privileges, remove the corresponding database entry or set an empty list. None is not supported as a target privilege. Global privileges are set separately via GlobalAccountPrivileges; Global is not supported.
         """
         return pulumi.get(self, "account_privilege")
 
@@ -392,7 +392,7 @@ class DbAccountAccountPrivilegeArgs:
     @pulumi.getter(name="accountPrivilegeDetails")
     def account_privilege_details(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Account privilege information. When AccountPrivilege is set to Custom, the valid values for this field are: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. When AccountPrivilege is set to Global, the valid values for this field are: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. Note: When used as a request parameter, this field is required if AccountPrivilege is set to Custom. In the CreateDBAccount API, REPLICATION SLAVE, PROCESS, and REPLICATION CLIENT global privileges are automatically granted to the account. Multiple values can be specified, separated by commas (,). The write mode is overwrite.
+        Detailed database privileges for the account. Required when AccountPrivilege is Custom; multiple values allowed: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. Global privileges are set separately via GlobalAccountPrivileges.
         """
         return pulumi.get(self, "account_privilege_details")
 
@@ -404,7 +404,7 @@ class DbAccountAccountPrivilegeArgs:
     @pulumi.getter(name="dbName")
     def db_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the database for which account authorization needs to be modified or for which the account already has privileges. Note: When used as a request parameter in the CreateDBAccount and GrantDBAccountPrivilege APIs, ensure that the database corresponding to DBName already exists. For global privilege modifications, set DBName to an empty string.
+        Name of the database for which account authorization needs to be modified or for which the account already has privileges. Ensure the database exists when creating or updating. Global privileges are set separately via GlobalAccountPrivileges; do not use an empty string in this field to indicate global privileges.
         """
         return pulumi.get(self, "db_name")
 
@@ -499,7 +499,7 @@ class DbAccountTableColumnPrivilegeColumnPrivilegeArgsDict(TypedDict):
     """
     table_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Name of the database to which the table belongs for setting column permissions for the account.
+    Name of the table for setting column privileges for the account.
     """
 
 @pulumi.input_type
@@ -511,7 +511,7 @@ class DbAccountTableColumnPrivilegeColumnPrivilegeArgs:
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] account_privilege_details: Permission information for setting column permissions for the account. Values (multiple selections allowed): INSERT, REFERENCES, SELECT, UPDATE. Note: Use commas (,) to separate multiple permissions.
         :param pulumi.Input[_builtins.str] column_name: Name of the column for setting column permissions for the account.
-        :param pulumi.Input[_builtins.str] table_name: Name of the database to which the table belongs for setting column permissions for the account.
+        :param pulumi.Input[_builtins.str] table_name: Name of the table for setting column privileges for the account.
         """
         if account_privilege_details is not None:
             pulumi.set(__self__, "account_privilege_details", account_privilege_details)
@@ -548,7 +548,7 @@ class DbAccountTableColumnPrivilegeColumnPrivilegeArgs:
     @pulumi.getter(name="tableName")
     def table_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the database to which the table belongs for setting column permissions for the account.
+        Name of the table for setting column privileges for the account.
         """
         return pulumi.get(self, "table_name")
 

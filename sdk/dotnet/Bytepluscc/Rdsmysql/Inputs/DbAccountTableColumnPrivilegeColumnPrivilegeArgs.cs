@@ -32,7 +32,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdsmysql.Inputs
         public Input<string>? ColumnName { get; set; }
 
         /// <summary>
-        /// Name of the database to which the table belongs for setting column permissions for the account.
+        /// Name of the table for setting column privileges for the account.
         /// </summary>
         [Input("tableName")]
         public Input<string>? TableName { get; set; }
