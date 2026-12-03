@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetNlbListenerTag {
     /**
-     * @return Tag key
+     * @return User tag key. Length must be 1–128 characters.
      * 
      */
     private String key;
     /**
-     * @return Tag value
+     * @return User tag value. Length must be 0–256 characters. Case-sensitive.
      * 
      */
     private String value;
 
     private GetNlbListenerTag() {}
     /**
-     * @return Tag key
+     * @return User tag key. Length must be 1–128 characters.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Tag value
+     * @return User tag value. Length must be 0–256 characters. Case-sensitive.
      * 
      */
     public String value() {

@@ -65,11 +65,31 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
     public sealed class GetNlbListenerResult
     {
         /// <summary>
-        /// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        /// Account ID to which the resource belongs.
+        /// </summary>
+        public readonly string AccountId;
+        /// <summary>
+        /// CA certificate ID used for mutual authentication.
+        /// </summary>
+        public readonly string CaCertificateId;
+        /// <summary>
+        /// Source of the CA certificate.
+        /// </summary>
+        public readonly string CaCertificateSource;
+        /// <summary>
+        /// Whether mutual authentication is enabled.
+        /// </summary>
+        public readonly bool CaEnabled;
+        /// <summary>
+        /// Server certificate ID bound to the listener.
         /// </summary>
         public readonly string CertificateId;
         /// <summary>
-        /// Listener connection timeout (seconds)
+        /// Source of the server certificate.
+        /// </summary>
+        public readonly string CertificateSource;
+        /// <summary>
+        /// Listener connection timeout, in seconds.
         /// </summary>
         public readonly int ConnectionTimeout;
         /// <summary>
@@ -77,73 +97,91 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// Listener description
+        /// Listener description. Length must be 0–255 characters.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Listener enabled: true (enabled); false (disabled)
+        /// Whether to enable the listener.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// End port for all-port listening. Valid only when Port is 0.
+        /// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         /// </summary>
         public readonly int EndPort;
         /// <summary>
-        /// Backend instance health check response information
+        /// Listener health check information.
         /// </summary>
-        public readonly ImmutableArray<Outputs.GetNlbListenerHealthResult> Healths;
+        public readonly Outputs.GetNlbListenerHealthResult Health;
         /// <summary>
         /// Uniquely identifies the resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Listener unique identifier
+        /// Network load balancer listener ID.
         /// </summary>
         public readonly string ListenerId;
         /// <summary>
-        /// Listener name
+        /// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         /// </summary>
         public readonly string ListenerName;
         /// <summary>
-        /// Load balancer instance ID
+        /// Network load balancer instance ID.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        /// Private Certificate Authority (PCA) certificate ID.
+        /// </summary>
+        public readonly string PcaCertificateId;
+        /// <summary>
+        /// Port used by the listener to receive requests. Valid range: 0–65535.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Listener protocol type: TCP, UDP, TLS
+        /// Listener protocol.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        /// TLS security policy ID.
         /// </summary>
         public readonly string SecurityPolicyId;
         /// <summary>
-        /// Server group ID associated with the listener
+        /// TLS security policy type.
+        /// </summary>
+        public readonly string SecurityPolicyType;
+        /// <summary>
+        /// Backend server group ID associated with the listener.
         /// </summary>
         public readonly string ServerGroupId;
         /// <summary>
-        /// Start port for all-port listening. Valid only when Port is 0.
+        /// Start port for all-port listening. Valid range: 1–65535.
         /// </summary>
         public readonly int StartPort;
         /// <summary>
-        /// Listener status
+        /// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Resource tags
+        /// Listener tag list.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNlbListenerTagResult> Tags;
         /// <summary>
-        /// Listener's most recent operation time
+        /// Last update time of the listener.
         /// </summary>
         public readonly string UpdatedTime;
 
         [OutputConstructor]
         private GetNlbListenerResult(
+            string accountId,
+
+            string caCertificateId,
+
+            string caCertificateSource,
+
+            bool caEnabled,
+
             string certificateId,
+
+            string certificateSource,
 
             int connectionTimeout,
 
@@ -155,7 +193,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
 
             int endPort,
 
-            ImmutableArray<Outputs.GetNlbListenerHealthResult> healths,
+            Outputs.GetNlbListenerHealthResult health,
 
             string id,
 
@@ -165,11 +203,15 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
 
             string loadBalancerId,
 
+            string pcaCertificateId,
+
             int port,
 
             string protocol,
 
             string securityPolicyId,
+
+            string securityPolicyType,
 
             string serverGroupId,
 
@@ -181,20 +223,27 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
 
             string updatedTime)
         {
+            AccountId = accountId;
+            CaCertificateId = caCertificateId;
+            CaCertificateSource = caCertificateSource;
+            CaEnabled = caEnabled;
             CertificateId = certificateId;
+            CertificateSource = certificateSource;
             ConnectionTimeout = connectionTimeout;
             CreatedTime = createdTime;
             Description = description;
             Enabled = enabled;
             EndPort = endPort;
-            Healths = healths;
+            Health = health;
             Id = id;
             ListenerId = listenerId;
             ListenerName = listenerName;
             LoadBalancerId = loadBalancerId;
+            PcaCertificateId = pcaCertificateId;
             Port = port;
             Protocol = protocol;
             SecurityPolicyId = securityPolicyId;
+            SecurityPolicyType = securityPolicyType;
             ServerGroupId = serverGroupId;
             StartPort = startPort;
             Status = status;

@@ -21,14 +21,74 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     public static final NlbListenerState Empty = new NlbListenerState();
 
     /**
-     * TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+     * Account ID to which the resource belongs.
+     * 
+     */
+    @Import(name="accountId")
+    private @Nullable Output<String> accountId;
+
+    /**
+     * @return Account ID to which the resource belongs.
+     * 
+     */
+    public Optional<Output<String>> accountId() {
+        return Optional.ofNullable(this.accountId);
+    }
+
+    /**
+     * CA certificate ID used for mutual authentication.
+     * 
+     */
+    @Import(name="caCertificateId")
+    private @Nullable Output<String> caCertificateId;
+
+    /**
+     * @return CA certificate ID used for mutual authentication.
+     * 
+     */
+    public Optional<Output<String>> caCertificateId() {
+        return Optional.ofNullable(this.caCertificateId);
+    }
+
+    /**
+     * Source of the CA certificate.
+     * 
+     */
+    @Import(name="caCertificateSource")
+    private @Nullable Output<String> caCertificateSource;
+
+    /**
+     * @return Source of the CA certificate.
+     * 
+     */
+    public Optional<Output<String>> caCertificateSource() {
+        return Optional.ofNullable(this.caCertificateSource);
+    }
+
+    /**
+     * Whether mutual authentication is enabled.
+     * 
+     */
+    @Import(name="caEnabled")
+    private @Nullable Output<Boolean> caEnabled;
+
+    /**
+     * @return Whether mutual authentication is enabled.
+     * 
+     */
+    public Optional<Output<Boolean>> caEnabled() {
+        return Optional.ofNullable(this.caEnabled);
+    }
+
+    /**
+     * Server certificate ID bound to the listener.
      * 
      */
     @Import(name="certificateId")
     private @Nullable Output<String> certificateId;
 
     /**
-     * @return TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+     * @return Server certificate ID bound to the listener.
      * 
      */
     public Optional<Output<String>> certificateId() {
@@ -36,14 +96,29 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Listener connection timeout (seconds)
+     * Source of the server certificate.
+     * 
+     */
+    @Import(name="certificateSource")
+    private @Nullable Output<String> certificateSource;
+
+    /**
+     * @return Source of the server certificate.
+     * 
+     */
+    public Optional<Output<String>> certificateSource() {
+        return Optional.ofNullable(this.certificateSource);
+    }
+
+    /**
+     * Listener connection timeout, in seconds.
      * 
      */
     @Import(name="connectionTimeout")
     private @Nullable Output<Integer> connectionTimeout;
 
     /**
-     * @return Listener connection timeout (seconds)
+     * @return Listener connection timeout, in seconds.
      * 
      */
     public Optional<Output<Integer>> connectionTimeout() {
@@ -66,14 +141,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Listener description
+     * Listener description. Length must be 0–255 characters.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Listener description
+     * @return Listener description. Length must be 0–255 characters.
      * 
      */
     public Optional<Output<String>> description() {
@@ -81,14 +156,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Listener enabled: true (enabled); false (disabled)
+     * Whether to enable the listener.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Listener enabled: true (enabled); false (disabled)
+     * @return Whether to enable the listener.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -96,14 +171,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * End port for all-port listening. Valid only when Port is 0.
+     * End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
      * 
      */
     @Import(name="endPort")
     private @Nullable Output<Integer> endPort;
 
     /**
-     * @return End port for all-port listening. Valid only when Port is 0.
+     * @return End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
      * 
      */
     public Optional<Output<Integer>> endPort() {
@@ -111,31 +186,29 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Backend instance health check response information
-     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * Listener health check information.
      * 
      */
-    @Import(name="healths")
-    private @Nullable Output<List<NlbListenerHealthArgs>> healths;
+    @Import(name="health")
+    private @Nullable Output<NlbListenerHealthArgs> health;
 
     /**
-     * @return Backend instance health check response information
-     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * @return Listener health check information.
      * 
      */
-    public Optional<Output<List<NlbListenerHealthArgs>>> healths() {
-        return Optional.ofNullable(this.healths);
+    public Optional<Output<NlbListenerHealthArgs>> health() {
+        return Optional.ofNullable(this.health);
     }
 
     /**
-     * Listener unique identifier
+     * Network load balancer listener ID.
      * 
      */
     @Import(name="listenerId")
     private @Nullable Output<String> listenerId;
 
     /**
-     * @return Listener unique identifier
+     * @return Network load balancer listener ID.
      * 
      */
     public Optional<Output<String>> listenerId() {
@@ -143,14 +216,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Listener name
+     * Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
      * 
      */
     @Import(name="listenerName")
     private @Nullable Output<String> listenerName;
 
     /**
-     * @return Listener name
+     * @return Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
      * 
      */
     public Optional<Output<String>> listenerName() {
@@ -158,14 +231,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Load balancer instance ID
+     * Network load balancer instance ID.
      * 
      */
     @Import(name="loadBalancerId")
     private @Nullable Output<String> loadBalancerId;
 
     /**
-     * @return Load balancer instance ID
+     * @return Network load balancer instance ID.
      * 
      */
     public Optional<Output<String>> loadBalancerId() {
@@ -173,14 +246,29 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+     * Private Certificate Authority (PCA) certificate ID.
+     * 
+     */
+    @Import(name="pcaCertificateId")
+    private @Nullable Output<String> pcaCertificateId;
+
+    /**
+     * @return Private Certificate Authority (PCA) certificate ID.
+     * 
+     */
+    public Optional<Output<String>> pcaCertificateId() {
+        return Optional.ofNullable(this.pcaCertificateId);
+    }
+
+    /**
+     * Port used by the listener to receive requests. Valid range: 0–65535.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+     * @return Port used by the listener to receive requests. Valid range: 0–65535.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -188,14 +276,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Listener protocol type: TCP, UDP, TLS
+     * Listener protocol.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return Listener protocol type: TCP, UDP, TLS
+     * @return Listener protocol.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -203,14 +291,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+     * TLS security policy ID.
      * 
      */
     @Import(name="securityPolicyId")
     private @Nullable Output<String> securityPolicyId;
 
     /**
-     * @return TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+     * @return TLS security policy ID.
      * 
      */
     public Optional<Output<String>> securityPolicyId() {
@@ -218,14 +306,29 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Server group ID associated with the listener
+     * TLS security policy type.
+     * 
+     */
+    @Import(name="securityPolicyType")
+    private @Nullable Output<String> securityPolicyType;
+
+    /**
+     * @return TLS security policy type.
+     * 
+     */
+    public Optional<Output<String>> securityPolicyType() {
+        return Optional.ofNullable(this.securityPolicyType);
+    }
+
+    /**
+     * Backend server group ID associated with the listener.
      * 
      */
     @Import(name="serverGroupId")
     private @Nullable Output<String> serverGroupId;
 
     /**
-     * @return Server group ID associated with the listener
+     * @return Backend server group ID associated with the listener.
      * 
      */
     public Optional<Output<String>> serverGroupId() {
@@ -233,14 +336,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Start port for all-port listening. Valid only when Port is 0.
+     * Start port for all-port listening. Valid range: 1–65535.
      * 
      */
     @Import(name="startPort")
     private @Nullable Output<Integer> startPort;
 
     /**
-     * @return Start port for all-port listening. Valid only when Port is 0.
+     * @return Start port for all-port listening. Valid range: 1–65535.
      * 
      */
     public Optional<Output<Integer>> startPort() {
@@ -248,14 +351,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Listener status
+     * Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Listener status
+     * @return Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
      * 
      */
     public Optional<Output<String>> status() {
@@ -263,7 +366,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource tags
+     * Listener tag list.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -271,7 +374,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<NlbListenerTagArgs>> tags;
 
     /**
-     * @return Resource tags
+     * @return Listener tag list.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -280,14 +383,14 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Listener&#39;s most recent operation time
+     * Last update time of the listener.
      * 
      */
     @Import(name="updatedTime")
     private @Nullable Output<String> updatedTime;
 
     /**
-     * @return Listener&#39;s most recent operation time
+     * @return Last update time of the listener.
      * 
      */
     public Optional<Output<String>> updatedTime() {
@@ -297,19 +400,26 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
     private NlbListenerState() {}
 
     private NlbListenerState(NlbListenerState $) {
+        this.accountId = $.accountId;
+        this.caCertificateId = $.caCertificateId;
+        this.caCertificateSource = $.caCertificateSource;
+        this.caEnabled = $.caEnabled;
         this.certificateId = $.certificateId;
+        this.certificateSource = $.certificateSource;
         this.connectionTimeout = $.connectionTimeout;
         this.createdTime = $.createdTime;
         this.description = $.description;
         this.enabled = $.enabled;
         this.endPort = $.endPort;
-        this.healths = $.healths;
+        this.health = $.health;
         this.listenerId = $.listenerId;
         this.listenerName = $.listenerName;
         this.loadBalancerId = $.loadBalancerId;
+        this.pcaCertificateId = $.pcaCertificateId;
         this.port = $.port;
         this.protocol = $.protocol;
         this.securityPolicyId = $.securityPolicyId;
+        this.securityPolicyType = $.securityPolicyType;
         this.serverGroupId = $.serverGroupId;
         this.startPort = $.startPort;
         this.status = $.status;
@@ -336,7 +446,91 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+         * @param accountId Account ID to which the resource belongs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountId(@Nullable Output<String> accountId) {
+            $.accountId = accountId;
+            return this;
+        }
+
+        /**
+         * @param accountId Account ID to which the resource belongs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountId(String accountId) {
+            return accountId(Output.of(accountId));
+        }
+
+        /**
+         * @param caCertificateId CA certificate ID used for mutual authentication.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertificateId(@Nullable Output<String> caCertificateId) {
+            $.caCertificateId = caCertificateId;
+            return this;
+        }
+
+        /**
+         * @param caCertificateId CA certificate ID used for mutual authentication.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertificateId(String caCertificateId) {
+            return caCertificateId(Output.of(caCertificateId));
+        }
+
+        /**
+         * @param caCertificateSource Source of the CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertificateSource(@Nullable Output<String> caCertificateSource) {
+            $.caCertificateSource = caCertificateSource;
+            return this;
+        }
+
+        /**
+         * @param caCertificateSource Source of the CA certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caCertificateSource(String caCertificateSource) {
+            return caCertificateSource(Output.of(caCertificateSource));
+        }
+
+        /**
+         * @param caEnabled Whether mutual authentication is enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caEnabled(@Nullable Output<Boolean> caEnabled) {
+            $.caEnabled = caEnabled;
+            return this;
+        }
+
+        /**
+         * @param caEnabled Whether mutual authentication is enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caEnabled(Boolean caEnabled) {
+            return caEnabled(Output.of(caEnabled));
+        }
+
+        /**
+         * @param certificateId Server certificate ID bound to the listener.
          * 
          * @return builder
          * 
@@ -347,7 +541,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificateId TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+         * @param certificateId Server certificate ID bound to the listener.
          * 
          * @return builder
          * 
@@ -357,7 +551,28 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionTimeout Listener connection timeout (seconds)
+         * @param certificateSource Source of the server certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder certificateSource(@Nullable Output<String> certificateSource) {
+            $.certificateSource = certificateSource;
+            return this;
+        }
+
+        /**
+         * @param certificateSource Source of the server certificate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder certificateSource(String certificateSource) {
+            return certificateSource(Output.of(certificateSource));
+        }
+
+        /**
+         * @param connectionTimeout Listener connection timeout, in seconds.
          * 
          * @return builder
          * 
@@ -368,7 +583,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionTimeout Listener connection timeout (seconds)
+         * @param connectionTimeout Listener connection timeout, in seconds.
          * 
          * @return builder
          * 
@@ -399,7 +614,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Listener description
+         * @param description Listener description. Length must be 0–255 characters.
          * 
          * @return builder
          * 
@@ -410,7 +625,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description Listener description
+         * @param description Listener description. Length must be 0–255 characters.
          * 
          * @return builder
          * 
@@ -420,7 +635,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enabled Listener enabled: true (enabled); false (disabled)
+         * @param enabled Whether to enable the listener.
          * 
          * @return builder
          * 
@@ -431,7 +646,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enabled Listener enabled: true (enabled); false (disabled)
+         * @param enabled Whether to enable the listener.
          * 
          * @return builder
          * 
@@ -441,7 +656,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endPort End port for all-port listening. Valid only when Port is 0.
+         * @param endPort End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
          * 
          * @return builder
          * 
@@ -452,7 +667,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endPort End port for all-port listening. Valid only when Port is 0.
+         * @param endPort End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
          * 
          * @return builder
          * 
@@ -462,41 +677,28 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healths Backend instance health check response information
-         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * @param health Listener health check information.
          * 
          * @return builder
          * 
          */
-        public Builder healths(@Nullable Output<List<NlbListenerHealthArgs>> healths) {
-            $.healths = healths;
+        public Builder health(@Nullable Output<NlbListenerHealthArgs> health) {
+            $.health = health;
             return this;
         }
 
         /**
-         * @param healths Backend instance health check response information
-         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * @param health Listener health check information.
          * 
          * @return builder
          * 
          */
-        public Builder healths(List<NlbListenerHealthArgs> healths) {
-            return healths(Output.of(healths));
+        public Builder health(NlbListenerHealthArgs health) {
+            return health(Output.of(health));
         }
 
         /**
-         * @param healths Backend instance health check response information
-         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder healths(NlbListenerHealthArgs... healths) {
-            return healths(List.of(healths));
-        }
-
-        /**
-         * @param listenerId Listener unique identifier
+         * @param listenerId Network load balancer listener ID.
          * 
          * @return builder
          * 
@@ -507,7 +709,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param listenerId Listener unique identifier
+         * @param listenerId Network load balancer listener ID.
          * 
          * @return builder
          * 
@@ -517,7 +719,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param listenerName Listener name
+         * @param listenerName Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
          * 
          * @return builder
          * 
@@ -528,7 +730,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param listenerName Listener name
+         * @param listenerName Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
          * 
          * @return builder
          * 
@@ -538,7 +740,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerId Load balancer instance ID
+         * @param loadBalancerId Network load balancer instance ID.
          * 
          * @return builder
          * 
@@ -549,7 +751,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerId Load balancer instance ID
+         * @param loadBalancerId Network load balancer instance ID.
          * 
          * @return builder
          * 
@@ -559,7 +761,28 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+         * @param pcaCertificateId Private Certificate Authority (PCA) certificate ID.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pcaCertificateId(@Nullable Output<String> pcaCertificateId) {
+            $.pcaCertificateId = pcaCertificateId;
+            return this;
+        }
+
+        /**
+         * @param pcaCertificateId Private Certificate Authority (PCA) certificate ID.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pcaCertificateId(String pcaCertificateId) {
+            return pcaCertificateId(Output.of(pcaCertificateId));
+        }
+
+        /**
+         * @param port Port used by the listener to receive requests. Valid range: 0–65535.
          * 
          * @return builder
          * 
@@ -570,7 +793,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+         * @param port Port used by the listener to receive requests. Valid range: 0–65535.
          * 
          * @return builder
          * 
@@ -580,7 +803,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol Listener protocol type: TCP, UDP, TLS
+         * @param protocol Listener protocol.
          * 
          * @return builder
          * 
@@ -591,7 +814,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol Listener protocol type: TCP, UDP, TLS
+         * @param protocol Listener protocol.
          * 
          * @return builder
          * 
@@ -601,7 +824,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityPolicyId TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+         * @param securityPolicyId TLS security policy ID.
          * 
          * @return builder
          * 
@@ -612,7 +835,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityPolicyId TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+         * @param securityPolicyId TLS security policy ID.
          * 
          * @return builder
          * 
@@ -622,7 +845,28 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverGroupId Server group ID associated with the listener
+         * @param securityPolicyType TLS security policy type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder securityPolicyType(@Nullable Output<String> securityPolicyType) {
+            $.securityPolicyType = securityPolicyType;
+            return this;
+        }
+
+        /**
+         * @param securityPolicyType TLS security policy type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder securityPolicyType(String securityPolicyType) {
+            return securityPolicyType(Output.of(securityPolicyType));
+        }
+
+        /**
+         * @param serverGroupId Backend server group ID associated with the listener.
          * 
          * @return builder
          * 
@@ -633,7 +877,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverGroupId Server group ID associated with the listener
+         * @param serverGroupId Backend server group ID associated with the listener.
          * 
          * @return builder
          * 
@@ -643,7 +887,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startPort Start port for all-port listening. Valid only when Port is 0.
+         * @param startPort Start port for all-port listening. Valid range: 1–65535.
          * 
          * @return builder
          * 
@@ -654,7 +898,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startPort Start port for all-port listening. Valid only when Port is 0.
+         * @param startPort Start port for all-port listening. Valid range: 1–65535.
          * 
          * @return builder
          * 
@@ -664,7 +908,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Listener status
+         * @param status Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
          * 
          * @return builder
          * 
@@ -675,7 +919,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Listener status
+         * @param status Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
          * 
          * @return builder
          * 
@@ -685,7 +929,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags Resource tags
+         * @param tags Listener tag list.
          * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          * 
          * @return builder
@@ -697,7 +941,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags Resource tags
+         * @param tags Listener tag list.
          * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          * 
          * @return builder
@@ -708,7 +952,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags Resource tags
+         * @param tags Listener tag list.
          * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          * 
          * @return builder
@@ -719,7 +963,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedTime Listener&#39;s most recent operation time
+         * @param updatedTime Last update time of the listener.
          * 
          * @return builder
          * 
@@ -730,7 +974,7 @@ public final class NlbListenerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedTime Listener&#39;s most recent operation time
+         * @param updatedTime Last update time of the listener.
          * 
          * @return builder
          * 

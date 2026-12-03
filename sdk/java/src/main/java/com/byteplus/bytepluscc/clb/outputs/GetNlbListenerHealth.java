@@ -3,111 +3,77 @@
 
 package com.byteplus.bytepluscc.clb.outputs;
 
+import com.byteplus.bytepluscc.clb.outputs.GetNlbListenerHealthResult;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetNlbListenerHealth {
     /**
-     * @return Backend server instance ID or IP address
+     * @return Number of healthy backend servers.
      * 
      */
-    private String instanceId;
+    private Integer healthyCount;
     /**
-     * @return Backend server IP address
+     * @return List of backend server health check results.
      * 
      */
-    private String ip;
+    private List<GetNlbListenerHealthResult> results;
     /**
-     * @return Port on which the backend server provides services
+     * @return Backend server group ID associated with the listener.
      * 
      */
-    private Integer port;
+    private String serverGroupId;
     /**
-     * @return Backend server ID
-     * 
-     */
-    private String serverId;
-    /**
-     * @return Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-     * 
-     */
-    private String serverType;
-    /**
-     * @return Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+     * @return Listener health check status.
      * 
      */
     private String status;
     /**
-     * @return Last update time of health status
+     * @return Number of unhealthy backend servers.
      * 
      */
-    private String updatedTime;
-    /**
-     * @return Zone ID where the backend server receives traffic
-     * 
-     */
-    private String zoneId;
+    private Integer unhealthyCount;
 
     private GetNlbListenerHealth() {}
     /**
-     * @return Backend server instance ID or IP address
+     * @return Number of healthy backend servers.
      * 
      */
-    public String instanceId() {
-        return this.instanceId;
+    public Integer healthyCount() {
+        return this.healthyCount;
     }
     /**
-     * @return Backend server IP address
+     * @return List of backend server health check results.
      * 
      */
-    public String ip() {
-        return this.ip;
+    public List<GetNlbListenerHealthResult> results() {
+        return this.results;
     }
     /**
-     * @return Port on which the backend server provides services
+     * @return Backend server group ID associated with the listener.
      * 
      */
-    public Integer port() {
-        return this.port;
+    public String serverGroupId() {
+        return this.serverGroupId;
     }
     /**
-     * @return Backend server ID
-     * 
-     */
-    public String serverId() {
-        return this.serverId;
-    }
-    /**
-     * @return Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-     * 
-     */
-    public String serverType() {
-        return this.serverType;
-    }
-    /**
-     * @return Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+     * @return Listener health check status.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Last update time of health status
+     * @return Number of unhealthy backend servers.
      * 
      */
-    public String updatedTime() {
-        return this.updatedTime;
-    }
-    /**
-     * @return Zone ID where the backend server receives traffic
-     * 
-     */
-    public String zoneId() {
-        return this.zoneId;
+    public Integer unhealthyCount() {
+        return this.unhealthyCount;
     }
 
     public static Builder builder() {
@@ -119,65 +85,46 @@ public final class GetNlbListenerHealth {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String instanceId;
-        private String ip;
-        private Integer port;
-        private String serverId;
-        private String serverType;
+        private Integer healthyCount;
+        private List<GetNlbListenerHealthResult> results;
+        private String serverGroupId;
         private String status;
-        private String updatedTime;
-        private String zoneId;
+        private Integer unhealthyCount;
         public Builder() {}
         public Builder(GetNlbListenerHealth defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.instanceId = defaults.instanceId;
-    	      this.ip = defaults.ip;
-    	      this.port = defaults.port;
-    	      this.serverId = defaults.serverId;
-    	      this.serverType = defaults.serverType;
+    	      this.healthyCount = defaults.healthyCount;
+    	      this.results = defaults.results;
+    	      this.serverGroupId = defaults.serverGroupId;
     	      this.status = defaults.status;
-    	      this.updatedTime = defaults.updatedTime;
-    	      this.zoneId = defaults.zoneId;
+    	      this.unhealthyCount = defaults.unhealthyCount;
         }
 
         @CustomType.Setter
-        public Builder instanceId(String instanceId) {
-            if (instanceId == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "instanceId");
+        public Builder healthyCount(Integer healthyCount) {
+            if (healthyCount == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "healthyCount");
             }
-            this.instanceId = instanceId;
+            this.healthyCount = healthyCount;
             return this;
         }
         @CustomType.Setter
-        public Builder ip(String ip) {
-            if (ip == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "ip");
+        public Builder results(List<GetNlbListenerHealthResult> results) {
+            if (results == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "results");
             }
-            this.ip = ip;
+            this.results = results;
             return this;
         }
-        @CustomType.Setter
-        public Builder port(Integer port) {
-            if (port == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "port");
-            }
-            this.port = port;
-            return this;
+        public Builder results(GetNlbListenerHealthResult... results) {
+            return results(List.of(results));
         }
         @CustomType.Setter
-        public Builder serverId(String serverId) {
-            if (serverId == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "serverId");
+        public Builder serverGroupId(String serverGroupId) {
+            if (serverGroupId == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "serverGroupId");
             }
-            this.serverId = serverId;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder serverType(String serverType) {
-            if (serverType == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "serverType");
-            }
-            this.serverType = serverType;
+            this.serverGroupId = serverGroupId;
             return this;
         }
         @CustomType.Setter
@@ -189,31 +136,20 @@ public final class GetNlbListenerHealth {
             return this;
         }
         @CustomType.Setter
-        public Builder updatedTime(String updatedTime) {
-            if (updatedTime == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "updatedTime");
+        public Builder unhealthyCount(Integer unhealthyCount) {
+            if (unhealthyCount == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "unhealthyCount");
             }
-            this.updatedTime = updatedTime;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder zoneId(String zoneId) {
-            if (zoneId == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerHealth", "zoneId");
-            }
-            this.zoneId = zoneId;
+            this.unhealthyCount = unhealthyCount;
             return this;
         }
         public GetNlbListenerHealth build() {
             final var _resultValue = new GetNlbListenerHealth();
-            _resultValue.instanceId = instanceId;
-            _resultValue.ip = ip;
-            _resultValue.port = port;
-            _resultValue.serverId = serverId;
-            _resultValue.serverType = serverType;
+            _resultValue.healthyCount = healthyCount;
+            _resultValue.results = results;
+            _resultValue.serverGroupId = serverGroupId;
             _resultValue.status = status;
-            _resultValue.updatedTime = updatedTime;
-            _resultValue.zoneId = zoneId;
+            _resultValue.unhealthyCount = unhealthyCount;
             return _resultValue;
         }
     }

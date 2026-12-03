@@ -10008,46 +10008,69 @@ export namespace clb {
 
     export interface GetNlbListenerHealth {
         /**
-         * Backend server instance ID or IP address
+         * Number of healthy backend servers.
          */
-        instanceId: string;
+        healthyCount: number;
         /**
-         * Backend server IP address
+         * List of backend server health check results.
          */
-        ip: string;
+        results: outputs.clb.GetNlbListenerHealthResult[];
         /**
-         * Port on which the backend server provides services
+         * Backend server group ID associated with the listener.
          */
-        port: number;
+        serverGroupId: string;
         /**
-         * Backend server ID
-         */
-        serverId: string;
-        /**
-         * Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-         */
-        serverType: string;
-        /**
-         * Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+         * Listener health check status.
          */
         status: string;
         /**
-         * Last update time of health status
+         * Number of unhealthy backend servers.
          */
-        updatedTime: string;
+        unhealthyCount: number;
+    }
+
+    export interface GetNlbListenerHealthResult {
         /**
-         * Zone ID where the backend server receives traffic
+         * Instance ID where the backend server resides.
+         */
+        instanceId: string;
+        /**
+         * Private IP address of the backend server.
+         */
+        ip: string;
+        /**
+         * Port on which the backend server receives requests.
+         */
+        port: number;
+        /**
+         * Backend server ID.
+         */
+        serverId: string;
+        /**
+         * Backend server type.
+         */
+        serverType: string;
+        /**
+         * Backend server health status.
+         */
+        status: string;
+        /**
+         * Last update time of the health check result.
+         */
+        updateTime: string;
+        /**
+         * Availability zone ID where the backend server resides.
          */
         zoneId: string;
     }
 
     export interface GetNlbListenerTag {
         /**
-         * Tag key
+         * User tag key. Length must be 1–128 characters.
          */
         key: string;
         /**
-         * Tag value
+         * User tag value. Length must be 0–256 characters. Case-sensitive.
          */
         value: string;
     }
@@ -10407,46 +10430,70 @@ export namespace clb {
 
     export interface NlbListenerHealth {
         /**
-         * Backend server instance ID or IP address
+         * Number of healthy backend servers.
          */
-        instanceId: string;
+        healthyCount: number;
         /**
-         * Backend server IP address
+         * List of backend server health check results.
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          */
-        ip: string;
+        results: outputs.clb.NlbListenerHealthResult[];
         /**
-         * Port on which the backend server provides services
+         * Backend server group ID associated with the listener.
          */
-        port: number;
+        serverGroupId: string;
         /**
-         * Backend server ID
-         */
-        serverId: string;
-        /**
-         * Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-         */
-        serverType: string;
-        /**
-         * Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+         * Listener health check status.
          */
         status: string;
         /**
-         * Last update time of health status
+         * Number of unhealthy backend servers.
          */
-        updatedTime: string;
+        unhealthyCount: number;
+    }
+
+    export interface NlbListenerHealthResult {
         /**
-         * Zone ID where the backend server receives traffic
+         * Instance ID where the backend server resides.
+         */
+        instanceId: string;
+        /**
+         * Private IP address of the backend server.
+         */
+        ip: string;
+        /**
+         * Port on which the backend server receives requests.
+         */
+        port: number;
+        /**
+         * Backend server ID.
+         */
+        serverId: string;
+        /**
+         * Backend server type.
+         */
+        serverType: string;
+        /**
+         * Backend server health status.
+         */
+        status: string;
+        /**
+         * Last update time of the health check result.
+         */
+        updateTime: string;
+        /**
+         * Availability zone ID where the backend server resides.
          */
         zoneId: string;
     }
 
     export interface NlbListenerTag {
         /**
-         * Tag key
+         * User tag key. Length must be 1–128 characters.
          */
         key: string;
         /**
-         * Tag value
+         * User tag value. Length must be 0–256 characters. Case-sensitive.
          */
         value: string;
     }
@@ -12071,7 +12118,7 @@ export namespace cloudmonitor {
 export namespace config {
     export interface AssumeRole {
         /**
-         * he TRN of the role to assume.
+         * The TRN of the BytePlus IAM role to assume.
          */
         assumeRoleTrn: string;
         /**

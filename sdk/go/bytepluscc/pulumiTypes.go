@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ProviderAssumeRole struct {
-	// he TRN of the role to assume.
+	// The TRN of the BytePlus IAM role to assume.
 	AssumeRoleTrn string `pulumi:"assumeRoleTrn"`
 	// The duration of the session when making the AssumeRole call. Its value ranges from 900 to 43200(seconds), and default is 3600 seconds.
 	DurationSeconds *int `pulumi:"durationSeconds"`
@@ -38,7 +38,7 @@ type ProviderAssumeRoleInput interface {
 }
 
 type ProviderAssumeRoleArgs struct {
-	// he TRN of the role to assume.
+	// The TRN of the BytePlus IAM role to assume.
 	AssumeRoleTrn pulumi.StringInput `pulumi:"assumeRoleTrn"`
 	// The duration of the session when making the AssumeRole call. Its value ranges from 900 to 43200(seconds), and default is 3600 seconds.
 	DurationSeconds pulumi.IntPtrInput `pulumi:"durationSeconds"`
@@ -127,7 +127,7 @@ func (o ProviderAssumeRoleOutput) ToProviderAssumeRolePtrOutputWithContext(ctx c
 	}).(ProviderAssumeRolePtrOutput)
 }
 
-// he TRN of the role to assume.
+// The TRN of the BytePlus IAM role to assume.
 func (o ProviderAssumeRoleOutput) AssumeRoleTrn() pulumi.StringOutput {
 	return o.ApplyT(func(v ProviderAssumeRole) string { return v.AssumeRoleTrn }).(pulumi.StringOutput)
 }
@@ -176,7 +176,7 @@ func (o ProviderAssumeRolePtrOutput) Elem() ProviderAssumeRoleOutput {
 	}).(ProviderAssumeRoleOutput)
 }
 
-// he TRN of the role to assume.
+// The TRN of the BytePlus IAM role to assume.
 func (o ProviderAssumeRolePtrOutput) AssumeRoleTrn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProviderAssumeRole) *string {
 		if v == nil {

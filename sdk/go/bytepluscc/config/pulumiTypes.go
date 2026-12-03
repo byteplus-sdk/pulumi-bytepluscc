@@ -2652,7 +2652,7 @@ func (o RuleTriggerArrayOutput) Index(i pulumi.IntInput) RuleTriggerOutput {
 }
 
 type AssumeRole struct {
-	// he TRN of the role to assume.
+	// The TRN of the BytePlus IAM role to assume.
 	AssumeRoleTrn string `pulumi:"assumeRoleTrn"`
 	// The duration of the session when making the AssumeRole call. Its value ranges from 900 to 43200(seconds), and default is 3600 seconds.
 	DurationSeconds *int `pulumi:"durationSeconds"`
@@ -2676,7 +2676,7 @@ type AssumeRoleInput interface {
 }
 
 type AssumeRoleArgs struct {
-	// he TRN of the role to assume.
+	// The TRN of the BytePlus IAM role to assume.
 	AssumeRoleTrn pulumi.StringInput `pulumi:"assumeRoleTrn"`
 	// The duration of the session when making the AssumeRole call. Its value ranges from 900 to 43200(seconds), and default is 3600 seconds.
 	DurationSeconds pulumi.IntPtrInput `pulumi:"durationSeconds"`
@@ -2714,7 +2714,7 @@ func (o AssumeRoleOutput) ToAssumeRoleOutputWithContext(ctx context.Context) Ass
 	return o
 }
 
-// he TRN of the role to assume.
+// The TRN of the BytePlus IAM role to assume.
 func (o AssumeRoleOutput) AssumeRoleTrn() pulumi.StringOutput {
 	return o.ApplyT(func(v AssumeRole) string { return v.AssumeRoleTrn }).(pulumi.StringOutput)
 }

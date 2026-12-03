@@ -14,52 +14,41 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb.Inputs
     public sealed class NlbListenerHealthArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Backend server instance ID or IP address
+        /// Number of healthy backend servers.
         /// </summary>
-        [Input("instanceId")]
-        public Input<string>? InstanceId { get; set; }
+        [Input("healthyCount")]
+        public Input<int>? HealthyCount { get; set; }
+
+        [Input("results")]
+        private InputList<Inputs.NlbListenerHealthResultArgs>? _results;
 
         /// <summary>
-        /// Backend server IP address
+        /// List of backend server health check results.
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
-        [Input("ip")]
-        public Input<string>? Ip { get; set; }
+        public InputList<Inputs.NlbListenerHealthResultArgs> Results
+        {
+            get => _results ?? (_results = new InputList<Inputs.NlbListenerHealthResultArgs>());
+            set => _results = value;
+        }
 
         /// <summary>
-        /// Port on which the backend server provides services
+        /// Backend server group ID associated with the listener.
         /// </summary>
-        [Input("port")]
-        public Input<int>? Port { get; set; }
+        [Input("serverGroupId")]
+        public Input<string>? ServerGroupId { get; set; }
 
         /// <summary>
-        /// Backend server ID
-        /// </summary>
-        [Input("serverId")]
-        public Input<string>? ServerId { get; set; }
-
-        /// <summary>
-        /// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-        /// </summary>
-        [Input("serverType")]
-        public Input<string>? ServerType { get; set; }
-
-        /// <summary>
-        /// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+        /// Listener health check status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Last update time of health status
+        /// Number of unhealthy backend servers.
         /// </summary>
-        [Input("updatedTime")]
-        public Input<string>? UpdatedTime { get; set; }
-
-        /// <summary>
-        /// Zone ID where the backend server receives traffic
-        /// </summary>
-        [Input("zoneId")]
-        public Input<string>? ZoneId { get; set; }
+        [Input("unhealthyCount")]
+        public Input<int>? UnhealthyCount { get; set; }
 
         public NlbListenerHealthArgs()
         {

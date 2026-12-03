@@ -15,11 +15,11 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb.Outputs
     public sealed class NlbListenerTag
     {
         /// <summary>
-        /// Tag key
+        /// User tag key. Length must be 1–128 characters.
         /// </summary>
         public readonly string? Key;
         /// <summary>
-        /// Tag value
+        /// User tag value. Length must be 0–256 characters. Case-sensitive.
         /// </summary>
         public readonly string? Value;
 

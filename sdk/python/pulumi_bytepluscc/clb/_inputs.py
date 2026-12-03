@@ -49,6 +49,8 @@ __all__ = [
     'NlbAccessLogArgsDict',
     'NlbListenerHealthArgs',
     'NlbListenerHealthArgsDict',
+    'NlbListenerHealthResultArgs',
+    'NlbListenerHealthResultArgsDict',
     'NlbListenerTagArgs',
     'NlbListenerTagArgsDict',
     'NlbSecurityPolicyTagArgs',
@@ -1360,41 +1362,153 @@ class NlbAccessLogArgs:
 
 
 class NlbListenerHealthArgsDict(TypedDict):
-    instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    healthy_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Backend server instance ID or IP address
+    Number of healthy backend servers.
     """
-    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    results: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthResultArgsDict']]]]]
     """
-    Backend server IP address
+    List of backend server health check results.
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
     """
-    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    server_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Port on which the backend server provides services
-    """
-    server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Backend server ID
-    """
-    server_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
+    Backend server group ID associated with the listener.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+    Listener health check status.
     """
-    updated_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    unhealthy_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Last update time of health status
-    """
-    zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Zone ID where the backend server receives traffic
+    Number of unhealthy backend servers.
     """
 
 @pulumi.input_type
 class NlbListenerHealthArgs:
+    def __init__(__self__, *,
+                 healthy_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 results: pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthResultArgs']]]] = None,
+                 server_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 unhealthy_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] healthy_count: Number of healthy backend servers.
+        :param pulumi.Input[Sequence[pulumi.Input['NlbListenerHealthResultArgs']]] results: List of backend server health check results.
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[_builtins.str] server_group_id: Backend server group ID associated with the listener.
+        :param pulumi.Input[_builtins.str] status: Listener health check status.
+        :param pulumi.Input[_builtins.int] unhealthy_count: Number of unhealthy backend servers.
+        """
+        if healthy_count is not None:
+            pulumi.set(__self__, "healthy_count", healthy_count)
+        if results is not None:
+            pulumi.set(__self__, "results", results)
+        if server_group_id is not None:
+            pulumi.set(__self__, "server_group_id", server_group_id)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if unhealthy_count is not None:
+            pulumi.set(__self__, "unhealthy_count", unhealthy_count)
+
+    @_builtins.property
+    @pulumi.getter(name="healthyCount")
+    def healthy_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of healthy backend servers.
+        """
+        return pulumi.get(self, "healthy_count")
+
+    @healthy_count.setter
+    def healthy_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "healthy_count", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def results(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthResultArgs']]]]:
+        """
+        List of backend server health check results.
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "results")
+
+    @results.setter
+    def results(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthResultArgs']]]]):
+        pulumi.set(self, "results", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverGroupId")
+    def server_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Backend server group ID associated with the listener.
+        """
+        return pulumi.get(self, "server_group_id")
+
+    @server_group_id.setter
+    def server_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server_group_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Listener health check status.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unhealthyCount")
+    def unhealthy_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of unhealthy backend servers.
+        """
+        return pulumi.get(self, "unhealthy_count")
+
+    @unhealthy_count.setter
+    def unhealthy_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "unhealthy_count", value)
+
+
+class NlbListenerHealthResultArgsDict(TypedDict):
+    instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Instance ID where the backend server resides.
+    """
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Private IP address of the backend server.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Port on which the backend server receives requests.
+    """
+    server_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Backend server ID.
+    """
+    server_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Backend server type.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Backend server health status.
+    """
+    update_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Last update time of the health check result.
+    """
+    zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Availability zone ID where the backend server resides.
+    """
+
+@pulumi.input_type
+class NlbListenerHealthResultArgs:
     def __init__(__self__, *,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1402,17 +1516,17 @@ class NlbListenerHealthArgs:
                  server_id: pulumi.Input[Optional[_builtins.str]] = None,
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
-                 updated_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 update_time: pulumi.Input[Optional[_builtins.str]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] instance_id: Backend server instance ID or IP address
-        :param pulumi.Input[_builtins.str] ip: Backend server IP address
-        :param pulumi.Input[_builtins.int] port: Port on which the backend server provides services
-        :param pulumi.Input[_builtins.str] server_id: Backend server ID
-        :param pulumi.Input[_builtins.str] server_type: Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-        :param pulumi.Input[_builtins.str] status: Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
-        :param pulumi.Input[_builtins.str] updated_time: Last update time of health status
-        :param pulumi.Input[_builtins.str] zone_id: Zone ID where the backend server receives traffic
+        :param pulumi.Input[_builtins.str] instance_id: Instance ID where the backend server resides.
+        :param pulumi.Input[_builtins.str] ip: Private IP address of the backend server.
+        :param pulumi.Input[_builtins.int] port: Port on which the backend server receives requests.
+        :param pulumi.Input[_builtins.str] server_id: Backend server ID.
+        :param pulumi.Input[_builtins.str] server_type: Backend server type.
+        :param pulumi.Input[_builtins.str] status: Backend server health status.
+        :param pulumi.Input[_builtins.str] update_time: Last update time of the health check result.
+        :param pulumi.Input[_builtins.str] zone_id: Availability zone ID where the backend server resides.
         """
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
@@ -1426,8 +1540,8 @@ class NlbListenerHealthArgs:
             pulumi.set(__self__, "server_type", server_type)
         if status is not None:
             pulumi.set(__self__, "status", status)
-        if updated_time is not None:
-            pulumi.set(__self__, "updated_time", updated_time)
+        if update_time is not None:
+            pulumi.set(__self__, "update_time", update_time)
         if zone_id is not None:
             pulumi.set(__self__, "zone_id", zone_id)
 
@@ -1435,7 +1549,7 @@ class NlbListenerHealthArgs:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backend server instance ID or IP address
+        Instance ID where the backend server resides.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1447,7 +1561,7 @@ class NlbListenerHealthArgs:
     @pulumi.getter
     def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backend server IP address
+        Private IP address of the backend server.
         """
         return pulumi.get(self, "ip")
 
@@ -1459,7 +1573,7 @@ class NlbListenerHealthArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Port on which the backend server provides services
+        Port on which the backend server receives requests.
         """
         return pulumi.get(self, "port")
 
@@ -1471,7 +1585,7 @@ class NlbListenerHealthArgs:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backend server ID
+        Backend server ID.
         """
         return pulumi.get(self, "server_id")
 
@@ -1483,7 +1597,7 @@ class NlbListenerHealthArgs:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
+        Backend server type.
         """
         return pulumi.get(self, "server_type")
 
@@ -1495,7 +1609,7 @@ class NlbListenerHealthArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+        Backend server health status.
         """
         return pulumi.get(self, "status")
 
@@ -1504,22 +1618,22 @@ class NlbListenerHealthArgs:
         pulumi.set(self, "status", value)
 
     @_builtins.property
-    @pulumi.getter(name="updatedTime")
-    def updated_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last update time of health status
+        Last update time of the health check result.
         """
-        return pulumi.get(self, "updated_time")
+        return pulumi.get(self, "update_time")
 
-    @updated_time.setter
-    def updated_time(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "updated_time", value)
+    @update_time.setter
+    def update_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update_time", value)
 
     @_builtins.property
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Zone ID where the backend server receives traffic
+        Availability zone ID where the backend server resides.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1531,11 +1645,11 @@ class NlbListenerHealthArgs:
 class NlbListenerTagArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Tag key
+    User tag key. Length must be 1–128 characters.
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Tag value
+    User tag value. Length must be 0–256 characters. Case-sensitive.
     """
 
 @pulumi.input_type
@@ -1544,8 +1658,8 @@ class NlbListenerTagArgs:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] key: Tag key
-        :param pulumi.Input[_builtins.str] value: Tag value
+        :param pulumi.Input[_builtins.str] key: User tag key. Length must be 1–128 characters.
+        :param pulumi.Input[_builtins.str] value: User tag value. Length must be 0–256 characters. Case-sensitive.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -1556,7 +1670,7 @@ class NlbListenerTagArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tag key
+        User tag key. Length must be 1–128 characters.
         """
         return pulumi.get(self, "key")
 
@@ -1568,7 +1682,7 @@ class NlbListenerTagArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tag value
+        User tag value. Length must be 0–256 characters. Case-sensitive.
         """
         return pulumi.get(self, "value")
 

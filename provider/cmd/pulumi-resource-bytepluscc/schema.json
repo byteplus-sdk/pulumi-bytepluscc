@@ -17586,37 +17586,76 @@
         },
         "bytepluscc:clb/NlbListenerHealth:NlbListenerHealth": {
             "properties": {
-                "instanceId": {
-                    "type": "string",
-                    "description": "Backend server instance ID or IP address\n"
-                },
-                "ip": {
-                    "type": "string",
-                    "description": "Backend server IP address\n"
-                },
-                "port": {
+                "healthyCount": {
                     "type": "integer",
-                    "description": "Port on which the backend server provides services\n"
+                    "description": "Number of healthy backend servers.\n"
                 },
-                "serverId": {
-                    "type": "string",
-                    "description": "Backend server ID\n"
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:clb/NlbListenerHealthResult:NlbListenerHealthResult"
+                    },
+                    "description": "List of backend server health check results.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
                 },
-                "serverType": {
+                "serverGroupId": {
                     "type": "string",
-                    "description": "Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)\n"
+                    "description": "Backend server group ID associated with the listener.\n"
                 },
                 "status": {
                     "type": "string",
-                    "description": "Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)\n"
+                    "description": "Listener health check status.\n"
                 },
-                "updatedTime": {
+                "unhealthyCount": {
+                    "type": "integer",
+                    "description": "Number of unhealthy backend servers.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "healthyCount",
+                        "results",
+                        "serverGroupId",
+                        "status",
+                        "unhealthyCount"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:clb/NlbListenerHealthResult:NlbListenerHealthResult": {
+            "properties": {
+                "instanceId": {
                     "type": "string",
-                    "description": "Last update time of health status\n"
+                    "description": "Instance ID where the backend server resides.\n"
+                },
+                "ip": {
+                    "type": "string",
+                    "description": "Private IP address of the backend server.\n"
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Port on which the backend server receives requests.\n"
+                },
+                "serverId": {
+                    "type": "string",
+                    "description": "Backend server ID.\n"
+                },
+                "serverType": {
+                    "type": "string",
+                    "description": "Backend server type.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Backend server health status.\n"
+                },
+                "updateTime": {
+                    "type": "string",
+                    "description": "Last update time of the health check result.\n"
                 },
                 "zoneId": {
                     "type": "string",
-                    "description": "Zone ID where the backend server receives traffic\n"
+                    "description": "Availability zone ID where the backend server resides.\n"
                 }
             },
             "type": "object",
@@ -17629,7 +17668,7 @@
                         "serverId",
                         "serverType",
                         "status",
-                        "updatedTime",
+                        "updateTime",
                         "zoneId"
                     ]
                 }
@@ -17639,11 +17678,11 @@
             "properties": {
                 "key": {
                     "type": "string",
-                    "description": "Tag key\n"
+                    "description": "User tag key. Length must be 1–128 characters.\n"
                 },
                 "value": {
                     "type": "string",
-                    "description": "Tag value\n"
+                    "description": "User tag value. Length must be 0–256 characters. Case-sensitive.\n"
                 }
             },
             "type": "object",
@@ -18545,37 +18584,77 @@
         },
         "bytepluscc:clb/getNlbListenerHealth:getNlbListenerHealth": {
             "properties": {
-                "instanceId": {
-                    "type": "string",
-                    "description": "Backend server instance ID or IP address\n"
-                },
-                "ip": {
-                    "type": "string",
-                    "description": "Backend server IP address\n"
-                },
-                "port": {
+                "healthyCount": {
                     "type": "integer",
-                    "description": "Port on which the backend server provides services\n"
+                    "description": "Number of healthy backend servers.\n"
                 },
-                "serverId": {
-                    "type": "string",
-                    "description": "Backend server ID\n"
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:clb/getNlbListenerHealthResult:getNlbListenerHealthResult"
+                    },
+                    "description": "List of backend server health check results.\n"
                 },
-                "serverType": {
+                "serverGroupId": {
                     "type": "string",
-                    "description": "Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)\n"
+                    "description": "Backend server group ID associated with the listener.\n"
                 },
                 "status": {
                     "type": "string",
-                    "description": "Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)\n"
+                    "description": "Listener health check status.\n"
                 },
-                "updatedTime": {
+                "unhealthyCount": {
+                    "type": "integer",
+                    "description": "Number of unhealthy backend servers.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "healthyCount",
+                "results",
+                "serverGroupId",
+                "status",
+                "unhealthyCount"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:clb/getNlbListenerHealthResult:getNlbListenerHealthResult": {
+            "properties": {
+                "instanceId": {
                     "type": "string",
-                    "description": "Last update time of health status\n"
+                    "description": "Instance ID where the backend server resides.\n"
+                },
+                "ip": {
+                    "type": "string",
+                    "description": "Private IP address of the backend server.\n"
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Port on which the backend server receives requests.\n"
+                },
+                "serverId": {
+                    "type": "string",
+                    "description": "Backend server ID.\n"
+                },
+                "serverType": {
+                    "type": "string",
+                    "description": "Backend server type.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Backend server health status.\n"
+                },
+                "updateTime": {
+                    "type": "string",
+                    "description": "Last update time of the health check result.\n"
                 },
                 "zoneId": {
                     "type": "string",
-                    "description": "Zone ID where the backend server receives traffic\n"
+                    "description": "Availability zone ID where the backend server resides.\n"
                 }
             },
             "type": "object",
@@ -18586,7 +18665,7 @@
                 "serverId",
                 "serverType",
                 "status",
-                "updatedTime",
+                "updateTime",
                 "zoneId"
             ],
             "language": {
@@ -18599,11 +18678,11 @@
             "properties": {
                 "key": {
                     "type": "string",
-                    "description": "Tag key\n"
+                    "description": "User tag key. Length must be 1–128 characters.\n"
                 },
                 "value": {
                     "type": "string",
-                    "description": "Tag value\n"
+                    "description": "User tag value. Length must be 0–256 characters. Case-sensitive.\n"
                 }
             },
             "type": "object",
@@ -21937,7 +22016,7 @@
             "properties": {
                 "assumeRoleTrn": {
                     "type": "string",
-                    "description": "he TRN of the role to assume.\n"
+                    "description": "The TRN of the BytePlus IAM role to assume.\n"
                 },
                 "durationSeconds": {
                     "type": "integer",
@@ -35278,7 +35357,7 @@
             "properties": {
                 "assumeRoleTrn": {
                     "type": "string",
-                    "description": "he TRN of the role to assume.\n"
+                    "description": "The TRN of the BytePlus IAM role to assume.\n"
                 },
                 "durationSeconds": {
                     "type": "integer",
@@ -80629,15 +80708,35 @@
             }
         },
         "bytepluscc:clb/nlbListener:NlbListener": {
-            "description": "The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst cLBNLBListenerDemo = new bytepluscc.clb.NlbListener(\"CLBNLBListenerDemo\", {\n    loadBalancerId: \"nlb-11zz9w3jqptz449iegfwvxxxx\",\n    protocol: \"TCP\",\n    port: 0,\n    serverGroupId: \"rsp-11zz9wdewa3uo49ieggq8xxxx\",\n    connectionTimeout: 60,\n    description: \"CLBNLBListenerDemo description\",\n    enabled: true,\n    listenerName: \"CLBNLBListenerDemo\",\n    tags: [{\n        key: \"env\",\n        value: \"Test\",\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nc_lbnlb_listener_demo = bytepluscc.clb.NlbListener(\"CLBNLBListenerDemo\",\n    load_balancer_id=\"nlb-11zz9w3jqptz449iegfwvxxxx\",\n    protocol=\"TCP\",\n    port=0,\n    server_group_id=\"rsp-11zz9wdewa3uo49ieggq8xxxx\",\n    connection_timeout=60,\n    description=\"CLBNLBListenerDemo description\",\n    enabled=True,\n    listener_name=\"CLBNLBListenerDemo\",\n    tags=[{\n        \"key\": \"env\",\n        \"value\": \"Test\",\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var cLBNLBListenerDemo = new Bytepluscc.Clb.NlbListener(\"CLBNLBListenerDemo\", new()\n    {\n        LoadBalancerId = \"nlb-11zz9w3jqptz449iegfwvxxxx\",\n        Protocol = \"TCP\",\n        Port = 0,\n        ServerGroupId = \"rsp-11zz9wdewa3uo49ieggq8xxxx\",\n        ConnectionTimeout = 60,\n        Description = \"CLBNLBListenerDemo description\",\n        Enabled = true,\n        ListenerName = \"CLBNLBListenerDemo\",\n        Tags = new[]\n        {\n            new Bytepluscc.Clb.Inputs.NlbListenerTagArgs\n            {\n                Key = \"env\",\n                Value = \"Test\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/clb\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := clb.NewNlbListener(ctx, \"CLBNLBListenerDemo\", \u0026clb.NlbListenerArgs{\n\t\t\tLoadBalancerId:    pulumi.String(\"nlb-11zz9w3jqptz449iegfwvxxxx\"),\n\t\t\tProtocol:          pulumi.String(\"TCP\"),\n\t\t\tPort:              pulumi.Int(0),\n\t\t\tServerGroupId:     pulumi.String(\"rsp-11zz9wdewa3uo49ieggq8xxxx\"),\n\t\t\tConnectionTimeout: pulumi.Int(60),\n\t\t\tDescription:       pulumi.String(\"CLBNLBListenerDemo description\"),\n\t\t\tEnabled:           pulumi.Bool(true),\n\t\t\tListenerName:      pulumi.String(\"CLBNLBListenerDemo\"),\n\t\t\tTags: clb.NlbListenerTagArray{\n\t\t\t\t\u0026clb.NlbListenerTagArgs{\n\t\t\t\t\tKey:   pulumi.String(\"env\"),\n\t\t\t\t\tValue: pulumi.String(\"Test\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_clb_nlblistener\" \"CLBNLBListenerDemo\" {\n  load_balancer_id   = \"nlb-11zz9w3jqptz449iegfwvxxxx\"\n  protocol           = \"TCP\"\n  port               = 0\n  server_group_id    = \"rsp-11zz9wdewa3uo49ieggq8xxxx\"\n  connection_timeout = 60\n  description        = \"CLBNLBListenerDemo description\"\n  enabled            = true\n  listener_name      = \"CLBNLBListenerDemo\"\n  tags {\n    key   = \"env\"\n    value = \"Test\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.clb.NlbListener;\nimport com.byteplus.bytepluscc.clb.NlbListenerArgs;\nimport com.pulumi.bytepluscc.clb.inputs.NlbListenerTagArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var cLBNLBListenerDemo = new NlbListener(\"cLBNLBListenerDemo\", NlbListenerArgs.builder()\n            .loadBalancerId(\"nlb-11zz9w3jqptz449iegfwvxxxx\")\n            .protocol(\"TCP\")\n            .port(0)\n            .serverGroupId(\"rsp-11zz9wdewa3uo49ieggq8xxxx\")\n            .connectionTimeout(60)\n            .description(\"CLBNLBListenerDemo description\")\n            .enabled(true)\n            .listenerName(\"CLBNLBListenerDemo\")\n            .tags(NlbListenerTagArgs.builder()\n                .key(\"env\")\n                .value(\"Test\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  cLBNLBListenerDemo:\n    type: bytepluscc:clb:NlbListener\n    name: CLBNLBListenerDemo\n    properties:\n      loadBalancerId: nlb-11zz9w3jqptz449iegfwvxxxx\n      protocol: TCP\n      port: 0\n      serverGroupId: rsp-11zz9wdewa3uo49ieggq8xxxx\n      connectionTimeout: 60\n      description: CLBNLBListenerDemo description\n      enabled: true\n      listenerName: CLBNLBListenerDemo\n      tags:\n        - key: env\n          value: Test\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:clb/nlbListener:NlbListener example \"listener_id\"\n```\n\n",
+            "description": "The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst cLBNLBListenerDemo = new bytepluscc.clb.NlbListener(\"CLBNLBListenerDemo\", {\n    loadBalancerId: \"nlb-xxxxxxxx\",\n    protocol: \"TCP\",\n    port: 80,\n    serverGroupId: \"rsp-xxxxxxxx\",\n    connectionTimeout: 60,\n    description: \"CLBNLBListenerDemo description\",\n    enabled: true,\n    listenerName: \"CLBNLBListenerDemo\",\n    tags: [{\n        key: \"env\",\n        value: \"Test\",\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nc_lbnlb_listener_demo = bytepluscc.clb.NlbListener(\"CLBNLBListenerDemo\",\n    load_balancer_id=\"nlb-xxxxxxxx\",\n    protocol=\"TCP\",\n    port=80,\n    server_group_id=\"rsp-xxxxxxxx\",\n    connection_timeout=60,\n    description=\"CLBNLBListenerDemo description\",\n    enabled=True,\n    listener_name=\"CLBNLBListenerDemo\",\n    tags=[{\n        \"key\": \"env\",\n        \"value\": \"Test\",\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var cLBNLBListenerDemo = new Bytepluscc.Clb.NlbListener(\"CLBNLBListenerDemo\", new()\n    {\n        LoadBalancerId = \"nlb-xxxxxxxx\",\n        Protocol = \"TCP\",\n        Port = 80,\n        ServerGroupId = \"rsp-xxxxxxxx\",\n        ConnectionTimeout = 60,\n        Description = \"CLBNLBListenerDemo description\",\n        Enabled = true,\n        ListenerName = \"CLBNLBListenerDemo\",\n        Tags = new[]\n        {\n            new Bytepluscc.Clb.Inputs.NlbListenerTagArgs\n            {\n                Key = \"env\",\n                Value = \"Test\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/clb\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := clb.NewNlbListener(ctx, \"CLBNLBListenerDemo\", \u0026clb.NlbListenerArgs{\n\t\t\tLoadBalancerId:    pulumi.String(\"nlb-xxxxxxxx\"),\n\t\t\tProtocol:          pulumi.String(\"TCP\"),\n\t\t\tPort:              pulumi.Int(80),\n\t\t\tServerGroupId:     pulumi.String(\"rsp-xxxxxxxx\"),\n\t\t\tConnectionTimeout: pulumi.Int(60),\n\t\t\tDescription:       pulumi.String(\"CLBNLBListenerDemo description\"),\n\t\t\tEnabled:           pulumi.Bool(true),\n\t\t\tListenerName:      pulumi.String(\"CLBNLBListenerDemo\"),\n\t\t\tTags: clb.NlbListenerTagArray{\n\t\t\t\t\u0026clb.NlbListenerTagArgs{\n\t\t\t\t\tKey:   pulumi.String(\"env\"),\n\t\t\t\t\tValue: pulumi.String(\"Test\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_clb_nlblistener\" \"CLBNLBListenerDemo\" {\n  load_balancer_id   = \"nlb-xxxxxxxx\"\n  protocol           = \"TCP\"\n  port               = 80\n  server_group_id    = \"rsp-xxxxxxxx\"\n  connection_timeout = 60\n  description        = \"CLBNLBListenerDemo description\"\n  enabled            = true\n  listener_name      = \"CLBNLBListenerDemo\"\n  tags {\n    key   = \"env\"\n    value = \"Test\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.clb.NlbListener;\nimport com.byteplus.bytepluscc.clb.NlbListenerArgs;\nimport com.pulumi.bytepluscc.clb.inputs.NlbListenerTagArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var cLBNLBListenerDemo = new NlbListener(\"cLBNLBListenerDemo\", NlbListenerArgs.builder()\n            .loadBalancerId(\"nlb-xxxxxxxx\")\n            .protocol(\"TCP\")\n            .port(80)\n            .serverGroupId(\"rsp-xxxxxxxx\")\n            .connectionTimeout(60)\n            .description(\"CLBNLBListenerDemo description\")\n            .enabled(true)\n            .listenerName(\"CLBNLBListenerDemo\")\n            .tags(NlbListenerTagArgs.builder()\n                .key(\"env\")\n                .value(\"Test\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  cLBNLBListenerDemo:\n    type: bytepluscc:clb:NlbListener\n    name: CLBNLBListenerDemo\n    properties:\n      loadBalancerId: nlb-xxxxxxxx\n      protocol: TCP\n      port: 80\n      serverGroupId: rsp-xxxxxxxx\n      connectionTimeout: 60\n      description: CLBNLBListenerDemo description\n      enabled: true\n      listenerName: CLBNLBListenerDemo\n      tags:\n        - key: env\n          value: Test\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:clb/nlbListener:NlbListener example \"listener_id\"\n```\n\n",
             "properties": {
+                "accountId": {
+                    "type": "string",
+                    "description": "Account ID to which the resource belongs.\n"
+                },
+                "caCertificateId": {
+                    "type": "string",
+                    "description": "CA certificate ID used for mutual authentication.\n"
+                },
+                "caCertificateSource": {
+                    "type": "string",
+                    "description": "Source of the CA certificate.\n"
+                },
+                "caEnabled": {
+                    "type": "boolean",
+                    "description": "Whether mutual authentication is enabled.\n"
+                },
                 "certificateId": {
                     "type": "string",
-                    "description": "TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.\n"
+                    "description": "Server certificate ID bound to the listener.\n"
+                },
+                "certificateSource": {
+                    "type": "string",
+                    "description": "Source of the server certificate.\n"
                 },
                 "connectionTimeout": {
                     "type": "integer",
-                    "description": "Listener connection timeout (seconds)\n"
+                    "description": "Listener connection timeout, in seconds.\n"
                 },
                 "createdTime": {
                     "type": "string",
@@ -80645,85 +80744,97 @@
                 },
                 "description": {
                     "type": "string",
-                    "description": "Listener description\n"
+                    "description": "Listener description. Length must be 0–255 characters.\n"
                 },
                 "enabled": {
                     "type": "boolean",
-                    "description": "Listener enabled: true (enabled); false (disabled)\n"
+                    "description": "Whether to enable the listener.\n"
                 },
                 "endPort": {
                     "type": "integer",
-                    "description": "End port for all-port listening. Valid only when Port is 0.\n"
+                    "description": "End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.\n"
                 },
-                "healths": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/types/bytepluscc:clb/NlbListenerHealth:NlbListenerHealth"
-                    },
-                    "description": "Backend instance health check response information\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                "health": {
+                    "$ref": "#/types/bytepluscc:clb/NlbListenerHealth:NlbListenerHealth",
+                    "description": "Listener health check information.\n"
                 },
                 "listenerId": {
                     "type": "string",
-                    "description": "Listener unique identifier\n"
+                    "description": "Network load balancer listener ID.\n"
                 },
                 "listenerName": {
                     "type": "string",
-                    "description": "Listener name\n"
+                    "description": "Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.\n"
                 },
                 "loadBalancerId": {
                     "type": "string",
-                    "description": "Load balancer instance ID\n"
+                    "description": "Network load balancer instance ID.\n"
+                },
+                "pcaCertificateId": {
+                    "type": "string",
+                    "description": "Private Certificate Authority (PCA) certificate ID.\n"
                 },
                 "port": {
                     "type": "integer",
-                    "description": "Port on which the listener receives requests. 0 indicates all-port listening is enabled.\n"
+                    "description": "Port used by the listener to receive requests. Valid range: 0–65535.\n"
                 },
                 "protocol": {
                     "type": "string",
-                    "description": "Listener protocol type: TCP, UDP, TLS\n"
+                    "description": "Listener protocol.\n"
                 },
                 "securityPolicyId": {
                     "type": "string",
-                    "description": "TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.\n"
+                    "description": "TLS security policy ID.\n"
+                },
+                "securityPolicyType": {
+                    "type": "string",
+                    "description": "TLS security policy type.\n"
                 },
                 "serverGroupId": {
                     "type": "string",
-                    "description": "Server group ID associated with the listener\n"
+                    "description": "Backend server group ID associated with the listener.\n"
                 },
                 "startPort": {
                     "type": "integer",
-                    "description": "Start port for all-port listening. Valid only when Port is 0.\n"
+                    "description": "Start port for all-port listening. Valid range: 1–65535.\n"
                 },
                 "status": {
                     "type": "string",
-                    "description": "Listener status\n"
+                    "description": "Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.\n"
                 },
                 "tags": {
                     "type": "array",
                     "items": {
                         "$ref": "#/types/bytepluscc:clb/NlbListenerTag:NlbListenerTag"
                     },
-                    "description": "Resource tags\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    "description": "Listener tag list.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
                 },
                 "updatedTime": {
                     "type": "string",
-                    "description": "Listener's most recent operation time\n"
+                    "description": "Last update time of the listener.\n"
                 }
             },
             "required": [
+                "accountId",
+                "caCertificateId",
+                "caCertificateSource",
+                "caEnabled",
                 "certificateId",
+                "certificateSource",
                 "connectionTimeout",
                 "createdTime",
                 "description",
                 "enabled",
                 "endPort",
-                "healths",
+                "health",
                 "listenerId",
                 "listenerName",
                 "loadBalancerId",
+                "pcaCertificateId",
                 "port",
                 "protocol",
                 "securityPolicyId",
+                "securityPolicyType",
                 "serverGroupId",
                 "startPort",
                 "status",
@@ -80731,67 +80842,84 @@
                 "updatedTime"
             ],
             "inputProperties": {
+                "caCertificateId": {
+                    "type": "string",
+                    "description": "CA certificate ID used for mutual authentication.\n"
+                },
+                "caCertificateSource": {
+                    "type": "string",
+                    "description": "Source of the CA certificate.\n"
+                },
+                "caEnabled": {
+                    "type": "boolean",
+                    "description": "Whether mutual authentication is enabled.\n"
+                },
                 "certificateId": {
                     "type": "string",
-                    "description": "TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.\n"
+                    "description": "Server certificate ID bound to the listener.\n"
+                },
+                "certificateSource": {
+                    "type": "string",
+                    "description": "Source of the server certificate.\n"
                 },
                 "connectionTimeout": {
                     "type": "integer",
-                    "description": "Listener connection timeout (seconds)\n"
+                    "description": "Listener connection timeout, in seconds.\n"
                 },
                 "description": {
                     "type": "string",
-                    "description": "Listener description\n"
+                    "description": "Listener description. Length must be 0–255 characters.\n"
                 },
                 "enabled": {
                     "type": "boolean",
-                    "description": "Listener enabled: true (enabled); false (disabled)\n"
+                    "description": "Whether to enable the listener.\n"
                 },
                 "endPort": {
                     "type": "integer",
-                    "description": "End port for all-port listening. Valid only when Port is 0.\n"
-                },
-                "healths": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/types/bytepluscc:clb/NlbListenerHealth:NlbListenerHealth"
-                    },
-                    "description": "Backend instance health check response information\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    "description": "End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.\n"
                 },
                 "listenerName": {
                     "type": "string",
-                    "description": "Listener name\n"
+                    "description": "Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.\n"
                 },
                 "loadBalancerId": {
                     "type": "string",
-                    "description": "Load balancer instance ID\n"
+                    "description": "Network load balancer instance ID.\n"
+                },
+                "pcaCertificateId": {
+                    "type": "string",
+                    "description": "Private Certificate Authority (PCA) certificate ID.\n"
                 },
                 "port": {
                     "type": "integer",
-                    "description": "Port on which the listener receives requests. 0 indicates all-port listening is enabled.\n"
+                    "description": "Port used by the listener to receive requests. Valid range: 0–65535.\n"
                 },
                 "protocol": {
                     "type": "string",
-                    "description": "Listener protocol type: TCP, UDP, TLS\n"
+                    "description": "Listener protocol.\n"
                 },
                 "securityPolicyId": {
                     "type": "string",
-                    "description": "TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.\n"
+                    "description": "TLS security policy ID.\n"
+                },
+                "securityPolicyType": {
+                    "type": "string",
+                    "description": "TLS security policy type.\n"
                 },
                 "serverGroupId": {
                     "type": "string",
-                    "description": "Server group ID associated with the listener\n"
+                    "description": "Backend server group ID associated with the listener.\n"
                 },
                 "startPort": {
                     "type": "integer",
-                    "description": "Start port for all-port listening. Valid only when Port is 0.\n"
+                    "description": "Start port for all-port listening. Valid range: 1–65535.\n"
                 },
                 "tags": {
                     "type": "array",
                     "items": {
                         "$ref": "#/types/bytepluscc:clb/NlbListenerTag:NlbListenerTag"
                     },
-                    "description": "Resource tags\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    "description": "Listener tag list.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
                 }
             },
             "requiredInputs": [
@@ -80803,13 +80931,33 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering NlbListener resources.\n",
                 "properties": {
+                    "accountId": {
+                        "type": "string",
+                        "description": "Account ID to which the resource belongs.\n"
+                    },
+                    "caCertificateId": {
+                        "type": "string",
+                        "description": "CA certificate ID used for mutual authentication.\n"
+                    },
+                    "caCertificateSource": {
+                        "type": "string",
+                        "description": "Source of the CA certificate.\n"
+                    },
+                    "caEnabled": {
+                        "type": "boolean",
+                        "description": "Whether mutual authentication is enabled.\n"
+                    },
                     "certificateId": {
                         "type": "string",
-                        "description": "TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.\n"
+                        "description": "Server certificate ID bound to the listener.\n"
+                    },
+                    "certificateSource": {
+                        "type": "string",
+                        "description": "Source of the server certificate.\n"
                     },
                     "connectionTimeout": {
                         "type": "integer",
-                        "description": "Listener connection timeout (seconds)\n"
+                        "description": "Listener connection timeout, in seconds.\n"
                     },
                     "createdTime": {
                         "type": "string",
@@ -80817,69 +80965,74 @@
                     },
                     "description": {
                         "type": "string",
-                        "description": "Listener description\n"
+                        "description": "Listener description. Length must be 0–255 characters.\n"
                     },
                     "enabled": {
                         "type": "boolean",
-                        "description": "Listener enabled: true (enabled); false (disabled)\n"
+                        "description": "Whether to enable the listener.\n"
                     },
                     "endPort": {
                         "type": "integer",
-                        "description": "End port for all-port listening. Valid only when Port is 0.\n"
+                        "description": "End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.\n"
                     },
-                    "healths": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/types/bytepluscc:clb/NlbListenerHealth:NlbListenerHealth"
-                        },
-                        "description": "Backend instance health check response information\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    "health": {
+                        "$ref": "#/types/bytepluscc:clb/NlbListenerHealth:NlbListenerHealth",
+                        "description": "Listener health check information.\n"
                     },
                     "listenerId": {
                         "type": "string",
-                        "description": "Listener unique identifier\n"
+                        "description": "Network load balancer listener ID.\n"
                     },
                     "listenerName": {
                         "type": "string",
-                        "description": "Listener name\n"
+                        "description": "Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.\n"
                     },
                     "loadBalancerId": {
                         "type": "string",
-                        "description": "Load balancer instance ID\n"
+                        "description": "Network load balancer instance ID.\n"
+                    },
+                    "pcaCertificateId": {
+                        "type": "string",
+                        "description": "Private Certificate Authority (PCA) certificate ID.\n"
                     },
                     "port": {
                         "type": "integer",
-                        "description": "Port on which the listener receives requests. 0 indicates all-port listening is enabled.\n"
+                        "description": "Port used by the listener to receive requests. Valid range: 0–65535.\n"
                     },
                     "protocol": {
                         "type": "string",
-                        "description": "Listener protocol type: TCP, UDP, TLS\n"
+                        "description": "Listener protocol.\n"
                     },
                     "securityPolicyId": {
                         "type": "string",
-                        "description": "TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.\n"
+                        "description": "TLS security policy ID.\n"
+                    },
+                    "securityPolicyType": {
+                        "type": "string",
+                        "description": "TLS security policy type.\n"
                     },
                     "serverGroupId": {
                         "type": "string",
-                        "description": "Server group ID associated with the listener\n"
+                        "description": "Backend server group ID associated with the listener.\n"
                     },
                     "startPort": {
                         "type": "integer",
-                        "description": "Start port for all-port listening. Valid only when Port is 0.\n"
+                        "description": "Start port for all-port listening. Valid range: 1–65535.\n"
                     },
                     "status": {
                         "type": "string",
-                        "description": "Listener status\n"
+                        "description": "Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.\n"
                     },
                     "tags": {
                         "type": "array",
                         "items": {
                             "$ref": "#/types/bytepluscc:clb/NlbListenerTag:NlbListenerTag"
                         },
-                        "description": "Resource tags\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                        "description": "Listener tag list.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
                     },
                     "updatedTime": {
                         "type": "string",
-                        "description": "Listener's most recent operation time\n"
+                        "description": "Last update time of the listener.\n"
                     }
                 },
                 "type": "object"
@@ -141629,12 +141782,32 @@
             "outputs": {
                 "description": "A collection of values returned by getNlbListener.\n",
                 "properties": {
+                    "accountId": {
+                        "description": "Account ID to which the resource belongs.\n",
+                        "type": "string"
+                    },
+                    "caCertificateId": {
+                        "description": "CA certificate ID used for mutual authentication.\n",
+                        "type": "string"
+                    },
+                    "caCertificateSource": {
+                        "description": "Source of the CA certificate.\n",
+                        "type": "string"
+                    },
+                    "caEnabled": {
+                        "description": "Whether mutual authentication is enabled.\n",
+                        "type": "boolean"
+                    },
                     "certificateId": {
-                        "description": "TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.\n",
+                        "description": "Server certificate ID bound to the listener.\n",
+                        "type": "string"
+                    },
+                    "certificateSource": {
+                        "description": "Source of the server certificate.\n",
                         "type": "string"
                     },
                     "connectionTimeout": {
-                        "description": "Listener connection timeout (seconds)\n",
+                        "description": "Listener connection timeout, in seconds.\n",
                         "type": "integer"
                     },
                     "createdTime": {
@@ -141642,91 +141815,103 @@
                         "type": "string"
                     },
                     "description": {
-                        "description": "Listener description\n",
+                        "description": "Listener description. Length must be 0–255 characters.\n",
                         "type": "string"
                     },
                     "enabled": {
-                        "description": "Listener enabled: true (enabled); false (disabled)\n",
+                        "description": "Whether to enable the listener.\n",
                         "type": "boolean"
                     },
                     "endPort": {
-                        "description": "End port for all-port listening. Valid only when Port is 0.\n",
+                        "description": "End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.\n",
                         "type": "integer"
                     },
-                    "healths": {
-                        "description": "Backend instance health check response information\n",
-                        "items": {
-                            "$ref": "#/types/bytepluscc:clb/getNlbListenerHealth:getNlbListenerHealth"
-                        },
-                        "type": "array"
+                    "health": {
+                        "$ref": "#/types/bytepluscc:clb/getNlbListenerHealth:getNlbListenerHealth",
+                        "description": "Listener health check information.\n"
                     },
                     "id": {
                         "description": "Uniquely identifies the resource.\n",
                         "type": "string"
                     },
                     "listenerId": {
-                        "description": "Listener unique identifier\n",
+                        "description": "Network load balancer listener ID.\n",
                         "type": "string"
                     },
                     "listenerName": {
-                        "description": "Listener name\n",
+                        "description": "Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.\n",
                         "type": "string"
                     },
                     "loadBalancerId": {
-                        "description": "Load balancer instance ID\n",
+                        "description": "Network load balancer instance ID.\n",
+                        "type": "string"
+                    },
+                    "pcaCertificateId": {
+                        "description": "Private Certificate Authority (PCA) certificate ID.\n",
                         "type": "string"
                     },
                     "port": {
-                        "description": "Port on which the listener receives requests. 0 indicates all-port listening is enabled.\n",
+                        "description": "Port used by the listener to receive requests. Valid range: 0–65535.\n",
                         "type": "integer"
                     },
                     "protocol": {
-                        "description": "Listener protocol type: TCP, UDP, TLS\n",
+                        "description": "Listener protocol.\n",
                         "type": "string"
                     },
                     "securityPolicyId": {
-                        "description": "TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.\n",
+                        "description": "TLS security policy ID.\n",
+                        "type": "string"
+                    },
+                    "securityPolicyType": {
+                        "description": "TLS security policy type.\n",
                         "type": "string"
                     },
                     "serverGroupId": {
-                        "description": "Server group ID associated with the listener\n",
+                        "description": "Backend server group ID associated with the listener.\n",
                         "type": "string"
                     },
                     "startPort": {
-                        "description": "Start port for all-port listening. Valid only when Port is 0.\n",
+                        "description": "Start port for all-port listening. Valid range: 1–65535.\n",
                         "type": "integer"
                     },
                     "status": {
-                        "description": "Listener status\n",
+                        "description": "Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.\n",
                         "type": "string"
                     },
                     "tags": {
-                        "description": "Resource tags\n",
+                        "description": "Listener tag list.\n",
                         "items": {
                             "$ref": "#/types/bytepluscc:clb/getNlbListenerTag:getNlbListenerTag"
                         },
                         "type": "array"
                     },
                     "updatedTime": {
-                        "description": "Listener's most recent operation time\n",
+                        "description": "Last update time of the listener.\n",
                         "type": "string"
                     }
                 },
                 "required": [
+                    "accountId",
+                    "caCertificateId",
+                    "caCertificateSource",
+                    "caEnabled",
                     "certificateId",
+                    "certificateSource",
                     "connectionTimeout",
                     "createdTime",
                     "description",
                     "enabled",
                     "endPort",
-                    "healths",
+                    "health",
                     "id",
                     "listenerId",
                     "listenerName",
                     "loadBalancerId",
+                    "pcaCertificateId",
                     "port",
                     "protocol",
                     "securityPolicyId",
+                    "securityPolicyType",
                     "serverGroupId",
                     "startPort",
                     "status",

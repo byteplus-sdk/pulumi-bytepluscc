@@ -3,10 +3,12 @@
 
 package com.byteplus.bytepluscc.clb.inputs;
 
+import com.byteplus.bytepluscc.clb.inputs.NlbListenerHealthResultArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,89 +19,61 @@ public final class NlbListenerHealthArgs extends com.pulumi.resources.ResourceAr
     public static final NlbListenerHealthArgs Empty = new NlbListenerHealthArgs();
 
     /**
-     * Backend server instance ID or IP address
+     * Number of healthy backend servers.
      * 
      */
-    @Import(name="instanceId")
-    private @Nullable Output<String> instanceId;
+    @Import(name="healthyCount")
+    private @Nullable Output<Integer> healthyCount;
 
     /**
-     * @return Backend server instance ID or IP address
+     * @return Number of healthy backend servers.
      * 
      */
-    public Optional<Output<String>> instanceId() {
-        return Optional.ofNullable(this.instanceId);
+    public Optional<Output<Integer>> healthyCount() {
+        return Optional.ofNullable(this.healthyCount);
     }
 
     /**
-     * Backend server IP address
+     * List of backend server health check results.
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
-    @Import(name="ip")
-    private @Nullable Output<String> ip;
+    @Import(name="results")
+    private @Nullable Output<List<NlbListenerHealthResultArgs>> results;
 
     /**
-     * @return Backend server IP address
+     * @return List of backend server health check results.
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
-    public Optional<Output<String>> ip() {
-        return Optional.ofNullable(this.ip);
+    public Optional<Output<List<NlbListenerHealthResultArgs>>> results() {
+        return Optional.ofNullable(this.results);
     }
 
     /**
-     * Port on which the backend server provides services
+     * Backend server group ID associated with the listener.
      * 
      */
-    @Import(name="port")
-    private @Nullable Output<Integer> port;
+    @Import(name="serverGroupId")
+    private @Nullable Output<String> serverGroupId;
 
     /**
-     * @return Port on which the backend server provides services
+     * @return Backend server group ID associated with the listener.
      * 
      */
-    public Optional<Output<Integer>> port() {
-        return Optional.ofNullable(this.port);
+    public Optional<Output<String>> serverGroupId() {
+        return Optional.ofNullable(this.serverGroupId);
     }
 
     /**
-     * Backend server ID
-     * 
-     */
-    @Import(name="serverId")
-    private @Nullable Output<String> serverId;
-
-    /**
-     * @return Backend server ID
-     * 
-     */
-    public Optional<Output<String>> serverId() {
-        return Optional.ofNullable(this.serverId);
-    }
-
-    /**
-     * Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-     * 
-     */
-    @Import(name="serverType")
-    private @Nullable Output<String> serverType;
-
-    /**
-     * @return Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-     * 
-     */
-    public Optional<Output<String>> serverType() {
-        return Optional.ofNullable(this.serverType);
-    }
-
-    /**
-     * Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+     * Listener health check status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+     * @return Listener health check status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -107,46 +81,28 @@ public final class NlbListenerHealthArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Last update time of health status
+     * Number of unhealthy backend servers.
      * 
      */
-    @Import(name="updatedTime")
-    private @Nullable Output<String> updatedTime;
+    @Import(name="unhealthyCount")
+    private @Nullable Output<Integer> unhealthyCount;
 
     /**
-     * @return Last update time of health status
+     * @return Number of unhealthy backend servers.
      * 
      */
-    public Optional<Output<String>> updatedTime() {
-        return Optional.ofNullable(this.updatedTime);
-    }
-
-    /**
-     * Zone ID where the backend server receives traffic
-     * 
-     */
-    @Import(name="zoneId")
-    private @Nullable Output<String> zoneId;
-
-    /**
-     * @return Zone ID where the backend server receives traffic
-     * 
-     */
-    public Optional<Output<String>> zoneId() {
-        return Optional.ofNullable(this.zoneId);
+    public Optional<Output<Integer>> unhealthyCount() {
+        return Optional.ofNullable(this.unhealthyCount);
     }
 
     private NlbListenerHealthArgs() {}
 
     private NlbListenerHealthArgs(NlbListenerHealthArgs $) {
-        this.instanceId = $.instanceId;
-        this.ip = $.ip;
-        this.port = $.port;
-        this.serverId = $.serverId;
-        this.serverType = $.serverType;
+        this.healthyCount = $.healthyCount;
+        this.results = $.results;
+        this.serverGroupId = $.serverGroupId;
         this.status = $.status;
-        this.updatedTime = $.updatedTime;
-        this.zoneId = $.zoneId;
+        this.unhealthyCount = $.unhealthyCount;
     }
 
     public static Builder builder() {
@@ -168,112 +124,83 @@ public final class NlbListenerHealthArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param instanceId Backend server instance ID or IP address
+         * @param healthyCount Number of healthy backend servers.
          * 
          * @return builder
          * 
          */
-        public Builder instanceId(@Nullable Output<String> instanceId) {
-            $.instanceId = instanceId;
+        public Builder healthyCount(@Nullable Output<Integer> healthyCount) {
+            $.healthyCount = healthyCount;
             return this;
         }
 
         /**
-         * @param instanceId Backend server instance ID or IP address
+         * @param healthyCount Number of healthy backend servers.
          * 
          * @return builder
          * 
          */
-        public Builder instanceId(String instanceId) {
-            return instanceId(Output.of(instanceId));
+        public Builder healthyCount(Integer healthyCount) {
+            return healthyCount(Output.of(healthyCount));
         }
 
         /**
-         * @param ip Backend server IP address
+         * @param results List of backend server health check results.
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          * 
          * @return builder
          * 
          */
-        public Builder ip(@Nullable Output<String> ip) {
-            $.ip = ip;
+        public Builder results(@Nullable Output<List<NlbListenerHealthResultArgs>> results) {
+            $.results = results;
             return this;
         }
 
         /**
-         * @param ip Backend server IP address
+         * @param results List of backend server health check results.
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          * 
          * @return builder
          * 
          */
-        public Builder ip(String ip) {
-            return ip(Output.of(ip));
+        public Builder results(List<NlbListenerHealthResultArgs> results) {
+            return results(Output.of(results));
         }
 
         /**
-         * @param port Port on which the backend server provides services
+         * @param results List of backend server health check results.
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          * 
          * @return builder
          * 
          */
-        public Builder port(@Nullable Output<Integer> port) {
-            $.port = port;
+        public Builder results(NlbListenerHealthResultArgs... results) {
+            return results(List.of(results));
+        }
+
+        /**
+         * @param serverGroupId Backend server group ID associated with the listener.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serverGroupId(@Nullable Output<String> serverGroupId) {
+            $.serverGroupId = serverGroupId;
             return this;
         }
 
         /**
-         * @param port Port on which the backend server provides services
+         * @param serverGroupId Backend server group ID associated with the listener.
          * 
          * @return builder
          * 
          */
-        public Builder port(Integer port) {
-            return port(Output.of(port));
+        public Builder serverGroupId(String serverGroupId) {
+            return serverGroupId(Output.of(serverGroupId));
         }
 
         /**
-         * @param serverId Backend server ID
-         * 
-         * @return builder
-         * 
-         */
-        public Builder serverId(@Nullable Output<String> serverId) {
-            $.serverId = serverId;
-            return this;
-        }
-
-        /**
-         * @param serverId Backend server ID
-         * 
-         * @return builder
-         * 
-         */
-        public Builder serverId(String serverId) {
-            return serverId(Output.of(serverId));
-        }
-
-        /**
-         * @param serverType Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-         * 
-         * @return builder
-         * 
-         */
-        public Builder serverType(@Nullable Output<String> serverType) {
-            $.serverType = serverType;
-            return this;
-        }
-
-        /**
-         * @param serverType Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-         * 
-         * @return builder
-         * 
-         */
-        public Builder serverType(String serverType) {
-            return serverType(Output.of(serverType));
-        }
-
-        /**
-         * @param status Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+         * @param status Listener health check status.
          * 
          * @return builder
          * 
@@ -284,7 +211,7 @@ public final class NlbListenerHealthArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+         * @param status Listener health check status.
          * 
          * @return builder
          * 
@@ -294,45 +221,24 @@ public final class NlbListenerHealthArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param updatedTime Last update time of health status
+         * @param unhealthyCount Number of unhealthy backend servers.
          * 
          * @return builder
          * 
          */
-        public Builder updatedTime(@Nullable Output<String> updatedTime) {
-            $.updatedTime = updatedTime;
+        public Builder unhealthyCount(@Nullable Output<Integer> unhealthyCount) {
+            $.unhealthyCount = unhealthyCount;
             return this;
         }
 
         /**
-         * @param updatedTime Last update time of health status
+         * @param unhealthyCount Number of unhealthy backend servers.
          * 
          * @return builder
          * 
          */
-        public Builder updatedTime(String updatedTime) {
-            return updatedTime(Output.of(updatedTime));
-        }
-
-        /**
-         * @param zoneId Zone ID where the backend server receives traffic
-         * 
-         * @return builder
-         * 
-         */
-        public Builder zoneId(@Nullable Output<String> zoneId) {
-            $.zoneId = zoneId;
-            return this;
-        }
-
-        /**
-         * @param zoneId Zone ID where the backend server receives traffic
-         * 
-         * @return builder
-         * 
-         */
-        public Builder zoneId(String zoneId) {
-            return zoneId(Output.of(zoneId));
+        public Builder unhealthyCount(Integer unhealthyCount) {
+            return unhealthyCount(Output.of(unhealthyCount));
         }
 
         public NlbListenerHealthArgs build() {

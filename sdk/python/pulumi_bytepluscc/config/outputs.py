@@ -779,7 +779,7 @@ class AssumeRole(dict):
                  policy: Optional[_builtins.str] = None,
                  proxy_url: Optional[_builtins.str] = None):
         """
-        :param _builtins.str assume_role_trn: he TRN of the role to assume.
+        :param _builtins.str assume_role_trn: The TRN of the BytePlus IAM role to assume.
         :param _builtins.int duration_seconds: The duration of the session when making the AssumeRole call. Its value ranges from 900 to 43200(seconds), and default is 3600 seconds.
         :param _builtins.str no_proxy: Comma-separated hosts, domain suffixes, IP addresses, or CIDR ranges that bypass the AssumeRole proxy. Defaults to BYTEPLUS_ASSUME_ROLE_NO_PROXY, NO_PROXY, then no_proxy. An explicit empty string disables inherited bypass rules. Independent of the top-level no_proxy and proxy_include_domains.
         :param _builtins.str policy: A more restrictive policy when making the AssumeRole call
@@ -799,7 +799,7 @@ class AssumeRole(dict):
     @pulumi.getter(name="assumeRoleTrn")
     def assume_role_trn(self) -> _builtins.str:
         """
-        he TRN of the role to assume.
+        The TRN of the BytePlus IAM role to assume.
         """
         return pulumi.get(self, "assume_role_trn")
 

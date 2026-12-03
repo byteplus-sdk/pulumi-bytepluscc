@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 
 export interface ProviderAssumeRole {
     /**
-     * he TRN of the role to assume.
+     * The TRN of the BytePlus IAM role to assume.
      */
     assumeRoleTrn: pulumi.Input<string>;
     /**
@@ -5049,46 +5049,70 @@ export namespace clb {
 
     export interface NlbListenerHealth {
         /**
-         * Backend server instance ID or IP address
+         * Number of healthy backend servers.
          */
-        instanceId?: pulumi.Input<string | undefined>;
+        healthyCount?: pulumi.Input<number | undefined>;
         /**
-         * Backend server IP address
+         * List of backend server health check results.
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          */
-        ip?: pulumi.Input<string | undefined>;
+        results?: pulumi.Input<pulumi.Input<inputs.clb.NlbListenerHealthResult>[] | undefined>;
         /**
-         * Port on which the backend server provides services
+         * Backend server group ID associated with the listener.
          */
-        port?: pulumi.Input<number | undefined>;
+        serverGroupId?: pulumi.Input<string | undefined>;
         /**
-         * Backend server ID
-         */
-        serverId?: pulumi.Input<string | undefined>;
-        /**
-         * Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-         */
-        serverType?: pulumi.Input<string | undefined>;
-        /**
-         * Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+         * Listener health check status.
          */
         status?: pulumi.Input<string | undefined>;
         /**
-         * Last update time of health status
+         * Number of unhealthy backend servers.
          */
-        updatedTime?: pulumi.Input<string | undefined>;
+        unhealthyCount?: pulumi.Input<number | undefined>;
+    }
+
+    export interface NlbListenerHealthResult {
         /**
-         * Zone ID where the backend server receives traffic
+         * Instance ID where the backend server resides.
+         */
+        instanceId?: pulumi.Input<string | undefined>;
+        /**
+         * Private IP address of the backend server.
+         */
+        ip?: pulumi.Input<string | undefined>;
+        /**
+         * Port on which the backend server receives requests.
+         */
+        port?: pulumi.Input<number | undefined>;
+        /**
+         * Backend server ID.
+         */
+        serverId?: pulumi.Input<string | undefined>;
+        /**
+         * Backend server type.
+         */
+        serverType?: pulumi.Input<string | undefined>;
+        /**
+         * Backend server health status.
+         */
+        status?: pulumi.Input<string | undefined>;
+        /**
+         * Last update time of the health check result.
+         */
+        updateTime?: pulumi.Input<string | undefined>;
+        /**
+         * Availability zone ID where the backend server resides.
          */
         zoneId?: pulumi.Input<string | undefined>;
     }
 
     export interface NlbListenerTag {
         /**
-         * Tag key
+         * User tag key. Length must be 1–128 characters.
          */
         key?: pulumi.Input<string | undefined>;
         /**
-         * Tag value
+         * User tag value. Length must be 0–256 characters. Case-sensitive.
          */
         value?: pulumi.Input<string | undefined>;
     }

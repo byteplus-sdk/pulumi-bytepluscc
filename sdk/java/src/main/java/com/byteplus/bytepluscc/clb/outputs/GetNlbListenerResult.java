@@ -16,12 +16,37 @@ import java.util.Objects;
 @CustomType
 public final class GetNlbListenerResult {
     /**
-     * @return TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+     * @return Account ID to which the resource belongs.
+     * 
+     */
+    private String accountId;
+    /**
+     * @return CA certificate ID used for mutual authentication.
+     * 
+     */
+    private String caCertificateId;
+    /**
+     * @return Source of the CA certificate.
+     * 
+     */
+    private String caCertificateSource;
+    /**
+     * @return Whether mutual authentication is enabled.
+     * 
+     */
+    private Boolean caEnabled;
+    /**
+     * @return Server certificate ID bound to the listener.
      * 
      */
     private String certificateId;
     /**
-     * @return Listener connection timeout (seconds)
+     * @return Source of the server certificate.
+     * 
+     */
+    private String certificateSource;
+    /**
+     * @return Listener connection timeout, in seconds.
      * 
      */
     private Integer connectionTimeout;
@@ -31,96 +56,141 @@ public final class GetNlbListenerResult {
      */
     private String createdTime;
     /**
-     * @return Listener description
+     * @return Listener description. Length must be 0–255 characters.
      * 
      */
     private String description;
     /**
-     * @return Listener enabled: true (enabled); false (disabled)
+     * @return Whether to enable the listener.
      * 
      */
     private Boolean enabled;
     /**
-     * @return End port for all-port listening. Valid only when Port is 0.
+     * @return End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
      * 
      */
     private Integer endPort;
     /**
-     * @return Backend instance health check response information
+     * @return Listener health check information.
      * 
      */
-    private List<GetNlbListenerHealth> healths;
+    private GetNlbListenerHealth health;
     /**
      * @return Uniquely identifies the resource.
      * 
      */
     private String id;
     /**
-     * @return Listener unique identifier
+     * @return Network load balancer listener ID.
      * 
      */
     private String listenerId;
     /**
-     * @return Listener name
+     * @return Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
      * 
      */
     private String listenerName;
     /**
-     * @return Load balancer instance ID
+     * @return Network load balancer instance ID.
      * 
      */
     private String loadBalancerId;
     /**
-     * @return Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+     * @return Private Certificate Authority (PCA) certificate ID.
+     * 
+     */
+    private String pcaCertificateId;
+    /**
+     * @return Port used by the listener to receive requests. Valid range: 0–65535.
      * 
      */
     private Integer port;
     /**
-     * @return Listener protocol type: TCP, UDP, TLS
+     * @return Listener protocol.
      * 
      */
     private String protocol;
     /**
-     * @return TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+     * @return TLS security policy ID.
      * 
      */
     private String securityPolicyId;
     /**
-     * @return Server group ID associated with the listener
+     * @return TLS security policy type.
+     * 
+     */
+    private String securityPolicyType;
+    /**
+     * @return Backend server group ID associated with the listener.
      * 
      */
     private String serverGroupId;
     /**
-     * @return Start port for all-port listening. Valid only when Port is 0.
+     * @return Start port for all-port listening. Valid range: 1–65535.
      * 
      */
     private Integer startPort;
     /**
-     * @return Listener status
+     * @return Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
      * 
      */
     private String status;
     /**
-     * @return Resource tags
+     * @return Listener tag list.
      * 
      */
     private List<GetNlbListenerTag> tags;
     /**
-     * @return Listener&#39;s most recent operation time
+     * @return Last update time of the listener.
      * 
      */
     private String updatedTime;
 
     private GetNlbListenerResult() {}
     /**
-     * @return TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+     * @return Account ID to which the resource belongs.
+     * 
+     */
+    public String accountId() {
+        return this.accountId;
+    }
+    /**
+     * @return CA certificate ID used for mutual authentication.
+     * 
+     */
+    public String caCertificateId() {
+        return this.caCertificateId;
+    }
+    /**
+     * @return Source of the CA certificate.
+     * 
+     */
+    public String caCertificateSource() {
+        return this.caCertificateSource;
+    }
+    /**
+     * @return Whether mutual authentication is enabled.
+     * 
+     */
+    public Boolean caEnabled() {
+        return this.caEnabled;
+    }
+    /**
+     * @return Server certificate ID bound to the listener.
      * 
      */
     public String certificateId() {
         return this.certificateId;
     }
     /**
-     * @return Listener connection timeout (seconds)
+     * @return Source of the server certificate.
+     * 
+     */
+    public String certificateSource() {
+        return this.certificateSource;
+    }
+    /**
+     * @return Listener connection timeout, in seconds.
      * 
      */
     public Integer connectionTimeout() {
@@ -134,32 +204,32 @@ public final class GetNlbListenerResult {
         return this.createdTime;
     }
     /**
-     * @return Listener description
+     * @return Listener description. Length must be 0–255 characters.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Listener enabled: true (enabled); false (disabled)
+     * @return Whether to enable the listener.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return End port for all-port listening. Valid only when Port is 0.
+     * @return End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
      * 
      */
     public Integer endPort() {
         return this.endPort;
     }
     /**
-     * @return Backend instance health check response information
+     * @return Listener health check information.
      * 
      */
-    public List<GetNlbListenerHealth> healths() {
-        return this.healths;
+    public GetNlbListenerHealth health() {
+        return this.health;
     }
     /**
      * @return Uniquely identifies the resource.
@@ -169,77 +239,91 @@ public final class GetNlbListenerResult {
         return this.id;
     }
     /**
-     * @return Listener unique identifier
+     * @return Network load balancer listener ID.
      * 
      */
     public String listenerId() {
         return this.listenerId;
     }
     /**
-     * @return Listener name
+     * @return Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
      * 
      */
     public String listenerName() {
         return this.listenerName;
     }
     /**
-     * @return Load balancer instance ID
+     * @return Network load balancer instance ID.
      * 
      */
     public String loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * @return Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+     * @return Private Certificate Authority (PCA) certificate ID.
+     * 
+     */
+    public String pcaCertificateId() {
+        return this.pcaCertificateId;
+    }
+    /**
+     * @return Port used by the listener to receive requests. Valid range: 0–65535.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Listener protocol type: TCP, UDP, TLS
+     * @return Listener protocol.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+     * @return TLS security policy ID.
      * 
      */
     public String securityPolicyId() {
         return this.securityPolicyId;
     }
     /**
-     * @return Server group ID associated with the listener
+     * @return TLS security policy type.
+     * 
+     */
+    public String securityPolicyType() {
+        return this.securityPolicyType;
+    }
+    /**
+     * @return Backend server group ID associated with the listener.
      * 
      */
     public String serverGroupId() {
         return this.serverGroupId;
     }
     /**
-     * @return Start port for all-port listening. Valid only when Port is 0.
+     * @return Start port for all-port listening. Valid range: 1–65535.
      * 
      */
     public Integer startPort() {
         return this.startPort;
     }
     /**
-     * @return Listener status
+     * @return Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Resource tags
+     * @return Listener tag list.
      * 
      */
     public List<GetNlbListenerTag> tags() {
         return this.tags;
     }
     /**
-     * @return Listener&#39;s most recent operation time
+     * @return Last update time of the listener.
      * 
      */
     public String updatedTime() {
@@ -255,20 +339,27 @@ public final class GetNlbListenerResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String accountId;
+        private String caCertificateId;
+        private String caCertificateSource;
+        private Boolean caEnabled;
         private String certificateId;
+        private String certificateSource;
         private Integer connectionTimeout;
         private String createdTime;
         private String description;
         private Boolean enabled;
         private Integer endPort;
-        private List<GetNlbListenerHealth> healths;
+        private GetNlbListenerHealth health;
         private String id;
         private String listenerId;
         private String listenerName;
         private String loadBalancerId;
+        private String pcaCertificateId;
         private Integer port;
         private String protocol;
         private String securityPolicyId;
+        private String securityPolicyType;
         private String serverGroupId;
         private Integer startPort;
         private String status;
@@ -277,20 +368,27 @@ public final class GetNlbListenerResult {
         public Builder() {}
         public Builder(GetNlbListenerResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.accountId = defaults.accountId;
+    	      this.caCertificateId = defaults.caCertificateId;
+    	      this.caCertificateSource = defaults.caCertificateSource;
+    	      this.caEnabled = defaults.caEnabled;
     	      this.certificateId = defaults.certificateId;
+    	      this.certificateSource = defaults.certificateSource;
     	      this.connectionTimeout = defaults.connectionTimeout;
     	      this.createdTime = defaults.createdTime;
     	      this.description = defaults.description;
     	      this.enabled = defaults.enabled;
     	      this.endPort = defaults.endPort;
-    	      this.healths = defaults.healths;
+    	      this.health = defaults.health;
     	      this.id = defaults.id;
     	      this.listenerId = defaults.listenerId;
     	      this.listenerName = defaults.listenerName;
     	      this.loadBalancerId = defaults.loadBalancerId;
+    	      this.pcaCertificateId = defaults.pcaCertificateId;
     	      this.port = defaults.port;
     	      this.protocol = defaults.protocol;
     	      this.securityPolicyId = defaults.securityPolicyId;
+    	      this.securityPolicyType = defaults.securityPolicyType;
     	      this.serverGroupId = defaults.serverGroupId;
     	      this.startPort = defaults.startPort;
     	      this.status = defaults.status;
@@ -299,11 +397,51 @@ public final class GetNlbListenerResult {
         }
 
         @CustomType.Setter
+        public Builder accountId(String accountId) {
+            if (accountId == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "accountId");
+            }
+            this.accountId = accountId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder caCertificateId(String caCertificateId) {
+            if (caCertificateId == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "caCertificateId");
+            }
+            this.caCertificateId = caCertificateId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder caCertificateSource(String caCertificateSource) {
+            if (caCertificateSource == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "caCertificateSource");
+            }
+            this.caCertificateSource = caCertificateSource;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder caEnabled(Boolean caEnabled) {
+            if (caEnabled == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "caEnabled");
+            }
+            this.caEnabled = caEnabled;
+            return this;
+        }
+        @CustomType.Setter
         public Builder certificateId(String certificateId) {
             if (certificateId == null) {
               throw new MissingRequiredPropertyException("GetNlbListenerResult", "certificateId");
             }
             this.certificateId = certificateId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder certificateSource(String certificateSource) {
+            if (certificateSource == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "certificateSource");
+            }
+            this.certificateSource = certificateSource;
             return this;
         }
         @CustomType.Setter
@@ -347,15 +485,12 @@ public final class GetNlbListenerResult {
             return this;
         }
         @CustomType.Setter
-        public Builder healths(List<GetNlbListenerHealth> healths) {
-            if (healths == null) {
-              throw new MissingRequiredPropertyException("GetNlbListenerResult", "healths");
+        public Builder health(GetNlbListenerHealth health) {
+            if (health == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "health");
             }
-            this.healths = healths;
+            this.health = health;
             return this;
-        }
-        public Builder healths(GetNlbListenerHealth... healths) {
-            return healths(List.of(healths));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -390,6 +525,14 @@ public final class GetNlbListenerResult {
             return this;
         }
         @CustomType.Setter
+        public Builder pcaCertificateId(String pcaCertificateId) {
+            if (pcaCertificateId == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "pcaCertificateId");
+            }
+            this.pcaCertificateId = pcaCertificateId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder port(Integer port) {
             if (port == null) {
               throw new MissingRequiredPropertyException("GetNlbListenerResult", "port");
@@ -411,6 +554,14 @@ public final class GetNlbListenerResult {
               throw new MissingRequiredPropertyException("GetNlbListenerResult", "securityPolicyId");
             }
             this.securityPolicyId = securityPolicyId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder securityPolicyType(String securityPolicyType) {
+            if (securityPolicyType == null) {
+              throw new MissingRequiredPropertyException("GetNlbListenerResult", "securityPolicyType");
+            }
+            this.securityPolicyType = securityPolicyType;
             return this;
         }
         @CustomType.Setter
@@ -458,20 +609,27 @@ public final class GetNlbListenerResult {
         }
         public GetNlbListenerResult build() {
             final var _resultValue = new GetNlbListenerResult();
+            _resultValue.accountId = accountId;
+            _resultValue.caCertificateId = caCertificateId;
+            _resultValue.caCertificateSource = caCertificateSource;
+            _resultValue.caEnabled = caEnabled;
             _resultValue.certificateId = certificateId;
+            _resultValue.certificateSource = certificateSource;
             _resultValue.connectionTimeout = connectionTimeout;
             _resultValue.createdTime = createdTime;
             _resultValue.description = description;
             _resultValue.enabled = enabled;
             _resultValue.endPort = endPort;
-            _resultValue.healths = healths;
+            _resultValue.health = health;
             _resultValue.id = id;
             _resultValue.listenerId = listenerId;
             _resultValue.listenerName = listenerName;
             _resultValue.loadBalancerId = loadBalancerId;
+            _resultValue.pcaCertificateId = pcaCertificateId;
             _resultValue.port = port;
             _resultValue.protocol = protocol;
             _resultValue.securityPolicyId = securityPolicyId;
+            _resultValue.securityPolicyType = securityPolicyType;
             _resultValue.serverGroupId = serverGroupId;
             _resultValue.startPort = startPort;
             _resultValue.status = status;
