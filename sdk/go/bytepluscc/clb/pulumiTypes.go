@@ -2495,22 +2495,17 @@ func (o NlbAccessLogPtrOutput) TopicId() pulumi.StringPtrOutput {
 }
 
 type NlbListenerHealth struct {
-	// Backend server instance ID or IP address
-	InstanceId *string `pulumi:"instanceId"`
-	// Backend server IP address
-	Ip *string `pulumi:"ip"`
-	// Port on which the backend server provides services
-	Port *int `pulumi:"port"`
-	// Backend server ID
-	ServerId *string `pulumi:"serverId"`
-	// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-	ServerType *string `pulumi:"serverType"`
-	// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+	// Number of healthy backend servers.
+	HealthyCount *int `pulumi:"healthyCount"`
+	// List of backend server health check results.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Results []NlbListenerHealthResult `pulumi:"results"`
+	// Backend server group ID associated with the listener.
+	ServerGroupId *string `pulumi:"serverGroupId"`
+	// Listener health check status.
 	Status *string `pulumi:"status"`
-	// Last update time of health status
-	UpdatedTime *string `pulumi:"updatedTime"`
-	// Zone ID where the backend server receives traffic
-	ZoneId *string `pulumi:"zoneId"`
+	// Number of unhealthy backend servers.
+	UnhealthyCount *int `pulumi:"unhealthyCount"`
 }
 
 // NlbListenerHealthInput is an input type that accepts NlbListenerHealthArgs and NlbListenerHealthOutput values.
@@ -2525,22 +2520,17 @@ type NlbListenerHealthInput interface {
 }
 
 type NlbListenerHealthArgs struct {
-	// Backend server instance ID or IP address
-	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
-	// Backend server IP address
-	Ip pulumi.StringPtrInput `pulumi:"ip"`
-	// Port on which the backend server provides services
-	Port pulumi.IntPtrInput `pulumi:"port"`
-	// Backend server ID
-	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
-	// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-	ServerType pulumi.StringPtrInput `pulumi:"serverType"`
-	// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+	// Number of healthy backend servers.
+	HealthyCount pulumi.IntPtrInput `pulumi:"healthyCount"`
+	// List of backend server health check results.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Results NlbListenerHealthResultArrayInput `pulumi:"results"`
+	// Backend server group ID associated with the listener.
+	ServerGroupId pulumi.StringPtrInput `pulumi:"serverGroupId"`
+	// Listener health check status.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Last update time of health status
-	UpdatedTime pulumi.StringPtrInput `pulumi:"updatedTime"`
-	// Zone ID where the backend server receives traffic
-	ZoneId pulumi.StringPtrInput `pulumi:"zoneId"`
+	// Number of unhealthy backend servers.
+	UnhealthyCount pulumi.IntPtrInput `pulumi:"unhealthyCount"`
 }
 
 func (NlbListenerHealthArgs) ElementType() reflect.Type {
@@ -2555,29 +2545,45 @@ func (i NlbListenerHealthArgs) ToNlbListenerHealthOutputWithContext(ctx context.
 	return pulumi.ToOutputWithContext(ctx, i).(NlbListenerHealthOutput)
 }
 
-// NlbListenerHealthArrayInput is an input type that accepts NlbListenerHealthArray and NlbListenerHealthArrayOutput values.
-// You can construct a concrete instance of `NlbListenerHealthArrayInput` via:
+func (i NlbListenerHealthArgs) ToNlbListenerHealthPtrOutput() NlbListenerHealthPtrOutput {
+	return i.ToNlbListenerHealthPtrOutputWithContext(context.Background())
+}
+
+func (i NlbListenerHealthArgs) ToNlbListenerHealthPtrOutputWithContext(ctx context.Context) NlbListenerHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NlbListenerHealthOutput).ToNlbListenerHealthPtrOutputWithContext(ctx)
+}
+
+// NlbListenerHealthPtrInput is an input type that accepts NlbListenerHealthArgs, NlbListenerHealthPtr and NlbListenerHealthPtrOutput values.
+// You can construct a concrete instance of `NlbListenerHealthPtrInput` via:
 //
-//	NlbListenerHealthArray{ NlbListenerHealthArgs{...} }
-type NlbListenerHealthArrayInput interface {
+//	        NlbListenerHealthArgs{...}
+//
+//	or:
+//
+//	        nil
+type NlbListenerHealthPtrInput interface {
 	pulumi.Input
 
-	ToNlbListenerHealthArrayOutput() NlbListenerHealthArrayOutput
-	ToNlbListenerHealthArrayOutputWithContext(context.Context) NlbListenerHealthArrayOutput
+	ToNlbListenerHealthPtrOutput() NlbListenerHealthPtrOutput
+	ToNlbListenerHealthPtrOutputWithContext(context.Context) NlbListenerHealthPtrOutput
 }
 
-type NlbListenerHealthArray []NlbListenerHealthInput
+type nlbListenerHealthPtrType NlbListenerHealthArgs
 
-func (NlbListenerHealthArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]NlbListenerHealth)(nil)).Elem()
+func NlbListenerHealthPtr(v *NlbListenerHealthArgs) NlbListenerHealthPtrInput {
+	return (*nlbListenerHealthPtrType)(v)
 }
 
-func (i NlbListenerHealthArray) ToNlbListenerHealthArrayOutput() NlbListenerHealthArrayOutput {
-	return i.ToNlbListenerHealthArrayOutputWithContext(context.Background())
+func (*nlbListenerHealthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NlbListenerHealth)(nil)).Elem()
 }
 
-func (i NlbListenerHealthArray) ToNlbListenerHealthArrayOutputWithContext(ctx context.Context) NlbListenerHealthArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(NlbListenerHealthArrayOutput)
+func (i *nlbListenerHealthPtrType) ToNlbListenerHealthPtrOutput() NlbListenerHealthPtrOutput {
+	return i.ToNlbListenerHealthPtrOutputWithContext(context.Background())
+}
+
+func (i *nlbListenerHealthPtrType) ToNlbListenerHealthPtrOutputWithContext(ctx context.Context) NlbListenerHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NlbListenerHealthPtrOutput)
 }
 
 type NlbListenerHealthOutput struct{ *pulumi.OutputState }
@@ -2594,70 +2600,281 @@ func (o NlbListenerHealthOutput) ToNlbListenerHealthOutputWithContext(ctx contex
 	return o
 }
 
-// Backend server instance ID or IP address
-func (o NlbListenerHealthOutput) InstanceId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NlbListenerHealth) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
+func (o NlbListenerHealthOutput) ToNlbListenerHealthPtrOutput() NlbListenerHealthPtrOutput {
+	return o.ToNlbListenerHealthPtrOutputWithContext(context.Background())
 }
 
-// Backend server IP address
-func (o NlbListenerHealthOutput) Ip() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NlbListenerHealth) *string { return v.Ip }).(pulumi.StringPtrOutput)
+func (o NlbListenerHealthOutput) ToNlbListenerHealthPtrOutputWithContext(ctx context.Context) NlbListenerHealthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NlbListenerHealth) *NlbListenerHealth {
+		return &v
+	}).(NlbListenerHealthPtrOutput)
 }
 
-// Port on which the backend server provides services
-func (o NlbListenerHealthOutput) Port() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v NlbListenerHealth) *int { return v.Port }).(pulumi.IntPtrOutput)
+// Number of healthy backend servers.
+func (o NlbListenerHealthOutput) HealthyCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealth) *int { return v.HealthyCount }).(pulumi.IntPtrOutput)
 }
 
-// Backend server ID
-func (o NlbListenerHealthOutput) ServerId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NlbListenerHealth) *string { return v.ServerId }).(pulumi.StringPtrOutput)
+// List of backend server health check results.
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o NlbListenerHealthOutput) Results() NlbListenerHealthResultArrayOutput {
+	return o.ApplyT(func(v NlbListenerHealth) []NlbListenerHealthResult { return v.Results }).(NlbListenerHealthResultArrayOutput)
 }
 
-// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-func (o NlbListenerHealthOutput) ServerType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NlbListenerHealth) *string { return v.ServerType }).(pulumi.StringPtrOutput)
+// Backend server group ID associated with the listener.
+func (o NlbListenerHealthOutput) ServerGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealth) *string { return v.ServerGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+// Listener health check status.
 func (o NlbListenerHealthOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NlbListenerHealth) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Last update time of health status
-func (o NlbListenerHealthOutput) UpdatedTime() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NlbListenerHealth) *string { return v.UpdatedTime }).(pulumi.StringPtrOutput)
+// Number of unhealthy backend servers.
+func (o NlbListenerHealthOutput) UnhealthyCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealth) *int { return v.UnhealthyCount }).(pulumi.IntPtrOutput)
 }
 
-// Zone ID where the backend server receives traffic
-func (o NlbListenerHealthOutput) ZoneId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NlbListenerHealth) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
+type NlbListenerHealthPtrOutput struct{ *pulumi.OutputState }
+
+func (NlbListenerHealthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NlbListenerHealth)(nil)).Elem()
 }
 
-type NlbListenerHealthArrayOutput struct{ *pulumi.OutputState }
-
-func (NlbListenerHealthArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]NlbListenerHealth)(nil)).Elem()
-}
-
-func (o NlbListenerHealthArrayOutput) ToNlbListenerHealthArrayOutput() NlbListenerHealthArrayOutput {
+func (o NlbListenerHealthPtrOutput) ToNlbListenerHealthPtrOutput() NlbListenerHealthPtrOutput {
 	return o
 }
 
-func (o NlbListenerHealthArrayOutput) ToNlbListenerHealthArrayOutputWithContext(ctx context.Context) NlbListenerHealthArrayOutput {
+func (o NlbListenerHealthPtrOutput) ToNlbListenerHealthPtrOutputWithContext(ctx context.Context) NlbListenerHealthPtrOutput {
 	return o
 }
 
-func (o NlbListenerHealthArrayOutput) Index(i pulumi.IntInput) NlbListenerHealthOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NlbListenerHealth {
-		return vs[0].([]NlbListenerHealth)[vs[1].(int)]
+func (o NlbListenerHealthPtrOutput) Elem() NlbListenerHealthOutput {
+	return o.ApplyT(func(v *NlbListenerHealth) NlbListenerHealth {
+		if v != nil {
+			return *v
+		}
+		var ret NlbListenerHealth
+		return ret
 	}).(NlbListenerHealthOutput)
 }
 
+// Number of healthy backend servers.
+func (o NlbListenerHealthPtrOutput) HealthyCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NlbListenerHealth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HealthyCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// List of backend server health check results.
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o NlbListenerHealthPtrOutput) Results() NlbListenerHealthResultArrayOutput {
+	return o.ApplyT(func(v *NlbListenerHealth) []NlbListenerHealthResult {
+		if v == nil {
+			return nil
+		}
+		return v.Results
+	}).(NlbListenerHealthResultArrayOutput)
+}
+
+// Backend server group ID associated with the listener.
+func (o NlbListenerHealthPtrOutput) ServerGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NlbListenerHealth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ServerGroupId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Listener health check status.
+func (o NlbListenerHealthPtrOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NlbListenerHealth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(pulumi.StringPtrOutput)
+}
+
+// Number of unhealthy backend servers.
+func (o NlbListenerHealthPtrOutput) UnhealthyCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NlbListenerHealth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.UnhealthyCount
+	}).(pulumi.IntPtrOutput)
+}
+
+type NlbListenerHealthResult struct {
+	// Instance ID where the backend server resides.
+	InstanceId *string `pulumi:"instanceId"`
+	// Private IP address of the backend server.
+	Ip *string `pulumi:"ip"`
+	// Port on which the backend server receives requests.
+	Port *int `pulumi:"port"`
+	// Backend server ID.
+	ServerId *string `pulumi:"serverId"`
+	// Backend server type.
+	ServerType *string `pulumi:"serverType"`
+	// Backend server health status.
+	Status *string `pulumi:"status"`
+	// Last update time of the health check result.
+	UpdateTime *string `pulumi:"updateTime"`
+	// Availability zone ID where the backend server resides.
+	ZoneId *string `pulumi:"zoneId"`
+}
+
+// NlbListenerHealthResultInput is an input type that accepts NlbListenerHealthResultArgs and NlbListenerHealthResultOutput values.
+// You can construct a concrete instance of `NlbListenerHealthResultInput` via:
+//
+//	NlbListenerHealthResultArgs{...}
+type NlbListenerHealthResultInput interface {
+	pulumi.Input
+
+	ToNlbListenerHealthResultOutput() NlbListenerHealthResultOutput
+	ToNlbListenerHealthResultOutputWithContext(context.Context) NlbListenerHealthResultOutput
+}
+
+type NlbListenerHealthResultArgs struct {
+	// Instance ID where the backend server resides.
+	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
+	// Private IP address of the backend server.
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// Port on which the backend server receives requests.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// Backend server ID.
+	ServerId pulumi.StringPtrInput `pulumi:"serverId"`
+	// Backend server type.
+	ServerType pulumi.StringPtrInput `pulumi:"serverType"`
+	// Backend server health status.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// Last update time of the health check result.
+	UpdateTime pulumi.StringPtrInput `pulumi:"updateTime"`
+	// Availability zone ID where the backend server resides.
+	ZoneId pulumi.StringPtrInput `pulumi:"zoneId"`
+}
+
+func (NlbListenerHealthResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NlbListenerHealthResult)(nil)).Elem()
+}
+
+func (i NlbListenerHealthResultArgs) ToNlbListenerHealthResultOutput() NlbListenerHealthResultOutput {
+	return i.ToNlbListenerHealthResultOutputWithContext(context.Background())
+}
+
+func (i NlbListenerHealthResultArgs) ToNlbListenerHealthResultOutputWithContext(ctx context.Context) NlbListenerHealthResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NlbListenerHealthResultOutput)
+}
+
+// NlbListenerHealthResultArrayInput is an input type that accepts NlbListenerHealthResultArray and NlbListenerHealthResultArrayOutput values.
+// You can construct a concrete instance of `NlbListenerHealthResultArrayInput` via:
+//
+//	NlbListenerHealthResultArray{ NlbListenerHealthResultArgs{...} }
+type NlbListenerHealthResultArrayInput interface {
+	pulumi.Input
+
+	ToNlbListenerHealthResultArrayOutput() NlbListenerHealthResultArrayOutput
+	ToNlbListenerHealthResultArrayOutputWithContext(context.Context) NlbListenerHealthResultArrayOutput
+}
+
+type NlbListenerHealthResultArray []NlbListenerHealthResultInput
+
+func (NlbListenerHealthResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NlbListenerHealthResult)(nil)).Elem()
+}
+
+func (i NlbListenerHealthResultArray) ToNlbListenerHealthResultArrayOutput() NlbListenerHealthResultArrayOutput {
+	return i.ToNlbListenerHealthResultArrayOutputWithContext(context.Background())
+}
+
+func (i NlbListenerHealthResultArray) ToNlbListenerHealthResultArrayOutputWithContext(ctx context.Context) NlbListenerHealthResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NlbListenerHealthResultArrayOutput)
+}
+
+type NlbListenerHealthResultOutput struct{ *pulumi.OutputState }
+
+func (NlbListenerHealthResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NlbListenerHealthResult)(nil)).Elem()
+}
+
+func (o NlbListenerHealthResultOutput) ToNlbListenerHealthResultOutput() NlbListenerHealthResultOutput {
+	return o
+}
+
+func (o NlbListenerHealthResultOutput) ToNlbListenerHealthResultOutputWithContext(ctx context.Context) NlbListenerHealthResultOutput {
+	return o
+}
+
+// Instance ID where the backend server resides.
+func (o NlbListenerHealthResultOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
+}
+
+// Private IP address of the backend server.
+func (o NlbListenerHealthResultOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// Port on which the backend server receives requests.
+func (o NlbListenerHealthResultOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// Backend server ID.
+func (o NlbListenerHealthResultOutput) ServerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *string { return v.ServerId }).(pulumi.StringPtrOutput)
+}
+
+// Backend server type.
+func (o NlbListenerHealthResultOutput) ServerType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *string { return v.ServerType }).(pulumi.StringPtrOutput)
+}
+
+// Backend server health status.
+func (o NlbListenerHealthResultOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// Last update time of the health check result.
+func (o NlbListenerHealthResultOutput) UpdateTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *string { return v.UpdateTime }).(pulumi.StringPtrOutput)
+}
+
+// Availability zone ID where the backend server resides.
+func (o NlbListenerHealthResultOutput) ZoneId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NlbListenerHealthResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
+}
+
+type NlbListenerHealthResultArrayOutput struct{ *pulumi.OutputState }
+
+func (NlbListenerHealthResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NlbListenerHealthResult)(nil)).Elem()
+}
+
+func (o NlbListenerHealthResultArrayOutput) ToNlbListenerHealthResultArrayOutput() NlbListenerHealthResultArrayOutput {
+	return o
+}
+
+func (o NlbListenerHealthResultArrayOutput) ToNlbListenerHealthResultArrayOutputWithContext(ctx context.Context) NlbListenerHealthResultArrayOutput {
+	return o
+}
+
+func (o NlbListenerHealthResultArrayOutput) Index(i pulumi.IntInput) NlbListenerHealthResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NlbListenerHealthResult {
+		return vs[0].([]NlbListenerHealthResult)[vs[1].(int)]
+	}).(NlbListenerHealthResultOutput)
+}
+
 type NlbListenerTag struct {
-	// Tag key
+	// User tag key. Length must be 1–128 characters.
 	Key *string `pulumi:"key"`
-	// Tag value
+	// User tag value. Length must be 0–256 characters. Case-sensitive.
 	Value *string `pulumi:"value"`
 }
 
@@ -2673,9 +2890,9 @@ type NlbListenerTagInput interface {
 }
 
 type NlbListenerTagArgs struct {
-	// Tag key
+	// User tag key. Length must be 1–128 characters.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// Tag value
+	// User tag value. Length must be 0–256 characters. Case-sensitive.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -2730,12 +2947,12 @@ func (o NlbListenerTagOutput) ToNlbListenerTagOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Tag key
+// User tag key. Length must be 1–128 characters.
 func (o NlbListenerTagOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NlbListenerTag) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// Tag value
+// User tag value. Length must be 0–256 characters. Case-sensitive.
 func (o NlbListenerTagOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NlbListenerTag) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -6079,22 +6296,16 @@ func (o GetNlbAccessLogOutput) TopicId() pulumi.StringOutput {
 }
 
 type GetNlbListenerHealth struct {
-	// Backend server instance ID or IP address
-	InstanceId string `pulumi:"instanceId"`
-	// Backend server IP address
-	Ip string `pulumi:"ip"`
-	// Port on which the backend server provides services
-	Port int `pulumi:"port"`
-	// Backend server ID
-	ServerId string `pulumi:"serverId"`
-	// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-	ServerType string `pulumi:"serverType"`
-	// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+	// Number of healthy backend servers.
+	HealthyCount int `pulumi:"healthyCount"`
+	// List of backend server health check results.
+	Results []GetNlbListenerHealthResult `pulumi:"results"`
+	// Backend server group ID associated with the listener.
+	ServerGroupId string `pulumi:"serverGroupId"`
+	// Listener health check status.
 	Status string `pulumi:"status"`
-	// Last update time of health status
-	UpdatedTime string `pulumi:"updatedTime"`
-	// Zone ID where the backend server receives traffic
-	ZoneId string `pulumi:"zoneId"`
+	// Number of unhealthy backend servers.
+	UnhealthyCount int `pulumi:"unhealthyCount"`
 }
 
 // GetNlbListenerHealthInput is an input type that accepts GetNlbListenerHealthArgs and GetNlbListenerHealthOutput values.
@@ -6109,22 +6320,16 @@ type GetNlbListenerHealthInput interface {
 }
 
 type GetNlbListenerHealthArgs struct {
-	// Backend server instance ID or IP address
-	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Backend server IP address
-	Ip pulumi.StringInput `pulumi:"ip"`
-	// Port on which the backend server provides services
-	Port pulumi.IntInput `pulumi:"port"`
-	// Backend server ID
-	ServerId pulumi.StringInput `pulumi:"serverId"`
-	// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-	ServerType pulumi.StringInput `pulumi:"serverType"`
-	// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+	// Number of healthy backend servers.
+	HealthyCount pulumi.IntInput `pulumi:"healthyCount"`
+	// List of backend server health check results.
+	Results GetNlbListenerHealthResultArrayInput `pulumi:"results"`
+	// Backend server group ID associated with the listener.
+	ServerGroupId pulumi.StringInput `pulumi:"serverGroupId"`
+	// Listener health check status.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Last update time of health status
-	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// Zone ID where the backend server receives traffic
-	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+	// Number of unhealthy backend servers.
+	UnhealthyCount pulumi.IntInput `pulumi:"unhealthyCount"`
 }
 
 func (GetNlbListenerHealthArgs) ElementType() reflect.Type {
@@ -6137,31 +6342,6 @@ func (i GetNlbListenerHealthArgs) ToGetNlbListenerHealthOutput() GetNlbListenerH
 
 func (i GetNlbListenerHealthArgs) ToGetNlbListenerHealthOutputWithContext(ctx context.Context) GetNlbListenerHealthOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetNlbListenerHealthOutput)
-}
-
-// GetNlbListenerHealthArrayInput is an input type that accepts GetNlbListenerHealthArray and GetNlbListenerHealthArrayOutput values.
-// You can construct a concrete instance of `GetNlbListenerHealthArrayInput` via:
-//
-//	GetNlbListenerHealthArray{ GetNlbListenerHealthArgs{...} }
-type GetNlbListenerHealthArrayInput interface {
-	pulumi.Input
-
-	ToGetNlbListenerHealthArrayOutput() GetNlbListenerHealthArrayOutput
-	ToGetNlbListenerHealthArrayOutputWithContext(context.Context) GetNlbListenerHealthArrayOutput
-}
-
-type GetNlbListenerHealthArray []GetNlbListenerHealthInput
-
-func (GetNlbListenerHealthArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetNlbListenerHealth)(nil)).Elem()
-}
-
-func (i GetNlbListenerHealthArray) ToGetNlbListenerHealthArrayOutput() GetNlbListenerHealthArrayOutput {
-	return i.ToGetNlbListenerHealthArrayOutputWithContext(context.Background())
-}
-
-func (i GetNlbListenerHealthArray) ToGetNlbListenerHealthArrayOutputWithContext(ctx context.Context) GetNlbListenerHealthArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetNlbListenerHealthArrayOutput)
 }
 
 type GetNlbListenerHealthOutput struct{ *pulumi.OutputState }
@@ -6178,70 +6358,195 @@ func (o GetNlbListenerHealthOutput) ToGetNlbListenerHealthOutputWithContext(ctx 
 	return o
 }
 
-// Backend server instance ID or IP address
-func (o GetNlbListenerHealthOutput) InstanceId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.InstanceId }).(pulumi.StringOutput)
+// Number of healthy backend servers.
+func (o GetNlbListenerHealthOutput) HealthyCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNlbListenerHealth) int { return v.HealthyCount }).(pulumi.IntOutput)
 }
 
-// Backend server IP address
-func (o GetNlbListenerHealthOutput) Ip() pulumi.StringOutput {
-	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.Ip }).(pulumi.StringOutput)
+// List of backend server health check results.
+func (o GetNlbListenerHealthOutput) Results() GetNlbListenerHealthResultArrayOutput {
+	return o.ApplyT(func(v GetNlbListenerHealth) []GetNlbListenerHealthResult { return v.Results }).(GetNlbListenerHealthResultArrayOutput)
 }
 
-// Port on which the backend server provides services
-func (o GetNlbListenerHealthOutput) Port() pulumi.IntOutput {
-	return o.ApplyT(func(v GetNlbListenerHealth) int { return v.Port }).(pulumi.IntOutput)
+// Backend server group ID associated with the listener.
+func (o GetNlbListenerHealthOutput) ServerGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// Backend server ID
-func (o GetNlbListenerHealthOutput) ServerId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.ServerId }).(pulumi.StringOutput)
-}
-
-// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-func (o GetNlbListenerHealthOutput) ServerType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.ServerType }).(pulumi.StringOutput)
-}
-
-// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+// Listener health check status.
 func (o GetNlbListenerHealthOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Last update time of health status
-func (o GetNlbListenerHealthOutput) UpdatedTime() pulumi.StringOutput {
-	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.UpdatedTime }).(pulumi.StringOutput)
+// Number of unhealthy backend servers.
+func (o GetNlbListenerHealthOutput) UnhealthyCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNlbListenerHealth) int { return v.UnhealthyCount }).(pulumi.IntOutput)
 }
 
-// Zone ID where the backend server receives traffic
-func (o GetNlbListenerHealthOutput) ZoneId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetNlbListenerHealth) string { return v.ZoneId }).(pulumi.StringOutput)
+type GetNlbListenerHealthResult struct {
+	// Instance ID where the backend server resides.
+	InstanceId string `pulumi:"instanceId"`
+	// Private IP address of the backend server.
+	Ip string `pulumi:"ip"`
+	// Port on which the backend server receives requests.
+	Port int `pulumi:"port"`
+	// Backend server ID.
+	ServerId string `pulumi:"serverId"`
+	// Backend server type.
+	ServerType string `pulumi:"serverType"`
+	// Backend server health status.
+	Status string `pulumi:"status"`
+	// Last update time of the health check result.
+	UpdateTime string `pulumi:"updateTime"`
+	// Availability zone ID where the backend server resides.
+	ZoneId string `pulumi:"zoneId"`
 }
 
-type GetNlbListenerHealthArrayOutput struct{ *pulumi.OutputState }
+// GetNlbListenerHealthResultInput is an input type that accepts GetNlbListenerHealthResultArgs and GetNlbListenerHealthResultOutput values.
+// You can construct a concrete instance of `GetNlbListenerHealthResultInput` via:
+//
+//	GetNlbListenerHealthResultArgs{...}
+type GetNlbListenerHealthResultInput interface {
+	pulumi.Input
 
-func (GetNlbListenerHealthArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetNlbListenerHealth)(nil)).Elem()
+	ToGetNlbListenerHealthResultOutput() GetNlbListenerHealthResultOutput
+	ToGetNlbListenerHealthResultOutputWithContext(context.Context) GetNlbListenerHealthResultOutput
 }
 
-func (o GetNlbListenerHealthArrayOutput) ToGetNlbListenerHealthArrayOutput() GetNlbListenerHealthArrayOutput {
+type GetNlbListenerHealthResultArgs struct {
+	// Instance ID where the backend server resides.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Private IP address of the backend server.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// Port on which the backend server receives requests.
+	Port pulumi.IntInput `pulumi:"port"`
+	// Backend server ID.
+	ServerId pulumi.StringInput `pulumi:"serverId"`
+	// Backend server type.
+	ServerType pulumi.StringInput `pulumi:"serverType"`
+	// Backend server health status.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Last update time of the health check result.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+	// Availability zone ID where the backend server resides.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+}
+
+func (GetNlbListenerHealthResultArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNlbListenerHealthResult)(nil)).Elem()
+}
+
+func (i GetNlbListenerHealthResultArgs) ToGetNlbListenerHealthResultOutput() GetNlbListenerHealthResultOutput {
+	return i.ToGetNlbListenerHealthResultOutputWithContext(context.Background())
+}
+
+func (i GetNlbListenerHealthResultArgs) ToGetNlbListenerHealthResultOutputWithContext(ctx context.Context) GetNlbListenerHealthResultOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNlbListenerHealthResultOutput)
+}
+
+// GetNlbListenerHealthResultArrayInput is an input type that accepts GetNlbListenerHealthResultArray and GetNlbListenerHealthResultArrayOutput values.
+// You can construct a concrete instance of `GetNlbListenerHealthResultArrayInput` via:
+//
+//	GetNlbListenerHealthResultArray{ GetNlbListenerHealthResultArgs{...} }
+type GetNlbListenerHealthResultArrayInput interface {
+	pulumi.Input
+
+	ToGetNlbListenerHealthResultArrayOutput() GetNlbListenerHealthResultArrayOutput
+	ToGetNlbListenerHealthResultArrayOutputWithContext(context.Context) GetNlbListenerHealthResultArrayOutput
+}
+
+type GetNlbListenerHealthResultArray []GetNlbListenerHealthResultInput
+
+func (GetNlbListenerHealthResultArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNlbListenerHealthResult)(nil)).Elem()
+}
+
+func (i GetNlbListenerHealthResultArray) ToGetNlbListenerHealthResultArrayOutput() GetNlbListenerHealthResultArrayOutput {
+	return i.ToGetNlbListenerHealthResultArrayOutputWithContext(context.Background())
+}
+
+func (i GetNlbListenerHealthResultArray) ToGetNlbListenerHealthResultArrayOutputWithContext(ctx context.Context) GetNlbListenerHealthResultArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNlbListenerHealthResultArrayOutput)
+}
+
+type GetNlbListenerHealthResultOutput struct{ *pulumi.OutputState }
+
+func (GetNlbListenerHealthResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNlbListenerHealthResult)(nil)).Elem()
+}
+
+func (o GetNlbListenerHealthResultOutput) ToGetNlbListenerHealthResultOutput() GetNlbListenerHealthResultOutput {
 	return o
 }
 
-func (o GetNlbListenerHealthArrayOutput) ToGetNlbListenerHealthArrayOutputWithContext(ctx context.Context) GetNlbListenerHealthArrayOutput {
+func (o GetNlbListenerHealthResultOutput) ToGetNlbListenerHealthResultOutputWithContext(ctx context.Context) GetNlbListenerHealthResultOutput {
 	return o
 }
 
-func (o GetNlbListenerHealthArrayOutput) Index(i pulumi.IntInput) GetNlbListenerHealthOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNlbListenerHealth {
-		return vs[0].([]GetNlbListenerHealth)[vs[1].(int)]
-	}).(GetNlbListenerHealthOutput)
+// Instance ID where the backend server resides.
+func (o GetNlbListenerHealthResultOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// Private IP address of the backend server.
+func (o GetNlbListenerHealthResultOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// Port on which the backend server receives requests.
+func (o GetNlbListenerHealthResultOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// Backend server ID.
+func (o GetNlbListenerHealthResultOutput) ServerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) string { return v.ServerId }).(pulumi.StringOutput)
+}
+
+// Backend server type.
+func (o GetNlbListenerHealthResultOutput) ServerType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) string { return v.ServerType }).(pulumi.StringOutput)
+}
+
+// Backend server health status.
+func (o GetNlbListenerHealthResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Last update time of the health check result.
+func (o GetNlbListenerHealthResultOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// Availability zone ID where the backend server resides.
+func (o GetNlbListenerHealthResultOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNlbListenerHealthResult) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+type GetNlbListenerHealthResultArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNlbListenerHealthResultArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNlbListenerHealthResult)(nil)).Elem()
+}
+
+func (o GetNlbListenerHealthResultArrayOutput) ToGetNlbListenerHealthResultArrayOutput() GetNlbListenerHealthResultArrayOutput {
+	return o
+}
+
+func (o GetNlbListenerHealthResultArrayOutput) ToGetNlbListenerHealthResultArrayOutputWithContext(ctx context.Context) GetNlbListenerHealthResultArrayOutput {
+	return o
+}
+
+func (o GetNlbListenerHealthResultArrayOutput) Index(i pulumi.IntInput) GetNlbListenerHealthResultOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNlbListenerHealthResult {
+		return vs[0].([]GetNlbListenerHealthResult)[vs[1].(int)]
+	}).(GetNlbListenerHealthResultOutput)
 }
 
 type GetNlbListenerTag struct {
-	// Tag key
+	// User tag key. Length must be 1–128 characters.
 	Key string `pulumi:"key"`
-	// Tag value
+	// User tag value. Length must be 0–256 characters. Case-sensitive.
 	Value string `pulumi:"value"`
 }
 
@@ -6257,9 +6562,9 @@ type GetNlbListenerTagInput interface {
 }
 
 type GetNlbListenerTagArgs struct {
-	// Tag key
+	// User tag key. Length must be 1–128 characters.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Tag value
+	// User tag value. Length must be 0–256 characters. Case-sensitive.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -6314,12 +6619,12 @@ func (o GetNlbListenerTagOutput) ToGetNlbListenerTagOutputWithContext(ctx contex
 	return o
 }
 
-// Tag key
+// User tag key. Length must be 1–128 characters.
 func (o GetNlbListenerTagOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNlbListenerTag) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Tag value
+// User tag value. Length must be 0–256 characters. Case-sensitive.
 func (o GetNlbListenerTagOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNlbListenerTag) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -7769,7 +8074,9 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NlbAccessLogInput)(nil)).Elem(), NlbAccessLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NlbAccessLogPtrInput)(nil)).Elem(), NlbAccessLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NlbListenerHealthInput)(nil)).Elem(), NlbListenerHealthArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*NlbListenerHealthArrayInput)(nil)).Elem(), NlbListenerHealthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NlbListenerHealthPtrInput)(nil)).Elem(), NlbListenerHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NlbListenerHealthResultInput)(nil)).Elem(), NlbListenerHealthResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NlbListenerHealthResultArrayInput)(nil)).Elem(), NlbListenerHealthResultArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NlbListenerTagInput)(nil)).Elem(), NlbListenerTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NlbListenerTagArrayInput)(nil)).Elem(), NlbListenerTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NlbSecurityPolicyTagInput)(nil)).Elem(), NlbSecurityPolicyTagArgs{})
@@ -7820,7 +8127,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetListenerTagArrayInput)(nil)).Elem(), GetListenerTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbAccessLogInput)(nil)).Elem(), GetNlbAccessLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbListenerHealthInput)(nil)).Elem(), GetNlbListenerHealthArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbListenerHealthArrayInput)(nil)).Elem(), GetNlbListenerHealthArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbListenerHealthResultInput)(nil)).Elem(), GetNlbListenerHealthResultArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbListenerHealthResultArrayInput)(nil)).Elem(), GetNlbListenerHealthResultArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbListenerTagInput)(nil)).Elem(), GetNlbListenerTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbListenerTagArrayInput)(nil)).Elem(), GetNlbListenerTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNlbSecurityPolicyTagInput)(nil)).Elem(), GetNlbSecurityPolicyTagArgs{})
@@ -7876,7 +8184,9 @@ func init() {
 	pulumi.RegisterOutputType(NlbAccessLogOutput{})
 	pulumi.RegisterOutputType(NlbAccessLogPtrOutput{})
 	pulumi.RegisterOutputType(NlbListenerHealthOutput{})
-	pulumi.RegisterOutputType(NlbListenerHealthArrayOutput{})
+	pulumi.RegisterOutputType(NlbListenerHealthPtrOutput{})
+	pulumi.RegisterOutputType(NlbListenerHealthResultOutput{})
+	pulumi.RegisterOutputType(NlbListenerHealthResultArrayOutput{})
 	pulumi.RegisterOutputType(NlbListenerTagOutput{})
 	pulumi.RegisterOutputType(NlbListenerTagArrayOutput{})
 	pulumi.RegisterOutputType(NlbSecurityPolicyTagOutput{})
@@ -7927,7 +8237,8 @@ func init() {
 	pulumi.RegisterOutputType(GetListenerTagArrayOutput{})
 	pulumi.RegisterOutputType(GetNlbAccessLogOutput{})
 	pulumi.RegisterOutputType(GetNlbListenerHealthOutput{})
-	pulumi.RegisterOutputType(GetNlbListenerHealthArrayOutput{})
+	pulumi.RegisterOutputType(GetNlbListenerHealthResultOutput{})
+	pulumi.RegisterOutputType(GetNlbListenerHealthResultArrayOutput{})
 	pulumi.RegisterOutputType(GetNlbListenerTagOutput{})
 	pulumi.RegisterOutputType(GetNlbListenerTagArrayOutput{})
 	pulumi.RegisterOutputType(GetNlbSecurityPolicyTagOutput{})

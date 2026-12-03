@@ -15,64 +15,44 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb.Outputs
     public sealed class NlbListenerHealth
     {
         /// <summary>
-        /// Backend server instance ID or IP address
+        /// Number of healthy backend servers.
         /// </summary>
-        public readonly string? InstanceId;
+        public readonly int? HealthyCount;
         /// <summary>
-        /// Backend server IP address
+        /// List of backend server health check results.
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
-        public readonly string? Ip;
+        public readonly ImmutableArray<Outputs.NlbListenerHealthResult> Results;
         /// <summary>
-        /// Port on which the backend server provides services
+        /// Backend server group ID associated with the listener.
         /// </summary>
-        public readonly int? Port;
+        public readonly string? ServerGroupId;
         /// <summary>
-        /// Backend server ID
-        /// </summary>
-        public readonly string? ServerId;
-        /// <summary>
-        /// Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-        /// </summary>
-        public readonly string? ServerType;
-        /// <summary>
-        /// Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
+        /// Listener health check status.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// Last update time of health status
+        /// Number of unhealthy backend servers.
         /// </summary>
-        public readonly string? UpdatedTime;
-        /// <summary>
-        /// Zone ID where the backend server receives traffic
-        /// </summary>
-        public readonly string? ZoneId;
+        public readonly int? UnhealthyCount;
 
         [OutputConstructor]
         private NlbListenerHealth(
-            string? instanceId,
+            int? healthyCount,
 
-            string? ip,
+            ImmutableArray<Outputs.NlbListenerHealthResult> results,
 
-            int? port,
-
-            string? serverId,
-
-            string? serverType,
+            string? serverGroupId,
 
             string? status,
 
-            string? updatedTime,
-
-            string? zoneId)
+            int? unhealthyCount)
         {
-            InstanceId = instanceId;
-            Ip = ip;
-            Port = port;
-            ServerId = serverId;
-            ServerType = serverType;
+            HealthyCount = healthyCount;
+            Results = results;
+            ServerGroupId = serverGroupId;
             Status = status;
-            UpdatedTime = updatedTime;
-            ZoneId = zoneId;
+            UnhealthyCount = unhealthyCount;
         }
     }
 }

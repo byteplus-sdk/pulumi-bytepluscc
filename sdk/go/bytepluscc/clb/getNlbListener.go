@@ -30,43 +30,57 @@ type LookupNlbListenerArgs struct {
 
 // A collection of values returned by getNlbListener.
 type LookupNlbListenerResult struct {
-	// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+	// Account ID to which the resource belongs.
+	AccountId string `pulumi:"accountId"`
+	// CA certificate ID used for mutual authentication.
+	CaCertificateId string `pulumi:"caCertificateId"`
+	// Source of the CA certificate.
+	CaCertificateSource string `pulumi:"caCertificateSource"`
+	// Whether mutual authentication is enabled.
+	CaEnabled bool `pulumi:"caEnabled"`
+	// Server certificate ID bound to the listener.
 	CertificateId string `pulumi:"certificateId"`
-	// Listener connection timeout (seconds)
+	// Source of the server certificate.
+	CertificateSource string `pulumi:"certificateSource"`
+	// Listener connection timeout, in seconds.
 	ConnectionTimeout int `pulumi:"connectionTimeout"`
 	// Listener creation time
 	CreatedTime string `pulumi:"createdTime"`
-	// Listener description
+	// Listener description. Length must be 0–255 characters.
 	Description string `pulumi:"description"`
-	// Listener enabled: true (enabled); false (disabled)
+	// Whether to enable the listener.
 	Enabled bool `pulumi:"enabled"`
-	// End port for all-port listening. Valid only when Port is 0.
+	// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 	EndPort int `pulumi:"endPort"`
-	// Backend instance health check response information
-	Healths []GetNlbListenerHealth `pulumi:"healths"`
+	// Listener health check information.
+	Health GetNlbListenerHealth `pulumi:"health"`
 	// Uniquely identifies the resource.
 	Id string `pulumi:"id"`
-	// Listener unique identifier
+	// Network load balancer listener ID.
 	ListenerId string `pulumi:"listenerId"`
-	// Listener name
+	// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 	ListenerName string `pulumi:"listenerName"`
-	// Load balancer instance ID
+	// Network load balancer instance ID.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+	// Private Certificate Authority (PCA) certificate ID.
+	PcaCertificateId string `pulumi:"pcaCertificateId"`
+	// Port used by the listener to receive requests. Valid range: 0–65535.
 	Port int `pulumi:"port"`
-	// Listener protocol type: TCP, UDP, TLS
+	// Listener protocol.
 	Protocol string `pulumi:"protocol"`
-	// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+	// TLS security policy ID.
 	SecurityPolicyId string `pulumi:"securityPolicyId"`
-	// Server group ID associated with the listener
+	// TLS security policy type.
+	SecurityPolicyType string `pulumi:"securityPolicyType"`
+	// Backend server group ID associated with the listener.
 	ServerGroupId string `pulumi:"serverGroupId"`
-	// Start port for all-port listening. Valid only when Port is 0.
+	// Start port for all-port listening. Valid range: 1–65535.
 	StartPort int `pulumi:"startPort"`
-	// Listener status
+	// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
 	Status string `pulumi:"status"`
-	// Resource tags
+	// Listener tag list.
 	Tags []GetNlbListenerTag `pulumi:"tags"`
-	// Listener's most recent operation time
+	// Last update time of the listener.
 	UpdatedTime string `pulumi:"updatedTime"`
 }
 
@@ -104,12 +118,37 @@ func (o LookupNlbListenerResultOutput) ToLookupNlbListenerResultOutputWithContex
 	return o
 }
 
-// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+// Account ID to which the resource belongs.
+func (o LookupNlbListenerResultOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// CA certificate ID used for mutual authentication.
+func (o LookupNlbListenerResultOutput) CaCertificateId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.CaCertificateId }).(pulumi.StringOutput)
+}
+
+// Source of the CA certificate.
+func (o LookupNlbListenerResultOutput) CaCertificateSource() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.CaCertificateSource }).(pulumi.StringOutput)
+}
+
+// Whether mutual authentication is enabled.
+func (o LookupNlbListenerResultOutput) CaEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) bool { return v.CaEnabled }).(pulumi.BoolOutput)
+}
+
+// Server certificate ID bound to the listener.
 func (o LookupNlbListenerResultOutput) CertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.CertificateId }).(pulumi.StringOutput)
 }
 
-// Listener connection timeout (seconds)
+// Source of the server certificate.
+func (o LookupNlbListenerResultOutput) CertificateSource() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.CertificateSource }).(pulumi.StringOutput)
+}
+
+// Listener connection timeout, in seconds.
 func (o LookupNlbListenerResultOutput) ConnectionTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) int { return v.ConnectionTimeout }).(pulumi.IntOutput)
 }
@@ -119,24 +158,24 @@ func (o LookupNlbListenerResultOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// Listener description
+// Listener description. Length must be 0–255 characters.
 func (o LookupNlbListenerResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Listener enabled: true (enabled); false (disabled)
+// Whether to enable the listener.
 func (o LookupNlbListenerResultOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// End port for all-port listening. Valid only when Port is 0.
+// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 func (o LookupNlbListenerResultOutput) EndPort() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) int { return v.EndPort }).(pulumi.IntOutput)
 }
 
-// Backend instance health check response information
-func (o LookupNlbListenerResultOutput) Healths() GetNlbListenerHealthArrayOutput {
-	return o.ApplyT(func(v LookupNlbListenerResult) []GetNlbListenerHealth { return v.Healths }).(GetNlbListenerHealthArrayOutput)
+// Listener health check information.
+func (o LookupNlbListenerResultOutput) Health() GetNlbListenerHealthOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) GetNlbListenerHealth { return v.Health }).(GetNlbListenerHealthOutput)
 }
 
 // Uniquely identifies the resource.
@@ -144,57 +183,67 @@ func (o LookupNlbListenerResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Listener unique identifier
+// Network load balancer listener ID.
 func (o LookupNlbListenerResultOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// Listener name
+// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 func (o LookupNlbListenerResultOutput) ListenerName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.ListenerName }).(pulumi.StringOutput)
 }
 
-// Load balancer instance ID
+// Network load balancer instance ID.
 func (o LookupNlbListenerResultOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+// Private Certificate Authority (PCA) certificate ID.
+func (o LookupNlbListenerResultOutput) PcaCertificateId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.PcaCertificateId }).(pulumi.StringOutput)
+}
+
+// Port used by the listener to receive requests. Valid range: 0–65535.
 func (o LookupNlbListenerResultOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Listener protocol type: TCP, UDP, TLS
+// Listener protocol.
 func (o LookupNlbListenerResultOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+// TLS security policy ID.
 func (o LookupNlbListenerResultOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// Server group ID associated with the listener
+// TLS security policy type.
+func (o LookupNlbListenerResultOutput) SecurityPolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.SecurityPolicyType }).(pulumi.StringOutput)
+}
+
+// Backend server group ID associated with the listener.
 func (o LookupNlbListenerResultOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// Start port for all-port listening. Valid only when Port is 0.
+// Start port for all-port listening. Valid range: 1–65535.
 func (o LookupNlbListenerResultOutput) StartPort() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) int { return v.StartPort }).(pulumi.IntOutput)
 }
 
-// Listener status
+// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
 func (o LookupNlbListenerResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Resource tags
+// Listener tag list.
 func (o LookupNlbListenerResultOutput) Tags() GetNlbListenerTagArrayOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) []GetNlbListenerTag { return v.Tags }).(GetNlbListenerTagArrayOutput)
 }
 
-// Listener's most recent operation time
+// Last update time of the listener.
 func (o LookupNlbListenerResultOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNlbListenerResult) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }

@@ -27,10 +27,25 @@ class GetNlbListenerResult:
     """
     A collection of values returned by getNlbListener.
     """
-    def __init__(__self__, certificate_id=None, connection_timeout=None, created_time=None, description=None, enabled=None, end_port=None, healths=None, id=None, listener_id=None, listener_name=None, load_balancer_id=None, port=None, protocol=None, security_policy_id=None, server_group_id=None, start_port=None, status=None, tags=None, updated_time=None):
+    def __init__(__self__, account_id=None, ca_certificate_id=None, ca_certificate_source=None, ca_enabled=None, certificate_id=None, certificate_source=None, connection_timeout=None, created_time=None, description=None, enabled=None, end_port=None, health=None, id=None, listener_id=None, listener_name=None, load_balancer_id=None, pca_certificate_id=None, port=None, protocol=None, security_policy_id=None, security_policy_type=None, server_group_id=None, start_port=None, status=None, tags=None, updated_time=None):
+        if account_id and not isinstance(account_id, str):
+            raise TypeError("Expected argument 'account_id' to be a str")
+        pulumi.set(__self__, "account_id", account_id)
+        if ca_certificate_id and not isinstance(ca_certificate_id, str):
+            raise TypeError("Expected argument 'ca_certificate_id' to be a str")
+        pulumi.set(__self__, "ca_certificate_id", ca_certificate_id)
+        if ca_certificate_source and not isinstance(ca_certificate_source, str):
+            raise TypeError("Expected argument 'ca_certificate_source' to be a str")
+        pulumi.set(__self__, "ca_certificate_source", ca_certificate_source)
+        if ca_enabled and not isinstance(ca_enabled, bool):
+            raise TypeError("Expected argument 'ca_enabled' to be a bool")
+        pulumi.set(__self__, "ca_enabled", ca_enabled)
         if certificate_id and not isinstance(certificate_id, str):
             raise TypeError("Expected argument 'certificate_id' to be a str")
         pulumi.set(__self__, "certificate_id", certificate_id)
+        if certificate_source and not isinstance(certificate_source, str):
+            raise TypeError("Expected argument 'certificate_source' to be a str")
+        pulumi.set(__self__, "certificate_source", certificate_source)
         if connection_timeout and not isinstance(connection_timeout, int):
             raise TypeError("Expected argument 'connection_timeout' to be a int")
         pulumi.set(__self__, "connection_timeout", connection_timeout)
@@ -46,9 +61,9 @@ class GetNlbListenerResult:
         if end_port and not isinstance(end_port, int):
             raise TypeError("Expected argument 'end_port' to be a int")
         pulumi.set(__self__, "end_port", end_port)
-        if healths and not isinstance(healths, list):
-            raise TypeError("Expected argument 'healths' to be a list")
-        pulumi.set(__self__, "healths", healths)
+        if health and not isinstance(health, dict):
+            raise TypeError("Expected argument 'health' to be a dict")
+        pulumi.set(__self__, "health", health)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -61,6 +76,9 @@ class GetNlbListenerResult:
         if load_balancer_id and not isinstance(load_balancer_id, str):
             raise TypeError("Expected argument 'load_balancer_id' to be a str")
         pulumi.set(__self__, "load_balancer_id", load_balancer_id)
+        if pca_certificate_id and not isinstance(pca_certificate_id, str):
+            raise TypeError("Expected argument 'pca_certificate_id' to be a str")
+        pulumi.set(__self__, "pca_certificate_id", pca_certificate_id)
         if port and not isinstance(port, int):
             raise TypeError("Expected argument 'port' to be a int")
         pulumi.set(__self__, "port", port)
@@ -70,6 +88,9 @@ class GetNlbListenerResult:
         if security_policy_id and not isinstance(security_policy_id, str):
             raise TypeError("Expected argument 'security_policy_id' to be a str")
         pulumi.set(__self__, "security_policy_id", security_policy_id)
+        if security_policy_type and not isinstance(security_policy_type, str):
+            raise TypeError("Expected argument 'security_policy_type' to be a str")
+        pulumi.set(__self__, "security_policy_type", security_policy_type)
         if server_group_id and not isinstance(server_group_id, str):
             raise TypeError("Expected argument 'server_group_id' to be a str")
         pulumi.set(__self__, "server_group_id", server_group_id)
@@ -87,18 +108,58 @@ class GetNlbListenerResult:
         pulumi.set(__self__, "updated_time", updated_time)
 
     @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> _builtins.str:
+        """
+        Account ID to which the resource belongs.
+        """
+        return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="caCertificateId")
+    def ca_certificate_id(self) -> _builtins.str:
+        """
+        CA certificate ID used for mutual authentication.
+        """
+        return pulumi.get(self, "ca_certificate_id")
+
+    @_builtins.property
+    @pulumi.getter(name="caCertificateSource")
+    def ca_certificate_source(self) -> _builtins.str:
+        """
+        Source of the CA certificate.
+        """
+        return pulumi.get(self, "ca_certificate_source")
+
+    @_builtins.property
+    @pulumi.getter(name="caEnabled")
+    def ca_enabled(self) -> _builtins.bool:
+        """
+        Whether mutual authentication is enabled.
+        """
+        return pulumi.get(self, "ca_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> _builtins.str:
         """
-        TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        Server certificate ID bound to the listener.
         """
         return pulumi.get(self, "certificate_id")
+
+    @_builtins.property
+    @pulumi.getter(name="certificateSource")
+    def certificate_source(self) -> _builtins.str:
+        """
+        Source of the server certificate.
+        """
+        return pulumi.get(self, "certificate_source")
 
     @_builtins.property
     @pulumi.getter(name="connectionTimeout")
     def connection_timeout(self) -> _builtins.int:
         """
-        Listener connection timeout (seconds)
+        Listener connection timeout, in seconds.
         """
         return pulumi.get(self, "connection_timeout")
 
@@ -114,7 +175,7 @@ class GetNlbListenerResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Listener description
+        Listener description. Length must be 0–255 characters.
         """
         return pulumi.get(self, "description")
 
@@ -122,7 +183,7 @@ class GetNlbListenerResult:
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Listener enabled: true (enabled); false (disabled)
+        Whether to enable the listener.
         """
         return pulumi.get(self, "enabled")
 
@@ -130,17 +191,17 @@ class GetNlbListenerResult:
     @pulumi.getter(name="endPort")
     def end_port(self) -> _builtins.int:
         """
-        End port for all-port listening. Valid only when Port is 0.
+        End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         """
         return pulumi.get(self, "end_port")
 
     @_builtins.property
     @pulumi.getter
-    def healths(self) -> Sequence['outputs.GetNlbListenerHealthResult']:
+    def health(self) -> 'outputs.GetNlbListenerHealthResult':
         """
-        Backend instance health check response information
+        Listener health check information.
         """
-        return pulumi.get(self, "healths")
+        return pulumi.get(self, "health")
 
     @_builtins.property
     @pulumi.getter
@@ -154,7 +215,7 @@ class GetNlbListenerResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> _builtins.str:
         """
-        Listener unique identifier
+        Network load balancer listener ID.
         """
         return pulumi.get(self, "listener_id")
 
@@ -162,7 +223,7 @@ class GetNlbListenerResult:
     @pulumi.getter(name="listenerName")
     def listener_name(self) -> _builtins.str:
         """
-        Listener name
+        Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         """
         return pulumi.get(self, "listener_name")
 
@@ -170,15 +231,23 @@ class GetNlbListenerResult:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> _builtins.str:
         """
-        Load balancer instance ID
+        Network load balancer instance ID.
         """
         return pulumi.get(self, "load_balancer_id")
+
+    @_builtins.property
+    @pulumi.getter(name="pcaCertificateId")
+    def pca_certificate_id(self) -> _builtins.str:
+        """
+        Private Certificate Authority (PCA) certificate ID.
+        """
+        return pulumi.get(self, "pca_certificate_id")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        Port used by the listener to receive requests. Valid range: 0–65535.
         """
         return pulumi.get(self, "port")
 
@@ -186,7 +255,7 @@ class GetNlbListenerResult:
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Listener protocol type: TCP, UDP, TLS
+        Listener protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -194,15 +263,23 @@ class GetNlbListenerResult:
     @pulumi.getter(name="securityPolicyId")
     def security_policy_id(self) -> _builtins.str:
         """
-        TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        TLS security policy ID.
         """
         return pulumi.get(self, "security_policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="securityPolicyType")
+    def security_policy_type(self) -> _builtins.str:
+        """
+        TLS security policy type.
+        """
+        return pulumi.get(self, "security_policy_type")
 
     @_builtins.property
     @pulumi.getter(name="serverGroupId")
     def server_group_id(self) -> _builtins.str:
         """
-        Server group ID associated with the listener
+        Backend server group ID associated with the listener.
         """
         return pulumi.get(self, "server_group_id")
 
@@ -210,7 +287,7 @@ class GetNlbListenerResult:
     @pulumi.getter(name="startPort")
     def start_port(self) -> _builtins.int:
         """
-        Start port for all-port listening. Valid only when Port is 0.
+        Start port for all-port listening. Valid range: 1–65535.
         """
         return pulumi.get(self, "start_port")
 
@@ -218,7 +295,7 @@ class GetNlbListenerResult:
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Listener status
+        Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
         """
         return pulumi.get(self, "status")
 
@@ -226,7 +303,7 @@ class GetNlbListenerResult:
     @pulumi.getter
     def tags(self) -> Sequence['outputs.GetNlbListenerTagResult']:
         """
-        Resource tags
+        Listener tag list.
         """
         return pulumi.get(self, "tags")
 
@@ -234,7 +311,7 @@ class GetNlbListenerResult:
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> _builtins.str:
         """
-        Listener's most recent operation time
+        Last update time of the listener.
         """
         return pulumi.get(self, "updated_time")
 
@@ -245,20 +322,27 @@ class AwaitableGetNlbListenerResult(GetNlbListenerResult):
         if False:
             yield self
         return GetNlbListenerResult(
+            account_id=self.account_id,
+            ca_certificate_id=self.ca_certificate_id,
+            ca_certificate_source=self.ca_certificate_source,
+            ca_enabled=self.ca_enabled,
             certificate_id=self.certificate_id,
+            certificate_source=self.certificate_source,
             connection_timeout=self.connection_timeout,
             created_time=self.created_time,
             description=self.description,
             enabled=self.enabled,
             end_port=self.end_port,
-            healths=self.healths,
+            health=self.health,
             id=self.id,
             listener_id=self.listener_id,
             listener_name=self.listener_name,
             load_balancer_id=self.load_balancer_id,
+            pca_certificate_id=self.pca_certificate_id,
             port=self.port,
             protocol=self.protocol,
             security_policy_id=self.security_policy_id,
+            security_policy_type=self.security_policy_type,
             server_group_id=self.server_group_id,
             start_port=self.start_port,
             status=self.status,
@@ -280,20 +364,27 @@ def get_nlb_listener(id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('bytepluscc:clb/getNlbListener:getNlbListener', __args__, opts=opts, typ=GetNlbListenerResult).value
 
     return AwaitableGetNlbListenerResult(
+        account_id=pulumi.get(__ret__, 'account_id'),
+        ca_certificate_id=pulumi.get(__ret__, 'ca_certificate_id'),
+        ca_certificate_source=pulumi.get(__ret__, 'ca_certificate_source'),
+        ca_enabled=pulumi.get(__ret__, 'ca_enabled'),
         certificate_id=pulumi.get(__ret__, 'certificate_id'),
+        certificate_source=pulumi.get(__ret__, 'certificate_source'),
         connection_timeout=pulumi.get(__ret__, 'connection_timeout'),
         created_time=pulumi.get(__ret__, 'created_time'),
         description=pulumi.get(__ret__, 'description'),
         enabled=pulumi.get(__ret__, 'enabled'),
         end_port=pulumi.get(__ret__, 'end_port'),
-        healths=pulumi.get(__ret__, 'healths'),
+        health=pulumi.get(__ret__, 'health'),
         id=pulumi.get(__ret__, 'id'),
         listener_id=pulumi.get(__ret__, 'listener_id'),
         listener_name=pulumi.get(__ret__, 'listener_name'),
         load_balancer_id=pulumi.get(__ret__, 'load_balancer_id'),
+        pca_certificate_id=pulumi.get(__ret__, 'pca_certificate_id'),
         port=pulumi.get(__ret__, 'port'),
         protocol=pulumi.get(__ret__, 'protocol'),
         security_policy_id=pulumi.get(__ret__, 'security_policy_id'),
+        security_policy_type=pulumi.get(__ret__, 'security_policy_type'),
         server_group_id=pulumi.get(__ret__, 'server_group_id'),
         start_port=pulumi.get(__ret__, 'start_port'),
         status=pulumi.get(__ret__, 'status'),
@@ -312,20 +403,27 @@ def get_nlb_listener_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('bytepluscc:clb/getNlbListener:getNlbListener', __args__, opts=opts, typ=GetNlbListenerResult)
     return __ret__.apply(lambda __response__: GetNlbListenerResult(
+        account_id=pulumi.get(__response__, 'account_id'),
+        ca_certificate_id=pulumi.get(__response__, 'ca_certificate_id'),
+        ca_certificate_source=pulumi.get(__response__, 'ca_certificate_source'),
+        ca_enabled=pulumi.get(__response__, 'ca_enabled'),
         certificate_id=pulumi.get(__response__, 'certificate_id'),
+        certificate_source=pulumi.get(__response__, 'certificate_source'),
         connection_timeout=pulumi.get(__response__, 'connection_timeout'),
         created_time=pulumi.get(__response__, 'created_time'),
         description=pulumi.get(__response__, 'description'),
         enabled=pulumi.get(__response__, 'enabled'),
         end_port=pulumi.get(__response__, 'end_port'),
-        healths=pulumi.get(__response__, 'healths'),
+        health=pulumi.get(__response__, 'health'),
         id=pulumi.get(__response__, 'id'),
         listener_id=pulumi.get(__response__, 'listener_id'),
         listener_name=pulumi.get(__response__, 'listener_name'),
         load_balancer_id=pulumi.get(__response__, 'load_balancer_id'),
+        pca_certificate_id=pulumi.get(__response__, 'pca_certificate_id'),
         port=pulumi.get(__response__, 'port'),
         protocol=pulumi.get(__response__, 'protocol'),
         security_policy_id=pulumi.get(__response__, 'security_policy_id'),
+        security_policy_type=pulumi.get(__response__, 'security_policy_type'),
         server_group_id=pulumi.get(__response__, 'server_group_id'),
         start_port=pulumi.get(__response__, 'start_port'),
         status=pulumi.get(__response__, 'status'),

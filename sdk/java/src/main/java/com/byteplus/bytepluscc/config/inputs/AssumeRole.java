@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AssumeRole {
     /**
-     * @return he TRN of the role to assume.
+     * @return The TRN of the BytePlus IAM role to assume.
      * 
      */
     private String assumeRoleTrn;
@@ -41,7 +41,7 @@ public final class AssumeRole {
 
     private AssumeRole() {}
     /**
-     * @return he TRN of the role to assume.
+     * @return The TRN of the BytePlus IAM role to assume.
      * 
      */
     public String assumeRoleTrn() {

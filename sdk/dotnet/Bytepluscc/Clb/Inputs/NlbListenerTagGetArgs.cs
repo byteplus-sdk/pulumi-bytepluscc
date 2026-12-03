@@ -14,13 +14,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb.Inputs
     public sealed class NlbListenerTagGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Tag key
+        /// User tag key. Length must be 1–128 characters.
         /// </summary>
         [Input("key")]
         public Input<string>? Key { get; set; }
 
         /// <summary>
-        /// Tag value
+        /// User tag value. Length must be 0–256 characters. Case-sensitive.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }

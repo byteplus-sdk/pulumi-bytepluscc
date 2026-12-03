@@ -19,7 +19,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.
+ * The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.
  * 
  * ## Example Usage
  * 
@@ -48,10 +48,10 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var cLBNLBListenerDemo = new NlbListener("cLBNLBListenerDemo", NlbListenerArgs.builder()
- *             .loadBalancerId("nlb-11zz9w3jqptz449iegfwvxxxx")
+ *             .loadBalancerId("nlb-xxxxxxxx")
  *             .protocol("TCP")
- *             .port(0)
- *             .serverGroupId("rsp-11zz9wdewa3uo49ieggq8xxxx")
+ *             .port(80)
+ *             .serverGroupId("rsp-xxxxxxxx")
  *             .connectionTimeout(60)
  *             .description("CLBNLBListenerDemo description")
  *             .enabled(true)
@@ -78,28 +78,98 @@ import javax.annotation.Nullable;
 @ResourceType(type="bytepluscc:clb/nlbListener:NlbListener")
 public class NlbListener extends com.pulumi.resources.CustomResource {
     /**
-     * TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+     * Account ID to which the resource belongs.
+     * 
+     */
+    @Export(name="accountId", refs={String.class}, tree="[0]")
+    private Output<String> accountId;
+
+    /**
+     * @return Account ID to which the resource belongs.
+     * 
+     */
+    public Output<String> accountId() {
+        return this.accountId;
+    }
+    /**
+     * CA certificate ID used for mutual authentication.
+     * 
+     */
+    @Export(name="caCertificateId", refs={String.class}, tree="[0]")
+    private Output<String> caCertificateId;
+
+    /**
+     * @return CA certificate ID used for mutual authentication.
+     * 
+     */
+    public Output<String> caCertificateId() {
+        return this.caCertificateId;
+    }
+    /**
+     * Source of the CA certificate.
+     * 
+     */
+    @Export(name="caCertificateSource", refs={String.class}, tree="[0]")
+    private Output<String> caCertificateSource;
+
+    /**
+     * @return Source of the CA certificate.
+     * 
+     */
+    public Output<String> caCertificateSource() {
+        return this.caCertificateSource;
+    }
+    /**
+     * Whether mutual authentication is enabled.
+     * 
+     */
+    @Export(name="caEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> caEnabled;
+
+    /**
+     * @return Whether mutual authentication is enabled.
+     * 
+     */
+    public Output<Boolean> caEnabled() {
+        return this.caEnabled;
+    }
+    /**
+     * Server certificate ID bound to the listener.
      * 
      */
     @Export(name="certificateId", refs={String.class}, tree="[0]")
     private Output<String> certificateId;
 
     /**
-     * @return TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+     * @return Server certificate ID bound to the listener.
      * 
      */
     public Output<String> certificateId() {
         return this.certificateId;
     }
     /**
-     * Listener connection timeout (seconds)
+     * Source of the server certificate.
+     * 
+     */
+    @Export(name="certificateSource", refs={String.class}, tree="[0]")
+    private Output<String> certificateSource;
+
+    /**
+     * @return Source of the server certificate.
+     * 
+     */
+    public Output<String> certificateSource() {
+        return this.certificateSource;
+    }
+    /**
+     * Listener connection timeout, in seconds.
      * 
      */
     @Export(name="connectionTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> connectionTimeout;
 
     /**
-     * @return Listener connection timeout (seconds)
+     * @return Listener connection timeout, in seconds.
      * 
      */
     public Output<Integer> connectionTimeout() {
@@ -120,191 +190,217 @@ public class NlbListener extends com.pulumi.resources.CustomResource {
         return this.createdTime;
     }
     /**
-     * Listener description
+     * Listener description. Length must be 0–255 characters.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output<String> description;
 
     /**
-     * @return Listener description
+     * @return Listener description. Length must be 0–255 characters.
      * 
      */
     public Output<String> description() {
         return this.description;
     }
     /**
-     * Listener enabled: true (enabled); false (disabled)
+     * Whether to enable the listener.
      * 
      */
     @Export(name="enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enabled;
 
     /**
-     * @return Listener enabled: true (enabled); false (disabled)
+     * @return Whether to enable the listener.
      * 
      */
     public Output<Boolean> enabled() {
         return this.enabled;
     }
     /**
-     * End port for all-port listening. Valid only when Port is 0.
+     * End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
      * 
      */
     @Export(name="endPort", refs={Integer.class}, tree="[0]")
     private Output<Integer> endPort;
 
     /**
-     * @return End port for all-port listening. Valid only when Port is 0.
+     * @return End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
      * 
      */
     public Output<Integer> endPort() {
         return this.endPort;
     }
     /**
-     * Backend instance health check response information
-     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * Listener health check information.
      * 
      */
-    @Export(name="healths", refs={List.class,NlbListenerHealth.class}, tree="[0,1]")
-    private Output<List<NlbListenerHealth>> healths;
+    @Export(name="health", refs={NlbListenerHealth.class}, tree="[0]")
+    private Output<NlbListenerHealth> health;
 
     /**
-     * @return Backend instance health check response information
-     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * @return Listener health check information.
      * 
      */
-    public Output<List<NlbListenerHealth>> healths() {
-        return this.healths;
+    public Output<NlbListenerHealth> health() {
+        return this.health;
     }
     /**
-     * Listener unique identifier
+     * Network load balancer listener ID.
      * 
      */
     @Export(name="listenerId", refs={String.class}, tree="[0]")
     private Output<String> listenerId;
 
     /**
-     * @return Listener unique identifier
+     * @return Network load balancer listener ID.
      * 
      */
     public Output<String> listenerId() {
         return this.listenerId;
     }
     /**
-     * Listener name
+     * Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
      * 
      */
     @Export(name="listenerName", refs={String.class}, tree="[0]")
     private Output<String> listenerName;
 
     /**
-     * @return Listener name
+     * @return Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
      * 
      */
     public Output<String> listenerName() {
         return this.listenerName;
     }
     /**
-     * Load balancer instance ID
+     * Network load balancer instance ID.
      * 
      */
     @Export(name="loadBalancerId", refs={String.class}, tree="[0]")
     private Output<String> loadBalancerId;
 
     /**
-     * @return Load balancer instance ID
+     * @return Network load balancer instance ID.
      * 
      */
     public Output<String> loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+     * Private Certificate Authority (PCA) certificate ID.
+     * 
+     */
+    @Export(name="pcaCertificateId", refs={String.class}, tree="[0]")
+    private Output<String> pcaCertificateId;
+
+    /**
+     * @return Private Certificate Authority (PCA) certificate ID.
+     * 
+     */
+    public Output<String> pcaCertificateId() {
+        return this.pcaCertificateId;
+    }
+    /**
+     * Port used by the listener to receive requests. Valid range: 0–65535.
      * 
      */
     @Export(name="port", refs={Integer.class}, tree="[0]")
     private Output<Integer> port;
 
     /**
-     * @return Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+     * @return Port used by the listener to receive requests. Valid range: 0–65535.
      * 
      */
     public Output<Integer> port() {
         return this.port;
     }
     /**
-     * Listener protocol type: TCP, UDP, TLS
+     * Listener protocol.
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output<String> protocol;
 
     /**
-     * @return Listener protocol type: TCP, UDP, TLS
+     * @return Listener protocol.
      * 
      */
     public Output<String> protocol() {
         return this.protocol;
     }
     /**
-     * TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+     * TLS security policy ID.
      * 
      */
     @Export(name="securityPolicyId", refs={String.class}, tree="[0]")
     private Output<String> securityPolicyId;
 
     /**
-     * @return TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+     * @return TLS security policy ID.
      * 
      */
     public Output<String> securityPolicyId() {
         return this.securityPolicyId;
     }
     /**
-     * Server group ID associated with the listener
+     * TLS security policy type.
+     * 
+     */
+    @Export(name="securityPolicyType", refs={String.class}, tree="[0]")
+    private Output<String> securityPolicyType;
+
+    /**
+     * @return TLS security policy type.
+     * 
+     */
+    public Output<String> securityPolicyType() {
+        return this.securityPolicyType;
+    }
+    /**
+     * Backend server group ID associated with the listener.
      * 
      */
     @Export(name="serverGroupId", refs={String.class}, tree="[0]")
     private Output<String> serverGroupId;
 
     /**
-     * @return Server group ID associated with the listener
+     * @return Backend server group ID associated with the listener.
      * 
      */
     public Output<String> serverGroupId() {
         return this.serverGroupId;
     }
     /**
-     * Start port for all-port listening. Valid only when Port is 0.
+     * Start port for all-port listening. Valid range: 1–65535.
      * 
      */
     @Export(name="startPort", refs={Integer.class}, tree="[0]")
     private Output<Integer> startPort;
 
     /**
-     * @return Start port for all-port listening. Valid only when Port is 0.
+     * @return Start port for all-port listening. Valid range: 1–65535.
      * 
      */
     public Output<Integer> startPort() {
         return this.startPort;
     }
     /**
-     * Listener status
+     * Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Listener status
+     * @return Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Resource tags
+     * Listener tag list.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -312,7 +408,7 @@ public class NlbListener extends com.pulumi.resources.CustomResource {
     private Output<List<NlbListenerTag>> tags;
 
     /**
-     * @return Resource tags
+     * @return Listener tag list.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -320,14 +416,14 @@ public class NlbListener extends com.pulumi.resources.CustomResource {
         return this.tags;
     }
     /**
-     * Listener&#39;s most recent operation time
+     * Last update time of the listener.
      * 
      */
     @Export(name="updatedTime", refs={String.class}, tree="[0]")
     private Output<String> updatedTime;
 
     /**
-     * @return Listener&#39;s most recent operation time
+     * @return Last update time of the listener.
      * 
      */
     public Output<String> updatedTime() {

@@ -18,14 +18,14 @@ public final class ProviderAssumeRoleArgs extends com.pulumi.resources.ResourceA
     public static final ProviderAssumeRoleArgs Empty = new ProviderAssumeRoleArgs();
 
     /**
-     * he TRN of the role to assume.
+     * The TRN of the BytePlus IAM role to assume.
      * 
      */
     @Import(name="assumeRoleTrn", required=true)
     private Output<String> assumeRoleTrn;
 
     /**
-     * @return he TRN of the role to assume.
+     * @return The TRN of the BytePlus IAM role to assume.
      * 
      */
     public Output<String> assumeRoleTrn() {
@@ -121,7 +121,7 @@ public final class ProviderAssumeRoleArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param assumeRoleTrn he TRN of the role to assume.
+         * @param assumeRoleTrn The TRN of the BytePlus IAM role to assume.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class ProviderAssumeRoleArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param assumeRoleTrn he TRN of the role to assume.
+         * @param assumeRoleTrn The TRN of the BytePlus IAM role to assume.
          * 
          * @return builder
          * 

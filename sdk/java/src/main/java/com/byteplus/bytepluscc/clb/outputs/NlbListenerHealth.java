@@ -3,9 +3,11 @@
 
 package com.byteplus.bytepluscc.clb.outputs;
 
+import com.byteplus.bytepluscc.clb.outputs.NlbListenerHealthResult;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -13,102 +15,68 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NlbListenerHealth {
     /**
-     * @return Backend server instance ID or IP address
+     * @return Number of healthy backend servers.
      * 
      */
-    private @Nullable String instanceId;
+    private @Nullable Integer healthyCount;
     /**
-     * @return Backend server IP address
+     * @return List of backend server health check results.
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
-    private @Nullable String ip;
+    private @Nullable List<NlbListenerHealthResult> results;
     /**
-     * @return Port on which the backend server provides services
+     * @return Backend server group ID associated with the listener.
      * 
      */
-    private @Nullable Integer port;
+    private @Nullable String serverGroupId;
     /**
-     * @return Backend server ID
-     * 
-     */
-    private @Nullable String serverId;
-    /**
-     * @return Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-     * 
-     */
-    private @Nullable String serverType;
-    /**
-     * @return Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+     * @return Listener health check status.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Last update time of health status
+     * @return Number of unhealthy backend servers.
      * 
      */
-    private @Nullable String updatedTime;
-    /**
-     * @return Zone ID where the backend server receives traffic
-     * 
-     */
-    private @Nullable String zoneId;
+    private @Nullable Integer unhealthyCount;
 
     private NlbListenerHealth() {}
     /**
-     * @return Backend server instance ID or IP address
+     * @return Number of healthy backend servers.
      * 
      */
-    public Optional<String> instanceId() {
-        return Optional.ofNullable(this.instanceId);
+    public Optional<Integer> healthyCount() {
+        return Optional.ofNullable(this.healthyCount);
     }
     /**
-     * @return Backend server IP address
+     * @return List of backend server health check results.
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
-    public Optional<String> ip() {
-        return Optional.ofNullable(this.ip);
+    public List<NlbListenerHealthResult> results() {
+        return this.results == null ? List.of() : this.results;
     }
     /**
-     * @return Port on which the backend server provides services
+     * @return Backend server group ID associated with the listener.
      * 
      */
-    public Optional<Integer> port() {
-        return Optional.ofNullable(this.port);
+    public Optional<String> serverGroupId() {
+        return Optional.ofNullable(this.serverGroupId);
     }
     /**
-     * @return Backend server ID
-     * 
-     */
-    public Optional<String> serverId() {
-        return Optional.ofNullable(this.serverId);
-    }
-    /**
-     * @return Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-     * 
-     */
-    public Optional<String> serverType() {
-        return Optional.ofNullable(this.serverType);
-    }
-    /**
-     * @return Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server&#39;s zone)
+     * @return Listener health check status.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Last update time of health status
+     * @return Number of unhealthy backend servers.
      * 
      */
-    public Optional<String> updatedTime() {
-        return Optional.ofNullable(this.updatedTime);
-    }
-    /**
-     * @return Zone ID where the backend server receives traffic
-     * 
-     */
-    public Optional<String> zoneId() {
-        return Optional.ofNullable(this.zoneId);
+    public Optional<Integer> unhealthyCount() {
+        return Optional.ofNullable(this.unhealthyCount);
     }
 
     public static Builder builder() {
@@ -120,55 +88,40 @@ public final class NlbListenerHealth {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String instanceId;
-        private @Nullable String ip;
-        private @Nullable Integer port;
-        private @Nullable String serverId;
-        private @Nullable String serverType;
+        private @Nullable Integer healthyCount;
+        private @Nullable List<NlbListenerHealthResult> results;
+        private @Nullable String serverGroupId;
         private @Nullable String status;
-        private @Nullable String updatedTime;
-        private @Nullable String zoneId;
+        private @Nullable Integer unhealthyCount;
         public Builder() {}
         public Builder(NlbListenerHealth defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.instanceId = defaults.instanceId;
-    	      this.ip = defaults.ip;
-    	      this.port = defaults.port;
-    	      this.serverId = defaults.serverId;
-    	      this.serverType = defaults.serverType;
+    	      this.healthyCount = defaults.healthyCount;
+    	      this.results = defaults.results;
+    	      this.serverGroupId = defaults.serverGroupId;
     	      this.status = defaults.status;
-    	      this.updatedTime = defaults.updatedTime;
-    	      this.zoneId = defaults.zoneId;
+    	      this.unhealthyCount = defaults.unhealthyCount;
         }
 
         @CustomType.Setter
-        public Builder instanceId(@Nullable String instanceId) {
+        public Builder healthyCount(@Nullable Integer healthyCount) {
 
-            this.instanceId = instanceId;
+            this.healthyCount = healthyCount;
             return this;
         }
         @CustomType.Setter
-        public Builder ip(@Nullable String ip) {
+        public Builder results(@Nullable List<NlbListenerHealthResult> results) {
 
-            this.ip = ip;
+            this.results = results;
             return this;
         }
-        @CustomType.Setter
-        public Builder port(@Nullable Integer port) {
-
-            this.port = port;
-            return this;
+        public Builder results(NlbListenerHealthResult... results) {
+            return results(List.of(results));
         }
         @CustomType.Setter
-        public Builder serverId(@Nullable String serverId) {
+        public Builder serverGroupId(@Nullable String serverGroupId) {
 
-            this.serverId = serverId;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder serverType(@Nullable String serverType) {
-
-            this.serverType = serverType;
+            this.serverGroupId = serverGroupId;
             return this;
         }
         @CustomType.Setter
@@ -178,27 +131,18 @@ public final class NlbListenerHealth {
             return this;
         }
         @CustomType.Setter
-        public Builder updatedTime(@Nullable String updatedTime) {
+        public Builder unhealthyCount(@Nullable Integer unhealthyCount) {
 
-            this.updatedTime = updatedTime;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder zoneId(@Nullable String zoneId) {
-
-            this.zoneId = zoneId;
+            this.unhealthyCount = unhealthyCount;
             return this;
         }
         public NlbListenerHealth build() {
             final var _resultValue = new NlbListenerHealth();
-            _resultValue.instanceId = instanceId;
-            _resultValue.ip = ip;
-            _resultValue.port = port;
-            _resultValue.serverId = serverId;
-            _resultValue.serverType = serverType;
+            _resultValue.healthyCount = healthyCount;
+            _resultValue.results = results;
+            _resultValue.serverGroupId = serverGroupId;
             _resultValue.status = status;
-            _resultValue.updatedTime = updatedTime;
-            _resultValue.zoneId = zoneId;
+            _resultValue.unhealthyCount = unhealthyCount;
             return _resultValue;
         }
     }

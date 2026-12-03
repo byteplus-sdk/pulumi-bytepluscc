@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.
+// The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.
 //
 // ## Example Usage
 //
@@ -29,10 +29,10 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := clb.NewNlbListener(ctx, "CLBNLBListenerDemo", &clb.NlbListenerArgs{
-//				LoadBalancerId:    pulumi.String("nlb-11zz9w3jqptz449iegfwvxxxx"),
+//				LoadBalancerId:    pulumi.String("nlb-xxxxxxxx"),
 //				Protocol:          pulumi.String("TCP"),
-//				Port:              pulumi.Int(0),
-//				ServerGroupId:     pulumi.String("rsp-11zz9wdewa3uo49ieggq8xxxx"),
+//				Port:              pulumi.Int(80),
+//				ServerGroupId:     pulumi.String("rsp-xxxxxxxx"),
 //				ConnectionTimeout: pulumi.Int(60),
 //				Description:       pulumi.String("CLBNLBListenerDemo description"),
 //				Enabled:           pulumi.Bool(true),
@@ -61,43 +61,56 @@ import (
 type NlbListener struct {
 	pulumi.CustomResourceState
 
-	// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+	// Account ID to which the resource belongs.
+	AccountId pulumi.StringOutput `pulumi:"accountId"`
+	// CA certificate ID used for mutual authentication.
+	CaCertificateId pulumi.StringOutput `pulumi:"caCertificateId"`
+	// Source of the CA certificate.
+	CaCertificateSource pulumi.StringOutput `pulumi:"caCertificateSource"`
+	// Whether mutual authentication is enabled.
+	CaEnabled pulumi.BoolOutput `pulumi:"caEnabled"`
+	// Server certificate ID bound to the listener.
 	CertificateId pulumi.StringOutput `pulumi:"certificateId"`
-	// Listener connection timeout (seconds)
+	// Source of the server certificate.
+	CertificateSource pulumi.StringOutput `pulumi:"certificateSource"`
+	// Listener connection timeout, in seconds.
 	ConnectionTimeout pulumi.IntOutput `pulumi:"connectionTimeout"`
 	// Listener creation time
 	CreatedTime pulumi.StringOutput `pulumi:"createdTime"`
-	// Listener description
+	// Listener description. Length must be 0–255 characters.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// Listener enabled: true (enabled); false (disabled)
+	// Whether to enable the listener.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
-	// End port for all-port listening. Valid only when Port is 0.
+	// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 	EndPort pulumi.IntOutput `pulumi:"endPort"`
-	// Backend instance health check response information
-	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-	Healths NlbListenerHealthArrayOutput `pulumi:"healths"`
-	// Listener unique identifier
+	// Listener health check information.
+	Health NlbListenerHealthOutput `pulumi:"health"`
+	// Network load balancer listener ID.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
-	// Listener name
+	// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 	ListenerName pulumi.StringOutput `pulumi:"listenerName"`
-	// Load balancer instance ID
+	// Network load balancer instance ID.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+	// Private Certificate Authority (PCA) certificate ID.
+	PcaCertificateId pulumi.StringOutput `pulumi:"pcaCertificateId"`
+	// Port used by the listener to receive requests. Valid range: 0–65535.
 	Port pulumi.IntOutput `pulumi:"port"`
-	// Listener protocol type: TCP, UDP, TLS
+	// Listener protocol.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
-	// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+	// TLS security policy ID.
 	SecurityPolicyId pulumi.StringOutput `pulumi:"securityPolicyId"`
-	// Server group ID associated with the listener
+	// TLS security policy type.
+	SecurityPolicyType pulumi.StringOutput `pulumi:"securityPolicyType"`
+	// Backend server group ID associated with the listener.
 	ServerGroupId pulumi.StringOutput `pulumi:"serverGroupId"`
-	// Start port for all-port listening. Valid only when Port is 0.
+	// Start port for all-port listening. Valid range: 1–65535.
 	StartPort pulumi.IntOutput `pulumi:"startPort"`
-	// Listener status
+	// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Resource tags
+	// Listener tag list.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags NlbListenerTagArrayOutput `pulumi:"tags"`
-	// Listener's most recent operation time
+	// Last update time of the listener.
 	UpdatedTime pulumi.StringOutput `pulumi:"updatedTime"`
 }
 
@@ -143,84 +156,110 @@ func GetNlbListener(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NlbListener resources.
 type nlbListenerState struct {
-	// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+	// Account ID to which the resource belongs.
+	AccountId *string `pulumi:"accountId"`
+	// CA certificate ID used for mutual authentication.
+	CaCertificateId *string `pulumi:"caCertificateId"`
+	// Source of the CA certificate.
+	CaCertificateSource *string `pulumi:"caCertificateSource"`
+	// Whether mutual authentication is enabled.
+	CaEnabled *bool `pulumi:"caEnabled"`
+	// Server certificate ID bound to the listener.
 	CertificateId *string `pulumi:"certificateId"`
-	// Listener connection timeout (seconds)
+	// Source of the server certificate.
+	CertificateSource *string `pulumi:"certificateSource"`
+	// Listener connection timeout, in seconds.
 	ConnectionTimeout *int `pulumi:"connectionTimeout"`
 	// Listener creation time
 	CreatedTime *string `pulumi:"createdTime"`
-	// Listener description
+	// Listener description. Length must be 0–255 characters.
 	Description *string `pulumi:"description"`
-	// Listener enabled: true (enabled); false (disabled)
+	// Whether to enable the listener.
 	Enabled *bool `pulumi:"enabled"`
-	// End port for all-port listening. Valid only when Port is 0.
+	// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 	EndPort *int `pulumi:"endPort"`
-	// Backend instance health check response information
-	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-	Healths []NlbListenerHealth `pulumi:"healths"`
-	// Listener unique identifier
+	// Listener health check information.
+	Health *NlbListenerHealth `pulumi:"health"`
+	// Network load balancer listener ID.
 	ListenerId *string `pulumi:"listenerId"`
-	// Listener name
+	// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 	ListenerName *string `pulumi:"listenerName"`
-	// Load balancer instance ID
+	// Network load balancer instance ID.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+	// Private Certificate Authority (PCA) certificate ID.
+	PcaCertificateId *string `pulumi:"pcaCertificateId"`
+	// Port used by the listener to receive requests. Valid range: 0–65535.
 	Port *int `pulumi:"port"`
-	// Listener protocol type: TCP, UDP, TLS
+	// Listener protocol.
 	Protocol *string `pulumi:"protocol"`
-	// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+	// TLS security policy ID.
 	SecurityPolicyId *string `pulumi:"securityPolicyId"`
-	// Server group ID associated with the listener
+	// TLS security policy type.
+	SecurityPolicyType *string `pulumi:"securityPolicyType"`
+	// Backend server group ID associated with the listener.
 	ServerGroupId *string `pulumi:"serverGroupId"`
-	// Start port for all-port listening. Valid only when Port is 0.
+	// Start port for all-port listening. Valid range: 1–65535.
 	StartPort *int `pulumi:"startPort"`
-	// Listener status
+	// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
 	Status *string `pulumi:"status"`
-	// Resource tags
+	// Listener tag list.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags []NlbListenerTag `pulumi:"tags"`
-	// Listener's most recent operation time
+	// Last update time of the listener.
 	UpdatedTime *string `pulumi:"updatedTime"`
 }
 
 type NlbListenerState struct {
-	// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+	// Account ID to which the resource belongs.
+	AccountId pulumi.StringPtrInput
+	// CA certificate ID used for mutual authentication.
+	CaCertificateId pulumi.StringPtrInput
+	// Source of the CA certificate.
+	CaCertificateSource pulumi.StringPtrInput
+	// Whether mutual authentication is enabled.
+	CaEnabled pulumi.BoolPtrInput
+	// Server certificate ID bound to the listener.
 	CertificateId pulumi.StringPtrInput
-	// Listener connection timeout (seconds)
+	// Source of the server certificate.
+	CertificateSource pulumi.StringPtrInput
+	// Listener connection timeout, in seconds.
 	ConnectionTimeout pulumi.IntPtrInput
 	// Listener creation time
 	CreatedTime pulumi.StringPtrInput
-	// Listener description
+	// Listener description. Length must be 0–255 characters.
 	Description pulumi.StringPtrInput
-	// Listener enabled: true (enabled); false (disabled)
+	// Whether to enable the listener.
 	Enabled pulumi.BoolPtrInput
-	// End port for all-port listening. Valid only when Port is 0.
+	// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 	EndPort pulumi.IntPtrInput
-	// Backend instance health check response information
-	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-	Healths NlbListenerHealthArrayInput
-	// Listener unique identifier
+	// Listener health check information.
+	Health NlbListenerHealthPtrInput
+	// Network load balancer listener ID.
 	ListenerId pulumi.StringPtrInput
-	// Listener name
+	// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 	ListenerName pulumi.StringPtrInput
-	// Load balancer instance ID
+	// Network load balancer instance ID.
 	LoadBalancerId pulumi.StringPtrInput
-	// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+	// Private Certificate Authority (PCA) certificate ID.
+	PcaCertificateId pulumi.StringPtrInput
+	// Port used by the listener to receive requests. Valid range: 0–65535.
 	Port pulumi.IntPtrInput
-	// Listener protocol type: TCP, UDP, TLS
+	// Listener protocol.
 	Protocol pulumi.StringPtrInput
-	// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+	// TLS security policy ID.
 	SecurityPolicyId pulumi.StringPtrInput
-	// Server group ID associated with the listener
+	// TLS security policy type.
+	SecurityPolicyType pulumi.StringPtrInput
+	// Backend server group ID associated with the listener.
 	ServerGroupId pulumi.StringPtrInput
-	// Start port for all-port listening. Valid only when Port is 0.
+	// Start port for all-port listening. Valid range: 1–65535.
 	StartPort pulumi.IntPtrInput
-	// Listener status
+	// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
 	Status pulumi.StringPtrInput
-	// Resource tags
+	// Listener tag list.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags NlbListenerTagArrayInput
-	// Listener's most recent operation time
+	// Last update time of the listener.
 	UpdatedTime pulumi.StringPtrInput
 }
 
@@ -229,68 +268,86 @@ func (NlbListenerState) ElementType() reflect.Type {
 }
 
 type nlbListenerArgs struct {
-	// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+	// CA certificate ID used for mutual authentication.
+	CaCertificateId *string `pulumi:"caCertificateId"`
+	// Source of the CA certificate.
+	CaCertificateSource *string `pulumi:"caCertificateSource"`
+	// Whether mutual authentication is enabled.
+	CaEnabled *bool `pulumi:"caEnabled"`
+	// Server certificate ID bound to the listener.
 	CertificateId *string `pulumi:"certificateId"`
-	// Listener connection timeout (seconds)
+	// Source of the server certificate.
+	CertificateSource *string `pulumi:"certificateSource"`
+	// Listener connection timeout, in seconds.
 	ConnectionTimeout *int `pulumi:"connectionTimeout"`
-	// Listener description
+	// Listener description. Length must be 0–255 characters.
 	Description *string `pulumi:"description"`
-	// Listener enabled: true (enabled); false (disabled)
+	// Whether to enable the listener.
 	Enabled *bool `pulumi:"enabled"`
-	// End port for all-port listening. Valid only when Port is 0.
+	// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 	EndPort *int `pulumi:"endPort"`
-	// Backend instance health check response information
-	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-	Healths []NlbListenerHealth `pulumi:"healths"`
-	// Listener name
+	// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 	ListenerName *string `pulumi:"listenerName"`
-	// Load balancer instance ID
+	// Network load balancer instance ID.
 	LoadBalancerId string `pulumi:"loadBalancerId"`
-	// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+	// Private Certificate Authority (PCA) certificate ID.
+	PcaCertificateId *string `pulumi:"pcaCertificateId"`
+	// Port used by the listener to receive requests. Valid range: 0–65535.
 	Port int `pulumi:"port"`
-	// Listener protocol type: TCP, UDP, TLS
+	// Listener protocol.
 	Protocol string `pulumi:"protocol"`
-	// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+	// TLS security policy ID.
 	SecurityPolicyId *string `pulumi:"securityPolicyId"`
-	// Server group ID associated with the listener
+	// TLS security policy type.
+	SecurityPolicyType *string `pulumi:"securityPolicyType"`
+	// Backend server group ID associated with the listener.
 	ServerGroupId string `pulumi:"serverGroupId"`
-	// Start port for all-port listening. Valid only when Port is 0.
+	// Start port for all-port listening. Valid range: 1–65535.
 	StartPort *int `pulumi:"startPort"`
-	// Resource tags
+	// Listener tag list.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags []NlbListenerTag `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a NlbListener resource.
 type NlbListenerArgs struct {
-	// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+	// CA certificate ID used for mutual authentication.
+	CaCertificateId pulumi.StringPtrInput
+	// Source of the CA certificate.
+	CaCertificateSource pulumi.StringPtrInput
+	// Whether mutual authentication is enabled.
+	CaEnabled pulumi.BoolPtrInput
+	// Server certificate ID bound to the listener.
 	CertificateId pulumi.StringPtrInput
-	// Listener connection timeout (seconds)
+	// Source of the server certificate.
+	CertificateSource pulumi.StringPtrInput
+	// Listener connection timeout, in seconds.
 	ConnectionTimeout pulumi.IntPtrInput
-	// Listener description
+	// Listener description. Length must be 0–255 characters.
 	Description pulumi.StringPtrInput
-	// Listener enabled: true (enabled); false (disabled)
+	// Whether to enable the listener.
 	Enabled pulumi.BoolPtrInput
-	// End port for all-port listening. Valid only when Port is 0.
+	// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 	EndPort pulumi.IntPtrInput
-	// Backend instance health check response information
-	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-	Healths NlbListenerHealthArrayInput
-	// Listener name
+	// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 	ListenerName pulumi.StringPtrInput
-	// Load balancer instance ID
+	// Network load balancer instance ID.
 	LoadBalancerId pulumi.StringInput
-	// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+	// Private Certificate Authority (PCA) certificate ID.
+	PcaCertificateId pulumi.StringPtrInput
+	// Port used by the listener to receive requests. Valid range: 0–65535.
 	Port pulumi.IntInput
-	// Listener protocol type: TCP, UDP, TLS
+	// Listener protocol.
 	Protocol pulumi.StringInput
-	// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+	// TLS security policy ID.
 	SecurityPolicyId pulumi.StringPtrInput
-	// Server group ID associated with the listener
+	// TLS security policy type.
+	SecurityPolicyType pulumi.StringPtrInput
+	// Backend server group ID associated with the listener.
 	ServerGroupId pulumi.StringInput
-	// Start port for all-port listening. Valid only when Port is 0.
+	// Start port for all-port listening. Valid range: 1–65535.
 	StartPort pulumi.IntPtrInput
-	// Resource tags
+	// Listener tag list.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags NlbListenerTagArrayInput
 }
@@ -382,12 +439,37 @@ func (o NlbListenerOutput) ToNlbListenerOutputWithContext(ctx context.Context) N
 	return o
 }
 
-// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+// Account ID to which the resource belongs.
+func (o NlbListenerOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// CA certificate ID used for mutual authentication.
+func (o NlbListenerOutput) CaCertificateId() pulumi.StringOutput {
+	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.CaCertificateId }).(pulumi.StringOutput)
+}
+
+// Source of the CA certificate.
+func (o NlbListenerOutput) CaCertificateSource() pulumi.StringOutput {
+	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.CaCertificateSource }).(pulumi.StringOutput)
+}
+
+// Whether mutual authentication is enabled.
+func (o NlbListenerOutput) CaEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *NlbListener) pulumi.BoolOutput { return v.CaEnabled }).(pulumi.BoolOutput)
+}
+
+// Server certificate ID bound to the listener.
 func (o NlbListenerOutput) CertificateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.CertificateId }).(pulumi.StringOutput)
 }
 
-// Listener connection timeout (seconds)
+// Source of the server certificate.
+func (o NlbListenerOutput) CertificateSource() pulumi.StringOutput {
+	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.CertificateSource }).(pulumi.StringOutput)
+}
+
+// Listener connection timeout, in seconds.
 func (o NlbListenerOutput) ConnectionTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.IntOutput { return v.ConnectionTimeout }).(pulumi.IntOutput)
 }
@@ -397,79 +479,88 @@ func (o NlbListenerOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// Listener description
+// Listener description. Length must be 0–255 characters.
 func (o NlbListenerOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// Listener enabled: true (enabled); false (disabled)
+// Whether to enable the listener.
 func (o NlbListenerOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// End port for all-port listening. Valid only when Port is 0.
+// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
 func (o NlbListenerOutput) EndPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.IntOutput { return v.EndPort }).(pulumi.IntOutput)
 }
 
-// Backend instance health check response information
-// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-func (o NlbListenerOutput) Healths() NlbListenerHealthArrayOutput {
-	return o.ApplyT(func(v *NlbListener) NlbListenerHealthArrayOutput { return v.Healths }).(NlbListenerHealthArrayOutput)
+// Listener health check information.
+func (o NlbListenerOutput) Health() NlbListenerHealthOutput {
+	return o.ApplyT(func(v *NlbListener) NlbListenerHealthOutput { return v.Health }).(NlbListenerHealthOutput)
 }
 
-// Listener unique identifier
+// Network load balancer listener ID.
 func (o NlbListenerOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
 
-// Listener name
+// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
 func (o NlbListenerOutput) ListenerName() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.ListenerName }).(pulumi.StringOutput)
 }
 
-// Load balancer instance ID
+// Network load balancer instance ID.
 func (o NlbListenerOutput) LoadBalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+// Private Certificate Authority (PCA) certificate ID.
+func (o NlbListenerOutput) PcaCertificateId() pulumi.StringOutput {
+	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.PcaCertificateId }).(pulumi.StringOutput)
+}
+
+// Port used by the listener to receive requests. Valid range: 0–65535.
 func (o NlbListenerOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.IntOutput { return v.Port }).(pulumi.IntOutput)
 }
 
-// Listener protocol type: TCP, UDP, TLS
+// Listener protocol.
 func (o NlbListenerOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+// TLS security policy ID.
 func (o NlbListenerOutput) SecurityPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.SecurityPolicyId }).(pulumi.StringOutput)
 }
 
-// Server group ID associated with the listener
+// TLS security policy type.
+func (o NlbListenerOutput) SecurityPolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.SecurityPolicyType }).(pulumi.StringOutput)
+}
+
+// Backend server group ID associated with the listener.
 func (o NlbListenerOutput) ServerGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.ServerGroupId }).(pulumi.StringOutput)
 }
 
-// Start port for all-port listening. Valid only when Port is 0.
+// Start port for all-port listening. Valid range: 1–65535.
 func (o NlbListenerOutput) StartPort() pulumi.IntOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.IntOutput { return v.StartPort }).(pulumi.IntOutput)
 }
 
-// Listener status
+// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
 func (o NlbListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Resource tags
+// Listener tag list.
 // Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 func (o NlbListenerOutput) Tags() NlbListenerTagArrayOutput {
 	return o.ApplyT(func(v *NlbListener) NlbListenerTagArrayOutput { return v.Tags }).(NlbListenerTagArrayOutput)
 }
 
-// Listener's most recent operation time
+// Last update time of the listener.
 func (o NlbListenerOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *NlbListener) pulumi.StringOutput { return v.UpdatedTime }).(pulumi.StringOutput)
 }

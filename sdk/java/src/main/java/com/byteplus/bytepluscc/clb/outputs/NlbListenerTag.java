@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NlbListenerTag {
     /**
-     * @return Tag key
+     * @return User tag key. Length must be 1–128 characters.
      * 
      */
     private @Nullable String key;
     /**
-     * @return Tag value
+     * @return User tag value. Length must be 0–256 characters. Case-sensitive.
      * 
      */
     private @Nullable String value;
 
     private NlbListenerTag() {}
     /**
-     * @return Tag key
+     * @return User tag key. Length must be 1–128 characters.
      * 
      */
     public Optional<String> key() {
         return Optional.ofNullable(this.key);
     }
     /**
-     * @return Tag value
+     * @return User tag value. Length must be 0–256 characters. Case-sensitive.
      * 
      */
     public Optional<String> value() {

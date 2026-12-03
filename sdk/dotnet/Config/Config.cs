@@ -178,7 +178,7 @@ namespace Byteplus.Pulumi.Bytepluscc
              public class AssumeRole
              {
             /// <summary>
-            /// he TRN of the role to assume.
+            /// The TRN of the BytePlus IAM role to assume.
             /// </summary>
                 public string AssumeRoleTrn { get; set; }
             /// <summary>

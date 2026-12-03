@@ -14,7 +14,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Inputs
     public sealed class ProviderAssumeRoleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// he TRN of the role to assume.
+        /// The TRN of the BytePlus IAM role to assume.
         /// </summary>
         [Input("assumeRoleTrn", required: true)]
         public Input<string> AssumeRoleTrn { get; set; } = null!;

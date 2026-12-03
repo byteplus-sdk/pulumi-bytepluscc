@@ -31,11 +31,31 @@ export interface GetNlbListenerArgs {
  */
 export interface GetNlbListenerResult {
     /**
-     * TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+     * Account ID to which the resource belongs.
+     */
+    readonly accountId: string;
+    /**
+     * CA certificate ID used for mutual authentication.
+     */
+    readonly caCertificateId: string;
+    /**
+     * Source of the CA certificate.
+     */
+    readonly caCertificateSource: string;
+    /**
+     * Whether mutual authentication is enabled.
+     */
+    readonly caEnabled: boolean;
+    /**
+     * Server certificate ID bound to the listener.
      */
     readonly certificateId: string;
     /**
-     * Listener connection timeout (seconds)
+     * Source of the server certificate.
+     */
+    readonly certificateSource: string;
+    /**
+     * Listener connection timeout, in seconds.
      */
     readonly connectionTimeout: number;
     /**
@@ -43,67 +63,75 @@ export interface GetNlbListenerResult {
      */
     readonly createdTime: string;
     /**
-     * Listener description
+     * Listener description. Length must be 0–255 characters.
      */
     readonly description: string;
     /**
-     * Listener enabled: true (enabled); false (disabled)
+     * Whether to enable the listener.
      */
     readonly enabled: boolean;
     /**
-     * End port for all-port listening. Valid only when Port is 0.
+     * End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
      */
     readonly endPort: number;
     /**
-     * Backend instance health check response information
+     * Listener health check information.
      */
-    readonly healths: outputs.clb.GetNlbListenerHealth[];
+    readonly health: outputs.clb.GetNlbListenerHealth;
     /**
      * Uniquely identifies the resource.
      */
     readonly id: string;
     /**
-     * Listener unique identifier
+     * Network load balancer listener ID.
      */
     readonly listenerId: string;
     /**
-     * Listener name
+     * Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
      */
     readonly listenerName: string;
     /**
-     * Load balancer instance ID
+     * Network load balancer instance ID.
      */
     readonly loadBalancerId: string;
     /**
-     * Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+     * Private Certificate Authority (PCA) certificate ID.
+     */
+    readonly pcaCertificateId: string;
+    /**
+     * Port used by the listener to receive requests. Valid range: 0–65535.
      */
     readonly port: number;
     /**
-     * Listener protocol type: TCP, UDP, TLS
+     * Listener protocol.
      */
     readonly protocol: string;
     /**
-     * TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+     * TLS security policy ID.
      */
     readonly securityPolicyId: string;
     /**
-     * Server group ID associated with the listener
+     * TLS security policy type.
+     */
+    readonly securityPolicyType: string;
+    /**
+     * Backend server group ID associated with the listener.
      */
     readonly serverGroupId: string;
     /**
-     * Start port for all-port listening. Valid only when Port is 0.
+     * Start port for all-port listening. Valid range: 1–65535.
      */
     readonly startPort: number;
     /**
-     * Listener status
+     * Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
      */
     readonly status: string;
     /**
-     * Resource tags
+     * Listener tag list.
      */
     readonly tags: outputs.clb.GetNlbListenerTag[];
     /**
-     * Listener's most recent operation time
+     * Last update time of the listener.
      */
     readonly updatedTime: string;
 }

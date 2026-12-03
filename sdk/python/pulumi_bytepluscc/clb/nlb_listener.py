@@ -25,42 +25,59 @@ class NlbListenerArgs:
                  port: pulumi.Input[_builtins.int],
                  protocol: pulumi.Input[_builtins.str],
                  server_group_id: pulumi.Input[_builtins.str],
+                 ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  end_port: pulumi.Input[Optional[_builtins.int]] = None,
-                 healths: pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthArgs']]]] = None,
                  listener_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 security_policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  start_port: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerTagArgs']]]] = None):
         """
         The set of arguments for constructing a NlbListener resource.
 
-        :param pulumi.Input[_builtins.str] load_balancer_id: Load balancer instance ID
-        :param pulumi.Input[_builtins.int] port: Port on which the listener receives requests. 0 indicates all-port listening is enabled.
-        :param pulumi.Input[_builtins.str] protocol: Listener protocol type: TCP, UDP, TLS
-        :param pulumi.Input[_builtins.str] server_group_id: Server group ID associated with the listener
-        :param pulumi.Input[_builtins.str] certificate_id: TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
-        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout (seconds)
-        :param pulumi.Input[_builtins.str] description: Listener description
-        :param pulumi.Input[_builtins.bool] enabled: Listener enabled: true (enabled); false (disabled)
-        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[Sequence[pulumi.Input['NlbListenerHealthArgs']]] healths: Backend instance health check response information
-               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] listener_name: Listener name
-        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
-        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[Sequence[pulumi.Input['NlbListenerTagArgs']]] tags: Resource tags
+        :param pulumi.Input[_builtins.str] load_balancer_id: Network load balancer instance ID.
+        :param pulumi.Input[_builtins.int] port: Port used by the listener to receive requests. Valid range: 0–65535.
+        :param pulumi.Input[_builtins.str] protocol: Listener protocol.
+        :param pulumi.Input[_builtins.str] server_group_id: Backend server group ID associated with the listener.
+        :param pulumi.Input[_builtins.str] ca_certificate_id: CA certificate ID used for mutual authentication.
+        :param pulumi.Input[_builtins.str] ca_certificate_source: Source of the CA certificate.
+        :param pulumi.Input[_builtins.bool] ca_enabled: Whether mutual authentication is enabled.
+        :param pulumi.Input[_builtins.str] certificate_id: Server certificate ID bound to the listener.
+        :param pulumi.Input[_builtins.str] certificate_source: Source of the server certificate.
+        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout, in seconds.
+        :param pulumi.Input[_builtins.str] description: Listener description. Length must be 0–255 characters.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the listener.
+        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
+        :param pulumi.Input[_builtins.str] listener_name: Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
+        :param pulumi.Input[_builtins.str] pca_certificate_id: Private Certificate Authority (PCA) certificate ID.
+        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID.
+        :param pulumi.Input[_builtins.str] security_policy_type: TLS security policy type.
+        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid range: 1–65535.
+        :param pulumi.Input[Sequence[pulumi.Input['NlbListenerTagArgs']]] tags: Listener tag list.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         pulumi.set(__self__, "load_balancer_id", load_balancer_id)
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "protocol", protocol)
         pulumi.set(__self__, "server_group_id", server_group_id)
+        if ca_certificate_id is not None:
+            pulumi.set(__self__, "ca_certificate_id", ca_certificate_id)
+        if ca_certificate_source is not None:
+            pulumi.set(__self__, "ca_certificate_source", ca_certificate_source)
+        if ca_enabled is not None:
+            pulumi.set(__self__, "ca_enabled", ca_enabled)
         if certificate_id is not None:
             pulumi.set(__self__, "certificate_id", certificate_id)
+        if certificate_source is not None:
+            pulumi.set(__self__, "certificate_source", certificate_source)
         if connection_timeout is not None:
             pulumi.set(__self__, "connection_timeout", connection_timeout)
         if description is not None:
@@ -69,12 +86,14 @@ class NlbListenerArgs:
             pulumi.set(__self__, "enabled", enabled)
         if end_port is not None:
             pulumi.set(__self__, "end_port", end_port)
-        if healths is not None:
-            pulumi.set(__self__, "healths", healths)
         if listener_name is not None:
             pulumi.set(__self__, "listener_name", listener_name)
+        if pca_certificate_id is not None:
+            pulumi.set(__self__, "pca_certificate_id", pca_certificate_id)
         if security_policy_id is not None:
             pulumi.set(__self__, "security_policy_id", security_policy_id)
+        if security_policy_type is not None:
+            pulumi.set(__self__, "security_policy_type", security_policy_type)
         if start_port is not None:
             pulumi.set(__self__, "start_port", start_port)
         if tags is not None:
@@ -84,7 +103,7 @@ class NlbListenerArgs:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Load balancer instance ID
+        Network load balancer instance ID.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -96,7 +115,7 @@ class NlbListenerArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[_builtins.int]:
         """
-        Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        Port used by the listener to receive requests. Valid range: 0–65535.
         """
         return pulumi.get(self, "port")
 
@@ -108,7 +127,7 @@ class NlbListenerArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        Listener protocol type: TCP, UDP, TLS
+        Listener protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -120,7 +139,7 @@ class NlbListenerArgs:
     @pulumi.getter(name="serverGroupId")
     def server_group_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Server group ID associated with the listener
+        Backend server group ID associated with the listener.
         """
         return pulumi.get(self, "server_group_id")
 
@@ -129,10 +148,46 @@ class NlbListenerArgs:
         pulumi.set(self, "server_group_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="caCertificateId")
+    def ca_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CA certificate ID used for mutual authentication.
+        """
+        return pulumi.get(self, "ca_certificate_id")
+
+    @ca_certificate_id.setter
+    def ca_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ca_certificate_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caCertificateSource")
+    def ca_certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Source of the CA certificate.
+        """
+        return pulumi.get(self, "ca_certificate_source")
+
+    @ca_certificate_source.setter
+    def ca_certificate_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ca_certificate_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caEnabled")
+    def ca_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether mutual authentication is enabled.
+        """
+        return pulumi.get(self, "ca_enabled")
+
+    @ca_enabled.setter
+    def ca_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ca_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        Server certificate ID bound to the listener.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -141,10 +196,22 @@ class NlbListenerArgs:
         pulumi.set(self, "certificate_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="certificateSource")
+    def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Source of the server certificate.
+        """
+        return pulumi.get(self, "certificate_source")
+
+    @certificate_source.setter
+    def certificate_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "certificate_source", value)
+
+    @_builtins.property
     @pulumi.getter(name="connectionTimeout")
     def connection_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Listener connection timeout (seconds)
+        Listener connection timeout, in seconds.
         """
         return pulumi.get(self, "connection_timeout")
 
@@ -156,7 +223,7 @@ class NlbListenerArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener description
+        Listener description. Length must be 0–255 characters.
         """
         return pulumi.get(self, "description")
 
@@ -168,7 +235,7 @@ class NlbListenerArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Listener enabled: true (enabled); false (disabled)
+        Whether to enable the listener.
         """
         return pulumi.get(self, "enabled")
 
@@ -180,7 +247,7 @@ class NlbListenerArgs:
     @pulumi.getter(name="endPort")
     def end_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        End port for all-port listening. Valid only when Port is 0.
+        End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         """
         return pulumi.get(self, "end_port")
 
@@ -189,23 +256,10 @@ class NlbListenerArgs:
         pulumi.set(self, "end_port", value)
 
     @_builtins.property
-    @pulumi.getter
-    def healths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthArgs']]]]:
-        """
-        Backend instance health check response information
-        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        """
-        return pulumi.get(self, "healths")
-
-    @healths.setter
-    def healths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthArgs']]]]):
-        pulumi.set(self, "healths", value)
-
-    @_builtins.property
     @pulumi.getter(name="listenerName")
     def listener_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener name
+        Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         """
         return pulumi.get(self, "listener_name")
 
@@ -214,10 +268,22 @@ class NlbListenerArgs:
         pulumi.set(self, "listener_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="pcaCertificateId")
+    def pca_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Private Certificate Authority (PCA) certificate ID.
+        """
+        return pulumi.get(self, "pca_certificate_id")
+
+    @pca_certificate_id.setter
+    def pca_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pca_certificate_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="securityPolicyId")
     def security_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        TLS security policy ID.
         """
         return pulumi.get(self, "security_policy_id")
 
@@ -226,10 +292,22 @@ class NlbListenerArgs:
         pulumi.set(self, "security_policy_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="securityPolicyType")
+    def security_policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        TLS security policy type.
+        """
+        return pulumi.get(self, "security_policy_type")
+
+    @security_policy_type.setter
+    def security_policy_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "security_policy_type", value)
+
+    @_builtins.property
     @pulumi.getter(name="startPort")
     def start_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Start port for all-port listening. Valid only when Port is 0.
+        Start port for all-port listening. Valid range: 1–65535.
         """
         return pulumi.get(self, "start_port")
 
@@ -241,7 +319,7 @@ class NlbListenerArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerTagArgs']]]]:
         """
-        Resource tags
+        Listener tag list.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "tags")
@@ -254,19 +332,26 @@ class NlbListenerArgs:
 @pulumi.input_type
 class _NlbListenerState:
     def __init__(__self__, *,
+                 account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  created_time: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  end_port: pulumi.Input[Optional[_builtins.int]] = None,
-                 healths: pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthArgs']]]] = None,
+                 health: pulumi.Input[Optional['NlbListenerHealthArgs']] = None,
                  listener_id: pulumi.Input[Optional[_builtins.str]] = None,
                  listener_name: pulumi.Input[Optional[_builtins.str]] = None,
                  load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 pca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 security_policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  server_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  start_port: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -275,29 +360,45 @@ class _NlbListenerState:
         """
         Input properties used for looking up and filtering NlbListener resources.
 
-        :param pulumi.Input[_builtins.str] certificate_id: TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
-        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout (seconds)
+        :param pulumi.Input[_builtins.str] account_id: Account ID to which the resource belongs.
+        :param pulumi.Input[_builtins.str] ca_certificate_id: CA certificate ID used for mutual authentication.
+        :param pulumi.Input[_builtins.str] ca_certificate_source: Source of the CA certificate.
+        :param pulumi.Input[_builtins.bool] ca_enabled: Whether mutual authentication is enabled.
+        :param pulumi.Input[_builtins.str] certificate_id: Server certificate ID bound to the listener.
+        :param pulumi.Input[_builtins.str] certificate_source: Source of the server certificate.
+        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout, in seconds.
         :param pulumi.Input[_builtins.str] created_time: Listener creation time
-        :param pulumi.Input[_builtins.str] description: Listener description
-        :param pulumi.Input[_builtins.bool] enabled: Listener enabled: true (enabled); false (disabled)
-        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[Sequence[pulumi.Input['NlbListenerHealthArgs']]] healths: Backend instance health check response information
+        :param pulumi.Input[_builtins.str] description: Listener description. Length must be 0–255 characters.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the listener.
+        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
+        :param pulumi.Input['NlbListenerHealthArgs'] health: Listener health check information.
+        :param pulumi.Input[_builtins.str] listener_id: Network load balancer listener ID.
+        :param pulumi.Input[_builtins.str] listener_name: Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
+        :param pulumi.Input[_builtins.str] load_balancer_id: Network load balancer instance ID.
+        :param pulumi.Input[_builtins.str] pca_certificate_id: Private Certificate Authority (PCA) certificate ID.
+        :param pulumi.Input[_builtins.int] port: Port used by the listener to receive requests. Valid range: 0–65535.
+        :param pulumi.Input[_builtins.str] protocol: Listener protocol.
+        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID.
+        :param pulumi.Input[_builtins.str] security_policy_type: TLS security policy type.
+        :param pulumi.Input[_builtins.str] server_group_id: Backend server group ID associated with the listener.
+        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid range: 1–65535.
+        :param pulumi.Input[_builtins.str] status: Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
+        :param pulumi.Input[Sequence[pulumi.Input['NlbListenerTagArgs']]] tags: Listener tag list.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] listener_id: Listener unique identifier
-        :param pulumi.Input[_builtins.str] listener_name: Listener name
-        :param pulumi.Input[_builtins.str] load_balancer_id: Load balancer instance ID
-        :param pulumi.Input[_builtins.int] port: Port on which the listener receives requests. 0 indicates all-port listening is enabled.
-        :param pulumi.Input[_builtins.str] protocol: Listener protocol type: TCP, UDP, TLS
-        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
-        :param pulumi.Input[_builtins.str] server_group_id: Server group ID associated with the listener
-        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[_builtins.str] status: Listener status
-        :param pulumi.Input[Sequence[pulumi.Input['NlbListenerTagArgs']]] tags: Resource tags
-               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] updated_time: Listener's most recent operation time
+        :param pulumi.Input[_builtins.str] updated_time: Last update time of the listener.
         """
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+        if ca_certificate_id is not None:
+            pulumi.set(__self__, "ca_certificate_id", ca_certificate_id)
+        if ca_certificate_source is not None:
+            pulumi.set(__self__, "ca_certificate_source", ca_certificate_source)
+        if ca_enabled is not None:
+            pulumi.set(__self__, "ca_enabled", ca_enabled)
         if certificate_id is not None:
             pulumi.set(__self__, "certificate_id", certificate_id)
+        if certificate_source is not None:
+            pulumi.set(__self__, "certificate_source", certificate_source)
         if connection_timeout is not None:
             pulumi.set(__self__, "connection_timeout", connection_timeout)
         if created_time is not None:
@@ -308,20 +409,24 @@ class _NlbListenerState:
             pulumi.set(__self__, "enabled", enabled)
         if end_port is not None:
             pulumi.set(__self__, "end_port", end_port)
-        if healths is not None:
-            pulumi.set(__self__, "healths", healths)
+        if health is not None:
+            pulumi.set(__self__, "health", health)
         if listener_id is not None:
             pulumi.set(__self__, "listener_id", listener_id)
         if listener_name is not None:
             pulumi.set(__self__, "listener_name", listener_name)
         if load_balancer_id is not None:
             pulumi.set(__self__, "load_balancer_id", load_balancer_id)
+        if pca_certificate_id is not None:
+            pulumi.set(__self__, "pca_certificate_id", pca_certificate_id)
         if port is not None:
             pulumi.set(__self__, "port", port)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
         if security_policy_id is not None:
             pulumi.set(__self__, "security_policy_id", security_policy_id)
+        if security_policy_type is not None:
+            pulumi.set(__self__, "security_policy_type", security_policy_type)
         if server_group_id is not None:
             pulumi.set(__self__, "server_group_id", server_group_id)
         if start_port is not None:
@@ -334,10 +439,58 @@ class _NlbListenerState:
             pulumi.set(__self__, "updated_time", updated_time)
 
     @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Account ID to which the resource belongs.
+        """
+        return pulumi.get(self, "account_id")
+
+    @account_id.setter
+    def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caCertificateId")
+    def ca_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CA certificate ID used for mutual authentication.
+        """
+        return pulumi.get(self, "ca_certificate_id")
+
+    @ca_certificate_id.setter
+    def ca_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ca_certificate_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caCertificateSource")
+    def ca_certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Source of the CA certificate.
+        """
+        return pulumi.get(self, "ca_certificate_source")
+
+    @ca_certificate_source.setter
+    def ca_certificate_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ca_certificate_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="caEnabled")
+    def ca_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether mutual authentication is enabled.
+        """
+        return pulumi.get(self, "ca_enabled")
+
+    @ca_enabled.setter
+    def ca_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ca_enabled", value)
+
+    @_builtins.property
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        Server certificate ID bound to the listener.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -346,10 +499,22 @@ class _NlbListenerState:
         pulumi.set(self, "certificate_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="certificateSource")
+    def certificate_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Source of the server certificate.
+        """
+        return pulumi.get(self, "certificate_source")
+
+    @certificate_source.setter
+    def certificate_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "certificate_source", value)
+
+    @_builtins.property
     @pulumi.getter(name="connectionTimeout")
     def connection_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Listener connection timeout (seconds)
+        Listener connection timeout, in seconds.
         """
         return pulumi.get(self, "connection_timeout")
 
@@ -373,7 +538,7 @@ class _NlbListenerState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener description
+        Listener description. Length must be 0–255 characters.
         """
         return pulumi.get(self, "description")
 
@@ -385,7 +550,7 @@ class _NlbListenerState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Listener enabled: true (enabled); false (disabled)
+        Whether to enable the listener.
         """
         return pulumi.get(self, "enabled")
 
@@ -397,7 +562,7 @@ class _NlbListenerState:
     @pulumi.getter(name="endPort")
     def end_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        End port for all-port listening. Valid only when Port is 0.
+        End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         """
         return pulumi.get(self, "end_port")
 
@@ -407,22 +572,21 @@ class _NlbListenerState:
 
     @_builtins.property
     @pulumi.getter
-    def healths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthArgs']]]]:
+    def health(self) -> pulumi.Input[Optional['NlbListenerHealthArgs']]:
         """
-        Backend instance health check response information
-        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        Listener health check information.
         """
-        return pulumi.get(self, "healths")
+        return pulumi.get(self, "health")
 
-    @healths.setter
-    def healths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerHealthArgs']]]]):
-        pulumi.set(self, "healths", value)
+    @health.setter
+    def health(self, value: pulumi.Input[Optional['NlbListenerHealthArgs']]):
+        pulumi.set(self, "health", value)
 
     @_builtins.property
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener unique identifier
+        Network load balancer listener ID.
         """
         return pulumi.get(self, "listener_id")
 
@@ -434,7 +598,7 @@ class _NlbListenerState:
     @pulumi.getter(name="listenerName")
     def listener_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener name
+        Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         """
         return pulumi.get(self, "listener_name")
 
@@ -446,7 +610,7 @@ class _NlbListenerState:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Load balancer instance ID
+        Network load balancer instance ID.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -455,10 +619,22 @@ class _NlbListenerState:
         pulumi.set(self, "load_balancer_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="pcaCertificateId")
+    def pca_certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Private Certificate Authority (PCA) certificate ID.
+        """
+        return pulumi.get(self, "pca_certificate_id")
+
+    @pca_certificate_id.setter
+    def pca_certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pca_certificate_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        Port used by the listener to receive requests. Valid range: 0–65535.
         """
         return pulumi.get(self, "port")
 
@@ -470,7 +646,7 @@ class _NlbListenerState:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener protocol type: TCP, UDP, TLS
+        Listener protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -482,7 +658,7 @@ class _NlbListenerState:
     @pulumi.getter(name="securityPolicyId")
     def security_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        TLS security policy ID.
         """
         return pulumi.get(self, "security_policy_id")
 
@@ -491,10 +667,22 @@ class _NlbListenerState:
         pulumi.set(self, "security_policy_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="securityPolicyType")
+    def security_policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        TLS security policy type.
+        """
+        return pulumi.get(self, "security_policy_type")
+
+    @security_policy_type.setter
+    def security_policy_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "security_policy_type", value)
+
+    @_builtins.property
     @pulumi.getter(name="serverGroupId")
     def server_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Server group ID associated with the listener
+        Backend server group ID associated with the listener.
         """
         return pulumi.get(self, "server_group_id")
 
@@ -506,7 +694,7 @@ class _NlbListenerState:
     @pulumi.getter(name="startPort")
     def start_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Start port for all-port listening. Valid only when Port is 0.
+        Start port for all-port listening. Valid range: 1–65535.
         """
         return pulumi.get(self, "start_port")
 
@@ -518,7 +706,7 @@ class _NlbListenerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener status
+        Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
         """
         return pulumi.get(self, "status")
 
@@ -530,7 +718,7 @@ class _NlbListenerState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NlbListenerTagArgs']]]]:
         """
-        Resource tags
+        Listener tag list.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "tags")
@@ -543,7 +731,7 @@ class _NlbListenerState:
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Listener's most recent operation time
+        Last update time of the listener.
         """
         return pulumi.get(self, "updated_time")
 
@@ -558,23 +746,28 @@ class NlbListener(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  end_port: pulumi.Input[Optional[_builtins.int]] = None,
-                 healths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NlbListenerHealthArgs', 'NlbListenerHealthArgsDict']]]]] = None,
                  listener_name: pulumi.Input[Optional[_builtins.str]] = None,
                  load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 pca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 security_policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  server_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  start_port: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NlbListenerTagArgs', 'NlbListenerTagArgsDict']]]]] = None,
                  __props__=None):
         """
-        The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.
+        The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.
 
         ## Example Usage
 
@@ -583,10 +776,10 @@ class NlbListener(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         c_lbnlb_listener_demo = bytepluscc.clb.NlbListener("CLBNLBListenerDemo",
-            load_balancer_id="nlb-11zz9w3jqptz449iegfwvxxxx",
+            load_balancer_id="nlb-xxxxxxxx",
             protocol="TCP",
-            port=0,
-            server_group_id="rsp-11zz9wdewa3uo49ieggq8xxxx",
+            port=80,
+            server_group_id="rsp-xxxxxxxx",
             connection_timeout=60,
             description="CLBNLBListenerDemo description",
             enabled=True,
@@ -606,21 +799,25 @@ class NlbListener(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] certificate_id: TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
-        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout (seconds)
-        :param pulumi.Input[_builtins.str] description: Listener description
-        :param pulumi.Input[_builtins.bool] enabled: Listener enabled: true (enabled); false (disabled)
-        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NlbListenerHealthArgs', 'NlbListenerHealthArgsDict']]]] healths: Backend instance health check response information
-               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] listener_name: Listener name
-        :param pulumi.Input[_builtins.str] load_balancer_id: Load balancer instance ID
-        :param pulumi.Input[_builtins.int] port: Port on which the listener receives requests. 0 indicates all-port listening is enabled.
-        :param pulumi.Input[_builtins.str] protocol: Listener protocol type: TCP, UDP, TLS
-        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
-        :param pulumi.Input[_builtins.str] server_group_id: Server group ID associated with the listener
-        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NlbListenerTagArgs', 'NlbListenerTagArgsDict']]]] tags: Resource tags
+        :param pulumi.Input[_builtins.str] ca_certificate_id: CA certificate ID used for mutual authentication.
+        :param pulumi.Input[_builtins.str] ca_certificate_source: Source of the CA certificate.
+        :param pulumi.Input[_builtins.bool] ca_enabled: Whether mutual authentication is enabled.
+        :param pulumi.Input[_builtins.str] certificate_id: Server certificate ID bound to the listener.
+        :param pulumi.Input[_builtins.str] certificate_source: Source of the server certificate.
+        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout, in seconds.
+        :param pulumi.Input[_builtins.str] description: Listener description. Length must be 0–255 characters.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the listener.
+        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
+        :param pulumi.Input[_builtins.str] listener_name: Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
+        :param pulumi.Input[_builtins.str] load_balancer_id: Network load balancer instance ID.
+        :param pulumi.Input[_builtins.str] pca_certificate_id: Private Certificate Authority (PCA) certificate ID.
+        :param pulumi.Input[_builtins.int] port: Port used by the listener to receive requests. Valid range: 0–65535.
+        :param pulumi.Input[_builtins.str] protocol: Listener protocol.
+        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID.
+        :param pulumi.Input[_builtins.str] security_policy_type: TLS security policy type.
+        :param pulumi.Input[_builtins.str] server_group_id: Backend server group ID associated with the listener.
+        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid range: 1–65535.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NlbListenerTagArgs', 'NlbListenerTagArgsDict']]]] tags: Listener tag list.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         ...
@@ -630,7 +827,7 @@ class NlbListener(pulumi.CustomResource):
                  args: NlbListenerArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.
+        The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.
 
         ## Example Usage
 
@@ -639,10 +836,10 @@ class NlbListener(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         c_lbnlb_listener_demo = bytepluscc.clb.NlbListener("CLBNLBListenerDemo",
-            load_balancer_id="nlb-11zz9w3jqptz449iegfwvxxxx",
+            load_balancer_id="nlb-xxxxxxxx",
             protocol="TCP",
-            port=0,
-            server_group_id="rsp-11zz9wdewa3uo49ieggq8xxxx",
+            port=80,
+            server_group_id="rsp-xxxxxxxx",
             connection_timeout=60,
             description="CLBNLBListenerDemo description",
             enabled=True,
@@ -675,17 +872,22 @@ class NlbListener(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
                  connection_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  end_port: pulumi.Input[Optional[_builtins.int]] = None,
-                 healths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NlbListenerHealthArgs', 'NlbListenerHealthArgsDict']]]]] = None,
                  listener_name: pulumi.Input[Optional[_builtins.str]] = None,
                  load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 pca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 security_policy_type: pulumi.Input[Optional[_builtins.str]] = None,
                  server_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  start_port: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NlbListenerTagArgs', 'NlbListenerTagArgsDict']]]]] = None,
@@ -698,16 +900,20 @@ class NlbListener(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = NlbListenerArgs.__new__(NlbListenerArgs)
 
+            __props__.__dict__["ca_certificate_id"] = ca_certificate_id
+            __props__.__dict__["ca_certificate_source"] = ca_certificate_source
+            __props__.__dict__["ca_enabled"] = ca_enabled
             __props__.__dict__["certificate_id"] = certificate_id
+            __props__.__dict__["certificate_source"] = certificate_source
             __props__.__dict__["connection_timeout"] = connection_timeout
             __props__.__dict__["description"] = description
             __props__.__dict__["enabled"] = enabled
             __props__.__dict__["end_port"] = end_port
-            __props__.__dict__["healths"] = healths
             __props__.__dict__["listener_name"] = listener_name
             if load_balancer_id is None and not opts.urn:
                 raise TypeError("Missing required property 'load_balancer_id'")
             __props__.__dict__["load_balancer_id"] = load_balancer_id
+            __props__.__dict__["pca_certificate_id"] = pca_certificate_id
             if port is None and not opts.urn:
                 raise TypeError("Missing required property 'port'")
             __props__.__dict__["port"] = port
@@ -715,12 +921,15 @@ class NlbListener(pulumi.CustomResource):
                 raise TypeError("Missing required property 'protocol'")
             __props__.__dict__["protocol"] = protocol
             __props__.__dict__["security_policy_id"] = security_policy_id
+            __props__.__dict__["security_policy_type"] = security_policy_type
             if server_group_id is None and not opts.urn:
                 raise TypeError("Missing required property 'server_group_id'")
             __props__.__dict__["server_group_id"] = server_group_id
             __props__.__dict__["start_port"] = start_port
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["account_id"] = None
             __props__.__dict__["created_time"] = None
+            __props__.__dict__["health"] = None
             __props__.__dict__["listener_id"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_time"] = None
@@ -734,19 +943,26 @@ class NlbListener(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            account_id: pulumi.Input[Optional[_builtins.str]] = None,
+            ca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+            ca_certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
+            ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+            certificate_source: pulumi.Input[Optional[_builtins.str]] = None,
             connection_timeout: pulumi.Input[Optional[_builtins.int]] = None,
             created_time: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             end_port: pulumi.Input[Optional[_builtins.int]] = None,
-            healths: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NlbListenerHealthArgs', 'NlbListenerHealthArgsDict']]]]] = None,
+            health: pulumi.Input[Optional[Union['NlbListenerHealthArgs', 'NlbListenerHealthArgsDict']]] = None,
             listener_id: pulumi.Input[Optional[_builtins.str]] = None,
             listener_name: pulumi.Input[Optional[_builtins.str]] = None,
             load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
+            pca_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
             port: pulumi.Input[Optional[_builtins.int]] = None,
             protocol: pulumi.Input[Optional[_builtins.str]] = None,
             security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            security_policy_type: pulumi.Input[Optional[_builtins.str]] = None,
             server_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             start_port: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -759,44 +975,57 @@ class NlbListener(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] certificate_id: TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
-        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout (seconds)
+        :param pulumi.Input[_builtins.str] account_id: Account ID to which the resource belongs.
+        :param pulumi.Input[_builtins.str] ca_certificate_id: CA certificate ID used for mutual authentication.
+        :param pulumi.Input[_builtins.str] ca_certificate_source: Source of the CA certificate.
+        :param pulumi.Input[_builtins.bool] ca_enabled: Whether mutual authentication is enabled.
+        :param pulumi.Input[_builtins.str] certificate_id: Server certificate ID bound to the listener.
+        :param pulumi.Input[_builtins.str] certificate_source: Source of the server certificate.
+        :param pulumi.Input[_builtins.int] connection_timeout: Listener connection timeout, in seconds.
         :param pulumi.Input[_builtins.str] created_time: Listener creation time
-        :param pulumi.Input[_builtins.str] description: Listener description
-        :param pulumi.Input[_builtins.bool] enabled: Listener enabled: true (enabled); false (disabled)
-        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NlbListenerHealthArgs', 'NlbListenerHealthArgsDict']]]] healths: Backend instance health check response information
+        :param pulumi.Input[_builtins.str] description: Listener description. Length must be 0–255 characters.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the listener.
+        :param pulumi.Input[_builtins.int] end_port: End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
+        :param pulumi.Input[Union['NlbListenerHealthArgs', 'NlbListenerHealthArgsDict']] health: Listener health check information.
+        :param pulumi.Input[_builtins.str] listener_id: Network load balancer listener ID.
+        :param pulumi.Input[_builtins.str] listener_name: Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
+        :param pulumi.Input[_builtins.str] load_balancer_id: Network load balancer instance ID.
+        :param pulumi.Input[_builtins.str] pca_certificate_id: Private Certificate Authority (PCA) certificate ID.
+        :param pulumi.Input[_builtins.int] port: Port used by the listener to receive requests. Valid range: 0–65535.
+        :param pulumi.Input[_builtins.str] protocol: Listener protocol.
+        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID.
+        :param pulumi.Input[_builtins.str] security_policy_type: TLS security policy type.
+        :param pulumi.Input[_builtins.str] server_group_id: Backend server group ID associated with the listener.
+        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid range: 1–65535.
+        :param pulumi.Input[_builtins.str] status: Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NlbListenerTagArgs', 'NlbListenerTagArgsDict']]]] tags: Listener tag list.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] listener_id: Listener unique identifier
-        :param pulumi.Input[_builtins.str] listener_name: Listener name
-        :param pulumi.Input[_builtins.str] load_balancer_id: Load balancer instance ID
-        :param pulumi.Input[_builtins.int] port: Port on which the listener receives requests. 0 indicates all-port listening is enabled.
-        :param pulumi.Input[_builtins.str] protocol: Listener protocol type: TCP, UDP, TLS
-        :param pulumi.Input[_builtins.str] security_policy_id: TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
-        :param pulumi.Input[_builtins.str] server_group_id: Server group ID associated with the listener
-        :param pulumi.Input[_builtins.int] start_port: Start port for all-port listening. Valid only when Port is 0.
-        :param pulumi.Input[_builtins.str] status: Listener status
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NlbListenerTagArgs', 'NlbListenerTagArgsDict']]]] tags: Resource tags
-               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.str] updated_time: Listener's most recent operation time
+        :param pulumi.Input[_builtins.str] updated_time: Last update time of the listener.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _NlbListenerState.__new__(_NlbListenerState)
 
+        __props__.__dict__["account_id"] = account_id
+        __props__.__dict__["ca_certificate_id"] = ca_certificate_id
+        __props__.__dict__["ca_certificate_source"] = ca_certificate_source
+        __props__.__dict__["ca_enabled"] = ca_enabled
         __props__.__dict__["certificate_id"] = certificate_id
+        __props__.__dict__["certificate_source"] = certificate_source
         __props__.__dict__["connection_timeout"] = connection_timeout
         __props__.__dict__["created_time"] = created_time
         __props__.__dict__["description"] = description
         __props__.__dict__["enabled"] = enabled
         __props__.__dict__["end_port"] = end_port
-        __props__.__dict__["healths"] = healths
+        __props__.__dict__["health"] = health
         __props__.__dict__["listener_id"] = listener_id
         __props__.__dict__["listener_name"] = listener_name
         __props__.__dict__["load_balancer_id"] = load_balancer_id
+        __props__.__dict__["pca_certificate_id"] = pca_certificate_id
         __props__.__dict__["port"] = port
         __props__.__dict__["protocol"] = protocol
         __props__.__dict__["security_policy_id"] = security_policy_id
+        __props__.__dict__["security_policy_type"] = security_policy_type
         __props__.__dict__["server_group_id"] = server_group_id
         __props__.__dict__["start_port"] = start_port
         __props__.__dict__["status"] = status
@@ -805,18 +1034,58 @@ class NlbListener(pulumi.CustomResource):
         return NlbListener(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        Account ID to which the resource belongs.
+        """
+        return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="caCertificateId")
+    def ca_certificate_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        CA certificate ID used for mutual authentication.
+        """
+        return pulumi.get(self, "ca_certificate_id")
+
+    @_builtins.property
+    @pulumi.getter(name="caCertificateSource")
+    def ca_certificate_source(self) -> pulumi.Output[_builtins.str]:
+        """
+        Source of the CA certificate.
+        """
+        return pulumi.get(self, "ca_certificate_source")
+
+    @_builtins.property
+    @pulumi.getter(name="caEnabled")
+    def ca_enabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether mutual authentication is enabled.
+        """
+        return pulumi.get(self, "ca_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> pulumi.Output[_builtins.str]:
         """
-        TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        Server certificate ID bound to the listener.
         """
         return pulumi.get(self, "certificate_id")
+
+    @_builtins.property
+    @pulumi.getter(name="certificateSource")
+    def certificate_source(self) -> pulumi.Output[_builtins.str]:
+        """
+        Source of the server certificate.
+        """
+        return pulumi.get(self, "certificate_source")
 
     @_builtins.property
     @pulumi.getter(name="connectionTimeout")
     def connection_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        Listener connection timeout (seconds)
+        Listener connection timeout, in seconds.
         """
         return pulumi.get(self, "connection_timeout")
 
@@ -832,7 +1101,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
-        Listener description
+        Listener description. Length must be 0–255 characters.
         """
         return pulumi.get(self, "description")
 
@@ -840,7 +1109,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Listener enabled: true (enabled); false (disabled)
+        Whether to enable the listener.
         """
         return pulumi.get(self, "enabled")
 
@@ -848,24 +1117,23 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter(name="endPort")
     def end_port(self) -> pulumi.Output[_builtins.int]:
         """
-        End port for all-port listening. Valid only when Port is 0.
+        End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         """
         return pulumi.get(self, "end_port")
 
     @_builtins.property
     @pulumi.getter
-    def healths(self) -> pulumi.Output[Sequence['outputs.NlbListenerHealth']]:
+    def health(self) -> pulumi.Output['outputs.NlbListenerHealth']:
         """
-        Backend instance health check response information
-        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        Listener health check information.
         """
-        return pulumi.get(self, "healths")
+        return pulumi.get(self, "health")
 
     @_builtins.property
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Listener unique identifier
+        Network load balancer listener ID.
         """
         return pulumi.get(self, "listener_id")
 
@@ -873,7 +1141,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter(name="listenerName")
     def listener_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Listener name
+        Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         """
         return pulumi.get(self, "listener_name")
 
@@ -881,15 +1149,23 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Load balancer instance ID
+        Network load balancer instance ID.
         """
         return pulumi.get(self, "load_balancer_id")
+
+    @_builtins.property
+    @pulumi.getter(name="pcaCertificateId")
+    def pca_certificate_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        Private Certificate Authority (PCA) certificate ID.
+        """
+        return pulumi.get(self, "pca_certificate_id")
 
     @_builtins.property
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.int]:
         """
-        Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        Port used by the listener to receive requests. Valid range: 0–65535.
         """
         return pulumi.get(self, "port")
 
@@ -897,7 +1173,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter
     def protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        Listener protocol type: TCP, UDP, TLS
+        Listener protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -905,15 +1181,23 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter(name="securityPolicyId")
     def security_policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        TLS security policy ID.
         """
         return pulumi.get(self, "security_policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="securityPolicyType")
+    def security_policy_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        TLS security policy type.
+        """
+        return pulumi.get(self, "security_policy_type")
 
     @_builtins.property
     @pulumi.getter(name="serverGroupId")
     def server_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Server group ID associated with the listener
+        Backend server group ID associated with the listener.
         """
         return pulumi.get(self, "server_group_id")
 
@@ -921,7 +1205,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter(name="startPort")
     def start_port(self) -> pulumi.Output[_builtins.int]:
         """
-        Start port for all-port listening. Valid only when Port is 0.
+        Start port for all-port listening. Valid range: 1–65535.
         """
         return pulumi.get(self, "start_port")
 
@@ -929,7 +1213,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Listener status
+        Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
         """
         return pulumi.get(self, "status")
 
@@ -937,7 +1221,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Sequence['outputs.NlbListenerTag']]:
         """
-        Resource tags
+        Listener tag list.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "tags")
@@ -946,7 +1230,7 @@ class NlbListener(pulumi.CustomResource):
     @pulumi.getter(name="updatedTime")
     def updated_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Listener's most recent operation time
+        Last update time of the listener.
         """
         return pulumi.get(self, "updated_time")
 

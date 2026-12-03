@@ -11,7 +11,7 @@ using Pulumi;
 namespace Byteplus.Pulumi.Bytepluscc.Clb
 {
     /// <summary>
-    /// The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.
+    /// The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.
     /// 
     /// ## Example Usage
     /// 
@@ -25,10 +25,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
     /// {
     ///     var cLBNLBListenerDemo = new Bytepluscc.Clb.NlbListener("CLBNLBListenerDemo", new()
     ///     {
-    ///         LoadBalancerId = "nlb-11zz9w3jqptz449iegfwvxxxx",
+    ///         LoadBalancerId = "nlb-xxxxxxxx",
     ///         Protocol = "TCP",
-    ///         Port = 0,
-    ///         ServerGroupId = "rsp-11zz9wdewa3uo49ieggq8xxxx",
+    ///         Port = 80,
+    ///         ServerGroupId = "rsp-xxxxxxxx",
     ///         ConnectionTimeout = 60,
     ///         Description = "CLBNLBListenerDemo description",
     ///         Enabled = true,
@@ -56,13 +56,43 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
     public partial class NlbListener : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        /// Account ID to which the resource belongs.
+        /// </summary>
+        [Output("accountId")]
+        public Output<string> AccountId { get; private set; } = null!;
+
+        /// <summary>
+        /// CA certificate ID used for mutual authentication.
+        /// </summary>
+        [Output("caCertificateId")]
+        public Output<string> CaCertificateId { get; private set; } = null!;
+
+        /// <summary>
+        /// Source of the CA certificate.
+        /// </summary>
+        [Output("caCertificateSource")]
+        public Output<string> CaCertificateSource { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether mutual authentication is enabled.
+        /// </summary>
+        [Output("caEnabled")]
+        public Output<bool> CaEnabled { get; private set; } = null!;
+
+        /// <summary>
+        /// Server certificate ID bound to the listener.
         /// </summary>
         [Output("certificateId")]
         public Output<string> CertificateId { get; private set; } = null!;
 
         /// <summary>
-        /// Listener connection timeout (seconds)
+        /// Source of the server certificate.
+        /// </summary>
+        [Output("certificateSource")]
+        public Output<string> CertificateSource { get; private set; } = null!;
+
+        /// <summary>
+        /// Listener connection timeout, in seconds.
         /// </summary>
         [Output("connectionTimeout")]
         public Output<int> ConnectionTimeout { get; private set; } = null!;
@@ -74,93 +104,104 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
         public Output<string> CreatedTime { get; private set; } = null!;
 
         /// <summary>
-        /// Listener description
+        /// Listener description. Length must be 0–255 characters.
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Listener enabled: true (enabled); false (disabled)
+        /// Whether to enable the listener.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// End port for all-port listening. Valid only when Port is 0.
+        /// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         /// </summary>
         [Output("endPort")]
         public Output<int> EndPort { get; private set; } = null!;
 
         /// <summary>
-        /// Backend instance health check response information
-        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// Listener health check information.
         /// </summary>
-        [Output("healths")]
-        public Output<ImmutableArray<Outputs.NlbListenerHealth>> Healths { get; private set; } = null!;
+        [Output("health")]
+        public Output<Outputs.NlbListenerHealth> Health { get; private set; } = null!;
 
         /// <summary>
-        /// Listener unique identifier
+        /// Network load balancer listener ID.
         /// </summary>
         [Output("listenerId")]
         public Output<string> ListenerId { get; private set; } = null!;
 
         /// <summary>
-        /// Listener name
+        /// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         /// </summary>
         [Output("listenerName")]
         public Output<string> ListenerName { get; private set; } = null!;
 
         /// <summary>
-        /// Load balancer instance ID
+        /// Network load balancer instance ID.
         /// </summary>
         [Output("loadBalancerId")]
         public Output<string> LoadBalancerId { get; private set; } = null!;
 
         /// <summary>
-        /// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        /// Private Certificate Authority (PCA) certificate ID.
+        /// </summary>
+        [Output("pcaCertificateId")]
+        public Output<string> PcaCertificateId { get; private set; } = null!;
+
+        /// <summary>
+        /// Port used by the listener to receive requests. Valid range: 0–65535.
         /// </summary>
         [Output("port")]
         public Output<int> Port { get; private set; } = null!;
 
         /// <summary>
-        /// Listener protocol type: TCP, UDP, TLS
+        /// Listener protocol.
         /// </summary>
         [Output("protocol")]
         public Output<string> Protocol { get; private set; } = null!;
 
         /// <summary>
-        /// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        /// TLS security policy ID.
         /// </summary>
         [Output("securityPolicyId")]
         public Output<string> SecurityPolicyId { get; private set; } = null!;
 
         /// <summary>
-        /// Server group ID associated with the listener
+        /// TLS security policy type.
+        /// </summary>
+        [Output("securityPolicyType")]
+        public Output<string> SecurityPolicyType { get; private set; } = null!;
+
+        /// <summary>
+        /// Backend server group ID associated with the listener.
         /// </summary>
         [Output("serverGroupId")]
         public Output<string> ServerGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Start port for all-port listening. Valid only when Port is 0.
+        /// Start port for all-port listening. Valid range: 1–65535.
         /// </summary>
         [Output("startPort")]
         public Output<int> StartPort { get; private set; } = null!;
 
         /// <summary>
-        /// Listener status
+        /// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Resource tags
+        /// Listener tag list.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<Outputs.NlbListenerTag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Listener's most recent operation time
+        /// Last update time of the listener.
         /// </summary>
         [Output("updatedTime")]
         public Output<string> UpdatedTime { get; private set; } = null!;
@@ -213,86 +254,109 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
     public sealed class NlbListenerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        /// CA certificate ID used for mutual authentication.
+        /// </summary>
+        [Input("caCertificateId")]
+        public Input<string>? CaCertificateId { get; set; }
+
+        /// <summary>
+        /// Source of the CA certificate.
+        /// </summary>
+        [Input("caCertificateSource")]
+        public Input<string>? CaCertificateSource { get; set; }
+
+        /// <summary>
+        /// Whether mutual authentication is enabled.
+        /// </summary>
+        [Input("caEnabled")]
+        public Input<bool>? CaEnabled { get; set; }
+
+        /// <summary>
+        /// Server certificate ID bound to the listener.
         /// </summary>
         [Input("certificateId")]
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>
-        /// Listener connection timeout (seconds)
+        /// Source of the server certificate.
+        /// </summary>
+        [Input("certificateSource")]
+        public Input<string>? CertificateSource { get; set; }
+
+        /// <summary>
+        /// Listener connection timeout, in seconds.
         /// </summary>
         [Input("connectionTimeout")]
         public Input<int>? ConnectionTimeout { get; set; }
 
         /// <summary>
-        /// Listener description
+        /// Listener description. Length must be 0–255 characters.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Listener enabled: true (enabled); false (disabled)
+        /// Whether to enable the listener.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// End port for all-port listening. Valid only when Port is 0.
+        /// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         /// </summary>
         [Input("endPort")]
         public Input<int>? EndPort { get; set; }
 
-        [Input("healths")]
-        private InputList<Inputs.NlbListenerHealthArgs>? _healths;
-
         /// <summary>
-        /// Backend instance health check response information
-        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        /// </summary>
-        public InputList<Inputs.NlbListenerHealthArgs> Healths
-        {
-            get => _healths ?? (_healths = new InputList<Inputs.NlbListenerHealthArgs>());
-            set => _healths = value;
-        }
-
-        /// <summary>
-        /// Listener name
+        /// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         /// </summary>
         [Input("listenerName")]
         public Input<string>? ListenerName { get; set; }
 
         /// <summary>
-        /// Load balancer instance ID
+        /// Network load balancer instance ID.
         /// </summary>
         [Input("loadBalancerId", required: true)]
         public Input<string> LoadBalancerId { get; set; } = null!;
 
         /// <summary>
-        /// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        /// Private Certificate Authority (PCA) certificate ID.
+        /// </summary>
+        [Input("pcaCertificateId")]
+        public Input<string>? PcaCertificateId { get; set; }
+
+        /// <summary>
+        /// Port used by the listener to receive requests. Valid range: 0–65535.
         /// </summary>
         [Input("port", required: true)]
         public Input<int> Port { get; set; } = null!;
 
         /// <summary>
-        /// Listener protocol type: TCP, UDP, TLS
+        /// Listener protocol.
         /// </summary>
         [Input("protocol", required: true)]
         public Input<string> Protocol { get; set; } = null!;
 
         /// <summary>
-        /// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        /// TLS security policy ID.
         /// </summary>
         [Input("securityPolicyId")]
         public Input<string>? SecurityPolicyId { get; set; }
 
         /// <summary>
-        /// Server group ID associated with the listener
+        /// TLS security policy type.
+        /// </summary>
+        [Input("securityPolicyType")]
+        public Input<string>? SecurityPolicyType { get; set; }
+
+        /// <summary>
+        /// Backend server group ID associated with the listener.
         /// </summary>
         [Input("serverGroupId", required: true)]
         public Input<string> ServerGroupId { get; set; } = null!;
 
         /// <summary>
-        /// Start port for all-port listening. Valid only when Port is 0.
+        /// Start port for all-port listening. Valid range: 1–65535.
         /// </summary>
         [Input("startPort")]
         public Input<int>? StartPort { get; set; }
@@ -301,7 +365,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
         private InputList<Inputs.NlbListenerTagArgs>? _tags;
 
         /// <summary>
-        /// Resource tags
+        /// Listener tag list.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         public InputList<Inputs.NlbListenerTagArgs> Tags
@@ -319,13 +383,43 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
     public sealed class NlbListenerState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
+        /// Account ID to which the resource belongs.
+        /// </summary>
+        [Input("accountId")]
+        public Input<string>? AccountId { get; set; }
+
+        /// <summary>
+        /// CA certificate ID used for mutual authentication.
+        /// </summary>
+        [Input("caCertificateId")]
+        public Input<string>? CaCertificateId { get; set; }
+
+        /// <summary>
+        /// Source of the CA certificate.
+        /// </summary>
+        [Input("caCertificateSource")]
+        public Input<string>? CaCertificateSource { get; set; }
+
+        /// <summary>
+        /// Whether mutual authentication is enabled.
+        /// </summary>
+        [Input("caEnabled")]
+        public Input<bool>? CaEnabled { get; set; }
+
+        /// <summary>
+        /// Server certificate ID bound to the listener.
         /// </summary>
         [Input("certificateId")]
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>
-        /// Listener connection timeout (seconds)
+        /// Source of the server certificate.
+        /// </summary>
+        [Input("certificateSource")]
+        public Input<string>? CertificateSource { get; set; }
+
+        /// <summary>
+        /// Listener connection timeout, in seconds.
         /// </summary>
         [Input("connectionTimeout")]
         public Input<int>? ConnectionTimeout { get; set; }
@@ -337,86 +431,91 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
         public Input<string>? CreatedTime { get; set; }
 
         /// <summary>
-        /// Listener description
+        /// Listener description. Length must be 0–255 characters.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Listener enabled: true (enabled); false (disabled)
+        /// Whether to enable the listener.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// End port for all-port listening. Valid only when Port is 0.
+        /// End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
         /// </summary>
         [Input("endPort")]
         public Input<int>? EndPort { get; set; }
 
-        [Input("healths")]
-        private InputList<Inputs.NlbListenerHealthGetArgs>? _healths;
-
         /// <summary>
-        /// Backend instance health check response information
-        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// Listener health check information.
         /// </summary>
-        public InputList<Inputs.NlbListenerHealthGetArgs> Healths
-        {
-            get => _healths ?? (_healths = new InputList<Inputs.NlbListenerHealthGetArgs>());
-            set => _healths = value;
-        }
+        [Input("health")]
+        public Input<Inputs.NlbListenerHealthGetArgs>? Health { get; set; }
 
         /// <summary>
-        /// Listener unique identifier
+        /// Network load balancer listener ID.
         /// </summary>
         [Input("listenerId")]
         public Input<string>? ListenerId { get; set; }
 
         /// <summary>
-        /// Listener name
+        /// Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
         /// </summary>
         [Input("listenerName")]
         public Input<string>? ListenerName { get; set; }
 
         /// <summary>
-        /// Load balancer instance ID
+        /// Network load balancer instance ID.
         /// </summary>
         [Input("loadBalancerId")]
         public Input<string>? LoadBalancerId { get; set; }
 
         /// <summary>
-        /// Port on which the listener receives requests. 0 indicates all-port listening is enabled.
+        /// Private Certificate Authority (PCA) certificate ID.
+        /// </summary>
+        [Input("pcaCertificateId")]
+        public Input<string>? PcaCertificateId { get; set; }
+
+        /// <summary>
+        /// Port used by the listener to receive requests. Valid range: 0–65535.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// Listener protocol type: TCP, UDP, TLS
+        /// Listener protocol.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls*cipher*policy*1*0 .tls*cipher*policy*1*1 .tls*cipher*policy*1*2 .tls*cipher*policy*1*2*strict .tls*cipher*policy*1*2*strict*with*1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
+        /// TLS security policy ID.
         /// </summary>
         [Input("securityPolicyId")]
         public Input<string>? SecurityPolicyId { get; set; }
 
         /// <summary>
-        /// Server group ID associated with the listener
+        /// TLS security policy type.
+        /// </summary>
+        [Input("securityPolicyType")]
+        public Input<string>? SecurityPolicyType { get; set; }
+
+        /// <summary>
+        /// Backend server group ID associated with the listener.
         /// </summary>
         [Input("serverGroupId")]
         public Input<string>? ServerGroupId { get; set; }
 
         /// <summary>
-        /// Start port for all-port listening. Valid only when Port is 0.
+        /// Start port for all-port listening. Valid range: 1–65535.
         /// </summary>
         [Input("startPort")]
         public Input<int>? StartPort { get; set; }
 
         /// <summary>
-        /// Listener status
+        /// Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -425,7 +524,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
         private InputList<Inputs.NlbListenerTagGetArgs>? _tags;
 
         /// <summary>
-        /// Resource tags
+        /// Listener tag list.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         public InputList<Inputs.NlbListenerTagGetArgs> Tags
@@ -435,7 +534,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Clb
         }
 
         /// <summary>
-        /// Listener's most recent operation time
+        /// Last update time of the listener.
         /// </summary>
         [Input("updatedTime")]
         public Input<string>? UpdatedTime { get; set; }

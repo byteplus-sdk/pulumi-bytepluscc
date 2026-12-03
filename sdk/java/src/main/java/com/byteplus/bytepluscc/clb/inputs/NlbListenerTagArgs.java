@@ -16,14 +16,14 @@ public final class NlbListenerTagArgs extends com.pulumi.resources.ResourceArgs 
     public static final NlbListenerTagArgs Empty = new NlbListenerTagArgs();
 
     /**
-     * Tag key
+     * User tag key. Length must be 1–128 characters.
      * 
      */
     @Import(name="key")
     private @Nullable Output<String> key;
 
     /**
-     * @return Tag key
+     * @return User tag key. Length must be 1–128 characters.
      * 
      */
     public Optional<Output<String>> key() {
@@ -31,14 +31,14 @@ public final class NlbListenerTagArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Tag value
+     * User tag value. Length must be 0–256 characters. Case-sensitive.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return Tag value
+     * @return User tag value. Length must be 0–256 characters. Case-sensitive.
      * 
      */
     public Optional<Output<String>> value() {
@@ -71,7 +71,7 @@ public final class NlbListenerTagArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param key Tag key
+         * @param key User tag key. Length must be 1–128 characters.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class NlbListenerTagArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param key Tag key
+         * @param key User tag key. Length must be 1–128 characters.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class NlbListenerTagArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param value Tag value
+         * @param value User tag value. Length must be 0–256 characters. Case-sensitive.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class NlbListenerTagArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param value Tag value
+         * @param value User tag value. Length must be 0–256 characters. Case-sensitive.
          * 
          * @return builder
          * 
