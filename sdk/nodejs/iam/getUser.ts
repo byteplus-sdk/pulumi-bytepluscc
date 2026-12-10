@@ -31,7 +31,7 @@ export interface GetUserArgs {
  */
 export interface GetUserResult {
     /**
-     * Sub-user's access key.
+     * Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
      */
     readonly accessKeys: outputs.iam.GetUserAccessKey[];
     /**

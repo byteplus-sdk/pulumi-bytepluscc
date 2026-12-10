@@ -20,7 +20,7 @@ import java.util.Objects;
 @CustomType
 public final class GetUserResult {
     /**
-     * @return Sub-user&#39;s access key.
+     * @return Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
      * 
      */
     private List<GetUserAccessKey> accessKeys;
@@ -117,7 +117,7 @@ public final class GetUserResult {
 
     private GetUserResult() {}
     /**
-     * @return Sub-user&#39;s access key.
+     * @return Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
      * 
      */
     public List<GetUserAccessKey> accessKeys() {

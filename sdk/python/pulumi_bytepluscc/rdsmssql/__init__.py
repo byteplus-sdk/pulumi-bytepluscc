@@ -14,6 +14,9 @@ from .get_backup import *
 from .get_backups import *
 from .get_instance import *
 from .get_instances import *
+from .get_ssl import *
+from .get_ssls import *
 from .instance import *
+from .ssl import *
 from ._inputs import *
 from . import outputs

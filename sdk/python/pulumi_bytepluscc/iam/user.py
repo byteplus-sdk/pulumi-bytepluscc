@@ -22,6 +22,7 @@ __all__ = ['UserArgs', 'User']
 class UserArgs:
     def __init__(__self__, *,
                  user_name: pulumi.Input[_builtins.str],
+                 access_keys: pulumi.Input[Optional[Sequence[pulumi.Input['UserAccessKeyArgs']]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
@@ -36,6 +37,8 @@ class UserArgs:
         The set of arguments for constructing a User resource.
 
         :param pulumi.Input[_builtins.str] user_name: Sub-user name, username. Length 1–64. Supports English, numbers, underscores, and .-@ characters.
+        :param pulumi.Input[Sequence[pulumi.Input['UserAccessKeyArgs']]] access_keys: Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] description: Description for the sub-user, up to 255 characters.
         :param pulumi.Input[_builtins.str] display_name: Display name for the sub-user, user display name. Length 1–128. Supports Chinese, English, numbers, spaces, and .-_@ characters only.
         :param pulumi.Input[_builtins.str] email: Sub-user's email address.
@@ -50,6 +53,8 @@ class UserArgs:
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         pulumi.set(__self__, "user_name", user_name)
+        if access_keys is not None:
+            pulumi.set(__self__, "access_keys", access_keys)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if display_name is not None:
@@ -82,6 +87,19 @@ class UserArgs:
     @user_name.setter
     def user_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeys")
+    def access_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['UserAccessKeyArgs']]]]:
+        """
+        Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "access_keys")
+
+    @access_keys.setter
+    def access_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['UserAccessKeyArgs']]]]):
+        pulumi.set(self, "access_keys", value)
 
     @_builtins.property
     @pulumi.getter
@@ -230,7 +248,7 @@ class _UserState:
         """
         Input properties used for looking up and filtering User resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['UserAccessKeyArgs']]] access_keys: Sub-user's access key.
+        :param pulumi.Input[Sequence[pulumi.Input['UserAccessKeyArgs']]] access_keys: Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.float] account_id: Main account to which the sub-user belongs.
         :param pulumi.Input[_builtins.str] create_date: Sub-user's creation time.
@@ -293,7 +311,7 @@ class _UserState:
     @pulumi.getter(name="accessKeys")
     def access_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['UserAccessKeyArgs']]]]:
         """
-        Sub-user's access key.
+        Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "access_keys")
@@ -515,6 +533,7 @@ class User(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 access_keys: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserAccessKeyArgs', 'UserAccessKeyArgsDict']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
@@ -559,6 +578,8 @@ class User(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['UserAccessKeyArgs', 'UserAccessKeyArgsDict']]]] access_keys: Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] description: Description for the sub-user, up to 255 characters.
         :param pulumi.Input[_builtins.str] display_name: Display name for the sub-user, user display name. Length 1–128. Supports Chinese, English, numbers, spaces, and .-_@ characters only.
         :param pulumi.Input[_builtins.str] email: Sub-user's email address.
@@ -624,6 +645,7 @@ class User(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 access_keys: pulumi.Input[Optional[Sequence[pulumi.Input[Union['UserAccessKeyArgs', 'UserAccessKeyArgsDict']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
@@ -644,6 +666,7 @@ class User(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = UserArgs.__new__(UserArgs)
 
+            __props__.__dict__["access_keys"] = access_keys
             __props__.__dict__["description"] = description
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["email"] = email
@@ -657,7 +680,6 @@ class User(pulumi.CustomResource):
             if user_name is None and not opts.urn:
                 raise TypeError("Missing required property 'user_name'")
             __props__.__dict__["user_name"] = user_name
-            __props__.__dict__["access_keys"] = None
             __props__.__dict__["account_id"] = None
             __props__.__dict__["create_date"] = None
             __props__.__dict__["mobile_phone_is_verify"] = None
@@ -699,7 +721,7 @@ class User(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['UserAccessKeyArgs', 'UserAccessKeyArgsDict']]]] access_keys: Sub-user's access key.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['UserAccessKeyArgs', 'UserAccessKeyArgsDict']]]] access_keys: Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.float] account_id: Main account to which the sub-user belongs.
         :param pulumi.Input[_builtins.str] create_date: Sub-user's creation time.
@@ -749,7 +771,7 @@ class User(pulumi.CustomResource):
     @pulumi.getter(name="accessKeys")
     def access_keys(self) -> pulumi.Output[Sequence['outputs.UserAccessKey']]:
         """
-        Sub-user's access key.
+        Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "access_keys")

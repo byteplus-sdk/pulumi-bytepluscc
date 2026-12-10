@@ -20,46 +20,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Iam.Inputs
         public Input<string>? AccessKeyId { get; set; }
 
         /// <summary>
-        /// Access key creation time.
-        /// </summary>
-        [Input("createDate")]
-        public Input<string>? CreateDate { get; set; }
-
-        /// <summary>
-        /// Most recently used service region.
-        /// </summary>
-        [Input("region")]
-        public Input<string>? Region { get; set; }
-
-        /// <summary>
-        /// Last used time of the access key.
-        /// </summary>
-        [Input("requestTime")]
-        public Input<string>? RequestTime { get; set; }
-
-        /// <summary>
-        /// Name of the most recently used service.
-        /// </summary>
-        [Input("service")]
-        public Input<string>? Service { get; set; }
-
-        /// <summary>
-        /// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+        /// Access key status. 'active' means enabled, 'inactive' means disabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
-
-        /// <summary>
-        /// Access key update time.
-        /// </summary>
-        [Input("updateDate")]
-        public Input<string>? UpdateDate { get; set; }
-
-        /// <summary>
-        /// Access key Secret.
-        /// </summary>
-        [Input("userName")]
-        public Input<string>? UserName { get; set; }
 
         public UserAccessKeyArgs()
         {

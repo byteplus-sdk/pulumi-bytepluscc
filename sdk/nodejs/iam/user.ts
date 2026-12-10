@@ -65,10 +65,10 @@ export class User extends pulumi.CustomResource {
     }
 
     /**
-     * Sub-user's access key.
+     * Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
-    declare public /*out*/ readonly accessKeys: pulumi.Output<outputs.iam.UserAccessKey[]>;
+    declare public readonly accessKeys: pulumi.Output<outputs.iam.UserAccessKey[]>;
     /**
      * Main account to which the sub-user belongs.
      */
@@ -176,6 +176,7 @@ export class User extends pulumi.CustomResource {
             if (args?.userName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'userName'");
             }
+            resourceInputs["accessKeys"] = args?.accessKeys;
             resourceInputs["description"] = args?.description;
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["email"] = args?.email;
@@ -187,7 +188,6 @@ export class User extends pulumi.CustomResource {
             resourceInputs["securityConfig"] = args?.securityConfig;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["userName"] = args?.userName;
-            resourceInputs["accessKeys"] = undefined /*out*/;
             resourceInputs["accountId"] = undefined /*out*/;
             resourceInputs["createDate"] = undefined /*out*/;
             resourceInputs["mobilePhoneIsVerify"] = undefined /*out*/;
@@ -205,7 +205,7 @@ export class User extends pulumi.CustomResource {
  */
 export interface UserState {
     /**
-     * Sub-user's access key.
+     * Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
     accessKeys?: pulumi.Input<pulumi.Input<inputs.iam.UserAccessKey>[] | undefined>;
@@ -285,6 +285,11 @@ export interface UserState {
  * The set of arguments for constructing a User resource.
  */
 export interface UserArgs {
+    /**
+     * Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    accessKeys?: pulumi.Input<pulumi.Input<inputs.iam.UserAccessKey>[] | undefined>;
     /**
      * Description for the sub-user, up to 255 characters.
      */

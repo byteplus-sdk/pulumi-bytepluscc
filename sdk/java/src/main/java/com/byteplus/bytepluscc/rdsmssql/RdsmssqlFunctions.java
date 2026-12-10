@@ -10,12 +10,16 @@ import com.byteplus.bytepluscc.rdsmssql.inputs.GetBackupArgs;
 import com.byteplus.bytepluscc.rdsmssql.inputs.GetBackupPlainArgs;
 import com.byteplus.bytepluscc.rdsmssql.inputs.GetInstanceArgs;
 import com.byteplus.bytepluscc.rdsmssql.inputs.GetInstancePlainArgs;
+import com.byteplus.bytepluscc.rdsmssql.inputs.GetSslArgs;
+import com.byteplus.bytepluscc.rdsmssql.inputs.GetSslPlainArgs;
 import com.byteplus.bytepluscc.rdsmssql.outputs.GetAllowListResult;
 import com.byteplus.bytepluscc.rdsmssql.outputs.GetAllowListsResult;
 import com.byteplus.bytepluscc.rdsmssql.outputs.GetBackupResult;
 import com.byteplus.bytepluscc.rdsmssql.outputs.GetBackupsResult;
 import com.byteplus.bytepluscc.rdsmssql.outputs.GetInstanceResult;
 import com.byteplus.bytepluscc.rdsmssql.outputs.GetInstancesResult;
+import com.byteplus.bytepluscc.rdsmssql.outputs.GetSslResult;
+import com.byteplus.bytepluscc.rdsmssql.outputs.GetSslsResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -276,5 +280,89 @@ public final class RdsmssqlFunctions {
      */
     public static CompletableFuture<GetInstancesResult> getInstancesPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("bytepluscc:rdsmssql/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args) {
+        return getSsl(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args) {
+        return getSslPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:rdsmssql/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:rdsmssql/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:rdsmssql/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls() {
+        return getSsls(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain() {
+        return getSslsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args) {
+        return getSsls(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args) {
+        return getSslsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:rdsmssql/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:rdsmssql/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:rdsmssql/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
     }
 }

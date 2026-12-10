@@ -1483,6 +1483,14 @@ _utilities.register(
  },
  {
   "pkg": "bytepluscc",
+  "mod": "rdsmssql/ssl",
+  "fqn": "pulumi_bytepluscc.rdsmssql",
+  "classes": {
+   "bytepluscc:rdsmssql/ssl:Ssl": "Ssl"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
   "mod": "rdsmysql/allowList",
   "fqn": "pulumi_bytepluscc.rdsmysql",
   "classes": {

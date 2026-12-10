@@ -27,7 +27,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
     ///     {
     ///         Host = "www.testwaf.com",
     ///         RuleTag = "J000000000025",
-    ///         BotType = "search_engine_bot",
     ///         Action = "js",
     ///         ProjectName = "default",
     ///         VerificationExemptionTime = 300,

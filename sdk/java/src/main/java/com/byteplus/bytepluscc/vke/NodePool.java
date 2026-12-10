@@ -68,7 +68,7 @@ import javax.annotation.Nullable;
  *                 .priority(10)
  *                 .subnet_policy("ZoneBalance")
  *                 .build())
- *             .clusterId("cd6gojxxxxxxxxxxx")
+ *             .clusterId("cdcbv8cxxxxxxxxxxx")
  *             .kubernetesConfig(NodePoolKubernetesConfigArgs.builder()
  *                 .auto_sync_disabled(false)
  *                 .containerd_config(Map.ofEntries(
@@ -85,6 +85,11 @@ import javax.annotation.Nullable;
  *                         Map.entry("key", "memory.available"),
  *                         Map.entry("value", "15%")
  *                     ))),
+ *                     Map.entry("featureGates", Map.ofEntries(
+ *                         Map.entry("clusterTrustBundle", true),
+ *                         Map.entry("clusterTrustBundleProjection", true),
+ *                         Map.entry("podCertificateRequest", true)
+ *                     )),
  *                     Map.entry("kubeApiBurst", 10),
  *                     Map.entry("kubeApiQps", 5),
  *                     Map.entry("kubeReserved", Arrays.asList(Map.ofEntries(
@@ -119,7 +124,7 @@ import javax.annotation.Nullable;
  *                 .enabled(true)
  *                 .remedy_config(Map.ofEntries(
  *                     Map.entry("enabled", true),
- *                     Map.entry("remedyId", "R20260227xxxxxxxxxxx")
+ *                     Map.entry("remedyId", "R20260228xxxxxxxxxxx")
  *                 ))
  *                 .build())
  *             .name("test")
@@ -133,16 +138,16 @@ import javax.annotation.Nullable;
  *                     Map.entry("onDemandPercentageAboveBaseCapacity", 0)
  *                 ))
  *                 .security(NodePoolNodeConfigSecurityArgs.builder()
- *                     .securityGroupIds("sg-1a14cxqxxxxxxxxxx")
+ *                     .securityGroupIds("sg-37vgzaaxxxxxxxxxx")
  *                     .securityStrategies("Hids")
  *                     .login(NodePoolNodeConfigSecurityLoginArgs.builder()
- *                         .sshKeyPairName("MigrationKey-job-yecd7xxxxxxxxxx")
+ *                         .sshKeyPairName("ccapi-keypair-xxxx")
  *                         .build())
  *                     .build())
  *                 .data_volumes(Arrays.asList(Map.ofEntries(
  *                     Map.entry("mountPoint", "/dev/vdb"),
  *                     Map.entry("size", 100),
- *                     Map.entry("snapshotId", "snap-3wvah8xxxxxxxxxx"),
+ *                     Map.entry("snapshotId", "snap-3wr914xxxxxxxxxx"),
  *                     Map.entry("type", "ESSD_PL0")
  *                 )))
  *                 .system_volume(Map.ofEntries(
@@ -150,15 +155,16 @@ import javax.annotation.Nullable;
  *                     Map.entry("type", "ESSD_PL0")
  *                 ))
  *                 .additional_container_storage_enabled(true)
- *                 .deployment_set_group_number(0)
- *                 .deployment_set_id("dps-yedy0wxxxxxxxxxx")
+ *                 .deployment_set_group_number(1)
+ *                 .deployment_set_id("dps-ye70bexxxxxxxxxx")
  *                 .hostname("node-host")
- *                 .image_id("image-ybqi99xxxxxxxxxxx")
+ *                 .image_id("image-yd7m36xxxxxxxxxxx")
  *                 .initialize_script("YmFzaCxxxxx9maxxxxx")
  *                 .instance_name("node")
- *                 .instance_type_ids(Arrays.asList("ecs.g4il.large"))
+ *                 .instance_type_ids(Arrays.asList("ecs.g3il.large"))
  *                 .name_prefix("name-prefix")
  *                 .network_traffic_mode("Standard")
+ *                 .pre_script("IyEvYmluL2Jhc2gKZWNobyBwcmUtc2NyaXB0Cg==")
  *                 .project_name("default")
  *                 .public_access_config(Map.ofEntries(
  *                     Map.entry("billingType", 2),
@@ -166,7 +172,7 @@ import javax.annotation.Nullable;
  *                     Map.entry("bandwidth", 5)
  *                 ))
  *                 .public_access_enabled(false)
- *                 .subnet_ids(Arrays.asList("subnet-ijifxxxxxo8cuxxxxx"))
+ *                 .subnet_ids(Arrays.asList("subnet-lcl25txxxxxxxxxxx"))
  *                 .tags(NodePoolNodeConfigTagArgs.builder()
  *                     .key("key")
  *                     .value("value")

@@ -20,6 +20,7 @@ import * as utilities from "../utilities";
  *     name: "VKEClusterDemo",
  *     description: "VKEClusterDemo",
  *     deleteProtectionEnabled: true,
+ *     kubernetesVersionCreate: "1.36",
  *     clusterConfig: {
  *         subnet_ids: ["subnet-***"],
  *         api_server_public_access_enabled: true,
@@ -36,17 +37,30 @@ import * as utilities from "../utilities";
  *         pod_network_mode: "VpcCniShared",
  *         vpc_cni_config: {
  *             subnetIds: ["subnet-***"],
- *             trunkEniEnabled: false,
  *         },
  *     },
  *     servicesConfig: {
  *         service_cidrsv_4: ["172.22.xxx.0/22"],
  *     },
+ *     kubernetesConfig: {
+ *         controlPlaneConfig: {
+ *             kubeApiServerConfig: {
+ *                 featureGates: {
+ *                     clusterTrustBundle: true,
+ *                     clusterTrustBundleProjection: true,
+ *                     podCertificateRequest: true,
+ *                 },
+ *             },
+ *         },
+ *     },
+ *     maintenanceWindowConfig: {
+ *         exemptStartDate: "20261217",
+ *         exemptEndDate: "20261219",
+ *     },
  *     tags: [{
  *         key: "env",
  *         value: "test",
  *     }],
- *     kubernetesVersionCreate: "1.30",
  * });
  * ```
  *

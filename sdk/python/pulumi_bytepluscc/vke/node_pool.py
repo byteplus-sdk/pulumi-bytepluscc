@@ -408,7 +408,7 @@ class NodePool(pulumi.CustomResource):
                 "priority": 10,
                 "subnet_policy": "ZoneBalance",
             },
-            cluster_id="cd6gojxxxxxxxxxxx",
+            cluster_id="cdcbv8cxxxxxxxxxxx",
             kubernetes_config={
                 "auto_sync_disabled": False,
                 "containerd_config": {
@@ -425,6 +425,11 @@ class NodePool(pulumi.CustomResource):
                         "key": "memory.available",
                         "value": "15%",
                     }],
+                    "featureGates": {
+                        "clusterTrustBundle": True,
+                        "clusterTrustBundleProjection": True,
+                        "podCertificateRequest": True,
+                    },
                     "kubeApiBurst": 10,
                     "kubeApiQps": 5,
                     "kubeReserved": [{
@@ -459,7 +464,7 @@ class NodePool(pulumi.CustomResource):
                 "enabled": True,
                 "remedy_config": {
                     "enabled": True,
-                    "remedyId": "R20260227xxxxxxxxxxx",
+                    "remedyId": "R20260228xxxxxxxxxxx",
                 },
             },
             name="test",
@@ -473,16 +478,16 @@ class NodePool(pulumi.CustomResource):
                     "onDemandPercentageAboveBaseCapacity": 0,
                 },
                 "security": {
-                    "security_group_ids": ["sg-1a14cxqxxxxxxxxxx"],
+                    "security_group_ids": ["sg-37vgzaaxxxxxxxxxx"],
                     "security_strategies": ["Hids"],
                     "login": {
-                        "ssh_key_pair_name": "MigrationKey-job-yecd7xxxxxxxxxx",
+                        "ssh_key_pair_name": "ccapi-keypair-xxxx",
                     },
                 },
                 "data_volumes": [{
                     "mountPoint": "/dev/vdb",
                     "size": 100,
-                    "snapshotId": "snap-3wvah8xxxxxxxxxx",
+                    "snapshotId": "snap-3wr914xxxxxxxxxx",
                     "type": "ESSD_PL0",
                 }],
                 "system_volume": {
@@ -490,15 +495,16 @@ class NodePool(pulumi.CustomResource):
                     "type": "ESSD_PL0",
                 },
                 "additional_container_storage_enabled": True,
-                "deployment_set_group_number": 0,
-                "deployment_set_id": "dps-yedy0wxxxxxxxxxx",
+                "deployment_set_group_number": 1,
+                "deployment_set_id": "dps-ye70bexxxxxxxxxx",
                 "hostname": "node-host",
-                "image_id": "image-ybqi99xxxxxxxxxxx",
+                "image_id": "image-yd7m36xxxxxxxxxxx",
                 "initialize_script": "YmFzaCxxxxx9maxxxxx",
                 "instance_name": "node",
-                "instance_type_ids": ["ecs.g4il.large"],
+                "instance_type_ids": ["ecs.g3il.large"],
                 "name_prefix": "name-prefix",
                 "network_traffic_mode": "Standard",
+                "pre_script": "IyEvYmluL2Jhc2gKZWNobyBwcmUtc2NyaXB0Cg==",
                 "project_name": "default",
                 "public_access_config": {
                     "billingType": 2,
@@ -506,7 +512,7 @@ class NodePool(pulumi.CustomResource):
                     "bandwidth": 5,
                 },
                 "public_access_enabled": False,
-                "subnet_ids": ["subnet-ijifxxxxxo8cuxxxxx"],
+                "subnet_ids": ["subnet-lcl25txxxxxxxxxxx"],
                 "tags": [{
                     "key": "key",
                     "value": "value",
@@ -561,7 +567,7 @@ class NodePool(pulumi.CustomResource):
                 "priority": 10,
                 "subnet_policy": "ZoneBalance",
             },
-            cluster_id="cd6gojxxxxxxxxxxx",
+            cluster_id="cdcbv8cxxxxxxxxxxx",
             kubernetes_config={
                 "auto_sync_disabled": False,
                 "containerd_config": {
@@ -578,6 +584,11 @@ class NodePool(pulumi.CustomResource):
                         "key": "memory.available",
                         "value": "15%",
                     }],
+                    "featureGates": {
+                        "clusterTrustBundle": True,
+                        "clusterTrustBundleProjection": True,
+                        "podCertificateRequest": True,
+                    },
                     "kubeApiBurst": 10,
                     "kubeApiQps": 5,
                     "kubeReserved": [{
@@ -612,7 +623,7 @@ class NodePool(pulumi.CustomResource):
                 "enabled": True,
                 "remedy_config": {
                     "enabled": True,
-                    "remedyId": "R20260227xxxxxxxxxxx",
+                    "remedyId": "R20260228xxxxxxxxxxx",
                 },
             },
             name="test",
@@ -626,16 +637,16 @@ class NodePool(pulumi.CustomResource):
                     "onDemandPercentageAboveBaseCapacity": 0,
                 },
                 "security": {
-                    "security_group_ids": ["sg-1a14cxqxxxxxxxxxx"],
+                    "security_group_ids": ["sg-37vgzaaxxxxxxxxxx"],
                     "security_strategies": ["Hids"],
                     "login": {
-                        "ssh_key_pair_name": "MigrationKey-job-yecd7xxxxxxxxxx",
+                        "ssh_key_pair_name": "ccapi-keypair-xxxx",
                     },
                 },
                 "data_volumes": [{
                     "mountPoint": "/dev/vdb",
                     "size": 100,
-                    "snapshotId": "snap-3wvah8xxxxxxxxxx",
+                    "snapshotId": "snap-3wr914xxxxxxxxxx",
                     "type": "ESSD_PL0",
                 }],
                 "system_volume": {
@@ -643,15 +654,16 @@ class NodePool(pulumi.CustomResource):
                     "type": "ESSD_PL0",
                 },
                 "additional_container_storage_enabled": True,
-                "deployment_set_group_number": 0,
-                "deployment_set_id": "dps-yedy0wxxxxxxxxxx",
+                "deployment_set_group_number": 1,
+                "deployment_set_id": "dps-ye70bexxxxxxxxxx",
                 "hostname": "node-host",
-                "image_id": "image-ybqi99xxxxxxxxxxx",
+                "image_id": "image-yd7m36xxxxxxxxxxx",
                 "initialize_script": "YmFzaCxxxxx9maxxxxx",
                 "instance_name": "node",
-                "instance_type_ids": ["ecs.g4il.large"],
+                "instance_type_ids": ["ecs.g3il.large"],
                 "name_prefix": "name-prefix",
                 "network_traffic_mode": "Standard",
+                "pre_script": "IyEvYmluL2Jhc2gKZWNobyBwcmUtc2NyaXB0Cg==",
                 "project_name": "default",
                 "public_access_config": {
                     "billingType": 2,
@@ -659,7 +671,7 @@ class NodePool(pulumi.CustomResource):
                     "bandwidth": 5,
                 },
                 "public_access_enabled": False,
-                "subnet_ids": ["subnet-ijifxxxxxo8cuxxxxx"],
+                "subnet_ids": ["subnet-lcl25txxxxxxxxxxx"],
                 "tags": [{
                     "key": "key",
                     "value": "value",

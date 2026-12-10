@@ -64,7 +64,7 @@ import (
 type User struct {
 	pulumi.CustomResourceState
 
-	// Sub-user's access key.
+	// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	AccessKeys UserAccessKeyArrayOutput `pulumi:"accessKeys"`
 	// Main account to which the sub-user belongs.
@@ -138,7 +138,7 @@ func GetUser(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering User resources.
 type userState struct {
-	// Sub-user's access key.
+	// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	AccessKeys []UserAccessKey `pulumi:"accessKeys"`
 	// Main account to which the sub-user belongs.
@@ -180,7 +180,7 @@ type userState struct {
 }
 
 type UserState struct {
-	// Sub-user's access key.
+	// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	AccessKeys UserAccessKeyArrayInput
 	// Main account to which the sub-user belongs.
@@ -226,6 +226,9 @@ func (UserState) ElementType() reflect.Type {
 }
 
 type userArgs struct {
+	// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	AccessKeys []UserAccessKey `pulumi:"accessKeys"`
 	// Description for the sub-user, up to 255 characters.
 	Description *string `pulumi:"description"`
 	// Display name for the sub-user, user display name. Length 1–128. Supports Chinese, English, numbers, spaces, and .-_@ characters only.
@@ -254,6 +257,9 @@ type userArgs struct {
 
 // The set of arguments for constructing a User resource.
 type UserArgs struct {
+	// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	AccessKeys UserAccessKeyArrayInput
 	// Description for the sub-user, up to 255 characters.
 	Description pulumi.StringPtrInput
 	// Display name for the sub-user, user display name. Length 1–128. Supports Chinese, English, numbers, spaces, and .-_@ characters only.
@@ -367,7 +373,7 @@ func (o UserOutput) ToUserOutputWithContext(ctx context.Context) UserOutput {
 	return o
 }
 
-// Sub-user's access key.
+// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
 // Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 func (o UserOutput) AccessKeys() UserAccessKeyArrayOutput {
 	return o.ApplyT(func(v *User) UserAccessKeyArrayOutput { return v.AccessKeys }).(UserAccessKeyArrayOutput)

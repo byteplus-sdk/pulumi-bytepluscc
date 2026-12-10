@@ -9621,33 +9621,9 @@ export namespace iam {
          */
         accessKeyId?: pulumi.Input<string | undefined>;
         /**
-         * Access key creation time.
-         */
-        createDate?: pulumi.Input<string | undefined>;
-        /**
-         * Most recently used service region.
-         */
-        region?: pulumi.Input<string | undefined>;
-        /**
-         * Last used time of the access key.
-         */
-        requestTime?: pulumi.Input<string | undefined>;
-        /**
-         * Name of the most recently used service.
-         */
-        service?: pulumi.Input<string | undefined>;
-        /**
-         * Access key status. 'Active' means enabled, 'Inactive' means disabled.
+         * Access key status. 'active' means enabled, 'inactive' means disabled.
          */
         status?: pulumi.Input<string | undefined>;
-        /**
-         * Access key update time.
-         */
-        updateDate?: pulumi.Input<string | undefined>;
-        /**
-         * Access key Secret.
-         */
-        userName?: pulumi.Input<string | undefined>;
     }
 
     export interface UserLoginProfile {

@@ -46,7 +46,6 @@ import javax.annotation.Nullable;
  *         var example = new SystemBot("example", SystemBotArgs.builder()
  *             .host("www.testwaf.com")
  *             .ruleTag("J000000000025")
- *             .botType("search_engine_bot")
  *             .action("js")
  *             .projectName("default")
  *             .verificationExemptionTime(300)

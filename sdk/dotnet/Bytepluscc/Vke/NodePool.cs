@@ -34,7 +34,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///             Priority = 10,
     ///             Subnet_policy = "ZoneBalance",
     ///         },
-    ///         ClusterId = "cd6gojxxxxxxxxxxx",
+    ///         ClusterId = "cdcbv8cxxxxxxxxxxx",
     ///         KubernetesConfig = new Bytepluscc.Vke.Inputs.NodePoolKubernetesConfigArgs
     ///         {
     ///             Auto_sync_disabled = false,
@@ -67,6 +67,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                         { "key", "memory.available" },
     ///                         { "value", "15%" },
     ///                     },
+    ///                 } },
+    ///                 { "featureGates", 
+    ///                 {
+    ///                     { "clusterTrustBundle", true },
+    ///                     { "clusterTrustBundleProjection", true },
+    ///                     { "podCertificateRequest", true },
     ///                 } },
     ///                 { "kubeApiBurst", 10 },
     ///                 { "kubeApiQps", 5 },
@@ -120,7 +126,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///             Remedy_config = 
     ///             {
     ///                 { "enabled", true },
-    ///                 { "remedyId", "R20260227xxxxxxxxxxx" },
+    ///                 { "remedyId", "R20260228xxxxxxxxxxx" },
     ///             },
     ///         },
     ///         Name = "test",
@@ -139,7 +145,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///             {
     ///                 SecurityGroupIds = new[]
     ///                 {
-    ///                     "sg-1a14cxqxxxxxxxxxx",
+    ///                     "sg-37vgzaaxxxxxxxxxx",
     ///                 },
     ///                 SecurityStrategies = new[]
     ///                 {
@@ -147,7 +153,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                 },
     ///                 Login = new Bytepluscc.Vke.Inputs.NodePoolNodeConfigSecurityLoginArgs
     ///                 {
-    ///                     SshKeyPairName = "MigrationKey-job-yecd7xxxxxxxxxx",
+    ///                     SshKeyPairName = "ccapi-keypair-xxxx",
     ///                 },
     ///             },
     ///             Data_volumes = new[]
@@ -156,7 +162,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                 {
     ///                     { "mountPoint", "/dev/vdb" },
     ///                     { "size", 100 },
-    ///                     { "snapshotId", "snap-3wvah8xxxxxxxxxx" },
+    ///                     { "snapshotId", "snap-3wr914xxxxxxxxxx" },
     ///                     { "type", "ESSD_PL0" },
     ///                 },
     ///             },
@@ -166,18 +172,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                 { "type", "ESSD_PL0" },
     ///             },
     ///             Additional_container_storage_enabled = true,
-    ///             Deployment_set_group_number = 0,
-    ///             Deployment_set_id = "dps-yedy0wxxxxxxxxxx",
+    ///             Deployment_set_group_number = 1,
+    ///             Deployment_set_id = "dps-ye70bexxxxxxxxxx",
     ///             Hostname = "node-host",
-    ///             Image_id = "image-ybqi99xxxxxxxxxxx",
+    ///             Image_id = "image-yd7m36xxxxxxxxxxx",
     ///             Initialize_script = "YmFzaCxxxxx9maxxxxx",
     ///             Instance_name = "node",
     ///             Instance_type_ids = new[]
     ///             {
-    ///                 "ecs.g4il.large",
+    ///                 "ecs.g3il.large",
     ///             },
     ///             Name_prefix = "name-prefix",
     ///             Network_traffic_mode = "Standard",
+    ///             Pre_script = "IyEvYmluL2Jhc2gKZWNobyBwcmUtc2NyaXB0Cg==",
     ///             Project_name = "default",
     ///             Public_access_config = 
     ///             {
@@ -188,7 +195,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///             Public_access_enabled = false,
     ///             Subnet_ids = new[]
     ///             {
-    ///                 "subnet-ijifxxxxxo8cuxxxxx",
+    ///                 "subnet-lcl25txxxxxxxxxxx",
     ///             },
     ///             Tags = new[]
     ///             {

@@ -3198,6 +3198,9 @@
                     }
                 }
             },
+            "bytepluscc_rdsmssql_ssl": {
+                "current": "bytepluscc:rdsmssql/ssl:Ssl"
+            },
             "bytepluscc_rdsmysql_allow_list": {
                 "current": "bytepluscc:rdsmysql/allowList:AllowList",
                 "fields": {
@@ -9944,6 +9947,17 @@
                     }
                 }
             },
+            "bytepluscc_rdsmssql_ssl": {
+                "current": "bytepluscc:rdsmssql/getSsl:getSsl"
+            },
+            "bytepluscc_rdsmssql_ssls": {
+                "current": "bytepluscc:rdsmssql/getSsls:getSsls",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_rdsmysql_allow_list": {
                 "current": "bytepluscc:rdsmysql/getAllowList:getAllowList",
                 "fields": {
@@ -13557,6 +13571,7 @@
             "bytepluscc_rdsmssql_allow_list": {},
             "bytepluscc_rdsmssql_backup": {},
             "bytepluscc_rdsmssql_instance": {},
+            "bytepluscc_rdsmssql_ssl": {},
             "bytepluscc_rdsmysql_allow_list": {},
             "bytepluscc_rdsmysql_backup": {},
             "bytepluscc_rdsmysql_database": {},

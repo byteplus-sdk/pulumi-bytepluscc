@@ -36,7 +36,7 @@ public final class GetUserAccessKey {
      */
     private String service;
     /**
-     * @return Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+     * @return Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
      * 
      */
     private String status;
@@ -88,7 +88,7 @@ public final class GetUserAccessKey {
         return this.service;
     }
     /**
-     * @return Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+     * @return Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
      * 
      */
     public String status() {

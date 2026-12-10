@@ -82,7 +82,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="bytepluscc:iam/user:User")
 public class User extends com.pulumi.resources.CustomResource {
     /**
-     * Sub-user&#39;s access key.
+     * Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */
@@ -90,7 +90,7 @@ public class User extends com.pulumi.resources.CustomResource {
     private Output<List<UserAccessKey>> accessKeys;
 
     /**
-     * @return Sub-user&#39;s access key.
+     * @return Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
      */

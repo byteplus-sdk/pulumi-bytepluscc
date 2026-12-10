@@ -90,7 +90,7 @@ class GetUserResult:
     @pulumi.getter(name="accessKeys")
     def access_keys(self) -> Sequence['outputs.GetUserAccessKeyResult']:
         """
-        Sub-user's access key.
+        Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
         """
         return pulumi.get(self, "access_keys")
 
