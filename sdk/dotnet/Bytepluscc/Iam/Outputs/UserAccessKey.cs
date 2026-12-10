@@ -19,60 +19,18 @@ namespace Byteplus.Pulumi.Bytepluscc.Iam.Outputs
         /// </summary>
         public readonly string? AccessKeyId;
         /// <summary>
-        /// Access key creation time.
-        /// </summary>
-        public readonly string? CreateDate;
-        /// <summary>
-        /// Most recently used service region.
-        /// </summary>
-        public readonly string? Region;
-        /// <summary>
-        /// Last used time of the access key.
-        /// </summary>
-        public readonly string? RequestTime;
-        /// <summary>
-        /// Name of the most recently used service.
-        /// </summary>
-        public readonly string? Service;
-        /// <summary>
-        /// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+        /// Access key status. 'active' means enabled, 'inactive' means disabled.
         /// </summary>
         public readonly string? Status;
-        /// <summary>
-        /// Access key update time.
-        /// </summary>
-        public readonly string? UpdateDate;
-        /// <summary>
-        /// Access key Secret.
-        /// </summary>
-        public readonly string? UserName;
 
         [OutputConstructor]
         private UserAccessKey(
             string? accessKeyId,
 
-            string? createDate,
-
-            string? region,
-
-            string? requestTime,
-
-            string? service,
-
-            string? status,
-
-            string? updateDate,
-
-            string? userName)
+            string? status)
         {
             AccessKeyId = accessKeyId;
-            CreateDate = createDate;
-            Region = region;
-            RequestTime = requestTime;
-            Service = service;
             Status = status;
-            UpdateDate = updateDate;
-            UserName = userName;
         }
     }
 }

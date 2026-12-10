@@ -30,7 +30,7 @@ type LookupUserArgs struct {
 
 // A collection of values returned by getUser.
 type LookupUserResult struct {
-	// Sub-user's access key.
+	// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
 	AccessKeys []GetUserAccessKey `pulumi:"accessKeys"`
 	// Main account to which the sub-user belongs.
 	AccountId float64 `pulumi:"accountId"`
@@ -104,7 +104,7 @@ func (o LookupUserResultOutput) ToLookupUserResultOutputWithContext(ctx context.
 	return o
 }
 
-// Sub-user's access key.
+// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
 func (o LookupUserResultOutput) AccessKeys() GetUserAccessKeyArrayOutput {
 	return o.ApplyT(func(v LookupUserResult) []GetUserAccessKey { return v.AccessKeys }).(GetUserAccessKeyArrayOutput)
 }

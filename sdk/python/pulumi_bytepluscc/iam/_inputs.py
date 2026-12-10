@@ -845,72 +845,24 @@ class UserAccessKeyArgsDict(TypedDict):
     """
     Access key ID.
     """
-    create_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Access key creation time.
-    """
-    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Most recently used service region.
-    """
-    request_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Last used time of the access key.
-    """
-    service: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Name of the most recently used service.
-    """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Access key status. 'Active' means enabled, 'Inactive' means disabled.
-    """
-    update_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Access key update time.
-    """
-    user_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Access key Secret.
+    Access key status. 'active' means enabled, 'inactive' means disabled.
     """
 
 @pulumi.input_type
 class UserAccessKeyArgs:
     def __init__(__self__, *,
                  access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 create_date: pulumi.Input[Optional[_builtins.str]] = None,
-                 region: pulumi.Input[Optional[_builtins.str]] = None,
-                 request_time: pulumi.Input[Optional[_builtins.str]] = None,
-                 service: pulumi.Input[Optional[_builtins.str]] = None,
-                 status: pulumi.Input[Optional[_builtins.str]] = None,
-                 update_date: pulumi.Input[Optional[_builtins.str]] = None,
-                 user_name: pulumi.Input[Optional[_builtins.str]] = None):
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] access_key_id: Access key ID.
-        :param pulumi.Input[_builtins.str] create_date: Access key creation time.
-        :param pulumi.Input[_builtins.str] region: Most recently used service region.
-        :param pulumi.Input[_builtins.str] request_time: Last used time of the access key.
-        :param pulumi.Input[_builtins.str] service: Name of the most recently used service.
-        :param pulumi.Input[_builtins.str] status: Access key status. 'Active' means enabled, 'Inactive' means disabled.
-        :param pulumi.Input[_builtins.str] update_date: Access key update time.
-        :param pulumi.Input[_builtins.str] user_name: Access key Secret.
+        :param pulumi.Input[_builtins.str] status: Access key status. 'active' means enabled, 'inactive' means disabled.
         """
         if access_key_id is not None:
             pulumi.set(__self__, "access_key_id", access_key_id)
-        if create_date is not None:
-            pulumi.set(__self__, "create_date", create_date)
-        if region is not None:
-            pulumi.set(__self__, "region", region)
-        if request_time is not None:
-            pulumi.set(__self__, "request_time", request_time)
-        if service is not None:
-            pulumi.set(__self__, "service", service)
         if status is not None:
             pulumi.set(__self__, "status", status)
-        if update_date is not None:
-            pulumi.set(__self__, "update_date", update_date)
-        if user_name is not None:
-            pulumi.set(__self__, "user_name", user_name)
 
     @_builtins.property
     @pulumi.getter(name="accessKeyId")
@@ -925,88 +877,16 @@ class UserAccessKeyArgs:
         pulumi.set(self, "access_key_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="createDate")
-    def create_date(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Access key creation time.
-        """
-        return pulumi.get(self, "create_date")
-
-    @create_date.setter
-    def create_date(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "create_date", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Most recently used service region.
-        """
-        return pulumi.get(self, "region")
-
-    @region.setter
-    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "region", value)
-
-    @_builtins.property
-    @pulumi.getter(name="requestTime")
-    def request_time(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Last used time of the access key.
-        """
-        return pulumi.get(self, "request_time")
-
-    @request_time.setter
-    def request_time(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "request_time", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def service(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Name of the most recently used service.
-        """
-        return pulumi.get(self, "service")
-
-    @service.setter
-    def service(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "service", value)
-
-    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Access key status. 'Active' means enabled, 'Inactive' means disabled.
+        Access key status. 'active' means enabled, 'inactive' means disabled.
         """
         return pulumi.get(self, "status")
 
     @status.setter
     def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
-
-    @_builtins.property
-    @pulumi.getter(name="updateDate")
-    def update_date(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Access key update time.
-        """
-        return pulumi.get(self, "update_date")
-
-    @update_date.setter
-    def update_date(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "update_date", value)
-
-    @_builtins.property
-    @pulumi.getter(name="userName")
-    def user_name(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Access key Secret.
-        """
-        return pulumi.get(self, "user_name")
-
-    @user_name.setter
-    def user_name(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "user_name", value)
 
 
 class UserLoginProfileArgsDict(TypedDict):

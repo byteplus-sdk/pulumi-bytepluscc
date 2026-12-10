@@ -61,6 +61,7 @@ import javax.annotation.Nullable;
  *             .name("VKEClusterDemo")
  *             .description("VKEClusterDemo")
  *             .deleteProtectionEnabled(true)
+ *             .kubernetesVersionCreate("1.36")
  *             .clusterConfig(ClusterClusterConfigArgs.builder()
  *                 .subnet_ids(Arrays.asList("subnet-***"))
  *                 .api_server_public_access_enabled(true)
@@ -73,19 +74,24 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .podsConfig(ClusterPodsConfigArgs.builder()
  *                 .pod_network_mode("VpcCniShared")
- *                 .vpc_cni_config(Map.ofEntries(
- *                     Map.entry("subnetIds", Arrays.asList("subnet-***")),
- *                     Map.entry("trunkEniEnabled", false)
- *                 ))
+ *                 .vpc_cni_config(Map.of("subnetIds", Arrays.asList("subnet-***")))
  *                 .build())
  *             .servicesConfig(ClusterServicesConfigArgs.builder()
  *                 .service_cidrsv_4(Arrays.asList("172.22.xxx.0/22"))
  *                 .build())
+ *             .kubernetesConfig(Map.of("controlPlaneConfig", Map.of("kubeApiServerConfig", Map.of("featureGates", Map.ofEntries(
+ *                 Map.entry("clusterTrustBundle", true),
+ *                 Map.entry("clusterTrustBundleProjection", true),
+ *                 Map.entry("podCertificateRequest", true)
+ *             )))))
+ *             .maintenanceWindowConfig(Map.ofEntries(
+ *                 Map.entry("exemptStartDate", "20261217"),
+ *                 Map.entry("exemptEndDate", "20261219")
+ *             ))
  *             .tags(ClusterTagArgs.builder()
  *                 .key("env")
  *                 .value("test")
  *                 .build())
- *             .kubernetesVersionCreate("1.30")
  *             .build());
  * 
  *     }

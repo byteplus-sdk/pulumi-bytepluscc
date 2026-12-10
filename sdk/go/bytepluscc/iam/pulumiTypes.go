@@ -1469,20 +1469,8 @@ func (o SamlProviderCertificateArrayOutput) Index(i pulumi.IntInput) SamlProvide
 type UserAccessKey struct {
 	// Access key ID.
 	AccessKeyId *string `pulumi:"accessKeyId"`
-	// Access key creation time.
-	CreateDate *string `pulumi:"createDate"`
-	// Most recently used service region.
-	Region *string `pulumi:"region"`
-	// Last used time of the access key.
-	RequestTime *string `pulumi:"requestTime"`
-	// Name of the most recently used service.
-	Service *string `pulumi:"service"`
-	// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+	// Access key status. 'active' means enabled, 'inactive' means disabled.
 	Status *string `pulumi:"status"`
-	// Access key update time.
-	UpdateDate *string `pulumi:"updateDate"`
-	// Access key Secret.
-	UserName *string `pulumi:"userName"`
 }
 
 // UserAccessKeyInput is an input type that accepts UserAccessKeyArgs and UserAccessKeyOutput values.
@@ -1499,20 +1487,8 @@ type UserAccessKeyInput interface {
 type UserAccessKeyArgs struct {
 	// Access key ID.
 	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
-	// Access key creation time.
-	CreateDate pulumi.StringPtrInput `pulumi:"createDate"`
-	// Most recently used service region.
-	Region pulumi.StringPtrInput `pulumi:"region"`
-	// Last used time of the access key.
-	RequestTime pulumi.StringPtrInput `pulumi:"requestTime"`
-	// Name of the most recently used service.
-	Service pulumi.StringPtrInput `pulumi:"service"`
-	// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+	// Access key status. 'active' means enabled, 'inactive' means disabled.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Access key update time.
-	UpdateDate pulumi.StringPtrInput `pulumi:"updateDate"`
-	// Access key Secret.
-	UserName pulumi.StringPtrInput `pulumi:"userName"`
 }
 
 func (UserAccessKeyArgs) ElementType() reflect.Type {
@@ -1571,39 +1547,9 @@ func (o UserAccessKeyOutput) AccessKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v UserAccessKey) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
-// Access key creation time.
-func (o UserAccessKeyOutput) CreateDate() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v UserAccessKey) *string { return v.CreateDate }).(pulumi.StringPtrOutput)
-}
-
-// Most recently used service region.
-func (o UserAccessKeyOutput) Region() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v UserAccessKey) *string { return v.Region }).(pulumi.StringPtrOutput)
-}
-
-// Last used time of the access key.
-func (o UserAccessKeyOutput) RequestTime() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v UserAccessKey) *string { return v.RequestTime }).(pulumi.StringPtrOutput)
-}
-
-// Name of the most recently used service.
-func (o UserAccessKeyOutput) Service() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v UserAccessKey) *string { return v.Service }).(pulumi.StringPtrOutput)
-}
-
-// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+// Access key status. 'active' means enabled, 'inactive' means disabled.
 func (o UserAccessKeyOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v UserAccessKey) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-// Access key update time.
-func (o UserAccessKeyOutput) UpdateDate() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v UserAccessKey) *string { return v.UpdateDate }).(pulumi.StringPtrOutput)
-}
-
-// Access key Secret.
-func (o UserAccessKeyOutput) UserName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v UserAccessKey) *string { return v.UserName }).(pulumi.StringPtrOutput)
 }
 
 type UserAccessKeyArrayOutput struct{ *pulumi.OutputState }
@@ -4280,7 +4226,7 @@ type GetUserAccessKey struct {
 	RequestTime string `pulumi:"requestTime"`
 	// Name of the most recently used service.
 	Service string `pulumi:"service"`
-	// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+	// Access key status. 'active' means enabled, 'inactive' means disabled.
 	Status string `pulumi:"status"`
 	// Access key update time.
 	UpdateDate string `pulumi:"updateDate"`
@@ -4310,7 +4256,7 @@ type GetUserAccessKeyArgs struct {
 	RequestTime pulumi.StringInput `pulumi:"requestTime"`
 	// Name of the most recently used service.
 	Service pulumi.StringInput `pulumi:"service"`
-	// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+	// Access key status. 'active' means enabled, 'inactive' means disabled.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Access key update time.
 	UpdateDate pulumi.StringInput `pulumi:"updateDate"`
@@ -4394,7 +4340,7 @@ func (o GetUserAccessKeyOutput) Service() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserAccessKey) string { return v.Service }).(pulumi.StringOutput)
 }
 
-// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+// Access key status. 'active' means enabled, 'inactive' means disabled.
 func (o GetUserAccessKeyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserAccessKey) string { return v.Status }).(pulumi.StringOutput)
 }

@@ -62,7 +62,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Iam
     public partial class User : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Sub-user's access key.
+        /// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         [Output("accessKeys")]
@@ -219,6 +219,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Iam
 
     public sealed class UserArgs : global::Pulumi.ResourceArgs
     {
+        [Input("accessKeys")]
+        private InputList<Inputs.UserAccessKeyArgs>? _accessKeys;
+
+        /// <summary>
+        /// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        public InputList<Inputs.UserAccessKeyArgs> AccessKeys
+        {
+            get => _accessKeys ?? (_accessKeys = new InputList<Inputs.UserAccessKeyArgs>());
+            set => _accessKeys = value;
+        }
+
         /// <summary>
         /// Description for the sub-user, up to 255 characters.
         /// </summary>
@@ -317,7 +330,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Iam
         private InputList<Inputs.UserAccessKeyGetArgs>? _accessKeys;
 
         /// <summary>
-        /// Sub-user's access key.
+        /// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
         public InputList<Inputs.UserAccessKeyGetArgs> AccessKeys

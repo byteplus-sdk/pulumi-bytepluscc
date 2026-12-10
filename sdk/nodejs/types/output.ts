@@ -19330,7 +19330,7 @@ export namespace iam {
          */
         service: string;
         /**
-         * Access key status. 'Active' means enabled, 'Inactive' means disabled.
+         * Access key status. 'active' means enabled, 'inactive' means disabled.
          */
         status: string;
         /**
@@ -19613,33 +19613,9 @@ export namespace iam {
          */
         accessKeyId: string;
         /**
-         * Access key creation time.
-         */
-        createDate: string;
-        /**
-         * Most recently used service region.
-         */
-        region: string;
-        /**
-         * Last used time of the access key.
-         */
-        requestTime: string;
-        /**
-         * Name of the most recently used service.
-         */
-        service: string;
-        /**
-         * Access key status. 'Active' means enabled, 'Inactive' means disabled.
+         * Access key status. 'active' means enabled, 'inactive' means disabled.
          */
         status: string;
-        /**
-         * Access key update time.
-         */
-        updateDate: string;
-        /**
-         * Access key Secret.
-         */
-        userName: string;
     }
 
     export interface UserLoginProfile {

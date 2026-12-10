@@ -29,6 +29,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///         Name = "VKEClusterDemo",
     ///         Description = "VKEClusterDemo",
     ///         DeleteProtectionEnabled = true,
+    ///         KubernetesVersionCreate = "1.36",
     ///         ClusterConfig = new Bytepluscc.Vke.Inputs.ClusterClusterConfigArgs
     ///         {
     ///             Subnet_ids = new[]
@@ -56,7 +57,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                 {
     ///                     "subnet-***",
     ///                 } },
-    ///                 { "trunkEniEnabled", false },
     ///             },
     ///         },
     ///         ServicesConfig = new Bytepluscc.Vke.Inputs.ClusterServicesConfigArgs
@@ -66,6 +66,26 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                 "172.22.xxx.0/22",
     ///             },
     ///         },
+    ///         KubernetesConfig = 
+    ///         {
+    ///             { "controlPlaneConfig", 
+    ///             {
+    ///                 { "kubeApiServerConfig", 
+    ///                 {
+    ///                     { "featureGates", 
+    ///                     {
+    ///                         { "clusterTrustBundle", true },
+    ///                         { "clusterTrustBundleProjection", true },
+    ///                         { "podCertificateRequest", true },
+    ///                     } },
+    ///                 } },
+    ///             } },
+    ///         },
+    ///         MaintenanceWindowConfig = 
+    ///         {
+    ///             { "exemptStartDate", "20261217" },
+    ///             { "exemptEndDate", "20261219" },
+    ///         },
     ///         Tags = new[]
     ///         {
     ///             new Bytepluscc.Vke.Inputs.ClusterTagArgs
@@ -74,7 +94,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                 Value = "test",
     ///             },
     ///         },
-    ///         KubernetesVersionCreate = "1.30",
     ///     });
     /// 
     /// });

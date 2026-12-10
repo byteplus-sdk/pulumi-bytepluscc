@@ -617,6 +617,7 @@ class Cluster(pulumi.CustomResource):
             name="VKEClusterDemo",
             description="VKEClusterDemo",
             delete_protection_enabled=True,
+            kubernetes_version_create="1.36",
             cluster_config={
                 "subnet_ids": ["subnet-***"],
                 "api_server_public_access_enabled": True,
@@ -633,17 +634,30 @@ class Cluster(pulumi.CustomResource):
                 "pod_network_mode": "VpcCniShared",
                 "vpc_cni_config": {
                     "subnetIds": ["subnet-***"],
-                    "trunkEniEnabled": False,
                 },
             },
             services_config={
                 "service_cidrsv_4": ["172.22.xxx.0/22"],
             },
+            kubernetes_config={
+                "controlPlaneConfig": {
+                    "kubeApiServerConfig": {
+                        "featureGates": {
+                            "clusterTrustBundle": True,
+                            "clusterTrustBundleProjection": True,
+                            "podCertificateRequest": True,
+                        },
+                    },
+                },
+            },
+            maintenance_window_config={
+                "exemptStartDate": "20261217",
+                "exemptEndDate": "20261219",
+            },
             tags=[{
                 "key": "env",
                 "value": "test",
-            }],
-            kubernetes_version_create="1.30")
+            }])
         ```
 
         ## Import
@@ -690,6 +704,7 @@ class Cluster(pulumi.CustomResource):
             name="VKEClusterDemo",
             description="VKEClusterDemo",
             delete_protection_enabled=True,
+            kubernetes_version_create="1.36",
             cluster_config={
                 "subnet_ids": ["subnet-***"],
                 "api_server_public_access_enabled": True,
@@ -706,17 +721,30 @@ class Cluster(pulumi.CustomResource):
                 "pod_network_mode": "VpcCniShared",
                 "vpc_cni_config": {
                     "subnetIds": ["subnet-***"],
-                    "trunkEniEnabled": False,
                 },
             },
             services_config={
                 "service_cidrsv_4": ["172.22.xxx.0/22"],
             },
+            kubernetes_config={
+                "controlPlaneConfig": {
+                    "kubeApiServerConfig": {
+                        "featureGates": {
+                            "clusterTrustBundle": True,
+                            "clusterTrustBundleProjection": True,
+                            "podCertificateRequest": True,
+                        },
+                    },
+                },
+            },
+            maintenance_window_config={
+                "exemptStartDate": "20261217",
+                "exemptEndDate": "20261219",
+            },
             tags=[{
                 "key": "env",
                 "value": "test",
-            }],
-            kubernetes_version_create="1.30")
+            }])
         ```
 
         ## Import

@@ -31,121 +31,25 @@ public final class UserAccessKeyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Access key creation time.
-     * 
-     */
-    @Import(name="createDate")
-    private @Nullable Output<String> createDate;
-
-    /**
-     * @return Access key creation time.
-     * 
-     */
-    public Optional<Output<String>> createDate() {
-        return Optional.ofNullable(this.createDate);
-    }
-
-    /**
-     * Most recently used service region.
-     * 
-     */
-    @Import(name="region")
-    private @Nullable Output<String> region;
-
-    /**
-     * @return Most recently used service region.
-     * 
-     */
-    public Optional<Output<String>> region() {
-        return Optional.ofNullable(this.region);
-    }
-
-    /**
-     * Last used time of the access key.
-     * 
-     */
-    @Import(name="requestTime")
-    private @Nullable Output<String> requestTime;
-
-    /**
-     * @return Last used time of the access key.
-     * 
-     */
-    public Optional<Output<String>> requestTime() {
-        return Optional.ofNullable(this.requestTime);
-    }
-
-    /**
-     * Name of the most recently used service.
-     * 
-     */
-    @Import(name="service")
-    private @Nullable Output<String> service;
-
-    /**
-     * @return Name of the most recently used service.
-     * 
-     */
-    public Optional<Output<String>> service() {
-        return Optional.ofNullable(this.service);
-    }
-
-    /**
-     * Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+     * Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+     * @return Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
      * 
      */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
     }
 
-    /**
-     * Access key update time.
-     * 
-     */
-    @Import(name="updateDate")
-    private @Nullable Output<String> updateDate;
-
-    /**
-     * @return Access key update time.
-     * 
-     */
-    public Optional<Output<String>> updateDate() {
-        return Optional.ofNullable(this.updateDate);
-    }
-
-    /**
-     * Access key Secret.
-     * 
-     */
-    @Import(name="userName")
-    private @Nullable Output<String> userName;
-
-    /**
-     * @return Access key Secret.
-     * 
-     */
-    public Optional<Output<String>> userName() {
-        return Optional.ofNullable(this.userName);
-    }
-
     private UserAccessKeyArgs() {}
 
     private UserAccessKeyArgs(UserAccessKeyArgs $) {
         this.accessKeyId = $.accessKeyId;
-        this.createDate = $.createDate;
-        this.region = $.region;
-        this.requestTime = $.requestTime;
-        this.service = $.service;
         this.status = $.status;
-        this.updateDate = $.updateDate;
-        this.userName = $.userName;
     }
 
     public static Builder builder() {
@@ -188,91 +92,7 @@ public final class UserAccessKeyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createDate Access key creation time.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder createDate(@Nullable Output<String> createDate) {
-            $.createDate = createDate;
-            return this;
-        }
-
-        /**
-         * @param createDate Access key creation time.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder createDate(String createDate) {
-            return createDate(Output.of(createDate));
-        }
-
-        /**
-         * @param region Most recently used service region.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder region(@Nullable Output<String> region) {
-            $.region = region;
-            return this;
-        }
-
-        /**
-         * @param region Most recently used service region.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder region(String region) {
-            return region(Output.of(region));
-        }
-
-        /**
-         * @param requestTime Last used time of the access key.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder requestTime(@Nullable Output<String> requestTime) {
-            $.requestTime = requestTime;
-            return this;
-        }
-
-        /**
-         * @param requestTime Last used time of the access key.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder requestTime(String requestTime) {
-            return requestTime(Output.of(requestTime));
-        }
-
-        /**
-         * @param service Name of the most recently used service.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder service(@Nullable Output<String> service) {
-            $.service = service;
-            return this;
-        }
-
-        /**
-         * @param service Name of the most recently used service.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder service(String service) {
-            return service(Output.of(service));
-        }
-
-        /**
-         * @param status Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+         * @param status Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
          * 
          * @return builder
          * 
@@ -283,55 +103,13 @@ public final class UserAccessKeyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+         * @param status Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
          * 
          * @return builder
          * 
          */
         public Builder status(String status) {
             return status(Output.of(status));
-        }
-
-        /**
-         * @param updateDate Access key update time.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder updateDate(@Nullable Output<String> updateDate) {
-            $.updateDate = updateDate;
-            return this;
-        }
-
-        /**
-         * @param updateDate Access key update time.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder updateDate(String updateDate) {
-            return updateDate(Output.of(updateDate));
-        }
-
-        /**
-         * @param userName Access key Secret.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder userName(@Nullable Output<String> userName) {
-            $.userName = userName;
-            return this;
-        }
-
-        /**
-         * @param userName Access key Secret.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder userName(String userName) {
-            return userName(Output.of(userName));
         }
 
         public UserAccessKeyArgs build() {

@@ -17,40 +17,10 @@ public final class UserAccessKey {
      */
     private @Nullable String accessKeyId;
     /**
-     * @return Access key creation time.
-     * 
-     */
-    private @Nullable String createDate;
-    /**
-     * @return Most recently used service region.
-     * 
-     */
-    private @Nullable String region;
-    /**
-     * @return Last used time of the access key.
-     * 
-     */
-    private @Nullable String requestTime;
-    /**
-     * @return Name of the most recently used service.
-     * 
-     */
-    private @Nullable String service;
-    /**
-     * @return Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+     * @return Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
      * 
      */
     private @Nullable String status;
-    /**
-     * @return Access key update time.
-     * 
-     */
-    private @Nullable String updateDate;
-    /**
-     * @return Access key Secret.
-     * 
-     */
-    private @Nullable String userName;
 
     private UserAccessKey() {}
     /**
@@ -61,53 +31,11 @@ public final class UserAccessKey {
         return Optional.ofNullable(this.accessKeyId);
     }
     /**
-     * @return Access key creation time.
-     * 
-     */
-    public Optional<String> createDate() {
-        return Optional.ofNullable(this.createDate);
-    }
-    /**
-     * @return Most recently used service region.
-     * 
-     */
-    public Optional<String> region() {
-        return Optional.ofNullable(this.region);
-    }
-    /**
-     * @return Last used time of the access key.
-     * 
-     */
-    public Optional<String> requestTime() {
-        return Optional.ofNullable(this.requestTime);
-    }
-    /**
-     * @return Name of the most recently used service.
-     * 
-     */
-    public Optional<String> service() {
-        return Optional.ofNullable(this.service);
-    }
-    /**
-     * @return Access key status. &#39;Active&#39; means enabled, &#39;Inactive&#39; means disabled.
+     * @return Access key status. &#39;active&#39; means enabled, &#39;inactive&#39; means disabled.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
-    }
-    /**
-     * @return Access key update time.
-     * 
-     */
-    public Optional<String> updateDate() {
-        return Optional.ofNullable(this.updateDate);
-    }
-    /**
-     * @return Access key Secret.
-     * 
-     */
-    public Optional<String> userName() {
-        return Optional.ofNullable(this.userName);
     }
 
     public static Builder builder() {
@@ -120,24 +48,12 @@ public final class UserAccessKey {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String accessKeyId;
-        private @Nullable String createDate;
-        private @Nullable String region;
-        private @Nullable String requestTime;
-        private @Nullable String service;
         private @Nullable String status;
-        private @Nullable String updateDate;
-        private @Nullable String userName;
         public Builder() {}
         public Builder(UserAccessKey defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.accessKeyId = defaults.accessKeyId;
-    	      this.createDate = defaults.createDate;
-    	      this.region = defaults.region;
-    	      this.requestTime = defaults.requestTime;
-    	      this.service = defaults.service;
     	      this.status = defaults.status;
-    	      this.updateDate = defaults.updateDate;
-    	      this.userName = defaults.userName;
         }
 
         @CustomType.Setter
@@ -147,57 +63,15 @@ public final class UserAccessKey {
             return this;
         }
         @CustomType.Setter
-        public Builder createDate(@Nullable String createDate) {
-
-            this.createDate = createDate;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder region(@Nullable String region) {
-
-            this.region = region;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder requestTime(@Nullable String requestTime) {
-
-            this.requestTime = requestTime;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder service(@Nullable String service) {
-
-            this.service = service;
-            return this;
-        }
-        @CustomType.Setter
         public Builder status(@Nullable String status) {
 
             this.status = status;
             return this;
         }
-        @CustomType.Setter
-        public Builder updateDate(@Nullable String updateDate) {
-
-            this.updateDate = updateDate;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder userName(@Nullable String userName) {
-
-            this.userName = userName;
-            return this;
-        }
         public UserAccessKey build() {
             final var _resultValue = new UserAccessKey();
             _resultValue.accessKeyId = accessKeyId;
-            _resultValue.createDate = createDate;
-            _resultValue.region = region;
-            _resultValue.requestTime = requestTime;
-            _resultValue.service = service;
             _resultValue.status = status;
-            _resultValue.updateDate = updateDate;
-            _resultValue.userName = userName;
             return _resultValue;
         }
     }

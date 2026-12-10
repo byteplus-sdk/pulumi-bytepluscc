@@ -35,7 +35,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Iam.Outputs
         /// </summary>
         public readonly string Service;
         /// <summary>
-        /// Access key status. 'Active' means enabled, 'Inactive' means disabled.
+        /// Access key status. 'active' means enabled, 'inactive' means disabled.
         /// </summary>
         public readonly string Status;
         /// <summary>

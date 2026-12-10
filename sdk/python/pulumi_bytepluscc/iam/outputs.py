@@ -766,14 +766,6 @@ class UserAccessKey(dict):
         suggest = None
         if key == "accessKeyId":
             suggest = "access_key_id"
-        elif key == "createDate":
-            suggest = "create_date"
-        elif key == "requestTime":
-            suggest = "request_time"
-        elif key == "updateDate":
-            suggest = "update_date"
-        elif key == "userName":
-            suggest = "user_name"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in UserAccessKey. Access the value via the '{suggest}' property getter instead.")
@@ -788,39 +780,15 @@ class UserAccessKey(dict):
 
     def __init__(__self__, *,
                  access_key_id: Optional[_builtins.str] = None,
-                 create_date: Optional[_builtins.str] = None,
-                 region: Optional[_builtins.str] = None,
-                 request_time: Optional[_builtins.str] = None,
-                 service: Optional[_builtins.str] = None,
-                 status: Optional[_builtins.str] = None,
-                 update_date: Optional[_builtins.str] = None,
-                 user_name: Optional[_builtins.str] = None):
+                 status: Optional[_builtins.str] = None):
         """
         :param _builtins.str access_key_id: Access key ID.
-        :param _builtins.str create_date: Access key creation time.
-        :param _builtins.str region: Most recently used service region.
-        :param _builtins.str request_time: Last used time of the access key.
-        :param _builtins.str service: Name of the most recently used service.
-        :param _builtins.str status: Access key status. 'Active' means enabled, 'Inactive' means disabled.
-        :param _builtins.str update_date: Access key update time.
-        :param _builtins.str user_name: Access key Secret.
+        :param _builtins.str status: Access key status. 'active' means enabled, 'inactive' means disabled.
         """
         if access_key_id is not None:
             pulumi.set(__self__, "access_key_id", access_key_id)
-        if create_date is not None:
-            pulumi.set(__self__, "create_date", create_date)
-        if region is not None:
-            pulumi.set(__self__, "region", region)
-        if request_time is not None:
-            pulumi.set(__self__, "request_time", request_time)
-        if service is not None:
-            pulumi.set(__self__, "service", service)
         if status is not None:
             pulumi.set(__self__, "status", status)
-        if update_date is not None:
-            pulumi.set(__self__, "update_date", update_date)
-        if user_name is not None:
-            pulumi.set(__self__, "user_name", user_name)
 
     @_builtins.property
     @pulumi.getter(name="accessKeyId")
@@ -831,60 +799,12 @@ class UserAccessKey(dict):
         return pulumi.get(self, "access_key_id")
 
     @_builtins.property
-    @pulumi.getter(name="createDate")
-    def create_date(self) -> Optional[_builtins.str]:
-        """
-        Access key creation time.
-        """
-        return pulumi.get(self, "create_date")
-
-    @_builtins.property
-    @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
-        """
-        Most recently used service region.
-        """
-        return pulumi.get(self, "region")
-
-    @_builtins.property
-    @pulumi.getter(name="requestTime")
-    def request_time(self) -> Optional[_builtins.str]:
-        """
-        Last used time of the access key.
-        """
-        return pulumi.get(self, "request_time")
-
-    @_builtins.property
-    @pulumi.getter
-    def service(self) -> Optional[_builtins.str]:
-        """
-        Name of the most recently used service.
-        """
-        return pulumi.get(self, "service")
-
-    @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Access key status. 'Active' means enabled, 'Inactive' means disabled.
+        Access key status. 'active' means enabled, 'inactive' means disabled.
         """
         return pulumi.get(self, "status")
-
-    @_builtins.property
-    @pulumi.getter(name="updateDate")
-    def update_date(self) -> Optional[_builtins.str]:
-        """
-        Access key update time.
-        """
-        return pulumi.get(self, "update_date")
-
-    @_builtins.property
-    @pulumi.getter(name="userName")
-    def user_name(self) -> Optional[_builtins.str]:
-        """
-        Access key Secret.
-        """
-        return pulumi.get(self, "user_name")
 
 
 @pulumi.output_type
@@ -2136,7 +2056,7 @@ class GetUserAccessKeyResult(dict):
         :param _builtins.str region: Most recently used service region.
         :param _builtins.str request_time: Last used time of the access key.
         :param _builtins.str service: Name of the most recently used service.
-        :param _builtins.str status: Access key status. 'Active' means enabled, 'Inactive' means disabled.
+        :param _builtins.str status: Access key status. 'active' means enabled, 'inactive' means disabled.
         :param _builtins.str update_date: Access key update time.
         :param _builtins.str user_name: Access key Secret.
         """
@@ -2193,7 +2113,7 @@ class GetUserAccessKeyResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Access key status. 'Active' means enabled, 'Inactive' means disabled.
+        Access key status. 'active' means enabled, 'inactive' means disabled.
         """
         return pulumi.get(self, "status")
 

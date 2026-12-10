@@ -31,7 +31,6 @@ import (
 //			_, err := waf.NewSystemBot(ctx, "example", &waf.SystemBotArgs{
 //				Host:                      pulumi.String("www.testwaf.com"),
 //				RuleTag:                   pulumi.String("J000000000025"),
-//				BotType:                   pulumi.String("search_engine_bot"),
 //				Action:                    pulumi.String("js"),
 //				ProjectName:               pulumi.String("default"),
 //				VerificationExemptionTime: pulumi.Int(300),

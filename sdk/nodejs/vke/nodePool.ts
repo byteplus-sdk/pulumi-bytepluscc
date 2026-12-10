@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *         priority: 10,
  *         subnet_policy: "ZoneBalance",
  *     },
- *     clusterId: "cd6gojxxxxxxxxxxx",
+ *     clusterId: "cdcbv8cxxxxxxxxxxx",
  *     kubernetesConfig: {
  *         auto_sync_disabled: false,
  *         containerd_config: {
@@ -41,6 +41,11 @@ import * as utilities from "../utilities";
  *                 key: "memory.available",
  *                 value: "15%",
  *             }],
+ *             featureGates: {
+ *                 clusterTrustBundle: true,
+ *                 clusterTrustBundleProjection: true,
+ *                 podCertificateRequest: true,
+ *             },
  *             kubeApiBurst: 10,
  *             kubeApiQps: 5,
  *             kubeReserved: [{
@@ -75,7 +80,7 @@ import * as utilities from "../utilities";
  *         enabled: true,
  *         remedy_config: {
  *             enabled: true,
- *             remedyId: "R20260227xxxxxxxxxxx",
+ *             remedyId: "R20260228xxxxxxxxxxx",
  *         },
  *     },
  *     name: "test",
@@ -89,16 +94,16 @@ import * as utilities from "../utilities";
  *             onDemandPercentageAboveBaseCapacity: 0,
  *         },
  *         security: {
- *             securityGroupIds: ["sg-1a14cxqxxxxxxxxxx"],
+ *             securityGroupIds: ["sg-37vgzaaxxxxxxxxxx"],
  *             securityStrategies: ["Hids"],
  *             login: {
- *                 sshKeyPairName: "MigrationKey-job-yecd7xxxxxxxxxx",
+ *                 sshKeyPairName: "ccapi-keypair-xxxx",
  *             },
  *         },
  *         data_volumes: [{
  *             mountPoint: "/dev/vdb",
  *             size: 100,
- *             snapshotId: "snap-3wvah8xxxxxxxxxx",
+ *             snapshotId: "snap-3wr914xxxxxxxxxx",
  *             type: "ESSD_PL0",
  *         }],
  *         system_volume: {
@@ -106,15 +111,16 @@ import * as utilities from "../utilities";
  *             type: "ESSD_PL0",
  *         },
  *         additional_container_storage_enabled: true,
- *         deployment_set_group_number: 0,
- *         deployment_set_id: "dps-yedy0wxxxxxxxxxx",
+ *         deployment_set_group_number: 1,
+ *         deployment_set_id: "dps-ye70bexxxxxxxxxx",
  *         hostname: "node-host",
- *         image_id: "image-ybqi99xxxxxxxxxxx",
+ *         image_id: "image-yd7m36xxxxxxxxxxx",
  *         initialize_script: "YmFzaCxxxxx9maxxxxx",
  *         instance_name: "node",
- *         instance_type_ids: ["ecs.g4il.large"],
+ *         instance_type_ids: ["ecs.g3il.large"],
  *         name_prefix: "name-prefix",
  *         network_traffic_mode: "Standard",
+ *         pre_script: "IyEvYmluL2Jhc2gKZWNobyBwcmUtc2NyaXB0Cg==",
  *         project_name: "default",
  *         public_access_config: {
  *             billingType: 2,
@@ -122,7 +128,7 @@ import * as utilities from "../utilities";
  *             bandwidth: 5,
  *         },
  *         public_access_enabled: false,
- *         subnet_ids: ["subnet-ijifxxxxxo8cuxxxxx"],
+ *         subnet_ids: ["subnet-lcl25txxxxxxxxxxx"],
  *         tags: [{
  *             key: "key",
  *             value: "value",

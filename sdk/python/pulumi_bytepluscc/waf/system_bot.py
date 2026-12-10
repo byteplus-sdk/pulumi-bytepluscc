@@ -319,7 +319,6 @@ class SystemBot(pulumi.CustomResource):
         example = bytepluscc.waf.SystemBot("example",
             host="www.testwaf.com",
             rule_tag="J000000000025",
-            bot_type="search_engine_bot",
             action="js",
             project_name="default",
             verification_exemption_time=300)
@@ -359,7 +358,6 @@ class SystemBot(pulumi.CustomResource):
         example = bytepluscc.waf.SystemBot("example",
             host="www.testwaf.com",
             rule_tag="J000000000025",
-            bot_type="search_engine_bot",
             action="js",
             project_name="default",
             verification_exemption_time=300)

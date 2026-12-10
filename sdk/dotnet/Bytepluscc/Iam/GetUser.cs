@@ -65,7 +65,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Iam
     public sealed class GetUserResult
     {
         /// <summary>
-        /// Sub-user's access key.
+        /// Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetUserAccessKeyResult> AccessKeys;
         /// <summary>

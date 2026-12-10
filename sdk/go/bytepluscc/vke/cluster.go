@@ -33,6 +33,7 @@ import (
 //				Name:                    pulumi.String("VKEClusterDemo"),
 //				Description:             pulumi.String("VKEClusterDemo"),
 //				DeleteProtectionEnabled: pulumi.Bool(true),
+//				KubernetesVersionCreate: pulumi.String("1.36"),
 //				ClusterConfig: &vke.ClusterClusterConfigArgs{
 //					Subnet_ids: []string{
 //						"subnet-***",
@@ -53,7 +54,6 @@ import (
 //						"subnetIds": []string{
 //							"subnet-***",
 //						},
-//						"trunkEniEnabled": false,
 //					},
 //				},
 //				ServicesConfig: &vke.ClusterServicesConfigArgs{
@@ -61,13 +61,27 @@ import (
 //						"172.22.xxx.0/22",
 //					},
 //				},
+//				KubernetesConfig: map[string]interface{}{
+//					"controlPlaneConfig": map[string]interface{}{
+//						"kubeApiServerConfig": map[string]interface{}{
+//							"featureGates": map[string]interface{}{
+//								"clusterTrustBundle":           true,
+//								"clusterTrustBundleProjection": true,
+//								"podCertificateRequest":        true,
+//							},
+//						},
+//					},
+//				},
+//				MaintenanceWindowConfig: map[string]interface{}{
+//					"exemptStartDate": "20261217",
+//					"exemptEndDate":   "20261219",
+//				},
 //				Tags: vke.ClusterTagArray{
 //					&vke.ClusterTagArgs{
 //						Key:   pulumi.String("env"),
 //						Value: pulumi.String("test"),
 //					},
 //				},
-//				KubernetesVersionCreate: pulumi.String("1.30"),
 //			})
 //			if err != nil {
 //				return err

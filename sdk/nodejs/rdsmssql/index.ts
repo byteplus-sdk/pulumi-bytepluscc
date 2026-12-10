@@ -45,10 +45,25 @@ export const getInstances: typeof import("./getInstances").getInstances = null a
 export const getInstancesOutput: typeof import("./getInstances").getInstancesOutput = null as any;
 utilities.lazyLoad(exports, ["getInstances","getInstancesOutput"], () => require("./getInstances"));
 
+export { GetSslArgs, GetSslResult, GetSslOutputArgs } from "./getSsl";
+export const getSsl: typeof import("./getSsl").getSsl = null as any;
+export const getSslOutput: typeof import("./getSsl").getSslOutput = null as any;
+utilities.lazyLoad(exports, ["getSsl","getSslOutput"], () => require("./getSsl"));
+
+export { GetSslsResult } from "./getSsls";
+export const getSsls: typeof import("./getSsls").getSsls = null as any;
+export const getSslsOutput: typeof import("./getSsls").getSslsOutput = null as any;
+utilities.lazyLoad(exports, ["getSsls","getSslsOutput"], () => require("./getSsls"));
+
 export { InstanceArgs, InstanceState } from "./instance";
 export type Instance = import("./instance").Instance;
 export const Instance: typeof import("./instance").Instance = null as any;
 utilities.lazyLoad(exports, ["Instance"], () => require("./instance"));
+
+export { SslArgs, SslState } from "./ssl";
+export type Ssl = import("./ssl").Ssl;
+export const Ssl: typeof import("./ssl").Ssl = null as any;
+utilities.lazyLoad(exports, ["Ssl"], () => require("./ssl"));
 
 
 const _module = {
@@ -61,6 +76,8 @@ const _module = {
                 return new Backup(name, <any>undefined, { urn })
             case "bytepluscc:rdsmssql/instance:Instance":
                 return new Instance(name, <any>undefined, { urn })
+            case "bytepluscc:rdsmssql/ssl:Ssl":
+                return new Ssl(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -69,3 +86,4 @@ const _module = {
 pulumi.runtime.registerResourceModule("bytepluscc", "rdsmssql/allowList", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "rdsmssql/backup", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "rdsmssql/instance", _module)
+pulumi.runtime.registerResourceModule("bytepluscc", "rdsmssql/ssl", _module)
