@@ -71,10 +71,6 @@ export interface GetNodePoolResult {
      */
     readonly nodeStatistics: outputs.vke.GetNodePoolNodeStatistics;
     /**
-     * When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     */
-    readonly retainResources: string[];
-    /**
      * Node pool status
      */
     readonly status: outputs.vke.GetNodePoolStatus;

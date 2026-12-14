@@ -43,7 +43,7 @@ import * as utilities from "../utilities";
  *         service_cidrsv_4: ["172.22.xxx.0/22"],
  *     },
  *     kubernetesConfig: {
- *         controlPlaneConfig: {
+ *         control_plane_config: {
  *             kubeApiServerConfig: {
  *                 featureGates: {
  *                     clusterTrustBundle: true,
@@ -54,8 +54,8 @@ import * as utilities from "../utilities";
  *         },
  *     },
  *     maintenanceWindowConfig: {
- *         exemptStartDate: "20261217",
- *         exemptEndDate: "20261219",
+ *         exempt_start_date: "20261217",
+ *         exempt_end_date: "20261219",
  *     },
  *     tags: [{
  *         key: "env",
@@ -123,6 +123,10 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly irsaConfig: pulumi.Output<outputs.vke.ClusterIrsaConfig>;
     /**
+     * Cluster Kubernetes-related parameter settings
+     */
+    declare public readonly kubernetesConfig: pulumi.Output<outputs.vke.ClusterKubernetesConfig>;
+    /**
      * Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
      */
     declare public /*out*/ readonly kubernetesVersion: pulumi.Output<string>;
@@ -134,6 +138,10 @@ export class Cluster extends pulumi.CustomResource {
      * Cluster log configuration information.
      */
     declare public readonly loggingConfig: pulumi.Output<outputs.vke.ClusterLoggingConfig>;
+    /**
+     * Cluster maintenance configuration information
+     */
+    declare public readonly maintenanceWindowConfig: pulumi.Output<outputs.vke.ClusterMaintenanceWindowConfig>;
     /**
      * Cluster status description.
      */
@@ -203,9 +211,11 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["deleteProtectionEnabled"] = state?.deleteProtectionEnabled;
             resourceInputs["description"] = state?.description;
             resourceInputs["irsaConfig"] = state?.irsaConfig;
+            resourceInputs["kubernetesConfig"] = state?.kubernetesConfig;
             resourceInputs["kubernetesVersion"] = state?.kubernetesVersion;
             resourceInputs["kubernetesVersionCreate"] = state?.kubernetesVersionCreate;
             resourceInputs["loggingConfig"] = state?.loggingConfig;
+            resourceInputs["maintenanceWindowConfig"] = state?.maintenanceWindowConfig;
             resourceInputs["message"] = state?.message;
             resourceInputs["monitoringConfig"] = state?.monitoringConfig;
             resourceInputs["name"] = state?.name;
@@ -227,8 +237,10 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["deleteProtectionEnabled"] = args?.deleteProtectionEnabled;
             resourceInputs["description"] = args?.description;
             resourceInputs["irsaConfig"] = args?.irsaConfig;
+            resourceInputs["kubernetesConfig"] = args?.kubernetesConfig;
             resourceInputs["kubernetesVersionCreate"] = args?.kubernetesVersionCreate;
             resourceInputs["loggingConfig"] = args?.loggingConfig;
+            resourceInputs["maintenanceWindowConfig"] = args?.maintenanceWindowConfig;
             resourceInputs["monitoringConfig"] = args?.monitoringConfig;
             resourceInputs["name"] = args?.name;
             resourceInputs["podsConfig"] = args?.podsConfig;
@@ -279,6 +291,10 @@ export interface ClusterState {
      */
     irsaConfig?: pulumi.Input<inputs.vke.ClusterIrsaConfig | undefined>;
     /**
+     * Cluster Kubernetes-related parameter settings
+     */
+    kubernetesConfig?: pulumi.Input<inputs.vke.ClusterKubernetesConfig | undefined>;
+    /**
      * Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
      */
     kubernetesVersion?: pulumi.Input<string | undefined>;
@@ -290,6 +306,10 @@ export interface ClusterState {
      * Cluster log configuration information.
      */
     loggingConfig?: pulumi.Input<inputs.vke.ClusterLoggingConfig | undefined>;
+    /**
+     * Cluster maintenance configuration information
+     */
+    maintenanceWindowConfig?: pulumi.Input<inputs.vke.ClusterMaintenanceWindowConfig | undefined>;
     /**
      * Cluster status description.
      */
@@ -362,6 +382,10 @@ export interface ClusterArgs {
      */
     irsaConfig?: pulumi.Input<inputs.vke.ClusterIrsaConfig | undefined>;
     /**
+     * Cluster Kubernetes-related parameter settings
+     */
+    kubernetesConfig?: pulumi.Input<inputs.vke.ClusterKubernetesConfig | undefined>;
+    /**
      * Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
      */
     kubernetesVersionCreate?: pulumi.Input<string | undefined>;
@@ -369,6 +393,10 @@ export interface ClusterArgs {
      * Cluster log configuration information.
      */
     loggingConfig?: pulumi.Input<inputs.vke.ClusterLoggingConfig | undefined>;
+    /**
+     * Cluster maintenance configuration information
+     */
+    maintenanceWindowConfig?: pulumi.Input<inputs.vke.ClusterMaintenanceWindowConfig | undefined>;
     /**
      * Monitoring configuration information.
      */

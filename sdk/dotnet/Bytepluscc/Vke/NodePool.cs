@@ -283,12 +283,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         public Output<Outputs.NodePoolNodeStatistics> NodeStatistics { get; private set; } = null!;
 
         /// <summary>
-        /// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-        /// </summary>
-        [Output("retainResources")]
-        public Output<ImmutableArray<string>> RetainResources { get; private set; } = null!;
-
-        /// <summary>
         /// Node pool status
         /// </summary>
         [Output("status")]
@@ -390,18 +384,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         [Input("nodeConfig")]
         public Input<Inputs.NodePoolNodeConfigArgs>? NodeConfig { get; set; }
 
-        [Input("retainResources")]
-        private InputList<string>? _retainResources;
-
-        /// <summary>
-        /// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-        /// </summary>
-        public InputList<string> RetainResources
-        {
-            get => _retainResources ?? (_retainResources = new InputList<string>());
-            set => _retainResources = value;
-        }
-
         [Input("tags")]
         private InputList<Inputs.NodePoolTagArgs>? _tags;
 
@@ -476,18 +458,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         /// </summary>
         [Input("nodeStatistics")]
         public Input<Inputs.NodePoolNodeStatisticsGetArgs>? NodeStatistics { get; set; }
-
-        [Input("retainResources")]
-        private InputList<string>? _retainResources;
-
-        /// <summary>
-        /// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-        /// </summary>
-        public InputList<string> RetainResources
-        {
-            get => _retainResources ?? (_retainResources = new InputList<string>());
-            set => _retainResources = value;
-        }
 
         /// <summary>
         /// Node pool status

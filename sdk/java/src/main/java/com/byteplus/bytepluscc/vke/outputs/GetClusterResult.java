@@ -5,7 +5,9 @@ package com.byteplus.bytepluscc.vke.outputs;
 
 import com.byteplus.bytepluscc.vke.outputs.GetClusterClusterConfig;
 import com.byteplus.bytepluscc.vke.outputs.GetClusterIrsaConfig;
+import com.byteplus.bytepluscc.vke.outputs.GetClusterKubernetesConfig;
 import com.byteplus.bytepluscc.vke.outputs.GetClusterLoggingConfig;
+import com.byteplus.bytepluscc.vke.outputs.GetClusterMaintenanceWindowConfig;
 import com.byteplus.bytepluscc.vke.outputs.GetClusterMonitoringConfig;
 import com.byteplus.bytepluscc.vke.outputs.GetClusterNodeStatistics;
 import com.byteplus.bytepluscc.vke.outputs.GetClusterPodsConfig;
@@ -57,6 +59,11 @@ public final class GetClusterResult {
      */
     private GetClusterIrsaConfig irsaConfig;
     /**
+     * @return Cluster Kubernetes-related parameter settings
+     * 
+     */
+    private GetClusterKubernetesConfig kubernetesConfig;
+    /**
      * @return Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
      * 
      */
@@ -71,6 +78,11 @@ public final class GetClusterResult {
      * 
      */
     private GetClusterLoggingConfig loggingConfig;
+    /**
+     * @return Cluster maintenance configuration information
+     * 
+     */
+    private GetClusterMaintenanceWindowConfig maintenanceWindowConfig;
     /**
      * @return Cluster status description.
      * 
@@ -183,6 +195,13 @@ public final class GetClusterResult {
         return this.irsaConfig;
     }
     /**
+     * @return Cluster Kubernetes-related parameter settings
+     * 
+     */
+    public GetClusterKubernetesConfig kubernetesConfig() {
+        return this.kubernetesConfig;
+    }
+    /**
      * @return Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
      * 
      */
@@ -202,6 +221,13 @@ public final class GetClusterResult {
      */
     public GetClusterLoggingConfig loggingConfig() {
         return this.loggingConfig;
+    }
+    /**
+     * @return Cluster maintenance configuration information
+     * 
+     */
+    public GetClusterMaintenanceWindowConfig maintenanceWindowConfig() {
+        return this.maintenanceWindowConfig;
     }
     /**
      * @return Cluster status description.
@@ -304,9 +330,11 @@ public final class GetClusterResult {
         private String description;
         private String id;
         private GetClusterIrsaConfig irsaConfig;
+        private GetClusterKubernetesConfig kubernetesConfig;
         private String kubernetesVersion;
         private String kubernetesVersionCreate;
         private GetClusterLoggingConfig loggingConfig;
+        private GetClusterMaintenanceWindowConfig maintenanceWindowConfig;
         private String message;
         private GetClusterMonitoringConfig monitoringConfig;
         private String name;
@@ -329,9 +357,11 @@ public final class GetClusterResult {
     	      this.description = defaults.description;
     	      this.id = defaults.id;
     	      this.irsaConfig = defaults.irsaConfig;
+    	      this.kubernetesConfig = defaults.kubernetesConfig;
     	      this.kubernetesVersion = defaults.kubernetesVersion;
     	      this.kubernetesVersionCreate = defaults.kubernetesVersionCreate;
     	      this.loggingConfig = defaults.loggingConfig;
+    	      this.maintenanceWindowConfig = defaults.maintenanceWindowConfig;
     	      this.message = defaults.message;
     	      this.monitoringConfig = defaults.monitoringConfig;
     	      this.name = defaults.name;
@@ -403,6 +433,14 @@ public final class GetClusterResult {
             return this;
         }
         @CustomType.Setter
+        public Builder kubernetesConfig(GetClusterKubernetesConfig kubernetesConfig) {
+            if (kubernetesConfig == null) {
+              throw new MissingRequiredPropertyException("GetClusterResult", "kubernetesConfig");
+            }
+            this.kubernetesConfig = kubernetesConfig;
+            return this;
+        }
+        @CustomType.Setter
         public Builder kubernetesVersion(String kubernetesVersion) {
             if (kubernetesVersion == null) {
               throw new MissingRequiredPropertyException("GetClusterResult", "kubernetesVersion");
@@ -424,6 +462,14 @@ public final class GetClusterResult {
               throw new MissingRequiredPropertyException("GetClusterResult", "loggingConfig");
             }
             this.loggingConfig = loggingConfig;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder maintenanceWindowConfig(GetClusterMaintenanceWindowConfig maintenanceWindowConfig) {
+            if (maintenanceWindowConfig == null) {
+              throw new MissingRequiredPropertyException("GetClusterResult", "maintenanceWindowConfig");
+            }
+            this.maintenanceWindowConfig = maintenanceWindowConfig;
             return this;
         }
         @CustomType.Setter
@@ -534,9 +580,11 @@ public final class GetClusterResult {
             _resultValue.description = description;
             _resultValue.id = id;
             _resultValue.irsaConfig = irsaConfig;
+            _resultValue.kubernetesConfig = kubernetesConfig;
             _resultValue.kubernetesVersion = kubernetesVersion;
             _resultValue.kubernetesVersionCreate = kubernetesVersionCreate;
             _resultValue.loggingConfig = loggingConfig;
+            _resultValue.maintenanceWindowConfig = maintenanceWindowConfig;
             _resultValue.message = message;
             _resultValue.monitoringConfig = monitoringConfig;
             _resultValue.name = name;

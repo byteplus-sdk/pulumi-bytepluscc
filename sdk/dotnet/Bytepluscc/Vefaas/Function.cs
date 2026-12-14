@@ -27,98 +27,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Vefaas
     ///     {
     ///         Name = "VefaasFunction1001",
     ///         Runtime = "native/v1",
-    ///         ExclusiveMode = false,
-    ///         MaxConcurrency = 10,
-    ///         MemoryMb = 512,
-    ///         RequestTimeout = 30,
-    ///         Port = 8000,
-    ///         VpcConfig = new Bytepluscc.Vefaas.Inputs.FunctionVpcConfigArgs
-    ///         {
-    ///             Enable_vpc = true,
-    ///             Vpc_id = "vpc-rrco37ovjq4gxxxxxxx",
-    ///             Subnet_ids = new[]
-    ///             {
-    ///                 "subnet-rrwqhg3qzxxxxxxxx",
-    ///             },
-    ///             Security_group_ids = new[]
-    ///             {
-    ///                 "sg-rrco3fkzzy0wxxxxxxxxxxxx",
-    ///             },
-    ///             Enable_shared_internet_access = true,
-    ///         },
     ///         Command = "./run.sh",
-    ///         EnableApmplus = false,
-    ///         ProjectName = "default",
-    ///         NasStorage = new Bytepluscc.Vefaas.Inputs.FunctionNasStorageArgs
-    ///         {
-    ///             Enable_nas = true,
-    ///             Nas_configs = new[]
-    ///             {
-    ///                 
-    ///                 {
-    ///                     { "remotePath", "/" },
-    ///                     { "localMountPath", "/mnt/nas" },
-    ///                     { "mountPointId", "mount-xxxxxxx" },
-    ///                     { "fileSystemId", "enas-cnbja0bxxxxxxx" },
-    ///                     { "gid", 1000 },
-    ///                     { "uid", 1000 },
-    ///                 },
-    ///             },
-    ///         },
-    ///         TosMountConfig = new Bytepluscc.Vefaas.Inputs.FunctionTosMountConfigArgs
-    ///         {
-    ///             Enable_tos = true,
-    ///             Credentials = new Bytepluscc.Vefaas.Inputs.FunctionTosMountConfigCredentialsArgs
-    ///             {
-    ///                 AccessKeyId = "AK**************",
-    ///                 SecretAccessKey = "*****************==",
-    ///             },
-    ///             Mount_points = new[]
-    ///             {
-    ///                 
-    ///                 {
-    ///                     { "bucketPath", "/" },
-    ///                     { "localMountPath", "/mnt/tos" },
-    ///                     { "readOnly", false },
-    ///                     { "bucketName", "ccapi-register-test" },
-    ///                     { "endpoint", "http://tos-cn-beijing.ivolces.com" },
-    ///                 },
-    ///             },
-    ///         },
-    ///         Envs = new[]
-    ///         {
-    ///             new Bytepluscc.Vefaas.Inputs.FunctionEnvArgs
-    ///             {
-    ///                 Key = "env",
-    ///                 Value = "test",
-    ///             },
-    ///         },
-    ///         AsyncTaskConfig = new Bytepluscc.Vefaas.Inputs.FunctionAsyncTaskConfigArgs
-    ///         {
-    ///             Enable_async_task = true,
-    ///             Max_retry = 2,
-    ///             Destination_config = 
-    ///             {
-    ///                 { "onFailure", 
-    ///                 {
-    ///                     { "destination", "https://ccapi-failure.com" },
-    ///                 } },
-    ///                 { "onSuccess", 
-    ///                 {
-    ///                     { "destination", "https://ccapi-success.com" },
-    ///                 } },
-    ///             },
-    ///         },
-    ///         Role = "trn:iam::*******:role/xxxxxxx",
-    ///         TlsConfig = new Bytepluscc.Vefaas.Inputs.FunctionTlsConfigArgs
-    ///         {
-    ///             Enable_log = true,
-    ///             Tls_project_id = "9248d829-21b0-43e2-a2f6-xxxxxxxxx",
-    ///             Tls_topic_id = "84baf7cf-0f60-44e0-a5f6-xxxxxxxxx",
-    ///         },
-    ///         Source = "https://vefaas-prod-xxxxxxxxxPAYLOAD&amp;X-Tos-Credential=AKxxxxxxxxxxxxFtos-cn-beijing.volces.com%2Ftos%2Frequest&amp;X-Tos-Date=20260327T080542Z&amp;X-Tos-Expires=1800&amp;X-Tos-SignedHeaders=host&amp;X-Tos-Signature=5a60f816def2be59baxxxxxxxxxxxxx",
+    ///         Port = 8000,
     ///         SourceType = "tos",
-    ///         EnableDependencyInstall = true,
+    ///         Source = "example-function-code:function.zip",
     ///     });
     /// 
     /// });
@@ -211,6 +123,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vefaas
         /// </summary>
         [Output("functionId")]
         public Output<string> FunctionId { get; private set; } = null!;
+
+        /// <summary>
+        /// Function Type
+        /// </summary>
+        [Output("functionType")]
+        public Output<string> FunctionType { get; private set; } = null!;
 
         /// <summary>
         /// Function initialization timeout configuration
@@ -642,6 +560,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vefaas
         /// </summary>
         [Input("functionId")]
         public Input<string>? FunctionId { get; set; }
+
+        /// <summary>
+        /// Function Type
+        /// </summary>
+        [Input("functionType")]
+        public Input<string>? FunctionType { get; set; }
 
         /// <summary>
         /// Function initialization timeout configuration

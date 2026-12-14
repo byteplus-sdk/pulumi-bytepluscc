@@ -59,6 +59,10 @@ export interface GetClusterResult {
      */
     readonly irsaConfig: outputs.vke.GetClusterIrsaConfig;
     /**
+     * Cluster Kubernetes-related parameter settings
+     */
+    readonly kubernetesConfig: outputs.vke.GetClusterKubernetesConfig;
+    /**
      * Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
      */
     readonly kubernetesVersion: string;
@@ -70,6 +74,10 @@ export interface GetClusterResult {
      * Cluster log configuration information.
      */
     readonly loggingConfig: outputs.vke.GetClusterLoggingConfig;
+    /**
+     * Cluster maintenance configuration information
+     */
+    readonly maintenanceWindowConfig: outputs.vke.GetClusterMaintenanceWindowConfig;
     /**
      * Cluster status description.
      */

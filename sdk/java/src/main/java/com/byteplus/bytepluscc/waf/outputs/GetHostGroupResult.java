@@ -58,6 +58,11 @@ public final class GetHostGroupResult {
      * 
      */
     private String updateTime;
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    private String wafInstanceId;
 
     private GetHostGroupResult() {}
     /**
@@ -123,6 +128,13 @@ public final class GetHostGroupResult {
     public String updateTime() {
         return this.updateTime;
     }
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public String wafInstanceId() {
+        return this.wafInstanceId;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -142,6 +154,7 @@ public final class GetHostGroupResult {
         private String projectName;
         private List<GetHostGroupRelatedRule> relatedRules;
         private String updateTime;
+        private String wafInstanceId;
         public Builder() {}
         public Builder(GetHostGroupResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -154,6 +167,7 @@ public final class GetHostGroupResult {
     	      this.projectName = defaults.projectName;
     	      this.relatedRules = defaults.relatedRules;
     	      this.updateTime = defaults.updateTime;
+    	      this.wafInstanceId = defaults.wafInstanceId;
         }
 
         @CustomType.Setter
@@ -234,6 +248,14 @@ public final class GetHostGroupResult {
             this.updateTime = updateTime;
             return this;
         }
+        @CustomType.Setter
+        public Builder wafInstanceId(String wafInstanceId) {
+            if (wafInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetHostGroupResult", "wafInstanceId");
+            }
+            this.wafInstanceId = wafInstanceId;
+            return this;
+        }
         public GetHostGroupResult build() {
             final var _resultValue = new GetHostGroupResult();
             _resultValue.description = description;
@@ -245,6 +267,7 @@ public final class GetHostGroupResult {
             _resultValue.projectName = projectName;
             _resultValue.relatedRules = relatedRules;
             _resultValue.updateTime = updateTime;
+            _resultValue.wafInstanceId = wafInstanceId;
             return _resultValue;
         }
     }

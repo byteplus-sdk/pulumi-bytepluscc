@@ -67,7 +67,7 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id"
+// $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id|waf_instance_id"
 // ```
 type CustomBot struct {
 	pulumi.CustomResourceState
@@ -96,6 +96,8 @@ type CustomBot struct {
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
 	// Verification exemption time
 	VerificationExemptionTime pulumi.IntOutput `pulumi:"verificationExemptionTime"`
+	// WAF instance ID. Used to identify instances across regions.
+	WafInstanceId pulumi.StringOutput `pulumi:"wafInstanceId"`
 }
 
 // NewCustomBot registers a new resource with the given unique name, arguments, and options.
@@ -164,6 +166,8 @@ type customBotState struct {
 	UpdateTime *string `pulumi:"updateTime"`
 	// Verification exemption time
 	VerificationExemptionTime *int `pulumi:"verificationExemptionTime"`
+	// WAF instance ID. Used to identify instances across regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 type CustomBotState struct {
@@ -191,6 +195,8 @@ type CustomBotState struct {
 	UpdateTime pulumi.StringPtrInput
 	// Verification exemption time
 	VerificationExemptionTime pulumi.IntPtrInput
+	// WAF instance ID. Used to identify instances across regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (CustomBotState) ElementType() reflect.Type {
@@ -212,6 +218,8 @@ type customBotArgs struct {
 	Host string `pulumi:"host"`
 	// Verification exemption time
 	VerificationExemptionTime *int `pulumi:"verificationExemptionTime"`
+	// WAF instance ID. Used to identify instances across regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 // The set of arguments for constructing a CustomBot resource.
@@ -230,6 +238,8 @@ type CustomBotArgs struct {
 	Host pulumi.StringInput
 	// Verification exemption time
 	VerificationExemptionTime pulumi.IntPtrInput
+	// WAF instance ID. Used to identify instances across regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (CustomBotArgs) ElementType() reflect.Type {
@@ -377,6 +387,11 @@ func (o CustomBotOutput) UpdateTime() pulumi.StringOutput {
 // Verification exemption time
 func (o CustomBotOutput) VerificationExemptionTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *CustomBot) pulumi.IntOutput { return v.VerificationExemptionTime }).(pulumi.IntOutput)
+}
+
+// WAF instance ID. Used to identify instances across regions.
+func (o CustomBotOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *CustomBot) pulumi.StringOutput { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 type CustomBotArrayOutput struct{ *pulumi.OutputState }

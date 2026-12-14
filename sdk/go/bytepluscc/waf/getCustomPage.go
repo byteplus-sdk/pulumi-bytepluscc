@@ -68,6 +68,8 @@ type LookupCustomPageResult struct {
 	UpdateTime string `pulumi:"updateTime"`
 	// URL path where the rule takes effect.
 	Url string `pulumi:"url"`
+	// WAF instance ID. Used to locate instances across Regions.
+	WafInstanceId string `pulumi:"wafInstanceId"`
 }
 
 func LookupCustomPageOutput(ctx *pulumi.Context, args LookupCustomPageOutputArgs, opts ...pulumi.InvokeOption) LookupCustomPageResultOutput {
@@ -197,6 +199,11 @@ func (o LookupCustomPageResultOutput) UpdateTime() pulumi.StringOutput {
 // URL path where the rule takes effect.
 func (o LookupCustomPageResultOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCustomPageResult) string { return v.Url }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate instances across Regions.
+func (o LookupCustomPageResultOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCustomPageResult) string { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 func init() {

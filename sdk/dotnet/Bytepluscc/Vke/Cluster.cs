@@ -66,9 +66,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                 "172.22.xxx.0/22",
     ///             },
     ///         },
-    ///         KubernetesConfig = 
+    ///         KubernetesConfig = new Bytepluscc.Vke.Inputs.ClusterKubernetesConfigArgs
     ///         {
-    ///             { "controlPlaneConfig", 
+    ///             Control_plane_config = 
     ///             {
     ///                 { "kubeApiServerConfig", 
     ///                 {
@@ -79,12 +79,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
     ///                         { "podCertificateRequest", true },
     ///                     } },
     ///                 } },
-    ///             } },
+    ///             },
     ///         },
-    ///         MaintenanceWindowConfig = 
+    ///         MaintenanceWindowConfig = new Bytepluscc.Vke.Inputs.ClusterMaintenanceWindowConfigArgs
     ///         {
-    ///             { "exemptStartDate", "20261217" },
-    ///             { "exemptEndDate", "20261219" },
+    ///             Exempt_start_date = "20261217",
+    ///             Exempt_end_date = "20261219",
     ///         },
     ///         Tags = new[]
     ///         {
@@ -145,6 +145,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         public Output<Outputs.ClusterIrsaConfig> IrsaConfig { get; private set; } = null!;
 
         /// <summary>
+        /// Cluster Kubernetes-related parameter settings
+        /// </summary>
+        [Output("kubernetesConfig")]
+        public Output<Outputs.ClusterKubernetesConfig> KubernetesConfig { get; private set; } = null!;
+
+        /// <summary>
         /// Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
         /// </summary>
         [Output("kubernetesVersion")]
@@ -161,6 +167,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         /// </summary>
         [Output("loggingConfig")]
         public Output<Outputs.ClusterLoggingConfig> LoggingConfig { get; private set; } = null!;
+
+        /// <summary>
+        /// Cluster maintenance configuration information
+        /// </summary>
+        [Output("maintenanceWindowConfig")]
+        public Output<Outputs.ClusterMaintenanceWindowConfig> MaintenanceWindowConfig { get; private set; } = null!;
 
         /// <summary>
         /// Cluster status description.
@@ -307,6 +319,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         public Input<Inputs.ClusterIrsaConfigArgs>? IrsaConfig { get; set; }
 
         /// <summary>
+        /// Cluster Kubernetes-related parameter settings
+        /// </summary>
+        [Input("kubernetesConfig")]
+        public Input<Inputs.ClusterKubernetesConfigArgs>? KubernetesConfig { get; set; }
+
+        /// <summary>
         /// Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
         /// </summary>
         [Input("kubernetesVersionCreate")]
@@ -317,6 +335,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         /// </summary>
         [Input("loggingConfig")]
         public Input<Inputs.ClusterLoggingConfigArgs>? LoggingConfig { get; set; }
+
+        /// <summary>
+        /// Cluster maintenance configuration information
+        /// </summary>
+        [Input("maintenanceWindowConfig")]
+        public Input<Inputs.ClusterMaintenanceWindowConfigArgs>? MaintenanceWindowConfig { get; set; }
 
         /// <summary>
         /// Monitoring configuration information.
@@ -412,6 +436,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         public Input<Inputs.ClusterIrsaConfigGetArgs>? IrsaConfig { get; set; }
 
         /// <summary>
+        /// Cluster Kubernetes-related parameter settings
+        /// </summary>
+        [Input("kubernetesConfig")]
+        public Input<Inputs.ClusterKubernetesConfigGetArgs>? KubernetesConfig { get; set; }
+
+        /// <summary>
         /// Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
         /// </summary>
         [Input("kubernetesVersion")]
@@ -428,6 +458,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         /// </summary>
         [Input("loggingConfig")]
         public Input<Inputs.ClusterLoggingConfigGetArgs>? LoggingConfig { get; set; }
+
+        /// <summary>
+        /// Cluster maintenance configuration information
+        /// </summary>
+        [Input("maintenanceWindowConfig")]
+        public Input<Inputs.ClusterMaintenanceWindowConfigGetArgs>? MaintenanceWindowConfig { get; set; }
 
         /// <summary>
         /// Cluster status description.

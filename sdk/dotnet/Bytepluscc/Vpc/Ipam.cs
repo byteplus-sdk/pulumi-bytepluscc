@@ -27,24 +27,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpc
     ///     {
     ///         OperatingRegions = new[]
     ///         {
-    ///             "cn-beijing",
+    ///             "ap-southeast-1",
     ///         },
-    ///         ProjectName = "default",
-    ///         IpamName = "tf-ipam-full",
-    ///         Description = "created by terraform full case",
-    ///         Tags = new[]
-    ///         {
-    ///             new Bytepluscc.Vpc.Inputs.IpamTagArgs
-    ///             {
-    ///                 Key = "case",
-    ///                 Value = "tf-c02",
-    ///             },
-    ///             new Bytepluscc.Vpc.Inputs.IpamTagArgs
-    ///             {
-    ///                 Key = "env",
-    ///                 Value = "terraform",
-    ///             },
-    ///         },
+    ///         IpamName = "VpcIpamDemo",
     ///     });
     /// 
     /// });

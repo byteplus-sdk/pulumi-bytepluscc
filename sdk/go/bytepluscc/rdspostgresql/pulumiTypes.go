@@ -2919,6 +2919,112 @@ func (o InstanceNodeInfoArrayOutput) Index(i pulumi.IntInput) InstanceNodeInfoOu
 	}).(InstanceNodeInfoOutput)
 }
 
+type InstanceParameter struct {
+	// Parameter Name
+	Name *string `pulumi:"name"`
+	// Parameter Value (current instance value)
+	Value *string `pulumi:"value"`
+}
+
+// InstanceParameterInput is an input type that accepts InstanceParameterArgs and InstanceParameterOutput values.
+// You can construct a concrete instance of `InstanceParameterInput` via:
+//
+//	InstanceParameterArgs{...}
+type InstanceParameterInput interface {
+	pulumi.Input
+
+	ToInstanceParameterOutput() InstanceParameterOutput
+	ToInstanceParameterOutputWithContext(context.Context) InstanceParameterOutput
+}
+
+type InstanceParameterArgs struct {
+	// Parameter Name
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Parameter Value (current instance value)
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (InstanceParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceParameter)(nil)).Elem()
+}
+
+func (i InstanceParameterArgs) ToInstanceParameterOutput() InstanceParameterOutput {
+	return i.ToInstanceParameterOutputWithContext(context.Background())
+}
+
+func (i InstanceParameterArgs) ToInstanceParameterOutputWithContext(ctx context.Context) InstanceParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceParameterOutput)
+}
+
+// InstanceParameterArrayInput is an input type that accepts InstanceParameterArray and InstanceParameterArrayOutput values.
+// You can construct a concrete instance of `InstanceParameterArrayInput` via:
+//
+//	InstanceParameterArray{ InstanceParameterArgs{...} }
+type InstanceParameterArrayInput interface {
+	pulumi.Input
+
+	ToInstanceParameterArrayOutput() InstanceParameterArrayOutput
+	ToInstanceParameterArrayOutputWithContext(context.Context) InstanceParameterArrayOutput
+}
+
+type InstanceParameterArray []InstanceParameterInput
+
+func (InstanceParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceParameter)(nil)).Elem()
+}
+
+func (i InstanceParameterArray) ToInstanceParameterArrayOutput() InstanceParameterArrayOutput {
+	return i.ToInstanceParameterArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceParameterArray) ToInstanceParameterArrayOutputWithContext(ctx context.Context) InstanceParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceParameterArrayOutput)
+}
+
+type InstanceParameterOutput struct{ *pulumi.OutputState }
+
+func (InstanceParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceParameter)(nil)).Elem()
+}
+
+func (o InstanceParameterOutput) ToInstanceParameterOutput() InstanceParameterOutput {
+	return o
+}
+
+func (o InstanceParameterOutput) ToInstanceParameterOutputWithContext(ctx context.Context) InstanceParameterOutput {
+	return o
+}
+
+// Parameter Name
+func (o InstanceParameterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceParameter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Parameter Value (current instance value)
+func (o InstanceParameterOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceParameter) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type InstanceParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceParameter)(nil)).Elem()
+}
+
+func (o InstanceParameterArrayOutput) ToInstanceParameterArrayOutput() InstanceParameterArrayOutput {
+	return o
+}
+
+func (o InstanceParameterArrayOutput) ToInstanceParameterArrayOutputWithContext(ctx context.Context) InstanceParameterArrayOutput {
+	return o
+}
+
+func (o InstanceParameterArrayOutput) Index(i pulumi.IntInput) InstanceParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceParameter {
+		return vs[0].([]InstanceParameter)[vs[1].(int)]
+	}).(InstanceParameterOutput)
+}
+
 type InstanceReplicationSlot struct {
 	// Database associated with the slot
 	Database *string `pulumi:"database"`
@@ -3383,6 +3489,166 @@ func (o InstanceRestoreToExistedInstanceDatabaseArrayOutput) Index(i pulumi.IntI
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceRestoreToExistedInstanceDatabase {
 		return vs[0].([]InstanceRestoreToExistedInstanceDatabase)[vs[1].(int)]
 	}).(InstanceRestoreToExistedInstanceDatabaseOutput)
+}
+
+type InstanceRunningParameter struct {
+	// Parameter Value Range
+	CheckingCode *string `pulumi:"checkingCode"`
+	// Default Parameter Value (as provided in the default template for this instance)
+	DefaultValue *string `pulumi:"defaultValue"`
+	// Parameter Description (English)
+	Description *string `pulumi:"description"`
+	// Parameter Description (Chinese)
+	DescriptionZh *string `pulumi:"descriptionZh"`
+	// Takes effect after restart: `true` or `false`
+	ForceRestart *bool `pulumi:"forceRestart"`
+	// Parameter Name
+	Name *string `pulumi:"name"`
+	// Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+	Type *string `pulumi:"type"`
+	// Parameter Value (current instance value)
+	Value *string `pulumi:"value"`
+}
+
+// InstanceRunningParameterInput is an input type that accepts InstanceRunningParameterArgs and InstanceRunningParameterOutput values.
+// You can construct a concrete instance of `InstanceRunningParameterInput` via:
+//
+//	InstanceRunningParameterArgs{...}
+type InstanceRunningParameterInput interface {
+	pulumi.Input
+
+	ToInstanceRunningParameterOutput() InstanceRunningParameterOutput
+	ToInstanceRunningParameterOutputWithContext(context.Context) InstanceRunningParameterOutput
+}
+
+type InstanceRunningParameterArgs struct {
+	// Parameter Value Range
+	CheckingCode pulumi.StringPtrInput `pulumi:"checkingCode"`
+	// Default Parameter Value (as provided in the default template for this instance)
+	DefaultValue pulumi.StringPtrInput `pulumi:"defaultValue"`
+	// Parameter Description (English)
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Parameter Description (Chinese)
+	DescriptionZh pulumi.StringPtrInput `pulumi:"descriptionZh"`
+	// Takes effect after restart: `true` or `false`
+	ForceRestart pulumi.BoolPtrInput `pulumi:"forceRestart"`
+	// Parameter Name
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Parameter Value (current instance value)
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (InstanceRunningParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceRunningParameter)(nil)).Elem()
+}
+
+func (i InstanceRunningParameterArgs) ToInstanceRunningParameterOutput() InstanceRunningParameterOutput {
+	return i.ToInstanceRunningParameterOutputWithContext(context.Background())
+}
+
+func (i InstanceRunningParameterArgs) ToInstanceRunningParameterOutputWithContext(ctx context.Context) InstanceRunningParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceRunningParameterOutput)
+}
+
+// InstanceRunningParameterArrayInput is an input type that accepts InstanceRunningParameterArray and InstanceRunningParameterArrayOutput values.
+// You can construct a concrete instance of `InstanceRunningParameterArrayInput` via:
+//
+//	InstanceRunningParameterArray{ InstanceRunningParameterArgs{...} }
+type InstanceRunningParameterArrayInput interface {
+	pulumi.Input
+
+	ToInstanceRunningParameterArrayOutput() InstanceRunningParameterArrayOutput
+	ToInstanceRunningParameterArrayOutputWithContext(context.Context) InstanceRunningParameterArrayOutput
+}
+
+type InstanceRunningParameterArray []InstanceRunningParameterInput
+
+func (InstanceRunningParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceRunningParameter)(nil)).Elem()
+}
+
+func (i InstanceRunningParameterArray) ToInstanceRunningParameterArrayOutput() InstanceRunningParameterArrayOutput {
+	return i.ToInstanceRunningParameterArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceRunningParameterArray) ToInstanceRunningParameterArrayOutputWithContext(ctx context.Context) InstanceRunningParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceRunningParameterArrayOutput)
+}
+
+type InstanceRunningParameterOutput struct{ *pulumi.OutputState }
+
+func (InstanceRunningParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceRunningParameter)(nil)).Elem()
+}
+
+func (o InstanceRunningParameterOutput) ToInstanceRunningParameterOutput() InstanceRunningParameterOutput {
+	return o
+}
+
+func (o InstanceRunningParameterOutput) ToInstanceRunningParameterOutputWithContext(ctx context.Context) InstanceRunningParameterOutput {
+	return o
+}
+
+// Parameter Value Range
+func (o InstanceRunningParameterOutput) CheckingCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *string { return v.CheckingCode }).(pulumi.StringPtrOutput)
+}
+
+// Default Parameter Value (as provided in the default template for this instance)
+func (o InstanceRunningParameterOutput) DefaultValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *string { return v.DefaultValue }).(pulumi.StringPtrOutput)
+}
+
+// Parameter Description (English)
+func (o InstanceRunningParameterOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Parameter Description (Chinese)
+func (o InstanceRunningParameterOutput) DescriptionZh() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *string { return v.DescriptionZh }).(pulumi.StringPtrOutput)
+}
+
+// Takes effect after restart: `true` or `false`
+func (o InstanceRunningParameterOutput) ForceRestart() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *bool { return v.ForceRestart }).(pulumi.BoolPtrOutput)
+}
+
+// Parameter Name
+func (o InstanceRunningParameterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+func (o InstanceRunningParameterOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Parameter Value (current instance value)
+func (o InstanceRunningParameterOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceRunningParameter) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type InstanceRunningParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceRunningParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceRunningParameter)(nil)).Elem()
+}
+
+func (o InstanceRunningParameterArrayOutput) ToInstanceRunningParameterArrayOutput() InstanceRunningParameterArrayOutput {
+	return o
+}
+
+func (o InstanceRunningParameterArrayOutput) ToInstanceRunningParameterArrayOutputWithContext(ctx context.Context) InstanceRunningParameterArrayOutput {
+	return o
+}
+
+func (o InstanceRunningParameterArrayOutput) Index(i pulumi.IntInput) InstanceRunningParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceRunningParameter {
+		return vs[0].([]InstanceRunningParameter)[vs[1].(int)]
+	}).(InstanceRunningParameterOutput)
 }
 
 type InstanceTag struct {
@@ -5563,6 +5829,112 @@ func (o GetInstanceNodeInfoArrayOutput) Index(i pulumi.IntInput) GetInstanceNode
 	}).(GetInstanceNodeInfoOutput)
 }
 
+type GetInstanceParameter struct {
+	// Parameter Name
+	Name string `pulumi:"name"`
+	// Parameter Value (current instance value)
+	Value string `pulumi:"value"`
+}
+
+// GetInstanceParameterInput is an input type that accepts GetInstanceParameterArgs and GetInstanceParameterOutput values.
+// You can construct a concrete instance of `GetInstanceParameterInput` via:
+//
+//	GetInstanceParameterArgs{...}
+type GetInstanceParameterInput interface {
+	pulumi.Input
+
+	ToGetInstanceParameterOutput() GetInstanceParameterOutput
+	ToGetInstanceParameterOutputWithContext(context.Context) GetInstanceParameterOutput
+}
+
+type GetInstanceParameterArgs struct {
+	// Parameter Name
+	Name pulumi.StringInput `pulumi:"name"`
+	// Parameter Value (current instance value)
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetInstanceParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceParameter)(nil)).Elem()
+}
+
+func (i GetInstanceParameterArgs) ToGetInstanceParameterOutput() GetInstanceParameterOutput {
+	return i.ToGetInstanceParameterOutputWithContext(context.Background())
+}
+
+func (i GetInstanceParameterArgs) ToGetInstanceParameterOutputWithContext(ctx context.Context) GetInstanceParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceParameterOutput)
+}
+
+// GetInstanceParameterArrayInput is an input type that accepts GetInstanceParameterArray and GetInstanceParameterArrayOutput values.
+// You can construct a concrete instance of `GetInstanceParameterArrayInput` via:
+//
+//	GetInstanceParameterArray{ GetInstanceParameterArgs{...} }
+type GetInstanceParameterArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceParameterArrayOutput() GetInstanceParameterArrayOutput
+	ToGetInstanceParameterArrayOutputWithContext(context.Context) GetInstanceParameterArrayOutput
+}
+
+type GetInstanceParameterArray []GetInstanceParameterInput
+
+func (GetInstanceParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceParameter)(nil)).Elem()
+}
+
+func (i GetInstanceParameterArray) ToGetInstanceParameterArrayOutput() GetInstanceParameterArrayOutput {
+	return i.ToGetInstanceParameterArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceParameterArray) ToGetInstanceParameterArrayOutputWithContext(ctx context.Context) GetInstanceParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceParameterArrayOutput)
+}
+
+type GetInstanceParameterOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceParameter)(nil)).Elem()
+}
+
+func (o GetInstanceParameterOutput) ToGetInstanceParameterOutput() GetInstanceParameterOutput {
+	return o
+}
+
+func (o GetInstanceParameterOutput) ToGetInstanceParameterOutputWithContext(ctx context.Context) GetInstanceParameterOutput {
+	return o
+}
+
+// Parameter Name
+func (o GetInstanceParameterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceParameter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Parameter Value (current instance value)
+func (o GetInstanceParameterOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceParameter) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetInstanceParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceParameter)(nil)).Elem()
+}
+
+func (o GetInstanceParameterArrayOutput) ToGetInstanceParameterArrayOutput() GetInstanceParameterArrayOutput {
+	return o
+}
+
+func (o GetInstanceParameterArrayOutput) ToGetInstanceParameterArrayOutputWithContext(ctx context.Context) GetInstanceParameterArrayOutput {
+	return o
+}
+
+func (o GetInstanceParameterArrayOutput) Index(i pulumi.IntInput) GetInstanceParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceParameter {
+		return vs[0].([]GetInstanceParameter)[vs[1].(int)]
+	}).(GetInstanceParameterOutput)
+}
+
 type GetInstanceReplicationSlot struct {
 	// Database associated with the slot
 	Database string `pulumi:"database"`
@@ -5910,6 +6282,166 @@ func (o GetInstanceRestoreToExistedInstanceDatabaseArrayOutput) Index(i pulumi.I
 	}).(GetInstanceRestoreToExistedInstanceDatabaseOutput)
 }
 
+type GetInstanceRunningParameter struct {
+	// Parameter Value Range
+	CheckingCode string `pulumi:"checkingCode"`
+	// Default Parameter Value (as provided in the default template for this instance)
+	DefaultValue string `pulumi:"defaultValue"`
+	// Parameter Description (English)
+	Description string `pulumi:"description"`
+	// Parameter Description (Chinese)
+	DescriptionZh string `pulumi:"descriptionZh"`
+	// Takes effect after restart: `true` or `false`
+	ForceRestart bool `pulumi:"forceRestart"`
+	// Parameter Name
+	Name string `pulumi:"name"`
+	// Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+	Type string `pulumi:"type"`
+	// Parameter Value (current instance value)
+	Value string `pulumi:"value"`
+}
+
+// GetInstanceRunningParameterInput is an input type that accepts GetInstanceRunningParameterArgs and GetInstanceRunningParameterOutput values.
+// You can construct a concrete instance of `GetInstanceRunningParameterInput` via:
+//
+//	GetInstanceRunningParameterArgs{...}
+type GetInstanceRunningParameterInput interface {
+	pulumi.Input
+
+	ToGetInstanceRunningParameterOutput() GetInstanceRunningParameterOutput
+	ToGetInstanceRunningParameterOutputWithContext(context.Context) GetInstanceRunningParameterOutput
+}
+
+type GetInstanceRunningParameterArgs struct {
+	// Parameter Value Range
+	CheckingCode pulumi.StringInput `pulumi:"checkingCode"`
+	// Default Parameter Value (as provided in the default template for this instance)
+	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
+	// Parameter Description (English)
+	Description pulumi.StringInput `pulumi:"description"`
+	// Parameter Description (Chinese)
+	DescriptionZh pulumi.StringInput `pulumi:"descriptionZh"`
+	// Takes effect after restart: `true` or `false`
+	ForceRestart pulumi.BoolInput `pulumi:"forceRestart"`
+	// Parameter Name
+	Name pulumi.StringInput `pulumi:"name"`
+	// Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+	Type pulumi.StringInput `pulumi:"type"`
+	// Parameter Value (current instance value)
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetInstanceRunningParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceRunningParameter)(nil)).Elem()
+}
+
+func (i GetInstanceRunningParameterArgs) ToGetInstanceRunningParameterOutput() GetInstanceRunningParameterOutput {
+	return i.ToGetInstanceRunningParameterOutputWithContext(context.Background())
+}
+
+func (i GetInstanceRunningParameterArgs) ToGetInstanceRunningParameterOutputWithContext(ctx context.Context) GetInstanceRunningParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceRunningParameterOutput)
+}
+
+// GetInstanceRunningParameterArrayInput is an input type that accepts GetInstanceRunningParameterArray and GetInstanceRunningParameterArrayOutput values.
+// You can construct a concrete instance of `GetInstanceRunningParameterArrayInput` via:
+//
+//	GetInstanceRunningParameterArray{ GetInstanceRunningParameterArgs{...} }
+type GetInstanceRunningParameterArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceRunningParameterArrayOutput() GetInstanceRunningParameterArrayOutput
+	ToGetInstanceRunningParameterArrayOutputWithContext(context.Context) GetInstanceRunningParameterArrayOutput
+}
+
+type GetInstanceRunningParameterArray []GetInstanceRunningParameterInput
+
+func (GetInstanceRunningParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceRunningParameter)(nil)).Elem()
+}
+
+func (i GetInstanceRunningParameterArray) ToGetInstanceRunningParameterArrayOutput() GetInstanceRunningParameterArrayOutput {
+	return i.ToGetInstanceRunningParameterArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceRunningParameterArray) ToGetInstanceRunningParameterArrayOutputWithContext(ctx context.Context) GetInstanceRunningParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceRunningParameterArrayOutput)
+}
+
+type GetInstanceRunningParameterOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceRunningParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceRunningParameter)(nil)).Elem()
+}
+
+func (o GetInstanceRunningParameterOutput) ToGetInstanceRunningParameterOutput() GetInstanceRunningParameterOutput {
+	return o
+}
+
+func (o GetInstanceRunningParameterOutput) ToGetInstanceRunningParameterOutputWithContext(ctx context.Context) GetInstanceRunningParameterOutput {
+	return o
+}
+
+// Parameter Value Range
+func (o GetInstanceRunningParameterOutput) CheckingCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) string { return v.CheckingCode }).(pulumi.StringOutput)
+}
+
+// Default Parameter Value (as provided in the default template for this instance)
+func (o GetInstanceRunningParameterOutput) DefaultValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) string { return v.DefaultValue }).(pulumi.StringOutput)
+}
+
+// Parameter Description (English)
+func (o GetInstanceRunningParameterOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Parameter Description (Chinese)
+func (o GetInstanceRunningParameterOutput) DescriptionZh() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) string { return v.DescriptionZh }).(pulumi.StringOutput)
+}
+
+// Takes effect after restart: `true` or `false`
+func (o GetInstanceRunningParameterOutput) ForceRestart() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) bool { return v.ForceRestart }).(pulumi.BoolOutput)
+}
+
+// Parameter Name
+func (o GetInstanceRunningParameterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+func (o GetInstanceRunningParameterOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Parameter Value (current instance value)
+func (o GetInstanceRunningParameterOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceRunningParameter) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetInstanceRunningParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceRunningParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceRunningParameter)(nil)).Elem()
+}
+
+func (o GetInstanceRunningParameterArrayOutput) ToGetInstanceRunningParameterArrayOutput() GetInstanceRunningParameterArrayOutput {
+	return o
+}
+
+func (o GetInstanceRunningParameterArrayOutput) ToGetInstanceRunningParameterArrayOutputWithContext(ctx context.Context) GetInstanceRunningParameterArrayOutput {
+	return o
+}
+
+func (o GetInstanceRunningParameterArrayOutput) Index(i pulumi.IntInput) GetInstanceRunningParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceRunningParameter {
+		return vs[0].([]GetInstanceRunningParameter)[vs[1].(int)]
+	}).(GetInstanceRunningParameterOutput)
+}
+
 type GetInstanceTag struct {
 	// Tag key
 	Key string `pulumi:"key"`
@@ -6207,12 +6739,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceMaintenanceWindowDayOfWeekMaintenanceTimeArrayInput)(nil)).Elem(), InstanceMaintenanceWindowDayOfWeekMaintenanceTimeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceNodeInfoInput)(nil)).Elem(), InstanceNodeInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceNodeInfoArrayInput)(nil)).Elem(), InstanceNodeInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceParameterInput)(nil)).Elem(), InstanceParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceParameterArrayInput)(nil)).Elem(), InstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceReplicationSlotInput)(nil)).Elem(), InstanceReplicationSlotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceReplicationSlotArrayInput)(nil)).Elem(), InstanceReplicationSlotArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceRestoreToExistedInstanceInput)(nil)).Elem(), InstanceRestoreToExistedInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceRestoreToExistedInstancePtrInput)(nil)).Elem(), InstanceRestoreToExistedInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceRestoreToExistedInstanceDatabaseInput)(nil)).Elem(), InstanceRestoreToExistedInstanceDatabaseArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceRestoreToExistedInstanceDatabaseArrayInput)(nil)).Elem(), InstanceRestoreToExistedInstanceDatabaseArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceRunningParameterInput)(nil)).Elem(), InstanceRunningParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceRunningParameterArrayInput)(nil)).Elem(), InstanceRunningParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceTagInput)(nil)).Elem(), InstanceTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceTagArrayInput)(nil)).Elem(), InstanceTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ParameterTemplateTemplateParamInput)(nil)).Elem(), ParameterTemplateTemplateParamArgs{})
@@ -6241,11 +6777,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceMaintenanceWindowDayOfWeekMaintenanceTimeArrayInput)(nil)).Elem(), GetInstanceMaintenanceWindowDayOfWeekMaintenanceTimeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceNodeInfoInput)(nil)).Elem(), GetInstanceNodeInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceNodeInfoArrayInput)(nil)).Elem(), GetInstanceNodeInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceParameterInput)(nil)).Elem(), GetInstanceParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceParameterArrayInput)(nil)).Elem(), GetInstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceReplicationSlotInput)(nil)).Elem(), GetInstanceReplicationSlotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceReplicationSlotArrayInput)(nil)).Elem(), GetInstanceReplicationSlotArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceRestoreToExistedInstanceInput)(nil)).Elem(), GetInstanceRestoreToExistedInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceRestoreToExistedInstanceDatabaseInput)(nil)).Elem(), GetInstanceRestoreToExistedInstanceDatabaseArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceRestoreToExistedInstanceDatabaseArrayInput)(nil)).Elem(), GetInstanceRestoreToExistedInstanceDatabaseArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceRunningParameterInput)(nil)).Elem(), GetInstanceRunningParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceRunningParameterArrayInput)(nil)).Elem(), GetInstanceRunningParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceTagInput)(nil)).Elem(), GetInstanceTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceTagArrayInput)(nil)).Elem(), GetInstanceTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetParameterTemplateTemplateParamInput)(nil)).Elem(), GetParameterTemplateTemplateParamArgs{})
@@ -6280,12 +6820,16 @@ func init() {
 	pulumi.RegisterOutputType(InstanceMaintenanceWindowDayOfWeekMaintenanceTimeArrayOutput{})
 	pulumi.RegisterOutputType(InstanceNodeInfoOutput{})
 	pulumi.RegisterOutputType(InstanceNodeInfoArrayOutput{})
+	pulumi.RegisterOutputType(InstanceParameterOutput{})
+	pulumi.RegisterOutputType(InstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(InstanceReplicationSlotOutput{})
 	pulumi.RegisterOutputType(InstanceReplicationSlotArrayOutput{})
 	pulumi.RegisterOutputType(InstanceRestoreToExistedInstanceOutput{})
 	pulumi.RegisterOutputType(InstanceRestoreToExistedInstancePtrOutput{})
 	pulumi.RegisterOutputType(InstanceRestoreToExistedInstanceDatabaseOutput{})
 	pulumi.RegisterOutputType(InstanceRestoreToExistedInstanceDatabaseArrayOutput{})
+	pulumi.RegisterOutputType(InstanceRunningParameterOutput{})
+	pulumi.RegisterOutputType(InstanceRunningParameterArrayOutput{})
 	pulumi.RegisterOutputType(InstanceTagOutput{})
 	pulumi.RegisterOutputType(InstanceTagArrayOutput{})
 	pulumi.RegisterOutputType(ParameterTemplateTemplateParamOutput{})
@@ -6314,11 +6858,15 @@ func init() {
 	pulumi.RegisterOutputType(GetInstanceMaintenanceWindowDayOfWeekMaintenanceTimeArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceNodeInfoOutput{})
 	pulumi.RegisterOutputType(GetInstanceNodeInfoArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceParameterOutput{})
+	pulumi.RegisterOutputType(GetInstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceReplicationSlotOutput{})
 	pulumi.RegisterOutputType(GetInstanceReplicationSlotArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceRestoreToExistedInstanceOutput{})
 	pulumi.RegisterOutputType(GetInstanceRestoreToExistedInstanceDatabaseOutput{})
 	pulumi.RegisterOutputType(GetInstanceRestoreToExistedInstanceDatabaseArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceRunningParameterOutput{})
+	pulumi.RegisterOutputType(GetInstanceRunningParameterArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceTagOutput{})
 	pulumi.RegisterOutputType(GetInstanceTagArrayOutput{})
 	pulumi.RegisterOutputType(GetParameterTemplateTemplateParamOutput{})

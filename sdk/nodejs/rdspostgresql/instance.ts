@@ -19,19 +19,19 @@ import * as utilities from "../utilities";
  *     dbEngineVersion: "PostgreSQL_14",
  *     nodeInfos: [
  *         {
- *             zone_id: "cn-beijing-a",
+ *             zone_id: "ap-southeast-1a",
  *             node_spec: "rds.postgres.1c2g",
  *             node_type: "Primary",
  *         },
  *         {
- *             zone_id: "cn-beijing-a",
+ *             zone_id: "ap-southeast-1a",
  *             node_spec: "rds.postgres.1c2g",
  *             node_type: "Secondary",
  *         },
  *     ],
  *     storageType: "LocalSSD",
- *     vpcId: "vpc-***",
- *     subnetId: "subnet-***",
+ *     vpcId: "vpc-example",
+ *     subnetId: "subnet-example",
  *     chargeDetail: {
  *         charge_type: "PostPaid",
  *     },
@@ -139,6 +139,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly nodeSpec: pulumi.Output<string>;
     /**
+     * Configuration Parameter (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    declare public readonly parameters: pulumi.Output<outputs.rdspostgresql.InstanceParameter[]>;
+    /**
      * Project. Default value: default project
      */
     declare public readonly projectName: pulumi.Output<string>;
@@ -151,6 +156,11 @@ export class Instance extends pulumi.CustomResource {
      * Restore backup data to the current instance
      */
     declare public readonly restoreToExistedInstance: pulumi.Output<outputs.rdspostgresql.InstanceRestoreToExistedInstance>;
+    /**
+     * Current Instance Parameter Configuration (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    declare public /*out*/ readonly runningParameters: pulumi.Output<outputs.rdspostgresql.InstanceRunningParameter[]>;
     /**
      * Data file space used by the primary node. Unit: Byte
      */
@@ -238,9 +248,11 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["nodeInfos"] = state?.nodeInfos;
             resourceInputs["nodeNumber"] = state?.nodeNumber;
             resourceInputs["nodeSpec"] = state?.nodeSpec;
+            resourceInputs["parameters"] = state?.parameters;
             resourceInputs["projectName"] = state?.projectName;
             resourceInputs["replicationSlots"] = state?.replicationSlots;
             resourceInputs["restoreToExistedInstance"] = state?.restoreToExistedInstance;
+            resourceInputs["runningParameters"] = state?.runningParameters;
             resourceInputs["storageDataUse"] = state?.storageDataUse;
             resourceInputs["storageLogUse"] = state?.storageLogUse;
             resourceInputs["storageSpace"] = state?.storageSpace;
@@ -282,6 +294,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["kmsTrn"] = args?.kmsTrn;
             resourceInputs["maintenanceWindow"] = args?.maintenanceWindow;
             resourceInputs["nodeInfos"] = args?.nodeInfos;
+            resourceInputs["parameters"] = args?.parameters;
             resourceInputs["projectName"] = args?.projectName;
             resourceInputs["replicationSlots"] = args?.replicationSlots;
             resourceInputs["restoreToExistedInstance"] = args?.restoreToExistedInstance;
@@ -300,6 +313,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["memory"] = undefined /*out*/;
             resourceInputs["nodeNumber"] = undefined /*out*/;
             resourceInputs["nodeSpec"] = undefined /*out*/;
+            resourceInputs["runningParameters"] = undefined /*out*/;
             resourceInputs["storageDataUse"] = undefined /*out*/;
             resourceInputs["storageLogUse"] = undefined /*out*/;
             resourceInputs["storageTempUse"] = undefined /*out*/;
@@ -385,6 +399,11 @@ export interface InstanceState {
      */
     nodeSpec?: pulumi.Input<string | undefined>;
     /**
+     * Configuration Parameter (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    parameters?: pulumi.Input<pulumi.Input<inputs.rdspostgresql.InstanceParameter>[] | undefined>;
+    /**
      * Project. Default value: default project
      */
     projectName?: pulumi.Input<string | undefined>;
@@ -397,6 +416,11 @@ export interface InstanceState {
      * Restore backup data to the current instance
      */
     restoreToExistedInstance?: pulumi.Input<inputs.rdspostgresql.InstanceRestoreToExistedInstance | undefined>;
+    /**
+     * Current Instance Parameter Configuration (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    runningParameters?: pulumi.Input<pulumi.Input<inputs.rdspostgresql.InstanceRunningParameter>[] | undefined>;
     /**
      * Data file space used by the primary node. Unit: Byte
      */
@@ -489,6 +513,11 @@ export interface InstanceArgs {
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
     nodeInfos: pulumi.Input<pulumi.Input<inputs.rdspostgresql.InstanceNodeInfo>[]>;
+    /**
+     * Configuration Parameter (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    parameters?: pulumi.Input<pulumi.Input<inputs.rdspostgresql.InstanceParameter>[] | undefined>;
     /**
      * Project. Default value: default project
      */

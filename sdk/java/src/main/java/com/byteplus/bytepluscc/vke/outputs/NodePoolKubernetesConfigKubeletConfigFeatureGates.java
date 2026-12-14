@@ -12,10 +12,25 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodePoolKubernetesConfigKubeletConfigFeatureGates {
     /**
+     * @return Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+     * 
+     */
+    private @Nullable Boolean clusterTrustBundle;
+    /**
+     * @return Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+     * 
+     */
+    private @Nullable Boolean clusterTrustBundleProjection;
+    /**
      * @return Enable Pod vertical scaling. Options: true: enabled. false: disabled.
      * 
      */
     private @Nullable Boolean inPlacePodVerticalScaling;
+    /**
+     * @return Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+     * 
+     */
+    private @Nullable Boolean podCertificateRequest;
     /**
      * @return Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
      * 
@@ -24,11 +39,32 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGates {
 
     private NodePoolKubernetesConfigKubeletConfigFeatureGates() {}
     /**
+     * @return Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+     * 
+     */
+    public Optional<Boolean> clusterTrustBundle() {
+        return Optional.ofNullable(this.clusterTrustBundle);
+    }
+    /**
+     * @return Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+     * 
+     */
+    public Optional<Boolean> clusterTrustBundleProjection() {
+        return Optional.ofNullable(this.clusterTrustBundleProjection);
+    }
+    /**
      * @return Enable Pod vertical scaling. Options: true: enabled. false: disabled.
      * 
      */
     public Optional<Boolean> inPlacePodVerticalScaling() {
         return Optional.ofNullable(this.inPlacePodVerticalScaling);
+    }
+    /**
+     * @return Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+     * 
+     */
+    public Optional<Boolean> podCertificateRequest() {
+        return Optional.ofNullable(this.podCertificateRequest);
     }
     /**
      * @return Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
@@ -47,19 +83,43 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGates {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean clusterTrustBundle;
+        private @Nullable Boolean clusterTrustBundleProjection;
         private @Nullable Boolean inPlacePodVerticalScaling;
+        private @Nullable Boolean podCertificateRequest;
         private @Nullable Boolean qoSResourceManager;
         public Builder() {}
         public Builder(NodePoolKubernetesConfigKubeletConfigFeatureGates defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.clusterTrustBundle = defaults.clusterTrustBundle;
+    	      this.clusterTrustBundleProjection = defaults.clusterTrustBundleProjection;
     	      this.inPlacePodVerticalScaling = defaults.inPlacePodVerticalScaling;
+    	      this.podCertificateRequest = defaults.podCertificateRequest;
     	      this.qoSResourceManager = defaults.qoSResourceManager;
         }
 
         @CustomType.Setter
+        public Builder clusterTrustBundle(@Nullable Boolean clusterTrustBundle) {
+
+            this.clusterTrustBundle = clusterTrustBundle;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder clusterTrustBundleProjection(@Nullable Boolean clusterTrustBundleProjection) {
+
+            this.clusterTrustBundleProjection = clusterTrustBundleProjection;
+            return this;
+        }
+        @CustomType.Setter
         public Builder inPlacePodVerticalScaling(@Nullable Boolean inPlacePodVerticalScaling) {
 
             this.inPlacePodVerticalScaling = inPlacePodVerticalScaling;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder podCertificateRequest(@Nullable Boolean podCertificateRequest) {
+
+            this.podCertificateRequest = podCertificateRequest;
             return this;
         }
         @CustomType.Setter
@@ -70,7 +130,10 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGates {
         }
         public NodePoolKubernetesConfigKubeletConfigFeatureGates build() {
             final var _resultValue = new NodePoolKubernetesConfigKubeletConfigFeatureGates();
+            _resultValue.clusterTrustBundle = clusterTrustBundle;
+            _resultValue.clusterTrustBundleProjection = clusterTrustBundleProjection;
             _resultValue.inPlacePodVerticalScaling = inPlacePodVerticalScaling;
+            _resultValue.podCertificateRequest = podCertificateRequest;
             _resultValue.qoSResourceManager = qoSResourceManager;
             return _resultValue;
         }

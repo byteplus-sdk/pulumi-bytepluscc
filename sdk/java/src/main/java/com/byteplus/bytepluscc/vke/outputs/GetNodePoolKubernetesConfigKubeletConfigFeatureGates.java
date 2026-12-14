@@ -11,10 +11,25 @@ import java.util.Objects;
 @CustomType
 public final class GetNodePoolKubernetesConfigKubeletConfigFeatureGates {
     /**
+     * @return Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+     * 
+     */
+    private Boolean clusterTrustBundle;
+    /**
+     * @return Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+     * 
+     */
+    private Boolean clusterTrustBundleProjection;
+    /**
      * @return Enable Pod vertical scaling. Options: true: enabled. false: disabled.
      * 
      */
     private Boolean inPlacePodVerticalScaling;
+    /**
+     * @return Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+     * 
+     */
+    private Boolean podCertificateRequest;
     /**
      * @return Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
      * 
@@ -23,11 +38,32 @@ public final class GetNodePoolKubernetesConfigKubeletConfigFeatureGates {
 
     private GetNodePoolKubernetesConfigKubeletConfigFeatureGates() {}
     /**
+     * @return Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+     * 
+     */
+    public Boolean clusterTrustBundle() {
+        return this.clusterTrustBundle;
+    }
+    /**
+     * @return Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+     * 
+     */
+    public Boolean clusterTrustBundleProjection() {
+        return this.clusterTrustBundleProjection;
+    }
+    /**
      * @return Enable Pod vertical scaling. Options: true: enabled. false: disabled.
      * 
      */
     public Boolean inPlacePodVerticalScaling() {
         return this.inPlacePodVerticalScaling;
+    }
+    /**
+     * @return Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+     * 
+     */
+    public Boolean podCertificateRequest() {
+        return this.podCertificateRequest;
     }
     /**
      * @return Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
@@ -46,21 +82,51 @@ public final class GetNodePoolKubernetesConfigKubeletConfigFeatureGates {
     }
     @CustomType.Builder
     public static final class Builder {
+        private Boolean clusterTrustBundle;
+        private Boolean clusterTrustBundleProjection;
         private Boolean inPlacePodVerticalScaling;
+        private Boolean podCertificateRequest;
         private Boolean qoSResourceManager;
         public Builder() {}
         public Builder(GetNodePoolKubernetesConfigKubeletConfigFeatureGates defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.clusterTrustBundle = defaults.clusterTrustBundle;
+    	      this.clusterTrustBundleProjection = defaults.clusterTrustBundleProjection;
     	      this.inPlacePodVerticalScaling = defaults.inPlacePodVerticalScaling;
+    	      this.podCertificateRequest = defaults.podCertificateRequest;
     	      this.qoSResourceManager = defaults.qoSResourceManager;
         }
 
+        @CustomType.Setter
+        public Builder clusterTrustBundle(Boolean clusterTrustBundle) {
+            if (clusterTrustBundle == null) {
+              throw new MissingRequiredPropertyException("GetNodePoolKubernetesConfigKubeletConfigFeatureGates", "clusterTrustBundle");
+            }
+            this.clusterTrustBundle = clusterTrustBundle;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder clusterTrustBundleProjection(Boolean clusterTrustBundleProjection) {
+            if (clusterTrustBundleProjection == null) {
+              throw new MissingRequiredPropertyException("GetNodePoolKubernetesConfigKubeletConfigFeatureGates", "clusterTrustBundleProjection");
+            }
+            this.clusterTrustBundleProjection = clusterTrustBundleProjection;
+            return this;
+        }
         @CustomType.Setter
         public Builder inPlacePodVerticalScaling(Boolean inPlacePodVerticalScaling) {
             if (inPlacePodVerticalScaling == null) {
               throw new MissingRequiredPropertyException("GetNodePoolKubernetesConfigKubeletConfigFeatureGates", "inPlacePodVerticalScaling");
             }
             this.inPlacePodVerticalScaling = inPlacePodVerticalScaling;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder podCertificateRequest(Boolean podCertificateRequest) {
+            if (podCertificateRequest == null) {
+              throw new MissingRequiredPropertyException("GetNodePoolKubernetesConfigKubeletConfigFeatureGates", "podCertificateRequest");
+            }
+            this.podCertificateRequest = podCertificateRequest;
             return this;
         }
         @CustomType.Setter
@@ -73,7 +139,10 @@ public final class GetNodePoolKubernetesConfigKubeletConfigFeatureGates {
         }
         public GetNodePoolKubernetesConfigKubeletConfigFeatureGates build() {
             final var _resultValue = new GetNodePoolKubernetesConfigKubeletConfigFeatureGates();
+            _resultValue.clusterTrustBundle = clusterTrustBundle;
+            _resultValue.clusterTrustBundleProjection = clusterTrustBundleProjection;
             _resultValue.inPlacePodVerticalScaling = inPlacePodVerticalScaling;
+            _resultValue.podCertificateRequest = podCertificateRequest;
             _resultValue.qoSResourceManager = qoSResourceManager;
             return _resultValue;
         }

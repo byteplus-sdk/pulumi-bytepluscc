@@ -44,6 +44,8 @@ type LookupIpGroupResult struct {
 	RelatedRules []GetIpGroupRelatedRule `pulumi:"relatedRules"`
 	// Last Updated
 	UpdateTime string `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate the instance across Regions.
+	WafInstanceId string `pulumi:"wafInstanceId"`
 }
 
 func LookupIpGroupOutput(ctx *pulumi.Context, args LookupIpGroupOutputArgs, opts ...pulumi.InvokeOption) LookupIpGroupResultOutput {
@@ -113,6 +115,11 @@ func (o LookupIpGroupResultOutput) RelatedRules() GetIpGroupRelatedRuleArrayOutp
 // Last Updated
 func (o LookupIpGroupResultOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupIpGroupResult) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate the instance across Regions.
+func (o LookupIpGroupResultOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIpGroupResult) string { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 func init() {

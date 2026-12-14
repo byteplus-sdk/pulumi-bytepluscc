@@ -130,6 +130,11 @@ public final class GetBotAnalyseProtectRuleResult {
      * 
      */
     private String updateTime;
+    /**
+     * @return WAF instance ID. Used to locate the instance across regions.
+     * 
+     */
+    private String wafInstanceId;
 
     private GetBotAnalyseProtectRuleResult() {}
     /**
@@ -293,6 +298,13 @@ public final class GetBotAnalyseProtectRuleResult {
     public String updateTime() {
         return this.updateTime;
     }
+    /**
+     * @return WAF instance ID. Used to locate the instance across regions.
+     * 
+     */
+    public String wafInstanceId() {
+        return this.wafInstanceId;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -326,6 +338,7 @@ public final class GetBotAnalyseProtectRuleResult {
         private Integer statisticalDuration;
         private String statisticalType;
         private String updateTime;
+        private String wafInstanceId;
         public Builder() {}
         public Builder(GetBotAnalyseProtectRuleResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -352,6 +365,7 @@ public final class GetBotAnalyseProtectRuleResult {
     	      this.statisticalDuration = defaults.statisticalDuration;
     	      this.statisticalType = defaults.statisticalType;
     	      this.updateTime = defaults.updateTime;
+    	      this.wafInstanceId = defaults.wafInstanceId;
         }
 
         @CustomType.Setter
@@ -541,6 +555,14 @@ public final class GetBotAnalyseProtectRuleResult {
             this.updateTime = updateTime;
             return this;
         }
+        @CustomType.Setter
+        public Builder wafInstanceId(String wafInstanceId) {
+            if (wafInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetBotAnalyseProtectRuleResult", "wafInstanceId");
+            }
+            this.wafInstanceId = wafInstanceId;
+            return this;
+        }
         public GetBotAnalyseProtectRuleResult build() {
             final var _resultValue = new GetBotAnalyseProtectRuleResult();
             _resultValue.accurateGroup = accurateGroup;
@@ -566,6 +588,7 @@ public final class GetBotAnalyseProtectRuleResult {
             _resultValue.statisticalDuration = statisticalDuration;
             _resultValue.statisticalType = statisticalType;
             _resultValue.updateTime = updateTime;
+            _resultValue.wafInstanceId = wafInstanceId;
             return _resultValue;
         }
     }

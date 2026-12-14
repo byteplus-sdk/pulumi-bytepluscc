@@ -48,6 +48,8 @@ type LookupHostGroupResult struct {
 	RelatedRules []GetHostGroupRelatedRule `pulumi:"relatedRules"`
 	// Domain group update time.
 	UpdateTime string `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate instances across regions.
+	WafInstanceId string `pulumi:"wafInstanceId"`
 }
 
 func LookupHostGroupOutput(ctx *pulumi.Context, args LookupHostGroupOutputArgs, opts ...pulumi.InvokeOption) LookupHostGroupResultOutput {
@@ -127,6 +129,11 @@ func (o LookupHostGroupResultOutput) RelatedRules() GetHostGroupRelatedRuleArray
 // Domain group update time.
 func (o LookupHostGroupResultOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupHostGroupResult) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate instances across regions.
+func (o LookupHostGroupResultOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupHostGroupResult) string { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 func init() {

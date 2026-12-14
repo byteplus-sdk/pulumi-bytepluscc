@@ -74,7 +74,7 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import bytepluscc:waf/ccRule:CcRule example &#34;host|rule_id&#34;
+ * $ pulumi import bytepluscc:waf/ccRule:CcRule example &#34;host|rule_id|waf_instance_id&#34;
  * ```
  * 
  */
@@ -375,6 +375,20 @@ public class CcRule extends com.pulumi.resources.CustomResource {
      */
     public Output<String> url() {
         return this.url;
+    }
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    @Export(name="wafInstanceId", refs={String.class}, tree="[0]")
+    private Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public Output<String> wafInstanceId() {
+        return this.wafInstanceId;
     }
     /**
      * Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1

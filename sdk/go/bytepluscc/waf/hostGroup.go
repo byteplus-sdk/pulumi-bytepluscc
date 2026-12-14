@@ -48,7 +48,7 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id"
+// $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id|waf_instance_id"
 // ```
 type HostGroup struct {
 	pulumi.CustomResourceState
@@ -70,6 +70,8 @@ type HostGroup struct {
 	RelatedRules HostGroupRelatedRuleArrayOutput `pulumi:"relatedRules"`
 	// Domain group update time.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate instances across regions.
+	WafInstanceId pulumi.StringOutput `pulumi:"wafInstanceId"`
 }
 
 // NewHostGroup registers a new resource with the given unique name, arguments, and options.
@@ -125,6 +127,8 @@ type hostGroupState struct {
 	RelatedRules []HostGroupRelatedRule `pulumi:"relatedRules"`
 	// Domain group update time.
 	UpdateTime *string `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate instances across regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 type HostGroupState struct {
@@ -145,6 +149,8 @@ type HostGroupState struct {
 	RelatedRules HostGroupRelatedRuleArrayInput
 	// Domain group update time.
 	UpdateTime pulumi.StringPtrInput
+	// WAF instance ID. Used to locate instances across regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (HostGroupState) ElementType() reflect.Type {
@@ -160,6 +166,8 @@ type hostGroupArgs struct {
 	Name string `pulumi:"name"`
 	// Project name.
 	ProjectName *string `pulumi:"projectName"`
+	// WAF instance ID. Used to locate instances across regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 // The set of arguments for constructing a HostGroup resource.
@@ -172,6 +180,8 @@ type HostGroupArgs struct {
 	Name pulumi.StringInput
 	// Project name.
 	ProjectName pulumi.StringPtrInput
+	// WAF instance ID. Used to locate instances across regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (HostGroupArgs) ElementType() reflect.Type {
@@ -300,6 +310,11 @@ func (o HostGroupOutput) RelatedRules() HostGroupRelatedRuleArrayOutput {
 // Domain group update time.
 func (o HostGroupOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostGroup) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate instances across regions.
+func (o HostGroupOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *HostGroup) pulumi.StringOutput { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 type HostGroupArrayOutput struct{ *pulumi.OutputState }

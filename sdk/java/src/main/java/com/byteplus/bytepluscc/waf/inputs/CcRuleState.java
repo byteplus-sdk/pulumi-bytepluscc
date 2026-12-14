@@ -337,6 +337,21 @@ public final class CcRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    @Import(name="wafInstanceId")
+    private @Nullable Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public Optional<Output<String>> wafInstanceId() {
+        return Optional.ofNullable(this.wafInstanceId);
+    }
+
+    /**
      * Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
      * 
      */
@@ -420,6 +435,7 @@ public final class CcRuleState extends com.pulumi.resources.ResourceArgs {
         this.singleThreshold = $.singleThreshold;
         this.updateTime = $.updateTime;
         this.url = $.url;
+        this.wafInstanceId = $.wafInstanceId;
         this.wsCdnByteThreshold = $.wsCdnByteThreshold;
         this.wsCdnEnable = $.wsCdnEnable;
         this.wsCdnFrameThreshold = $.wsCdnFrameThreshold;
@@ -896,6 +912,27 @@ public final class CcRuleState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder url(String url) {
             return url(Output.of(url));
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(@Nullable Output<String> wafInstanceId) {
+            $.wafInstanceId = wafInstanceId;
+            return this;
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(String wafInstanceId) {
+            return wafInstanceId(Output.of(wafInstanceId));
         }
 
         /**

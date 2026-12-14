@@ -56,6 +56,8 @@ type LookupFunctionResult struct {
 	ExclusiveMode bool `pulumi:"exclusiveMode"`
 	// Function ID
 	FunctionId string `pulumi:"functionId"`
+	// Function Type
+	FunctionType string `pulumi:"functionType"`
 	// Uniquely identifies the resource.
 	Id string `pulumi:"id"`
 	// Function initialization timeout configuration
@@ -199,6 +201,11 @@ func (o LookupFunctionResultOutput) ExclusiveMode() pulumi.BoolOutput {
 // Function ID
 func (o LookupFunctionResultOutput) FunctionId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFunctionResult) string { return v.FunctionId }).(pulumi.StringOutput)
+}
+
+// Function Type
+func (o LookupFunctionResultOutput) FunctionType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupFunctionResult) string { return v.FunctionType }).(pulumi.StringOutput)
 }
 
 // Uniquely identifies the resource.

@@ -27,7 +27,8 @@ class CustomBotArgs:
                  host: pulumi.Input[_builtins.str],
                  accurate: pulumi.Input[Optional['CustomBotAccurateArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None):
+                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a CustomBot resource.
 
@@ -38,6 +39,7 @@ class CustomBotArgs:
         :param pulumi.Input['CustomBotAccurateArgs'] accurate: Advanced configuration details
         :param pulumi.Input[_builtins.str] description: Description. Must start with a Chinese character, letter, or number. Letters, numbers, Chinese characters, period '.', space, underscore '_', hyphen '-', equal sign '=', English comma ',', Chinese comma '，', and Chinese period '。' are allowed. Length: 0–255 characters
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption time
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to identify instances across regions.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "bot_type", bot_type)
@@ -49,6 +51,8 @@ class CustomBotArgs:
             pulumi.set(__self__, "description", description)
         if verification_exemption_time is not None:
             pulumi.set(__self__, "verification_exemption_time", verification_exemption_time)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -134,6 +138,18 @@ class CustomBotArgs:
     def verification_exemption_time(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "verification_exemption_time", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to identify instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.input_type
 class _CustomBotState:
@@ -149,7 +165,8 @@ class _CustomBotState:
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
                  update_time: pulumi.Input[Optional[_builtins.str]] = None,
-                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None):
+                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering CustomBot resources.
 
@@ -165,6 +182,7 @@ class _CustomBotState:
         :param pulumi.Input[_builtins.str] rule_tag: Rule tags
         :param pulumi.Input[_builtins.str] update_time: Update time
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption time
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to identify instances across regions.
         """
         if accurate is not None:
             pulumi.set(__self__, "accurate", accurate)
@@ -190,6 +208,8 @@ class _CustomBotState:
             pulumi.set(__self__, "update_time", update_time)
         if verification_exemption_time is not None:
             pulumi.set(__self__, "verification_exemption_time", verification_exemption_time)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -335,6 +355,18 @@ class _CustomBotState:
     def verification_exemption_time(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "verification_exemption_time", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to identify instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.type_token("bytepluscc:waf/customBot:CustomBot")
 class CustomBot(pulumi.CustomResource):
@@ -349,6 +381,7 @@ class CustomBot(pulumi.CustomResource):
                  enable: pulumi.Input[Optional[_builtins.int]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         WAF custom Bot configuration
@@ -390,7 +423,7 @@ class CustomBot(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id"
+        $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id|waf_instance_id"
         ```
 
 
@@ -403,6 +436,7 @@ class CustomBot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] enable: Enable or not. 0 means disabled, 1 means enabled
         :param pulumi.Input[_builtins.str] host: Domain name of the protected website for which the rule needs to be created
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption time
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to identify instances across regions.
         """
         ...
     @overload
@@ -450,7 +484,7 @@ class CustomBot(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id"
+        $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id|waf_instance_id"
         ```
 
 
@@ -476,6 +510,7 @@ class CustomBot(pulumi.CustomResource):
                  enable: pulumi.Input[Optional[_builtins.int]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -500,6 +535,7 @@ class CustomBot(pulumi.CustomResource):
                 raise TypeError("Missing required property 'host'")
             __props__.__dict__["host"] = host
             __props__.__dict__["verification_exemption_time"] = verification_exemption_time
+            __props__.__dict__["waf_instance_id"] = waf_instance_id
             __props__.__dict__["advanced"] = None
             __props__.__dict__["bot_id"] = None
             __props__.__dict__["project_name"] = None
@@ -526,7 +562,8 @@ class CustomBot(pulumi.CustomResource):
             project_name: pulumi.Input[Optional[_builtins.str]] = None,
             rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
             update_time: pulumi.Input[Optional[_builtins.str]] = None,
-            verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None) -> 'CustomBot':
+            verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+            waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'CustomBot':
         """
         Get an existing CustomBot resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -546,6 +583,7 @@ class CustomBot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_tag: Rule tags
         :param pulumi.Input[_builtins.str] update_time: Update time
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption time
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to identify instances across regions.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -563,6 +601,7 @@ class CustomBot(pulumi.CustomResource):
         __props__.__dict__["rule_tag"] = rule_tag
         __props__.__dict__["update_time"] = update_time
         __props__.__dict__["verification_exemption_time"] = verification_exemption_time
+        __props__.__dict__["waf_instance_id"] = waf_instance_id
         return CustomBot(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -660,4 +699,12 @@ class CustomBot(pulumi.CustomResource):
         Verification exemption time
         """
         return pulumi.get(self, "verification_exemption_time")
+
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        WAF instance ID. Used to identify instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
 

@@ -19,6 +19,8 @@ __all__ = [
     'AgentAutoProtectConfigArgsDict',
     'AgentEcsInstanceArgs',
     'AgentEcsInstanceArgsDict',
+    'BaselineCheckConfigBaselineListArgs',
+    'BaselineCheckConfigBaselineListArgsDict',
 ]
 
 class AgentAutoProtectConfigArgsDict(TypedDict):
@@ -517,5 +519,54 @@ class AgentEcsInstanceArgs:
     @zone_id.setter
     def zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "zone_id", value)
+
+
+class BaselineCheckConfigBaselineListArgsDict(TypedDict):
+    baseline_id_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
+    """
+    BaselineIDList identifier value, can be obtained from the corresponding resource list API
+    """
+    group_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    GroupID identifier value, can be obtained from the corresponding resource list API
+    """
+
+@pulumi.input_type
+class BaselineCheckConfigBaselineListArgs:
+    def __init__(__self__, *,
+                 baseline_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 group_id: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] baseline_id_lists: BaselineIDList identifier value, can be obtained from the corresponding resource list API
+        :param pulumi.Input[_builtins.int] group_id: GroupID identifier value, can be obtained from the corresponding resource list API
+        """
+        if baseline_id_lists is not None:
+            pulumi.set(__self__, "baseline_id_lists", baseline_id_lists)
+        if group_id is not None:
+            pulumi.set(__self__, "group_id", group_id)
+
+    @_builtins.property
+    @pulumi.getter(name="baselineIdLists")
+    def baseline_id_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        BaselineIDList identifier value, can be obtained from the corresponding resource list API
+        """
+        return pulumi.get(self, "baseline_id_lists")
+
+    @baseline_id_lists.setter
+    def baseline_id_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "baseline_id_lists", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        GroupID identifier value, can be obtained from the corresponding resource list API
+        """
+        return pulumi.get(self, "group_id")
+
+    @group_id.setter
+    def group_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "group_id", value)
 
 

@@ -47,7 +47,7 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id"
+// $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id|waf_instance_id"
 // ```
 type IpGroup struct {
 	pulumi.CustomResourceState
@@ -65,6 +65,8 @@ type IpGroup struct {
 	RelatedRules IpGroupRelatedRuleArrayOutput `pulumi:"relatedRules"`
 	// Last Updated
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate the instance across Regions.
+	WafInstanceId pulumi.StringOutput `pulumi:"wafInstanceId"`
 }
 
 // NewIpGroup registers a new resource with the given unique name, arguments, and options.
@@ -116,6 +118,8 @@ type ipGroupState struct {
 	RelatedRules []IpGroupRelatedRule `pulumi:"relatedRules"`
 	// Last Updated
 	UpdateTime *string `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate the instance across Regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 type IpGroupState struct {
@@ -132,6 +136,8 @@ type IpGroupState struct {
 	RelatedRules IpGroupRelatedRuleArrayInput
 	// Last Updated
 	UpdateTime pulumi.StringPtrInput
+	// WAF instance ID. Used to locate the instance across Regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (IpGroupState) ElementType() reflect.Type {
@@ -143,6 +149,8 @@ type ipGroupArgs struct {
 	IpLists []string `pulumi:"ipLists"`
 	// IP Address Group Name
 	Name string `pulumi:"name"`
+	// WAF instance ID. Used to locate the instance across Regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 // The set of arguments for constructing a IpGroup resource.
@@ -151,6 +159,8 @@ type IpGroupArgs struct {
 	IpLists pulumi.StringArrayInput
 	// IP Address Group Name
 	Name pulumi.StringInput
+	// WAF instance ID. Used to locate the instance across Regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (IpGroupArgs) ElementType() reflect.Type {
@@ -269,6 +279,11 @@ func (o IpGroupOutput) RelatedRules() IpGroupRelatedRuleArrayOutput {
 // Last Updated
 func (o IpGroupOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpGroup) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate the instance across Regions.
+func (o IpGroupOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *IpGroup) pulumi.StringOutput { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 type IpGroupArrayOutput struct{ *pulumi.OutputState }

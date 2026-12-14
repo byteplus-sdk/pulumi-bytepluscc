@@ -27,7 +27,6 @@ class NodePoolArgs:
                  management: pulumi.Input[Optional['NodePoolManagementArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_config: pulumi.Input[Optional['NodePoolNodeConfigArgs']] = None,
-                 retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['NodePoolTagArgs']]]] = None):
         """
         The set of arguments for constructing a NodePool resource.
@@ -38,7 +37,6 @@ class NodePoolArgs:
         :param pulumi.Input['NodePoolManagementArgs'] management: Managed node pool configuration
         :param pulumi.Input[_builtins.str] name: Node pool name. Within the same cluster, node pool names must be unique. Supports English letters (upper and lower case), Chinese characters, numbers, and hyphens (-). Length must be between 2 and 64 characters. Note: The reserved default node pool name vke-default-nodepool cannot be used.
         :param pulumi.Input['NodePoolNodeConfigArgs'] node_config: Cloud server (ECS) instance configuration in the node pool
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
         :param pulumi.Input[Sequence[pulumi.Input['NodePoolTagArgs']]] tags: Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
@@ -53,8 +51,6 @@ class NodePoolArgs:
             pulumi.set(__self__, "name", name)
         if node_config is not None:
             pulumi.set(__self__, "node_config", node_config)
-        if retain_resources is not None:
-            pulumi.set(__self__, "retain_resources", retain_resources)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -131,18 +127,6 @@ class NodePoolArgs:
         pulumi.set(self, "node_config", value)
 
     @_builtins.property
-    @pulumi.getter(name="retainResources")
-    def retain_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-        """
-        return pulumi.get(self, "retain_resources")
-
-    @retain_resources.setter
-    def retain_resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "retain_resources", value)
-
-    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NodePoolTagArgs']]]]:
         """
@@ -168,7 +152,6 @@ class _NodePoolState:
                  node_config: pulumi.Input[Optional['NodePoolNodeConfigArgs']] = None,
                  node_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                  node_statistics: pulumi.Input[Optional['NodePoolNodeStatisticsArgs']] = None,
-                 retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  status: pulumi.Input[Optional['NodePoolStatusArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['NodePoolTagArgs']]]] = None,
                  updated_time: pulumi.Input[Optional[_builtins.str]] = None):
@@ -184,7 +167,6 @@ class _NodePoolState:
         :param pulumi.Input['NodePoolNodeConfigArgs'] node_config: Cloud server (ECS) instance configuration in the node pool
         :param pulumi.Input[_builtins.str] node_pool_id: Node pool ID
         :param pulumi.Input['NodePoolNodeStatisticsArgs'] node_statistics: Node statistics in the node pool.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
         :param pulumi.Input['NodePoolStatusArgs'] status: Node pool status
         :param pulumi.Input[Sequence[pulumi.Input['NodePoolTagArgs']]] tags: Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
@@ -208,8 +190,6 @@ class _NodePoolState:
             pulumi.set(__self__, "node_pool_id", node_pool_id)
         if node_statistics is not None:
             pulumi.set(__self__, "node_statistics", node_statistics)
-        if retain_resources is not None:
-            pulumi.set(__self__, "retain_resources", retain_resources)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -326,18 +306,6 @@ class _NodePoolState:
         pulumi.set(self, "node_statistics", value)
 
     @_builtins.property
-    @pulumi.getter(name="retainResources")
-    def retain_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-        """
-        return pulumi.get(self, "retain_resources")
-
-    @retain_resources.setter
-    def retain_resources(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "retain_resources", value)
-
-    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['NodePoolStatusArgs']]:
         """
@@ -387,7 +355,6 @@ class NodePool(pulumi.CustomResource):
                  management: pulumi.Input[Optional[Union['NodePoolManagementArgs', 'NodePoolManagementArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_config: pulumi.Input[Optional[Union['NodePoolNodeConfigArgs', 'NodePoolNodeConfigArgsDict']]] = None,
-                 retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodePoolTagArgs', 'NodePoolTagArgsDict']]]]] = None,
                  __props__=None):
         """
@@ -539,7 +506,6 @@ class NodePool(pulumi.CustomResource):
         :param pulumi.Input[Union['NodePoolManagementArgs', 'NodePoolManagementArgsDict']] management: Managed node pool configuration
         :param pulumi.Input[_builtins.str] name: Node pool name. Within the same cluster, node pool names must be unique. Supports English letters (upper and lower case), Chinese characters, numbers, and hyphens (-). Length must be between 2 and 64 characters. Note: The reserved default node pool name vke-default-nodepool cannot be used.
         :param pulumi.Input[Union['NodePoolNodeConfigArgs', 'NodePoolNodeConfigArgsDict']] node_config: Cloud server (ECS) instance configuration in the node pool
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NodePoolTagArgs', 'NodePoolTagArgsDict']]]] tags: Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
@@ -711,7 +677,6 @@ class NodePool(pulumi.CustomResource):
                  management: pulumi.Input[Optional[Union['NodePoolManagementArgs', 'NodePoolManagementArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_config: pulumi.Input[Optional[Union['NodePoolNodeConfigArgs', 'NodePoolNodeConfigArgsDict']]] = None,
-                 retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodePoolTagArgs', 'NodePoolTagArgsDict']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -730,7 +695,6 @@ class NodePool(pulumi.CustomResource):
             __props__.__dict__["management"] = management
             __props__.__dict__["name"] = name
             __props__.__dict__["node_config"] = node_config
-            __props__.__dict__["retain_resources"] = retain_resources
             __props__.__dict__["tags"] = tags
             __props__.__dict__["created_time"] = None
             __props__.__dict__["node_pool_id"] = None
@@ -756,7 +720,6 @@ class NodePool(pulumi.CustomResource):
             node_config: pulumi.Input[Optional[Union['NodePoolNodeConfigArgs', 'NodePoolNodeConfigArgsDict']]] = None,
             node_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
             node_statistics: pulumi.Input[Optional[Union['NodePoolNodeStatisticsArgs', 'NodePoolNodeStatisticsArgsDict']]] = None,
-            retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             status: pulumi.Input[Optional[Union['NodePoolStatusArgs', 'NodePoolStatusArgsDict']]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodePoolTagArgs', 'NodePoolTagArgsDict']]]]] = None,
             updated_time: pulumi.Input[Optional[_builtins.str]] = None) -> 'NodePool':
@@ -776,7 +739,6 @@ class NodePool(pulumi.CustomResource):
         :param pulumi.Input[Union['NodePoolNodeConfigArgs', 'NodePoolNodeConfigArgsDict']] node_config: Cloud server (ECS) instance configuration in the node pool
         :param pulumi.Input[_builtins.str] node_pool_id: Node pool ID
         :param pulumi.Input[Union['NodePoolNodeStatisticsArgs', 'NodePoolNodeStatisticsArgsDict']] node_statistics: Node statistics in the node pool.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
         :param pulumi.Input[Union['NodePoolStatusArgs', 'NodePoolStatusArgsDict']] status: Node pool status
         :param pulumi.Input[Sequence[pulumi.Input[Union['NodePoolTagArgs', 'NodePoolTagArgsDict']]]] tags: Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
@@ -795,7 +757,6 @@ class NodePool(pulumi.CustomResource):
         __props__.__dict__["node_config"] = node_config
         __props__.__dict__["node_pool_id"] = node_pool_id
         __props__.__dict__["node_statistics"] = node_statistics
-        __props__.__dict__["retain_resources"] = retain_resources
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["updated_time"] = updated_time
@@ -872,14 +833,6 @@ class NodePool(pulumi.CustomResource):
         Node statistics in the node pool.
         """
         return pulumi.get(self, "node_statistics")
-
-    @_builtins.property
-    @pulumi.getter(name="retainResources")
-    def retain_resources(self) -> pulumi.Output[Sequence[_builtins.str]]:
-        """
-        When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-        """
-        return pulumi.get(self, "retain_resources")
 
     @_builtins.property
     @pulumi.getter

@@ -76,6 +76,8 @@ type LookupBotAnalyseProtectRuleResult struct {
 	StatisticalType string `pulumi:"statisticalType"`
 	// Last update time of the rule.
 	UpdateTime string `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate the instance across regions.
+	WafInstanceId string `pulumi:"wafInstanceId"`
 }
 
 func LookupBotAnalyseProtectRuleOutput(ctx *pulumi.Context, args LookupBotAnalyseProtectRuleOutputArgs, opts ...pulumi.InvokeOption) LookupBotAnalyseProtectRuleResultOutput {
@@ -227,6 +229,11 @@ func (o LookupBotAnalyseProtectRuleResultOutput) StatisticalType() pulumi.String
 // Last update time of the rule.
 func (o LookupBotAnalyseProtectRuleResultOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBotAnalyseProtectRuleResult) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate the instance across regions.
+func (o LookupBotAnalyseProtectRuleResultOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupBotAnalyseProtectRuleResult) string { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 func init() {

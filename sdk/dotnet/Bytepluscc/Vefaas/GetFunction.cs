@@ -117,6 +117,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Vefaas
         /// </summary>
         public readonly string FunctionId;
         /// <summary>
+        /// Function Type
+        /// </summary>
+        public readonly string FunctionType;
+        /// <summary>
         /// Uniquely identifies the resource.
         /// </summary>
         public readonly string Id;
@@ -233,6 +237,8 @@ namespace Byteplus.Pulumi.Bytepluscc.Vefaas
 
             string functionId,
 
+            string functionType,
+
             string id,
 
             int initializerSec,
@@ -290,6 +296,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vefaas
             Envs = envs;
             ExclusiveMode = exclusiveMode;
             FunctionId = functionId;
+            FunctionType = functionType;
             Id = id;
             InitializerSec = initializerSec;
             InstanceType = instanceType;

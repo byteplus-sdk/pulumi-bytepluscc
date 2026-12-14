@@ -153,6 +153,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         public readonly string Url;
         /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        public readonly string WafInstanceId;
+        /// <summary>
         /// Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
         /// </summary>
         public readonly int WsCdnByteThreshold;
@@ -215,6 +219,8 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
 
             string url,
 
+            string wafInstanceId,
+
             int wsCdnByteThreshold,
 
             int wsCdnEnable,
@@ -245,6 +251,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
             SingleThreshold = singleThreshold;
             UpdateTime = updateTime;
             Url = url;
+            WafInstanceId = wafInstanceId;
             WsCdnByteThreshold = wsCdnByteThreshold;
             WsCdnEnable = wsCdnEnable;
             WsCdnFrameThreshold = wsCdnFrameThreshold;

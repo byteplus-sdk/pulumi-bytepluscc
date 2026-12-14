@@ -125,6 +125,11 @@ public final class GetCcRuleResult {
      */
     private String url;
     /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    private String wafInstanceId;
+    /**
      * @return Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
      * 
      */
@@ -301,6 +306,13 @@ public final class GetCcRuleResult {
         return this.url;
     }
     /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public String wafInstanceId() {
+        return this.wafInstanceId;
+    }
+    /**
      * @return Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
      * 
      */
@@ -360,6 +372,7 @@ public final class GetCcRuleResult {
         private Integer singleThreshold;
         private String updateTime;
         private String url;
+        private String wafInstanceId;
         private Integer wsCdnByteThreshold;
         private Integer wsCdnEnable;
         private Integer wsCdnFrameThreshold;
@@ -389,6 +402,7 @@ public final class GetCcRuleResult {
     	      this.singleThreshold = defaults.singleThreshold;
     	      this.updateTime = defaults.updateTime;
     	      this.url = defaults.url;
+    	      this.wafInstanceId = defaults.wafInstanceId;
     	      this.wsCdnByteThreshold = defaults.wsCdnByteThreshold;
     	      this.wsCdnEnable = defaults.wsCdnEnable;
     	      this.wsCdnFrameThreshold = defaults.wsCdnFrameThreshold;
@@ -575,6 +589,14 @@ public final class GetCcRuleResult {
             return this;
         }
         @CustomType.Setter
+        public Builder wafInstanceId(String wafInstanceId) {
+            if (wafInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetCcRuleResult", "wafInstanceId");
+            }
+            this.wafInstanceId = wafInstanceId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder wsCdnByteThreshold(Integer wsCdnByteThreshold) {
             if (wsCdnByteThreshold == null) {
               throw new MissingRequiredPropertyException("GetCcRuleResult", "wsCdnByteThreshold");
@@ -630,6 +652,7 @@ public final class GetCcRuleResult {
             _resultValue.singleThreshold = singleThreshold;
             _resultValue.updateTime = updateTime;
             _resultValue.url = url;
+            _resultValue.wafInstanceId = wafInstanceId;
             _resultValue.wsCdnByteThreshold = wsCdnByteThreshold;
             _resultValue.wsCdnEnable = wsCdnEnable;
             _resultValue.wsCdnFrameThreshold = wsCdnFrameThreshold;

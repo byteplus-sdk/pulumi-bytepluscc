@@ -39,7 +39,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id"
+    /// $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id|waf_instance_id"
     /// ```
     /// </summary>
     [ByteplusccResourceType("bytepluscc:waf/ipGroup:IpGroup")]
@@ -81,6 +81,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across Regions.
+        /// </summary>
+        [Output("wafInstanceId")]
+        public Output<string> WafInstanceId { get; private set; } = null!;
 
 
         /// <summary>
@@ -147,6 +153,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across Regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
+
         public IpGroupArgs()
         {
         }
@@ -203,6 +215,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across Regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         public IpGroupState()
         {

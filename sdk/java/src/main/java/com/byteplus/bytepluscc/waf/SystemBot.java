@@ -16,7 +16,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is &#39;domain name + sub-rule tag&#39;.
+ * Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is &#34;domain name + sub-rule tag&#34;.
  * 
  * ## Example Usage
  * 
@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import bytepluscc:waf/systemBot:SystemBot example &#34;host|rule_tag&#34;
+ * $ pulumi import bytepluscc:waf/systemBot:SystemBot example &#34;host|rule_tag|waf_instance_id&#34;
  * ```
  * 
  */
@@ -185,14 +185,14 @@ public class SystemBot extends com.pulumi.resources.CustomResource {
         return this.projectName;
     }
     /**
-     * Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      * 
      */
     @Export(name="ruleTag", refs={String.class}, tree="[0]")
     private Output<String> ruleTag;
 
     /**
-     * @return Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * @return The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      * 
      */
     public Output<String> ruleTag() {
@@ -211,6 +211,20 @@ public class SystemBot extends com.pulumi.resources.CustomResource {
      */
     public Output<Integer> verificationExemptionTime() {
         return this.verificationExemptionTime;
+    }
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    @Export(name="wafInstanceId", refs={String.class}, tree="[0]")
+    private Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public Output<String> wafInstanceId() {
+        return this.wafInstanceId;
     }
 
     /**

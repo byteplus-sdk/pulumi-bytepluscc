@@ -31,6 +31,7 @@ class InstanceArgs:
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_trn: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_window: pulumi.Input[Optional['InstanceMaintenanceWindowArgs']] = None,
+                 parameters: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  replication_slots: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceReplicationSlotArgs']]]] = None,
                  restore_to_existed_instance: pulumi.Input[Optional['InstanceRestoreToExistedInstanceArgs']] = None,
@@ -51,6 +52,8 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] instance_name: Instance name
         :param pulumi.Input[_builtins.str] kms_trn: KMS key ring TRN, format: trn:kms:\\n\\n:\\n\\n:keyrings/\\n\\n/keys/\\n\\n. This parameter is required when TDEEnable is true.
         :param pulumi.Input['InstanceMaintenanceWindowArgs'] maintenance_window: Instance maintenance window
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: Configuration Parameter (Kernel Parameter)
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] project_name: Project. Default value: default project
         :param pulumi.Input[Sequence[pulumi.Input['InstanceReplicationSlotArgs']]] replication_slots: Replication slot list for the instance
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
@@ -74,6 +77,8 @@ class InstanceArgs:
             pulumi.set(__self__, "kms_trn", kms_trn)
         if maintenance_window is not None:
             pulumi.set(__self__, "maintenance_window", maintenance_window)
+        if parameters is not None:
+            pulumi.set(__self__, "parameters", parameters)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
         if replication_slots is not None:
@@ -209,6 +214,19 @@ class InstanceArgs:
         pulumi.set(self, "maintenance_window", value)
 
     @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]]:
+        """
+        Configuration Parameter (Kernel Parameter)
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "parameters")
+
+    @parameters.setter
+    def parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]]):
+        pulumi.set(self, "parameters", value)
+
+    @_builtins.property
     @pulumi.getter(name="projectName")
     def project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -302,9 +320,11 @@ class _InstanceState:
                  node_infos: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNodeInfoArgs']]]] = None,
                  node_number: pulumi.Input[Optional[_builtins.float]] = None,
                  node_spec: pulumi.Input[Optional[_builtins.str]] = None,
+                 parameters: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  replication_slots: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceReplicationSlotArgs']]]] = None,
                  restore_to_existed_instance: pulumi.Input[Optional['InstanceRestoreToExistedInstanceArgs']] = None,
+                 running_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceRunningParameterArgs']]]] = None,
                  storage_data_use: pulumi.Input[Optional[_builtins.float]] = None,
                  storage_log_use: pulumi.Input[Optional[_builtins.float]] = None,
                  storage_space: pulumi.Input[Optional[_builtins.float]] = None,
@@ -340,10 +360,14 @@ class _InstanceState:
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.float] node_number: Number of nodes
         :param pulumi.Input[_builtins.str] node_spec: Primary node specification
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: Configuration Parameter (Kernel Parameter)
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] project_name: Project. Default value: default project
         :param pulumi.Input[Sequence[pulumi.Input['InstanceReplicationSlotArgs']]] replication_slots: Replication slot list for the instance
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input['InstanceRestoreToExistedInstanceArgs'] restore_to_existed_instance: Restore backup data to the current instance
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceRunningParameterArgs']]] running_parameters: Current Instance Parameter Configuration (Kernel Parameter)
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.float] storage_data_use: Data file space used by the primary node. Unit: Byte
         :param pulumi.Input[_builtins.float] storage_log_use: Log file space used by the primary node. Unit: Byte
         :param pulumi.Input[_builtins.float] storage_space: Instance storage space. Value range: [20, 3000], unit: GB, increment: 10GB. Default value is 100
@@ -392,12 +416,16 @@ class _InstanceState:
             pulumi.set(__self__, "node_number", node_number)
         if node_spec is not None:
             pulumi.set(__self__, "node_spec", node_spec)
+        if parameters is not None:
+            pulumi.set(__self__, "parameters", parameters)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
         if replication_slots is not None:
             pulumi.set(__self__, "replication_slots", replication_slots)
         if restore_to_existed_instance is not None:
             pulumi.set(__self__, "restore_to_existed_instance", restore_to_existed_instance)
+        if running_parameters is not None:
+            pulumi.set(__self__, "running_parameters", running_parameters)
         if storage_data_use is not None:
             pulumi.set(__self__, "storage_data_use", storage_data_use)
         if storage_log_use is not None:
@@ -622,6 +650,19 @@ class _InstanceState:
         pulumi.set(self, "node_spec", value)
 
     @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]]:
+        """
+        Configuration Parameter (Kernel Parameter)
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "parameters")
+
+    @parameters.setter
+    def parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceParameterArgs']]]]):
+        pulumi.set(self, "parameters", value)
+
+    @_builtins.property
     @pulumi.getter(name="projectName")
     def project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -657,6 +698,19 @@ class _InstanceState:
     @restore_to_existed_instance.setter
     def restore_to_existed_instance(self, value: pulumi.Input[Optional['InstanceRestoreToExistedInstanceArgs']]):
         pulumi.set(self, "restore_to_existed_instance", value)
+
+    @_builtins.property
+    @pulumi.getter(name="runningParameters")
+    def running_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceRunningParameterArgs']]]]:
+        """
+        Current Instance Parameter Configuration (Kernel Parameter)
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "running_parameters")
+
+    @running_parameters.setter
+    def running_parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceRunningParameterArgs']]]]):
+        pulumi.set(self, "running_parameters", value)
 
     @_builtins.property
     @pulumi.getter(name="storageDataUse")
@@ -841,6 +895,7 @@ class Instance(pulumi.CustomResource):
                  kms_trn: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_window: pulumi.Input[Optional[Union['InstanceMaintenanceWindowArgs', 'InstanceMaintenanceWindowArgsDict']]] = None,
                  node_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNodeInfoArgs', 'InstanceNodeInfoArgsDict']]]]] = None,
+                 parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict']]]]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  replication_slots: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceReplicationSlotArgs', 'InstanceReplicationSlotArgsDict']]]]] = None,
                  restore_to_existed_instance: pulumi.Input[Optional[Union['InstanceRestoreToExistedInstanceArgs', 'InstanceRestoreToExistedInstanceArgsDict']]] = None,
@@ -864,19 +919,19 @@ class Instance(pulumi.CustomResource):
             db_engine_version="PostgreSQL_14",
             node_infos=[
                 {
-                    "zone_id": "cn-beijing-a",
+                    "zone_id": "ap-southeast-1a",
                     "node_spec": "rds.postgres.1c2g",
                     "node_type": "Primary",
                 },
                 {
-                    "zone_id": "cn-beijing-a",
+                    "zone_id": "ap-southeast-1a",
                     "node_spec": "rds.postgres.1c2g",
                     "node_type": "Secondary",
                 },
             ],
             storage_type="LocalSSD",
-            vpc_id="vpc-***",
-            subnet_id="subnet-***",
+            vpc_id="vpc-example",
+            subnet_id="subnet-example",
             charge_detail={
                 "charge_type": "PostPaid",
             })
@@ -898,6 +953,8 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] kms_trn: KMS key ring TRN, format: trn:kms:\\n\\n:\\n\\n:keyrings/\\n\\n/keys/\\n\\n. This parameter is required when TDEEnable is true.
         :param pulumi.Input[Union['InstanceMaintenanceWindowArgs', 'InstanceMaintenanceWindowArgsDict']] maintenance_window: Instance maintenance window
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceNodeInfoArgs', 'InstanceNodeInfoArgsDict']]]] node_infos: Instance specification configuration
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict']]]] parameters: Configuration Parameter (Kernel Parameter)
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] project_name: Project. Default value: default project
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceReplicationSlotArgs', 'InstanceReplicationSlotArgsDict']]]] replication_slots: Replication slot list for the instance
@@ -930,19 +987,19 @@ class Instance(pulumi.CustomResource):
             db_engine_version="PostgreSQL_14",
             node_infos=[
                 {
-                    "zone_id": "cn-beijing-a",
+                    "zone_id": "ap-southeast-1a",
                     "node_spec": "rds.postgres.1c2g",
                     "node_type": "Primary",
                 },
                 {
-                    "zone_id": "cn-beijing-a",
+                    "zone_id": "ap-southeast-1a",
                     "node_spec": "rds.postgres.1c2g",
                     "node_type": "Secondary",
                 },
             ],
             storage_type="LocalSSD",
-            vpc_id="vpc-***",
-            subnet_id="subnet-***",
+            vpc_id="vpc-example",
+            subnet_id="subnet-example",
             charge_detail={
                 "charge_type": "PostPaid",
             })
@@ -977,6 +1034,7 @@ class Instance(pulumi.CustomResource):
                  kms_trn: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_window: pulumi.Input[Optional[Union['InstanceMaintenanceWindowArgs', 'InstanceMaintenanceWindowArgsDict']]] = None,
                  node_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNodeInfoArgs', 'InstanceNodeInfoArgsDict']]]]] = None,
+                 parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict']]]]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  replication_slots: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceReplicationSlotArgs', 'InstanceReplicationSlotArgsDict']]]]] = None,
                  restore_to_existed_instance: pulumi.Input[Optional[Union['InstanceRestoreToExistedInstanceArgs', 'InstanceRestoreToExistedInstanceArgsDict']]] = None,
@@ -1008,6 +1066,7 @@ class Instance(pulumi.CustomResource):
             if node_infos is None and not opts.urn:
                 raise TypeError("Missing required property 'node_infos'")
             __props__.__dict__["node_infos"] = node_infos
+            __props__.__dict__["parameters"] = parameters
             __props__.__dict__["project_name"] = project_name
             __props__.__dict__["replication_slots"] = replication_slots
             __props__.__dict__["restore_to_existed_instance"] = restore_to_existed_instance
@@ -1032,6 +1091,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["memory"] = None
             __props__.__dict__["node_number"] = None
             __props__.__dict__["node_spec"] = None
+            __props__.__dict__["running_parameters"] = None
             __props__.__dict__["storage_data_use"] = None
             __props__.__dict__["storage_log_use"] = None
             __props__.__dict__["storage_temp_use"] = None
@@ -1066,9 +1126,11 @@ class Instance(pulumi.CustomResource):
             node_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNodeInfoArgs', 'InstanceNodeInfoArgsDict']]]]] = None,
             node_number: pulumi.Input[Optional[_builtins.float]] = None,
             node_spec: pulumi.Input[Optional[_builtins.str]] = None,
+            parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict']]]]] = None,
             project_name: pulumi.Input[Optional[_builtins.str]] = None,
             replication_slots: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceReplicationSlotArgs', 'InstanceReplicationSlotArgsDict']]]]] = None,
             restore_to_existed_instance: pulumi.Input[Optional[Union['InstanceRestoreToExistedInstanceArgs', 'InstanceRestoreToExistedInstanceArgsDict']]] = None,
+            running_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceRunningParameterArgs', 'InstanceRunningParameterArgsDict']]]]] = None,
             storage_data_use: pulumi.Input[Optional[_builtins.float]] = None,
             storage_log_use: pulumi.Input[Optional[_builtins.float]] = None,
             storage_space: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1108,10 +1170,14 @@ class Instance(pulumi.CustomResource):
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.float] node_number: Number of nodes
         :param pulumi.Input[_builtins.str] node_spec: Primary node specification
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict']]]] parameters: Configuration Parameter (Kernel Parameter)
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] project_name: Project. Default value: default project
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceReplicationSlotArgs', 'InstanceReplicationSlotArgsDict']]]] replication_slots: Replication slot list for the instance
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[Union['InstanceRestoreToExistedInstanceArgs', 'InstanceRestoreToExistedInstanceArgsDict']] restore_to_existed_instance: Restore backup data to the current instance
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceRunningParameterArgs', 'InstanceRunningParameterArgsDict']]]] running_parameters: Current Instance Parameter Configuration (Kernel Parameter)
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.float] storage_data_use: Data file space used by the primary node. Unit: Byte
         :param pulumi.Input[_builtins.float] storage_log_use: Log file space used by the primary node. Unit: Byte
         :param pulumi.Input[_builtins.float] storage_space: Instance storage space. Value range: [20, 3000], unit: GB, increment: 10GB. Default value is 100
@@ -1148,9 +1214,11 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["node_infos"] = node_infos
         __props__.__dict__["node_number"] = node_number
         __props__.__dict__["node_spec"] = node_spec
+        __props__.__dict__["parameters"] = parameters
         __props__.__dict__["project_name"] = project_name
         __props__.__dict__["replication_slots"] = replication_slots
         __props__.__dict__["restore_to_existed_instance"] = restore_to_existed_instance
+        __props__.__dict__["running_parameters"] = running_parameters
         __props__.__dict__["storage_data_use"] = storage_data_use
         __props__.__dict__["storage_log_use"] = storage_log_use
         __props__.__dict__["storage_space"] = storage_space
@@ -1298,6 +1366,15 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "node_spec")
 
     @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> pulumi.Output[Sequence['outputs.InstanceParameter']]:
+        """
+        Configuration Parameter (Kernel Parameter)
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "parameters")
+
+    @_builtins.property
     @pulumi.getter(name="projectName")
     def project_name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1321,6 +1398,15 @@ class Instance(pulumi.CustomResource):
         Restore backup data to the current instance
         """
         return pulumi.get(self, "restore_to_existed_instance")
+
+    @_builtins.property
+    @pulumi.getter(name="runningParameters")
+    def running_parameters(self) -> pulumi.Output[Sequence['outputs.InstanceRunningParameter']]:
+        """
+        Current Instance Parameter Configuration (Kernel Parameter)
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "running_parameters")
 
     @_builtins.property
     @pulumi.getter(name="storageDataUse")

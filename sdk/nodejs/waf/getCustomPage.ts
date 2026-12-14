@@ -106,6 +106,10 @@ export interface GetCustomPageResult {
      * URL path where the rule takes effect.
      */
     readonly url: string;
+    /**
+     * WAF instance ID. Used to locate instances across Regions.
+     */
+    readonly wafInstanceId: string;
 }
 /**
  * Data Source schema for Byteplus::WAF::CustomPage

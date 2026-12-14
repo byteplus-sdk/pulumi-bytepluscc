@@ -62,7 +62,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id"
+    /// $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id|waf_instance_id"
     /// ```
     /// </summary>
     [ByteplusccResourceType("bytepluscc:waf/customBot:CustomBot")]
@@ -139,6 +139,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Output("verificationExemptionTime")]
         public Output<int> VerificationExemptionTime { get; private set; } = null!;
+
+        /// <summary>
+        /// WAF instance ID. Used to identify instances across regions.
+        /// </summary>
+        [Output("wafInstanceId")]
+        public Output<string> WafInstanceId { get; private set; } = null!;
 
 
         /// <summary>
@@ -229,6 +235,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         [Input("verificationExemptionTime")]
         public Input<int>? VerificationExemptionTime { get; set; }
 
+        /// <summary>
+        /// WAF instance ID. Used to identify instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
+
         public CustomBotArgs()
         {
         }
@@ -308,6 +320,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Input("verificationExemptionTime")]
         public Input<int>? VerificationExemptionTime { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to identify instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         public CustomBotState()
         {

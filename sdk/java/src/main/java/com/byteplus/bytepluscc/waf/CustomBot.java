@@ -80,7 +80,7 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import bytepluscc:waf/customBot:CustomBot example &#34;host|bot_id&#34;
+ * $ pulumi import bytepluscc:waf/customBot:CustomBot example &#34;host|bot_id|waf_instance_id&#34;
  * ```
  * 
  */
@@ -253,6 +253,20 @@ public class CustomBot extends com.pulumi.resources.CustomResource {
      */
     public Output<Integer> verificationExemptionTime() {
         return this.verificationExemptionTime;
+    }
+    /**
+     * WAF instance ID. Used to identify instances across regions.
+     * 
+     */
+    @Export(name="wafInstanceId", refs={String.class}, tree="[0]")
+    private Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to identify instances across regions.
+     * 
+     */
+    public Output<String> wafInstanceId() {
+        return this.wafInstanceId;
     }
 
     /**

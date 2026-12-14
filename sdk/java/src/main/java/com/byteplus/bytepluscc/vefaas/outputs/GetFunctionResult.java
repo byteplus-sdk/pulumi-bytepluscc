@@ -88,6 +88,11 @@ public final class GetFunctionResult {
      */
     private String functionId;
     /**
+     * @return Function Type
+     * 
+     */
+    private String functionType;
+    /**
      * @return Uniquely identifies the resource.
      * 
      */
@@ -291,6 +296,13 @@ public final class GetFunctionResult {
         return this.functionId;
     }
     /**
+     * @return Function Type
+     * 
+     */
+    public String functionType() {
+        return this.functionType;
+    }
+    /**
      * @return Uniquely identifies the resource.
      * 
      */
@@ -467,6 +479,7 @@ public final class GetFunctionResult {
         private List<GetFunctionEnv> envs;
         private Boolean exclusiveMode;
         private String functionId;
+        private String functionType;
         private String id;
         private Integer initializerSec;
         private String instanceType;
@@ -505,6 +518,7 @@ public final class GetFunctionResult {
     	      this.envs = defaults.envs;
     	      this.exclusiveMode = defaults.exclusiveMode;
     	      this.functionId = defaults.functionId;
+    	      this.functionType = defaults.functionType;
     	      this.id = defaults.id;
     	      this.initializerSec = defaults.initializerSec;
     	      this.instanceType = defaults.instanceType;
@@ -634,6 +648,14 @@ public final class GetFunctionResult {
               throw new MissingRequiredPropertyException("GetFunctionResult", "functionId");
             }
             this.functionId = functionId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder functionType(String functionType) {
+            if (functionType == null) {
+              throw new MissingRequiredPropertyException("GetFunctionResult", "functionType");
+            }
+            this.functionType = functionType;
             return this;
         }
         @CustomType.Setter
@@ -830,6 +852,7 @@ public final class GetFunctionResult {
             _resultValue.envs = envs;
             _resultValue.exclusiveMode = exclusiveMode;
             _resultValue.functionId = functionId;
+            _resultValue.functionType = functionType;
             _resultValue.id = id;
             _resultValue.initializerSec = initializerSec;
             _resultValue.instanceType = instanceType;

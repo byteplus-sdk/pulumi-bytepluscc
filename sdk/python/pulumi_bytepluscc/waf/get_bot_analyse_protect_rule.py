@@ -27,7 +27,7 @@ class GetBotAnalyseProtectRuleResult:
     """
     A collection of values returned by getBotAnalyseProtectRule.
     """
-    def __init__(__self__, accurate_group=None, action_after_verification=None, action_type=None, cron_confs=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, name=None, pass_ratio=None, path=None, path_threshold=None, project_name=None, rule_id=None, rule_priority=None, rule_tag=None, single_proportion=None, single_threshold=None, statistical_duration=None, statistical_type=None, update_time=None):
+    def __init__(__self__, accurate_group=None, action_after_verification=None, action_type=None, cron_confs=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, name=None, pass_ratio=None, path=None, path_threshold=None, project_name=None, rule_id=None, rule_priority=None, rule_tag=None, single_proportion=None, single_threshold=None, statistical_duration=None, statistical_type=None, update_time=None, waf_instance_id=None):
         if accurate_group and not isinstance(accurate_group, dict):
             raise TypeError("Expected argument 'accurate_group' to be a dict")
         pulumi.set(__self__, "accurate_group", accurate_group)
@@ -97,6 +97,9 @@ class GetBotAnalyseProtectRuleResult:
         if update_time and not isinstance(update_time, str):
             raise TypeError("Expected argument 'update_time' to be a str")
         pulumi.set(__self__, "update_time", update_time)
+        if waf_instance_id and not isinstance(waf_instance_id, str):
+            raise TypeError("Expected argument 'waf_instance_id' to be a str")
+        pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter(name="accurateGroup")
@@ -282,6 +285,14 @@ class GetBotAnalyseProtectRuleResult:
         """
         return pulumi.get(self, "update_time")
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> _builtins.str:
+        """
+        WAF instance ID. Used to locate the instance across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
 
 class AwaitableGetBotAnalyseProtectRuleResult(GetBotAnalyseProtectRuleResult):
     # pylint: disable=using-constant-test
@@ -311,7 +322,8 @@ class AwaitableGetBotAnalyseProtectRuleResult(GetBotAnalyseProtectRuleResult):
             single_threshold=self.single_threshold,
             statistical_duration=self.statistical_duration,
             statistical_type=self.statistical_type,
-            update_time=self.update_time)
+            update_time=self.update_time,
+            waf_instance_id=self.waf_instance_id)
 
 
 def get_bot_analyse_protect_rule(id: Optional[_builtins.str] = None,
@@ -350,7 +362,8 @@ def get_bot_analyse_protect_rule(id: Optional[_builtins.str] = None,
         single_threshold=pulumi.get(__ret__, 'single_threshold'),
         statistical_duration=pulumi.get(__ret__, 'statistical_duration'),
         statistical_type=pulumi.get(__ret__, 'statistical_type'),
-        update_time=pulumi.get(__ret__, 'update_time'))
+        update_time=pulumi.get(__ret__, 'update_time'),
+        waf_instance_id=pulumi.get(__ret__, 'waf_instance_id'))
 def get_bot_analyse_protect_rule_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBotAnalyseProtectRuleResult]:
     """
@@ -386,4 +399,5 @@ def get_bot_analyse_protect_rule_output(id: pulumi.Input[Optional[_builtins.str]
         single_threshold=pulumi.get(__response__, 'single_threshold'),
         statistical_duration=pulumi.get(__response__, 'statistical_duration'),
         statistical_type=pulumi.get(__response__, 'statistical_type'),
-        update_time=pulumi.get(__response__, 'update_time')))
+        update_time=pulumi.get(__response__, 'update_time'),
+        waf_instance_id=pulumi.get(__response__, 'waf_instance_id')))

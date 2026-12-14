@@ -15,9 +15,21 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke.Outputs
     public sealed class GetNodePoolKubernetesConfigKubeletConfigFeatureGatesResult
     {
         /// <summary>
+        /// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+        /// </summary>
+        public readonly bool ClusterTrustBundle;
+        /// <summary>
+        /// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+        /// </summary>
+        public readonly bool ClusterTrustBundleProjection;
+        /// <summary>
         /// Enable Pod vertical scaling. Options: true: enabled. false: disabled.
         /// </summary>
         public readonly bool InPlacePodVerticalScaling;
+        /// <summary>
+        /// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+        /// </summary>
+        public readonly bool PodCertificateRequest;
         /// <summary>
         /// Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
         /// </summary>
@@ -25,11 +37,20 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke.Outputs
 
         [OutputConstructor]
         private GetNodePoolKubernetesConfigKubeletConfigFeatureGatesResult(
+            bool clusterTrustBundle,
+
+            bool clusterTrustBundleProjection,
+
             bool inPlacePodVerticalScaling,
+
+            bool podCertificateRequest,
 
             bool qoSResourceManager)
         {
+            ClusterTrustBundle = clusterTrustBundle;
+            ClusterTrustBundleProjection = clusterTrustBundleProjection;
             InPlacePodVerticalScaling = inPlacePodVerticalScaling;
+            PodCertificateRequest = podCertificateRequest;
             QoSResourceManager = qoSResourceManager;
         }
     }

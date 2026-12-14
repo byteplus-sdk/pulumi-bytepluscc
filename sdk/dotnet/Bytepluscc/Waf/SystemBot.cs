@@ -11,7 +11,7 @@ using Pulumi;
 namespace Byteplus.Pulumi.Bytepluscc.Waf
 {
     /// <summary>
-    /// Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.
+    /// Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is "domain name + sub-rule tag".
     /// 
     /// ## Example Usage
     /// 
@@ -38,7 +38,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag"
+    /// $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag|waf_instance_id"
     /// ```
     /// </summary>
     [ByteplusccResourceType("bytepluscc:waf/systemBot:SystemBot")]
@@ -96,7 +96,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
-        /// Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        /// The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         /// </summary>
         [Output("ruleTag")]
         public Output<string> RuleTag { get; private set; } = null!;
@@ -106,6 +106,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Output("verificationExemptionTime")]
         public Output<int> VerificationExemptionTime { get; private set; } = null!;
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Output("wafInstanceId")]
+        public Output<string> WafInstanceId { get; private set; } = null!;
 
 
         /// <summary>
@@ -161,12 +167,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         public Input<string>? Action { get; set; }
 
         /// <summary>
-        /// Category of the system Bot rule, such as LlmCrawlerBot (large model crawler), UserBot (user-triggered crawling), SearchEngineBot (search engine), marketing (marketing tool), etc.
-        /// </summary>
-        [Input("botType")]
-        public Input<string>? BotType { get; set; }
-
-        /// <summary>
         /// Domain name to be protected by the system Bot rule.
         /// </summary>
         [Input("host", required: true)]
@@ -179,7 +179,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        /// The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         /// </summary>
         [Input("ruleTag", required: true)]
         public Input<string> RuleTag { get; set; } = null!;
@@ -189,6 +189,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Input("verificationExemptionTime")]
         public Input<int>? VerificationExemptionTime { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         public SystemBotArgs()
         {
@@ -250,7 +256,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        /// The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         /// </summary>
         [Input("ruleTag")]
         public Input<string>? RuleTag { get; set; }
@@ -260,6 +266,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Input("verificationExemptionTime")]
         public Input<int>? VerificationExemptionTime { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         public SystemBotState()
         {

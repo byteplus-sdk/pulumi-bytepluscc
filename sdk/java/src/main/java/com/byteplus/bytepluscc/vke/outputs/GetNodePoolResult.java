@@ -69,11 +69,6 @@ public final class GetNodePoolResult {
      */
     private GetNodePoolNodeStatistics nodeStatistics;
     /**
-     * @return When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    private List<String> retainResources;
-    /**
      * @return Node pool status
      * 
      */
@@ -161,13 +156,6 @@ public final class GetNodePoolResult {
         return this.nodeStatistics;
     }
     /**
-     * @return When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    public List<String> retainResources() {
-        return this.retainResources;
-    }
-    /**
      * @return Node pool status
      * 
      */
@@ -208,7 +196,6 @@ public final class GetNodePoolResult {
         private GetNodePoolNodeConfig nodeConfig;
         private String nodePoolId;
         private GetNodePoolNodeStatistics nodeStatistics;
-        private List<String> retainResources;
         private GetNodePoolStatus status;
         private List<GetNodePoolTag> tags;
         private String updatedTime;
@@ -225,7 +212,6 @@ public final class GetNodePoolResult {
     	      this.nodeConfig = defaults.nodeConfig;
     	      this.nodePoolId = defaults.nodePoolId;
     	      this.nodeStatistics = defaults.nodeStatistics;
-    	      this.retainResources = defaults.retainResources;
     	      this.status = defaults.status;
     	      this.tags = defaults.tags;
     	      this.updatedTime = defaults.updatedTime;
@@ -312,17 +298,6 @@ public final class GetNodePoolResult {
             return this;
         }
         @CustomType.Setter
-        public Builder retainResources(List<String> retainResources) {
-            if (retainResources == null) {
-              throw new MissingRequiredPropertyException("GetNodePoolResult", "retainResources");
-            }
-            this.retainResources = retainResources;
-            return this;
-        }
-        public Builder retainResources(String... retainResources) {
-            return retainResources(List.of(retainResources));
-        }
-        @CustomType.Setter
         public Builder status(GetNodePoolStatus status) {
             if (status == null) {
               throw new MissingRequiredPropertyException("GetNodePoolResult", "status");
@@ -361,7 +336,6 @@ public final class GetNodePoolResult {
             _resultValue.nodeConfig = nodeConfig;
             _resultValue.nodePoolId = nodePoolId;
             _resultValue.nodeStatistics = nodeStatistics;
-            _resultValue.retainResources = retainResources;
             _resultValue.status = status;
             _resultValue.tags = tags;
             _resultValue.updatedTime = updatedTime;

@@ -64,12 +64,16 @@ type LookupInstanceResult struct {
 	NodeNumber float64 `pulumi:"nodeNumber"`
 	// Primary node specification
 	NodeSpec string `pulumi:"nodeSpec"`
+	// Configuration Parameter (Kernel Parameter)
+	Parameters []GetInstanceParameter `pulumi:"parameters"`
 	// Project. Default value: default project
 	ProjectName string `pulumi:"projectName"`
 	// Replication slot list for the instance
 	ReplicationSlots []GetInstanceReplicationSlot `pulumi:"replicationSlots"`
 	// Restore backup data to the current instance
 	RestoreToExistedInstance GetInstanceRestoreToExistedInstance `pulumi:"restoreToExistedInstance"`
+	// Current Instance Parameter Configuration (Kernel Parameter)
+	RunningParameters []GetInstanceRunningParameter `pulumi:"runningParameters"`
 	// Data file space used by the primary node. Unit: Byte
 	StorageDataUse float64 `pulumi:"storageDataUse"`
 	// Log file space used by the primary node. Unit: Byte
@@ -219,6 +223,11 @@ func (o LookupInstanceResultOutput) NodeSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInstanceResult) string { return v.NodeSpec }).(pulumi.StringOutput)
 }
 
+// Configuration Parameter (Kernel Parameter)
+func (o LookupInstanceResultOutput) Parameters() GetInstanceParameterArrayOutput {
+	return o.ApplyT(func(v LookupInstanceResult) []GetInstanceParameter { return v.Parameters }).(GetInstanceParameterArrayOutput)
+}
+
 // Project. Default value: default project
 func (o LookupInstanceResultOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInstanceResult) string { return v.ProjectName }).(pulumi.StringOutput)
@@ -232,6 +241,11 @@ func (o LookupInstanceResultOutput) ReplicationSlots() GetInstanceReplicationSlo
 // Restore backup data to the current instance
 func (o LookupInstanceResultOutput) RestoreToExistedInstance() GetInstanceRestoreToExistedInstanceOutput {
 	return o.ApplyT(func(v LookupInstanceResult) GetInstanceRestoreToExistedInstance { return v.RestoreToExistedInstance }).(GetInstanceRestoreToExistedInstanceOutput)
+}
+
+// Current Instance Parameter Configuration (Kernel Parameter)
+func (o LookupInstanceResultOutput) RunningParameters() GetInstanceRunningParameterArrayOutput {
+	return o.ApplyT(func(v LookupInstanceResult) []GetInstanceRunningParameter { return v.RunningParameters }).(GetInstanceRunningParameterArrayOutput)
 }
 
 // Data file space used by the primary node. Unit: Byte

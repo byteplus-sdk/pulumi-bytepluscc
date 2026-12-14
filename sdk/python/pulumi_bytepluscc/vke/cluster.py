@@ -26,8 +26,10 @@ class ClusterArgs:
                  delete_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  irsa_config: pulumi.Input[Optional['ClusterIrsaConfigArgs']] = None,
+                 kubernetes_config: pulumi.Input[Optional['ClusterKubernetesConfigArgs']] = None,
                  kubernetes_version_create: pulumi.Input[Optional[_builtins.str]] = None,
                  logging_config: pulumi.Input[Optional['ClusterLoggingConfigArgs']] = None,
+                 maintenance_window_config: pulumi.Input[Optional['ClusterMaintenanceWindowConfigArgs']] = None,
                  monitoring_config: pulumi.Input[Optional['ClusterMonitoringConfigArgs']] = None,
                  pods_config: pulumi.Input[Optional['ClusterPodsConfigArgs']] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -42,8 +44,10 @@ class ClusterArgs:
         :param pulumi.Input[_builtins.bool] delete_protection_enabled: Cluster deletion protection. Values: false (default): Deletion protection is disabled. true: Deletion protection is enabled; the cluster cannot be deleted directly.
         :param pulumi.Input[_builtins.str] description: Cluster description. Maximum length is 300 characters.
         :param pulumi.Input['ClusterIrsaConfigArgs'] irsa_config: IRSA (IAM Role for Service Account) capability parameter configuration
+        :param pulumi.Input['ClusterKubernetesConfigArgs'] kubernetes_config: Cluster Kubernetes-related parameter settings
         :param pulumi.Input[_builtins.str] kubernetes_version_create: Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
         :param pulumi.Input['ClusterLoggingConfigArgs'] logging_config: Cluster log configuration information.
+        :param pulumi.Input['ClusterMaintenanceWindowConfigArgs'] maintenance_window_config: Cluster maintenance configuration information
         :param pulumi.Input['ClusterMonitoringConfigArgs'] monitoring_config: Monitoring configuration information.
         :param pulumi.Input['ClusterPodsConfigArgs'] pods_config: Pod network configuration.
         :param pulumi.Input[_builtins.str] project_name: Project name to which the cluster belongs. A cluster can belong to only one project. Only English letters, numbers, underscores (_), periods (.), and hyphens (-) are allowed. Maximum length: 64 characters. Default: default.
@@ -61,10 +65,14 @@ class ClusterArgs:
             pulumi.set(__self__, "description", description)
         if irsa_config is not None:
             pulumi.set(__self__, "irsa_config", irsa_config)
+        if kubernetes_config is not None:
+            pulumi.set(__self__, "kubernetes_config", kubernetes_config)
         if kubernetes_version_create is not None:
             pulumi.set(__self__, "kubernetes_version_create", kubernetes_version_create)
         if logging_config is not None:
             pulumi.set(__self__, "logging_config", logging_config)
+        if maintenance_window_config is not None:
+            pulumi.set(__self__, "maintenance_window_config", maintenance_window_config)
         if monitoring_config is not None:
             pulumi.set(__self__, "monitoring_config", monitoring_config)
         if pods_config is not None:
@@ -139,6 +147,18 @@ class ClusterArgs:
         pulumi.set(self, "irsa_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="kubernetesConfig")
+    def kubernetes_config(self) -> pulumi.Input[Optional['ClusterKubernetesConfigArgs']]:
+        """
+        Cluster Kubernetes-related parameter settings
+        """
+        return pulumi.get(self, "kubernetes_config")
+
+    @kubernetes_config.setter
+    def kubernetes_config(self, value: pulumi.Input[Optional['ClusterKubernetesConfigArgs']]):
+        pulumi.set(self, "kubernetes_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="kubernetesVersionCreate")
     def kubernetes_version_create(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -161,6 +181,18 @@ class ClusterArgs:
     @logging_config.setter
     def logging_config(self, value: pulumi.Input[Optional['ClusterLoggingConfigArgs']]):
         pulumi.set(self, "logging_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceWindowConfig")
+    def maintenance_window_config(self) -> pulumi.Input[Optional['ClusterMaintenanceWindowConfigArgs']]:
+        """
+        Cluster maintenance configuration information
+        """
+        return pulumi.get(self, "maintenance_window_config")
+
+    @maintenance_window_config.setter
+    def maintenance_window_config(self, value: pulumi.Input[Optional['ClusterMaintenanceWindowConfigArgs']]):
+        pulumi.set(self, "maintenance_window_config", value)
 
     @_builtins.property
     @pulumi.getter(name="monitoringConfig")
@@ -245,9 +277,11 @@ class _ClusterState:
                  delete_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  irsa_config: pulumi.Input[Optional['ClusterIrsaConfigArgs']] = None,
+                 kubernetes_config: pulumi.Input[Optional['ClusterKubernetesConfigArgs']] = None,
                  kubernetes_version: pulumi.Input[Optional[_builtins.str]] = None,
                  kubernetes_version_create: pulumi.Input[Optional[_builtins.str]] = None,
                  logging_config: pulumi.Input[Optional['ClusterLoggingConfigArgs']] = None,
+                 maintenance_window_config: pulumi.Input[Optional['ClusterMaintenanceWindowConfigArgs']] = None,
                  message: pulumi.Input[Optional[_builtins.str]] = None,
                  monitoring_config: pulumi.Input[Optional['ClusterMonitoringConfigArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -269,9 +303,11 @@ class _ClusterState:
         :param pulumi.Input[_builtins.bool] delete_protection_enabled: Cluster deletion protection. Values: false (default): Deletion protection is disabled. true: Deletion protection is enabled; the cluster cannot be deleted directly.
         :param pulumi.Input[_builtins.str] description: Cluster description. Maximum length is 300 characters.
         :param pulumi.Input['ClusterIrsaConfigArgs'] irsa_config: IRSA (IAM Role for Service Account) capability parameter configuration
+        :param pulumi.Input['ClusterKubernetesConfigArgs'] kubernetes_config: Cluster Kubernetes-related parameter settings
         :param pulumi.Input[_builtins.str] kubernetes_version: Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
         :param pulumi.Input[_builtins.str] kubernetes_version_create: Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
         :param pulumi.Input['ClusterLoggingConfigArgs'] logging_config: Cluster log configuration information.
+        :param pulumi.Input['ClusterMaintenanceWindowConfigArgs'] maintenance_window_config: Cluster maintenance configuration information
         :param pulumi.Input[_builtins.str] message: Cluster status description.
         :param pulumi.Input['ClusterMonitoringConfigArgs'] monitoring_config: Monitoring configuration information.
         :param pulumi.Input[_builtins.str] name: Cluster name. Must be unique within the same region. Supports uppercase and lowercase English letters, Chinese characters, numbers, and hyphens (-). Length must be 2–64 characters.
@@ -298,12 +334,16 @@ class _ClusterState:
             pulumi.set(__self__, "description", description)
         if irsa_config is not None:
             pulumi.set(__self__, "irsa_config", irsa_config)
+        if kubernetes_config is not None:
+            pulumi.set(__self__, "kubernetes_config", kubernetes_config)
         if kubernetes_version is not None:
             pulumi.set(__self__, "kubernetes_version", kubernetes_version)
         if kubernetes_version_create is not None:
             pulumi.set(__self__, "kubernetes_version_create", kubernetes_version_create)
         if logging_config is not None:
             pulumi.set(__self__, "logging_config", logging_config)
+        if maintenance_window_config is not None:
+            pulumi.set(__self__, "maintenance_window_config", maintenance_window_config)
         if message is not None:
             pulumi.set(__self__, "message", message)
         if monitoring_config is not None:
@@ -402,6 +442,18 @@ class _ClusterState:
         pulumi.set(self, "irsa_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="kubernetesConfig")
+    def kubernetes_config(self) -> pulumi.Input[Optional['ClusterKubernetesConfigArgs']]:
+        """
+        Cluster Kubernetes-related parameter settings
+        """
+        return pulumi.get(self, "kubernetes_config")
+
+    @kubernetes_config.setter
+    def kubernetes_config(self, value: pulumi.Input[Optional['ClusterKubernetesConfigArgs']]):
+        pulumi.set(self, "kubernetes_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="kubernetesVersion")
     def kubernetes_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -436,6 +488,18 @@ class _ClusterState:
     @logging_config.setter
     def logging_config(self, value: pulumi.Input[Optional['ClusterLoggingConfigArgs']]):
         pulumi.set(self, "logging_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceWindowConfig")
+    def maintenance_window_config(self) -> pulumi.Input[Optional['ClusterMaintenanceWindowConfigArgs']]:
+        """
+        Cluster maintenance configuration information
+        """
+        return pulumi.get(self, "maintenance_window_config")
+
+    @maintenance_window_config.setter
+    def maintenance_window_config(self, value: pulumi.Input[Optional['ClusterMaintenanceWindowConfigArgs']]):
+        pulumi.set(self, "maintenance_window_config", value)
 
     @_builtins.property
     @pulumi.getter
@@ -593,8 +657,10 @@ class Cluster(pulumi.CustomResource):
                  delete_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  irsa_config: pulumi.Input[Optional[Union['ClusterIrsaConfigArgs', 'ClusterIrsaConfigArgsDict']]] = None,
+                 kubernetes_config: pulumi.Input[Optional[Union['ClusterKubernetesConfigArgs', 'ClusterKubernetesConfigArgsDict']]] = None,
                  kubernetes_version_create: pulumi.Input[Optional[_builtins.str]] = None,
                  logging_config: pulumi.Input[Optional[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict']]] = None,
+                 maintenance_window_config: pulumi.Input[Optional[Union['ClusterMaintenanceWindowConfigArgs', 'ClusterMaintenanceWindowConfigArgsDict']]] = None,
                  monitoring_config: pulumi.Input[Optional[Union['ClusterMonitoringConfigArgs', 'ClusterMonitoringConfigArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  pods_config: pulumi.Input[Optional[Union['ClusterPodsConfigArgs', 'ClusterPodsConfigArgsDict']]] = None,
@@ -640,7 +706,7 @@ class Cluster(pulumi.CustomResource):
                 "service_cidrsv_4": ["172.22.xxx.0/22"],
             },
             kubernetes_config={
-                "controlPlaneConfig": {
+                "control_plane_config": {
                     "kubeApiServerConfig": {
                         "featureGates": {
                             "clusterTrustBundle": True,
@@ -651,8 +717,8 @@ class Cluster(pulumi.CustomResource):
                 },
             },
             maintenance_window_config={
-                "exemptStartDate": "20261217",
-                "exemptEndDate": "20261219",
+                "exempt_start_date": "20261217",
+                "exempt_end_date": "20261219",
             },
             tags=[{
                 "key": "env",
@@ -673,8 +739,10 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] delete_protection_enabled: Cluster deletion protection. Values: false (default): Deletion protection is disabled. true: Deletion protection is enabled; the cluster cannot be deleted directly.
         :param pulumi.Input[_builtins.str] description: Cluster description. Maximum length is 300 characters.
         :param pulumi.Input[Union['ClusterIrsaConfigArgs', 'ClusterIrsaConfigArgsDict']] irsa_config: IRSA (IAM Role for Service Account) capability parameter configuration
+        :param pulumi.Input[Union['ClusterKubernetesConfigArgs', 'ClusterKubernetesConfigArgsDict']] kubernetes_config: Cluster Kubernetes-related parameter settings
         :param pulumi.Input[_builtins.str] kubernetes_version_create: Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
         :param pulumi.Input[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict']] logging_config: Cluster log configuration information.
+        :param pulumi.Input[Union['ClusterMaintenanceWindowConfigArgs', 'ClusterMaintenanceWindowConfigArgsDict']] maintenance_window_config: Cluster maintenance configuration information
         :param pulumi.Input[Union['ClusterMonitoringConfigArgs', 'ClusterMonitoringConfigArgsDict']] monitoring_config: Monitoring configuration information.
         :param pulumi.Input[_builtins.str] name: Cluster name. Must be unique within the same region. Supports uppercase and lowercase English letters, Chinese characters, numbers, and hyphens (-). Length must be 2–64 characters.
         :param pulumi.Input[Union['ClusterPodsConfigArgs', 'ClusterPodsConfigArgsDict']] pods_config: Pod network configuration.
@@ -727,7 +795,7 @@ class Cluster(pulumi.CustomResource):
                 "service_cidrsv_4": ["172.22.xxx.0/22"],
             },
             kubernetes_config={
-                "controlPlaneConfig": {
+                "control_plane_config": {
                     "kubeApiServerConfig": {
                         "featureGates": {
                             "clusterTrustBundle": True,
@@ -738,8 +806,8 @@ class Cluster(pulumi.CustomResource):
                 },
             },
             maintenance_window_config={
-                "exemptStartDate": "20261217",
-                "exemptEndDate": "20261219",
+                "exempt_start_date": "20261217",
+                "exempt_end_date": "20261219",
             },
             tags=[{
                 "key": "env",
@@ -773,8 +841,10 @@ class Cluster(pulumi.CustomResource):
                  delete_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  irsa_config: pulumi.Input[Optional[Union['ClusterIrsaConfigArgs', 'ClusterIrsaConfigArgsDict']]] = None,
+                 kubernetes_config: pulumi.Input[Optional[Union['ClusterKubernetesConfigArgs', 'ClusterKubernetesConfigArgsDict']]] = None,
                  kubernetes_version_create: pulumi.Input[Optional[_builtins.str]] = None,
                  logging_config: pulumi.Input[Optional[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict']]] = None,
+                 maintenance_window_config: pulumi.Input[Optional[Union['ClusterMaintenanceWindowConfigArgs', 'ClusterMaintenanceWindowConfigArgsDict']]] = None,
                  monitoring_config: pulumi.Input[Optional[Union['ClusterMonitoringConfigArgs', 'ClusterMonitoringConfigArgsDict']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  pods_config: pulumi.Input[Optional[Union['ClusterPodsConfigArgs', 'ClusterPodsConfigArgsDict']]] = None,
@@ -795,8 +865,10 @@ class Cluster(pulumi.CustomResource):
             __props__.__dict__["delete_protection_enabled"] = delete_protection_enabled
             __props__.__dict__["description"] = description
             __props__.__dict__["irsa_config"] = irsa_config
+            __props__.__dict__["kubernetes_config"] = kubernetes_config
             __props__.__dict__["kubernetes_version_create"] = kubernetes_version_create
             __props__.__dict__["logging_config"] = logging_config
+            __props__.__dict__["maintenance_window_config"] = maintenance_window_config
             __props__.__dict__["monitoring_config"] = monitoring_config
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
@@ -830,9 +902,11 @@ class Cluster(pulumi.CustomResource):
             delete_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             irsa_config: pulumi.Input[Optional[Union['ClusterIrsaConfigArgs', 'ClusterIrsaConfigArgsDict']]] = None,
+            kubernetes_config: pulumi.Input[Optional[Union['ClusterKubernetesConfigArgs', 'ClusterKubernetesConfigArgsDict']]] = None,
             kubernetes_version: pulumi.Input[Optional[_builtins.str]] = None,
             kubernetes_version_create: pulumi.Input[Optional[_builtins.str]] = None,
             logging_config: pulumi.Input[Optional[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict']]] = None,
+            maintenance_window_config: pulumi.Input[Optional[Union['ClusterMaintenanceWindowConfigArgs', 'ClusterMaintenanceWindowConfigArgsDict']]] = None,
             message: pulumi.Input[Optional[_builtins.str]] = None,
             monitoring_config: pulumi.Input[Optional[Union['ClusterMonitoringConfigArgs', 'ClusterMonitoringConfigArgsDict']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -858,9 +932,11 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] delete_protection_enabled: Cluster deletion protection. Values: false (default): Deletion protection is disabled. true: Deletion protection is enabled; the cluster cannot be deleted directly.
         :param pulumi.Input[_builtins.str] description: Cluster description. Maximum length is 300 characters.
         :param pulumi.Input[Union['ClusterIrsaConfigArgs', 'ClusterIrsaConfigArgsDict']] irsa_config: IRSA (IAM Role for Service Account) capability parameter configuration
+        :param pulumi.Input[Union['ClusterKubernetesConfigArgs', 'ClusterKubernetesConfigArgsDict']] kubernetes_config: Cluster Kubernetes-related parameter settings
         :param pulumi.Input[_builtins.str] kubernetes_version: Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
         :param pulumi.Input[_builtins.str] kubernetes_version_create: Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
         :param pulumi.Input[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict']] logging_config: Cluster log configuration information.
+        :param pulumi.Input[Union['ClusterMaintenanceWindowConfigArgs', 'ClusterMaintenanceWindowConfigArgsDict']] maintenance_window_config: Cluster maintenance configuration information
         :param pulumi.Input[_builtins.str] message: Cluster status description.
         :param pulumi.Input[Union['ClusterMonitoringConfigArgs', 'ClusterMonitoringConfigArgsDict']] monitoring_config: Monitoring configuration information.
         :param pulumi.Input[_builtins.str] name: Cluster name. Must be unique within the same region. Supports uppercase and lowercase English letters, Chinese characters, numbers, and hyphens (-). Length must be 2–64 characters.
@@ -885,9 +961,11 @@ class Cluster(pulumi.CustomResource):
         __props__.__dict__["delete_protection_enabled"] = delete_protection_enabled
         __props__.__dict__["description"] = description
         __props__.__dict__["irsa_config"] = irsa_config
+        __props__.__dict__["kubernetes_config"] = kubernetes_config
         __props__.__dict__["kubernetes_version"] = kubernetes_version
         __props__.__dict__["kubernetes_version_create"] = kubernetes_version_create
         __props__.__dict__["logging_config"] = logging_config
+        __props__.__dict__["maintenance_window_config"] = maintenance_window_config
         __props__.__dict__["message"] = message
         __props__.__dict__["monitoring_config"] = monitoring_config
         __props__.__dict__["name"] = name
@@ -951,6 +1029,14 @@ class Cluster(pulumi.CustomResource):
         return pulumi.get(self, "irsa_config")
 
     @_builtins.property
+    @pulumi.getter(name="kubernetesConfig")
+    def kubernetes_config(self) -> pulumi.Output['outputs.ClusterKubernetesConfig']:
+        """
+        Cluster Kubernetes-related parameter settings
+        """
+        return pulumi.get(self, "kubernetes_config")
+
+    @_builtins.property
     @pulumi.getter(name="kubernetesVersion")
     def kubernetes_version(self) -> pulumi.Output[_builtins.str]:
         """
@@ -973,6 +1059,14 @@ class Cluster(pulumi.CustomResource):
         Cluster log configuration information.
         """
         return pulumi.get(self, "logging_config")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceWindowConfig")
+    def maintenance_window_config(self) -> pulumi.Output['outputs.ClusterMaintenanceWindowConfig']:
+        """
+        Cluster maintenance configuration information
+        """
+        return pulumi.get(self, "maintenance_window_config")
 
     @_builtins.property
     @pulumi.getter

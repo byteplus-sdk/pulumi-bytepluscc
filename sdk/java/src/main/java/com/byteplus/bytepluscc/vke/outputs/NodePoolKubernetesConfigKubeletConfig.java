@@ -30,7 +30,7 @@ public final class NodePoolKubernetesConfigKubeletConfig {
      */
     private @Nullable List<NodePoolKubernetesConfigKubeletConfigEvictionHard> evictionHards;
     /**
-     * @return Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+     * @return Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
      * 
      */
     private @Nullable NodePoolKubernetesConfigKubeletConfigFeatureGates featureGates;
@@ -104,7 +104,7 @@ public final class NodePoolKubernetesConfigKubeletConfig {
         return this.evictionHards == null ? List.of() : this.evictionHards;
     }
     /**
-     * @return Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+     * @return Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
      * 
      */
     public Optional<NodePoolKubernetesConfigKubeletConfigFeatureGates> featureGates() {

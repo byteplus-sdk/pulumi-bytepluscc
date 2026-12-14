@@ -48,6 +48,11 @@ public final class GetIpGroupResult {
      * 
      */
     private String updateTime;
+    /**
+     * @return WAF instance ID. Used to locate the instance across Regions.
+     * 
+     */
+    private String wafInstanceId;
 
     private GetIpGroupResult() {}
     /**
@@ -99,6 +104,13 @@ public final class GetIpGroupResult {
     public String updateTime() {
         return this.updateTime;
     }
+    /**
+     * @return WAF instance ID. Used to locate the instance across Regions.
+     * 
+     */
+    public String wafInstanceId() {
+        return this.wafInstanceId;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -116,6 +128,7 @@ public final class GetIpGroupResult {
         private String name;
         private List<GetIpGroupRelatedRule> relatedRules;
         private String updateTime;
+        private String wafInstanceId;
         public Builder() {}
         public Builder(GetIpGroupResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -126,6 +139,7 @@ public final class GetIpGroupResult {
     	      this.name = defaults.name;
     	      this.relatedRules = defaults.relatedRules;
     	      this.updateTime = defaults.updateTime;
+    	      this.wafInstanceId = defaults.wafInstanceId;
         }
 
         @CustomType.Setter
@@ -190,6 +204,14 @@ public final class GetIpGroupResult {
             this.updateTime = updateTime;
             return this;
         }
+        @CustomType.Setter
+        public Builder wafInstanceId(String wafInstanceId) {
+            if (wafInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetIpGroupResult", "wafInstanceId");
+            }
+            this.wafInstanceId = wafInstanceId;
+            return this;
+        }
         public GetIpGroupResult build() {
             final var _resultValue = new GetIpGroupResult();
             _resultValue.id = id;
@@ -199,6 +221,7 @@ public final class GetIpGroupResult {
             _resultValue.name = name;
             _resultValue.relatedRules = relatedRules;
             _resultValue.updateTime = updateTime;
+            _resultValue.wafInstanceId = wafInstanceId;
             return _resultValue;
         }
     }

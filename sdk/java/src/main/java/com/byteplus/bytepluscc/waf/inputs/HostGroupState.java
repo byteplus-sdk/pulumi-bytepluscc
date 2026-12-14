@@ -140,6 +140,21 @@ public final class HostGroupState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.updateTime);
     }
 
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    @Import(name="wafInstanceId")
+    private @Nullable Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public Optional<Output<String>> wafInstanceId() {
+        return Optional.ofNullable(this.wafInstanceId);
+    }
+
     private HostGroupState() {}
 
     private HostGroupState(HostGroupState $) {
@@ -151,6 +166,7 @@ public final class HostGroupState extends com.pulumi.resources.ResourceArgs {
         this.projectName = $.projectName;
         this.relatedRules = $.relatedRules;
         this.updateTime = $.updateTime;
+        this.wafInstanceId = $.wafInstanceId;
     }
 
     public static Builder builder() {
@@ -360,6 +376,27 @@ public final class HostGroupState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder updateTime(String updateTime) {
             return updateTime(Output.of(updateTime));
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(@Nullable Output<String> wafInstanceId) {
+            $.wafInstanceId = wafInstanceId;
+            return this;
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(String wafInstanceId) {
+            return wafInstanceId(Output.of(wafInstanceId));
         }
 
         public HostGroupState build() {

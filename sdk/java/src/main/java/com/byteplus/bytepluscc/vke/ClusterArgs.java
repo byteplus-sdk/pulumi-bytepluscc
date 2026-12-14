@@ -5,7 +5,9 @@ package com.byteplus.bytepluscc.vke;
 
 import com.byteplus.bytepluscc.vke.inputs.ClusterClusterConfigArgs;
 import com.byteplus.bytepluscc.vke.inputs.ClusterIrsaConfigArgs;
+import com.byteplus.bytepluscc.vke.inputs.ClusterKubernetesConfigArgs;
 import com.byteplus.bytepluscc.vke.inputs.ClusterLoggingConfigArgs;
+import com.byteplus.bytepluscc.vke.inputs.ClusterMaintenanceWindowConfigArgs;
 import com.byteplus.bytepluscc.vke.inputs.ClusterMonitoringConfigArgs;
 import com.byteplus.bytepluscc.vke.inputs.ClusterPodsConfigArgs;
 import com.byteplus.bytepluscc.vke.inputs.ClusterServicesConfigArgs;
@@ -86,6 +88,21 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Cluster Kubernetes-related parameter settings
+     * 
+     */
+    @Import(name="kubernetesConfig")
+    private @Nullable Output<ClusterKubernetesConfigArgs> kubernetesConfig;
+
+    /**
+     * @return Cluster Kubernetes-related parameter settings
+     * 
+     */
+    public Optional<Output<ClusterKubernetesConfigArgs>> kubernetesConfig() {
+        return Optional.ofNullable(this.kubernetesConfig);
+    }
+
+    /**
      * Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
      * 
      */
@@ -113,6 +130,21 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<ClusterLoggingConfigArgs>> loggingConfig() {
         return Optional.ofNullable(this.loggingConfig);
+    }
+
+    /**
+     * Cluster maintenance configuration information
+     * 
+     */
+    @Import(name="maintenanceWindowConfig")
+    private @Nullable Output<ClusterMaintenanceWindowConfigArgs> maintenanceWindowConfig;
+
+    /**
+     * @return Cluster maintenance configuration information
+     * 
+     */
+    public Optional<Output<ClusterMaintenanceWindowConfigArgs>> maintenanceWindowConfig() {
+        return Optional.ofNullable(this.maintenanceWindowConfig);
     }
 
     /**
@@ -229,8 +261,10 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         this.deleteProtectionEnabled = $.deleteProtectionEnabled;
         this.description = $.description;
         this.irsaConfig = $.irsaConfig;
+        this.kubernetesConfig = $.kubernetesConfig;
         this.kubernetesVersionCreate = $.kubernetesVersionCreate;
         this.loggingConfig = $.loggingConfig;
+        this.maintenanceWindowConfig = $.maintenanceWindowConfig;
         this.monitoringConfig = $.monitoringConfig;
         this.name = $.name;
         this.podsConfig = $.podsConfig;
@@ -343,6 +377,27 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param kubernetesConfig Cluster Kubernetes-related parameter settings
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kubernetesConfig(@Nullable Output<ClusterKubernetesConfigArgs> kubernetesConfig) {
+            $.kubernetesConfig = kubernetesConfig;
+            return this;
+        }
+
+        /**
+         * @param kubernetesConfig Cluster Kubernetes-related parameter settings
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kubernetesConfig(ClusterKubernetesConfigArgs kubernetesConfig) {
+            return kubernetesConfig(Output.of(kubernetesConfig));
+        }
+
+        /**
          * @param kubernetesVersionCreate Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
          * 
          * @return builder
@@ -382,6 +437,27 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder loggingConfig(ClusterLoggingConfigArgs loggingConfig) {
             return loggingConfig(Output.of(loggingConfig));
+        }
+
+        /**
+         * @param maintenanceWindowConfig Cluster maintenance configuration information
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maintenanceWindowConfig(@Nullable Output<ClusterMaintenanceWindowConfigArgs> maintenanceWindowConfig) {
+            $.maintenanceWindowConfig = maintenanceWindowConfig;
+            return this;
+        }
+
+        /**
+         * @param maintenanceWindowConfig Cluster maintenance configuration information
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maintenanceWindowConfig(ClusterMaintenanceWindowConfigArgs maintenanceWindowConfig) {
+            return maintenanceWindowConfig(Output.of(maintenanceWindowConfig));
         }
 
         /**

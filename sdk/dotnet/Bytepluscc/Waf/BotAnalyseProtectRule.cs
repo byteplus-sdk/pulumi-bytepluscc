@@ -44,7 +44,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type"
+    /// $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type|waf_instance_id"
     /// ```
     /// </summary>
     [ByteplusccResourceType("bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule")]
@@ -182,6 +182,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across regions.
+        /// </summary>
+        [Output("wafInstanceId")]
+        public Output<string> WafInstanceId { get; private set; } = null!;
 
 
         /// <summary>
@@ -339,6 +345,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         [Input("statisticalType", required: true)]
         public Input<string> StatisticalType { get; set; } = null!;
 
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
+
         public BotAnalyseProtectRuleArgs()
         {
         }
@@ -485,6 +497,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         public BotAnalyseProtectRuleState()
         {

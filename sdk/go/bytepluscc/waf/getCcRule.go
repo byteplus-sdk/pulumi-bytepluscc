@@ -74,6 +74,8 @@ type LookupCcRuleResult struct {
 	UpdateTime string `pulumi:"updateTime"`
 	// URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
 	Url string `pulumi:"url"`
+	// WAF instance ID. Used to locate instances across regions.
+	WafInstanceId string `pulumi:"wafInstanceId"`
 	// Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
 	WsCdnByteThreshold int `pulumi:"wsCdnByteThreshold"`
 	// Websocket traffic statistics switch. 0: Off (default); 1: On. If enabled, WSCdnByteThreshold/WSCdnFrameThreshold/WSCdnUnit must also be configured
@@ -226,6 +228,11 @@ func (o LookupCcRuleResultOutput) UpdateTime() pulumi.StringOutput {
 // URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
 func (o LookupCcRuleResultOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCcRuleResult) string { return v.Url }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate instances across regions.
+func (o LookupCcRuleResultOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCcRuleResult) string { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 // Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1

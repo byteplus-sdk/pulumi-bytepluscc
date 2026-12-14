@@ -28,83 +28,12 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := vefaas.NewFunction(ctx, "VefaasFunctionDemo", &vefaas.FunctionArgs{
-//				Name:           pulumi.String("VefaasFunction1001"),
-//				Runtime:        pulumi.String("native/v1"),
-//				ExclusiveMode:  pulumi.Bool(false),
-//				MaxConcurrency: pulumi.Int(10),
-//				MemoryMb:       pulumi.Int(512),
-//				RequestTimeout: pulumi.Int(30),
-//				Port:           pulumi.Int(8000),
-//				VpcConfig: &vefaas.FunctionVpcConfigArgs{
-//					Enable_vpc: true,
-//					Vpc_id:     "vpc-rrco37ovjq4gxxxxxxx",
-//					Subnet_ids: []string{
-//						"subnet-rrwqhg3qzxxxxxxxx",
-//					},
-//					Security_group_ids: []string{
-//						"sg-rrco3fkzzy0wxxxxxxxxxxxx",
-//					},
-//					Enable_shared_internet_access: true,
-//				},
-//				Command:       pulumi.String("./run.sh"),
-//				EnableApmplus: pulumi.Bool(false),
-//				ProjectName:   pulumi.String("default"),
-//				NasStorage: &vefaas.FunctionNasStorageArgs{
-//					Enable_nas: true,
-//					Nas_configs: []map[string]interface{}{
-//						map[string]interface{}{
-//							"remotePath":     "/",
-//							"localMountPath": "/mnt/nas",
-//							"mountPointId":   "mount-xxxxxxx",
-//							"fileSystemId":   "enas-cnbja0bxxxxxxx",
-//							"gid":            1000,
-//							"uid":            1000,
-//						},
-//					},
-//				},
-//				TosMountConfig: &vefaas.FunctionTosMountConfigArgs{
-//					Enable_tos: true,
-//					Credentials: &vefaas.FunctionTosMountConfigCredentialsArgs{
-//						AccessKeyId:     pulumi.String("AK**************"),
-//						SecretAccessKey: pulumi.String("*****************=="),
-//					},
-//					Mount_points: []map[string]interface{}{
-//						map[string]interface{}{
-//							"bucketPath":     "/",
-//							"localMountPath": "/mnt/tos",
-//							"readOnly":       false,
-//							"bucketName":     "ccapi-register-test",
-//							"endpoint":       "http://tos-cn-beijing.ivolces.com",
-//						},
-//					},
-//				},
-//				Envs: vefaas.FunctionEnvArray{
-//					&vefaas.FunctionEnvArgs{
-//						Key:   pulumi.String("env"),
-//						Value: pulumi.String("test"),
-//					},
-//				},
-//				AsyncTaskConfig: &vefaas.FunctionAsyncTaskConfigArgs{
-//					Enable_async_task: true,
-//					Max_retry:         2,
-//					Destination_config: map[string]interface{}{
-//						"onFailure": map[string]interface{}{
-//							"destination": "https://ccapi-failure.com",
-//						},
-//						"onSuccess": map[string]interface{}{
-//							"destination": "https://ccapi-success.com",
-//						},
-//					},
-//				},
-//				Role: pulumi.String("trn:iam::*******:role/xxxxxxx"),
-//				TlsConfig: &vefaas.FunctionTlsConfigArgs{
-//					Enable_log:     true,
-//					Tls_project_id: "9248d829-21b0-43e2-a2f6-xxxxxxxxx",
-//					Tls_topic_id:   "84baf7cf-0f60-44e0-a5f6-xxxxxxxxx",
-//				},
-//				Source:                  pulumi.String("https://vefaas-prod-xxxxxxxxxPAYLOAD&X-Tos-Credential=AKxxxxxxxxxxxxFtos-cn-beijing.volces.com%2Ftos%2Frequest&X-Tos-Date=20260327T080542Z&X-Tos-Expires=1800&X-Tos-SignedHeaders=host&X-Tos-Signature=5a60f816def2be59baxxxxxxxxxxxxx"),
-//				SourceType:              pulumi.String("tos"),
-//				EnableDependencyInstall: pulumi.Bool(true),
+//				Name:       pulumi.String("VefaasFunction1001"),
+//				Runtime:    pulumi.String("native/v1"),
+//				Command:    pulumi.String("./run.sh"),
+//				Port:       pulumi.Int(8000),
+//				SourceType: pulumi.String("tos"),
+//				Source:     pulumi.String("example-function-code:function.zip"),
 //			})
 //			if err != nil {
 //				return err
@@ -150,6 +79,8 @@ type Function struct {
 	ExclusiveMode pulumi.BoolOutput `pulumi:"exclusiveMode"`
 	// Function ID
 	FunctionId pulumi.StringOutput `pulumi:"functionId"`
+	// Function Type
+	FunctionType pulumi.StringOutput `pulumi:"functionType"`
 	// Function initialization timeout configuration
 	InitializerSec pulumi.IntOutput `pulumi:"initializerSec"`
 	// Instance type of the function instance. Null value: CPU instance. Non-null value: GPU instance.
@@ -252,6 +183,8 @@ type functionState struct {
 	ExclusiveMode *bool `pulumi:"exclusiveMode"`
 	// Function ID
 	FunctionId *string `pulumi:"functionId"`
+	// Function Type
+	FunctionType *string `pulumi:"functionType"`
 	// Function initialization timeout configuration
 	InitializerSec *int `pulumi:"initializerSec"`
 	// Instance type of the function instance. Null value: CPU instance. Non-null value: GPU instance.
@@ -325,6 +258,8 @@ type FunctionState struct {
 	ExclusiveMode pulumi.BoolPtrInput
 	// Function ID
 	FunctionId pulumi.StringPtrInput
+	// Function Type
+	FunctionType pulumi.StringPtrInput
 	// Function initialization timeout configuration
 	InitializerSec pulumi.IntPtrInput
 	// Instance type of the function instance. Null value: CPU instance. Non-null value: GPU instance.
@@ -636,6 +571,11 @@ func (o FunctionOutput) ExclusiveMode() pulumi.BoolOutput {
 // Function ID
 func (o FunctionOutput) FunctionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Function) pulumi.StringOutput { return v.FunctionId }).(pulumi.StringOutput)
+}
+
+// Function Type
+func (o FunctionOutput) FunctionType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Function) pulumi.StringOutput { return v.FunctionType }).(pulumi.StringOutput)
 }
 
 // Function initialization timeout configuration

@@ -326,20 +326,6 @@ public class NodePool extends com.pulumi.resources.CustomResource {
         return this.nodeStatistics;
     }
     /**
-     * When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    @Export(name="retainResources", refs={List.class,String.class}, tree="[0,1]")
-    private Output<List<String>> retainResources;
-
-    /**
-     * @return When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    public Output<List<String>> retainResources() {
-        return this.retainResources;
-    }
-    /**
      * Node pool status
      * 
      */

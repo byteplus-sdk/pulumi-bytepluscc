@@ -225,6 +225,21 @@ public final class FunctionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Function Type
+     * 
+     */
+    @Import(name="functionType")
+    private @Nullable Output<String> functionType;
+
+    /**
+     * @return Function Type
+     * 
+     */
+    public Optional<Output<String>> functionType() {
+        return Optional.ofNullable(this.functionType);
+    }
+
+    /**
      * Function initialization timeout configuration
      * 
      */
@@ -557,6 +572,7 @@ public final class FunctionState extends com.pulumi.resources.ResourceArgs {
         this.envs = $.envs;
         this.exclusiveMode = $.exclusiveMode;
         this.functionId = $.functionId;
+        this.functionType = $.functionType;
         this.initializerSec = $.initializerSec;
         this.instanceType = $.instanceType;
         this.lastUpdateTime = $.lastUpdateTime;
@@ -882,6 +898,27 @@ public final class FunctionState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder functionId(String functionId) {
             return functionId(Output.of(functionId));
+        }
+
+        /**
+         * @param functionType Function Type
+         * 
+         * @return builder
+         * 
+         */
+        public Builder functionType(@Nullable Output<String> functionType) {
+            $.functionType = functionType;
+            return this;
+        }
+
+        /**
+         * @param functionType Function Type
+         * 
+         * @return builder
+         * 
+         */
+        public Builder functionType(String functionType) {
+            return functionType(Output.of(functionType));
         }
 
         /**

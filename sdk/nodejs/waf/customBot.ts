@@ -47,7 +47,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id"
+ * $ pulumi import bytepluscc:waf/customBot:CustomBot example "host|bot_id|waf_instance_id"
  * ```
  */
 export class CustomBot extends pulumi.CustomResource {
@@ -126,6 +126,10 @@ export class CustomBot extends pulumi.CustomResource {
      * Verification exemption time
      */
     declare public readonly verificationExemptionTime: pulumi.Output<number>;
+    /**
+     * WAF instance ID. Used to identify instances across regions.
+     */
+    declare public readonly wafInstanceId: pulumi.Output<string>;
 
     /**
      * Create a CustomBot resource with the given unique name, arguments, and options.
@@ -152,6 +156,7 @@ export class CustomBot extends pulumi.CustomResource {
             resourceInputs["ruleTag"] = state?.ruleTag;
             resourceInputs["updateTime"] = state?.updateTime;
             resourceInputs["verificationExemptionTime"] = state?.verificationExemptionTime;
+            resourceInputs["wafInstanceId"] = state?.wafInstanceId;
         } else {
             const args = argsOrState as CustomBotArgs | undefined;
             if (args?.action === undefined && !opts.urn) {
@@ -173,6 +178,7 @@ export class CustomBot extends pulumi.CustomResource {
             resourceInputs["enable"] = args?.enable;
             resourceInputs["host"] = args?.host;
             resourceInputs["verificationExemptionTime"] = args?.verificationExemptionTime;
+            resourceInputs["wafInstanceId"] = args?.wafInstanceId;
             resourceInputs["advanced"] = undefined /*out*/;
             resourceInputs["botId"] = undefined /*out*/;
             resourceInputs["projectName"] = undefined /*out*/;
@@ -236,6 +242,10 @@ export interface CustomBotState {
      * Verification exemption time
      */
     verificationExemptionTime?: pulumi.Input<number | undefined>;
+    /**
+     * WAF instance ID. Used to identify instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -270,4 +280,8 @@ export interface CustomBotArgs {
      * Verification exemption time
      */
     verificationExemptionTime?: pulumi.Input<number | undefined>;
+    /**
+     * WAF instance ID. Used to identify instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }

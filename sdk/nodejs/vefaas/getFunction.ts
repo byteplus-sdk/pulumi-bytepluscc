@@ -83,6 +83,10 @@ export interface GetFunctionResult {
      */
     readonly functionId: string;
     /**
+     * Function Type
+     */
+    readonly functionType: string;
+    /**
      * Uniquely identifies the resource.
      */
     readonly id: string;

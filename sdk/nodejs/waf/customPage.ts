@@ -32,7 +32,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id"
+ * $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id|waf_instance_id"
  * ```
  */
 export class CustomPage extends pulumi.CustomResource {
@@ -135,6 +135,10 @@ export class CustomPage extends pulumi.CustomResource {
      * URL path where the rule takes effect.
      */
     declare public readonly url: pulumi.Output<string>;
+    /**
+     * WAF instance ID. Used to locate instances across Regions.
+     */
+    declare public readonly wafInstanceId: pulumi.Output<string>;
 
     /**
      * Create a CustomPage resource with the given unique name, arguments, and options.
@@ -167,6 +171,7 @@ export class CustomPage extends pulumi.CustomResource {
             resourceInputs["ruleTag"] = state?.ruleTag;
             resourceInputs["updateTime"] = state?.updateTime;
             resourceInputs["url"] = state?.url;
+            resourceInputs["wafInstanceId"] = state?.wafInstanceId;
         } else {
             const args = argsOrState as CustomPageArgs | undefined;
             if (args?.clientIp === undefined && !opts.urn) {
@@ -205,6 +210,7 @@ export class CustomPage extends pulumi.CustomResource {
             resourceInputs["projectName"] = args?.projectName;
             resourceInputs["redirectUrl"] = args?.redirectUrl;
             resourceInputs["url"] = args?.url;
+            resourceInputs["wafInstanceId"] = args?.wafInstanceId;
             resourceInputs["ruleId"] = undefined /*out*/;
             resourceInputs["ruleTag"] = undefined /*out*/;
             resourceInputs["updateTime"] = undefined /*out*/;
@@ -290,6 +296,10 @@ export interface CustomPageState {
      * URL path where the rule takes effect.
      */
     url?: pulumi.Input<string | undefined>;
+    /**
+     * WAF instance ID. Used to locate instances across Regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -356,4 +366,8 @@ export interface CustomPageArgs {
      * URL path where the rule takes effect.
      */
     url: pulumi.Input<string>;
+    /**
+     * WAF instance ID. Used to locate instances across Regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }

@@ -453,12 +453,11 @@ class NatFireWall(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         example = bytepluscc.fwcenter.NatFireWall("example",
-            nat_gateway_id="ngw-xxxxxx",
+            nat_gateway_id="ngw-example",
             nat_firewall_name="example",
             firewall_cidr="192.168.208.0/28",
             bandwidth=100,
-            project_name="default",
-            cloud_firewall_id="CloudFirewallxxxxxxxx")
+            cloud_firewall_id="CloudFirewallExample")
         ```
 
         ## Import
@@ -493,12 +492,11 @@ class NatFireWall(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         example = bytepluscc.fwcenter.NatFireWall("example",
-            nat_gateway_id="ngw-xxxxxx",
+            nat_gateway_id="ngw-example",
             nat_firewall_name="example",
             firewall_cidr="192.168.208.0/28",
             bandwidth=100,
-            project_name="default",
-            cloud_firewall_id="CloudFirewallxxxxxxxx")
+            cloud_firewall_id="CloudFirewallExample")
         ```
 
         ## Import

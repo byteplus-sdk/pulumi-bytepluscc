@@ -12766,6 +12766,17 @@ export namespace rdspostgresql {
         zoneId: pulumi.Input<string>;
     }
 
+    export interface InstanceParameter {
+        /**
+         * Parameter Name
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter Value (current instance value)
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
     export interface InstanceReplicationSlot {
         /**
          * Database associated with the slot
@@ -12830,6 +12841,41 @@ export namespace rdspostgresql {
          * Name of the new database after restoration
          */
         newDbName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface InstanceRunningParameter {
+        /**
+         * Parameter Value Range
+         */
+        checkingCode?: pulumi.Input<string | undefined>;
+        /**
+         * Default Parameter Value (as provided in the default template for this instance)
+         */
+        defaultValue?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter Description (English)
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter Description (Chinese)
+         */
+        descriptionZh?: pulumi.Input<string | undefined>;
+        /**
+         * Takes effect after restart: `true` or `false`
+         */
+        forceRestart?: pulumi.Input<boolean | undefined>;
+        /**
+         * Parameter Name
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter Value (current instance value)
+         */
+        value?: pulumi.Input<string | undefined>;
     }
 
     export interface InstanceTag {
@@ -13223,6 +13269,17 @@ export namespace securitycenter {
          * Zone ID
          */
         zoneId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BaselineCheckConfigBaselineList {
+        /**
+         * BaselineIDList identifier value, can be obtained from the corresponding resource list API
+         */
+        baselineIdLists?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * GroupID identifier value, can be obtained from the corresponding resource list API
+         */
+        groupId?: pulumi.Input<number | undefined>;
     }
 
 }
@@ -17425,6 +17482,69 @@ export namespace vke {
         openIdConfigUrl?: pulumi.Input<string | undefined>;
     }
 
+    export interface ClusterKubernetesConfig {
+        /**
+         * Custom parameter configuration for Kubernetes core components
+         */
+        controlPlaneConfig?: pulumi.Input<inputs.vke.ClusterKubernetesConfigControlPlaneConfig | undefined>;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfig {
+        /**
+         * Custom parameter configuration for the kube-apiserver component
+         */
+        kubeApiServerConfig?: pulumi.Input<inputs.vke.ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig | undefined>;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+        /**
+         * Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+         */
+        admissionPlugins?: pulumi.Input<inputs.vke.ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins | undefined>;
+        /**
+         * Feature gate configuration for kube-apiserver
+         */
+        featureGates?: pulumi.Input<inputs.vke.ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates | undefined>;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+        /**
+         * Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+         */
+        alwaysPullImages?: pulumi.Input<boolean | undefined>;
+        /**
+         * Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+         */
+        podNodeSelector?: pulumi.Input<boolean | undefined>;
+        /**
+         * Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+         */
+        podTolerationRestriction?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+        /**
+         * Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+         */
+        clusterTrustBundle?: pulumi.Input<boolean | undefined>;
+        /**
+         * Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+         */
+        clusterTrustBundleProjection?: pulumi.Input<boolean | undefined>;
+        /**
+         * Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+         */
+        imageVolume?: pulumi.Input<boolean | undefined>;
+        /**
+         * Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+         */
+        podCertificateRequest?: pulumi.Input<boolean | undefined>;
+        /**
+         * Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+         */
+        sidecarSetServerlessPod?: pulumi.Input<boolean | undefined>;
+    }
+
     export interface ClusterLoggingConfig {
         /**
          * Cluster log project (Log Project) ID. If empty, the cluster log project has not been created.
@@ -17450,6 +17570,17 @@ export namespace vke {
          * Currently enabled log types. Parameter values: Audit: cluster audit log; KubeApiServer: kube-apiserver component log; KubeScheduler: kube-scheduler component log; KubeControllerManager: kube-controller-manager component log.
          */
         logType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterMaintenanceWindowConfig {
+        /**
+         * End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+         */
+        exemptEndDate?: pulumi.Input<string | undefined>;
+        /**
+         * Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+         */
+        exemptStartDate?: pulumi.Input<string | undefined>;
     }
 
     export interface ClusterMonitoringConfig {
@@ -18230,7 +18361,7 @@ export namespace vke {
          */
         evictionHards?: pulumi.Input<pulumi.Input<inputs.vke.NodePoolKubernetesConfigKubeletConfigEvictionHard>[] | undefined>;
         /**
-         * Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+         * Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
          */
         featureGates?: pulumi.Input<inputs.vke.NodePoolKubernetesConfigKubeletConfigFeatureGates | undefined>;
         /**
@@ -18290,9 +18421,21 @@ export namespace vke {
 
     export interface NodePoolKubernetesConfigKubeletConfigFeatureGates {
         /**
+         * Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+         */
+        clusterTrustBundle?: pulumi.Input<boolean | undefined>;
+        /**
+         * Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+         */
+        clusterTrustBundleProjection?: pulumi.Input<boolean | undefined>;
+        /**
          * Enable Pod vertical scaling. Options: true: enabled. false: disabled.
          */
         inPlacePodVerticalScaling?: pulumi.Input<boolean | undefined>;
+        /**
+         * Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+         */
+        podCertificateRequest?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
          */

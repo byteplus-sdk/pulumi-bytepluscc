@@ -22,6 +22,7 @@ import * as certificateservice from "./certificateservice";
 import * as clb from "./clb";
 import * as cloudidentity from "./cloudidentity";
 import * as cloudmonitor from "./cloudmonitor";
+import * as cloudtrail from "./cloudtrail";
 import * as config from "./config";
 import * as cr from "./cr";
 import * as directconnect from "./directconnect";
@@ -76,6 +77,7 @@ export {
     clb,
     cloudidentity,
     cloudmonitor,
+    cloudtrail,
     config,
     cr,
     directconnect,

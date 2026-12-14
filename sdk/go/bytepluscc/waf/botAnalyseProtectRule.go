@@ -53,7 +53,7 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type"
+// $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type|waf_instance_id"
 // ```
 type BotAnalyseProtectRule struct {
 	pulumi.CustomResourceState
@@ -103,6 +103,8 @@ type BotAnalyseProtectRule struct {
 	StatisticalType pulumi.StringOutput `pulumi:"statisticalType"`
 	// Last update time of the rule.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate the instance across regions.
+	WafInstanceId pulumi.StringOutput `pulumi:"wafInstanceId"`
 }
 
 // NewBotAnalyseProtectRule registers a new resource with the given unique name, arguments, and options.
@@ -207,6 +209,8 @@ type botAnalyseProtectRuleState struct {
 	StatisticalType *string `pulumi:"statisticalType"`
 	// Last update time of the rule.
 	UpdateTime *string `pulumi:"updateTime"`
+	// WAF instance ID. Used to locate the instance across regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 type BotAnalyseProtectRuleState struct {
@@ -255,6 +259,8 @@ type BotAnalyseProtectRuleState struct {
 	StatisticalType pulumi.StringPtrInput
 	// Last update time of the rule.
 	UpdateTime pulumi.StringPtrInput
+	// WAF instance ID. Used to locate the instance across regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (BotAnalyseProtectRuleState) ElementType() reflect.Type {
@@ -297,6 +303,8 @@ type botAnalyseProtectRuleArgs struct {
 	StatisticalDuration int `pulumi:"statisticalDuration"`
 	// Statistical method. "1": access frequency; "2": repeat count; "3": repeat ratio.
 	StatisticalType string `pulumi:"statisticalType"`
+	// WAF instance ID. Used to locate the instance across regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 // The set of arguments for constructing a BotAnalyseProtectRule resource.
@@ -336,6 +344,8 @@ type BotAnalyseProtectRuleArgs struct {
 	StatisticalDuration pulumi.IntInput
 	// Statistical method. "1": access frequency; "2": repeat count; "3": repeat ratio.
 	StatisticalType pulumi.StringInput
+	// WAF instance ID. Used to locate the instance across regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (BotAnalyseProtectRuleArgs) ElementType() reflect.Type {
@@ -534,6 +544,11 @@ func (o BotAnalyseProtectRuleOutput) StatisticalType() pulumi.StringOutput {
 // Last update time of the rule.
 func (o BotAnalyseProtectRuleOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *BotAnalyseProtectRule) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate the instance across regions.
+func (o BotAnalyseProtectRuleOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *BotAnalyseProtectRule) pulumi.StringOutput { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 type BotAnalyseProtectRuleArrayOutput struct{ *pulumi.OutputState }

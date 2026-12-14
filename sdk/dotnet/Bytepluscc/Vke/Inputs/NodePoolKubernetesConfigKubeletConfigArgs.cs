@@ -33,7 +33,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke.Inputs
         }
 
         /// <summary>
-        /// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+        /// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
         /// </summary>
         [Input("featureGates")]
         public Input<Inputs.NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs>? FeatureGates { get; set; }

@@ -36,6 +36,7 @@ export interface GetSystemBotResult {
     readonly projectName: string;
     readonly ruleTag: string;
     readonly verificationExemptionTime: number;
+    readonly wafInstanceId: string;
 }
 /**
  * Data Source schema for Byteplus::WAF::SystemBot

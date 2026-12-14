@@ -93,6 +93,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         /// </summary>
         public readonly Outputs.GetClusterIrsaConfigResult IrsaConfig;
         /// <summary>
+        /// Cluster Kubernetes-related parameter settings
+        /// </summary>
+        public readonly Outputs.GetClusterKubernetesConfigResult KubernetesConfig;
+        /// <summary>
         /// Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
         /// </summary>
         public readonly string KubernetesVersion;
@@ -104,6 +108,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
         /// Cluster log configuration information.
         /// </summary>
         public readonly Outputs.GetClusterLoggingConfigResult LoggingConfig;
+        /// <summary>
+        /// Cluster maintenance configuration information
+        /// </summary>
+        public readonly Outputs.GetClusterMaintenanceWindowConfigResult MaintenanceWindowConfig;
         /// <summary>
         /// Cluster status description.
         /// </summary>
@@ -169,11 +177,15 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
 
             Outputs.GetClusterIrsaConfigResult irsaConfig,
 
+            Outputs.GetClusterKubernetesConfigResult kubernetesConfig,
+
             string kubernetesVersion,
 
             string kubernetesVersionCreate,
 
             Outputs.GetClusterLoggingConfigResult loggingConfig,
+
+            Outputs.GetClusterMaintenanceWindowConfigResult maintenanceWindowConfig,
 
             string message,
 
@@ -206,9 +218,11 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke
             Description = description;
             Id = id;
             IrsaConfig = irsaConfig;
+            KubernetesConfig = kubernetesConfig;
             KubernetesVersion = kubernetesVersion;
             KubernetesVersionCreate = kubernetesVersionCreate;
             LoggingConfig = loggingConfig;
+            MaintenanceWindowConfig = maintenanceWindowConfig;
             Message = message;
             MonitoringConfig = monitoringConfig;
             Name = name;

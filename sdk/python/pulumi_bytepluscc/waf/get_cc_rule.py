@@ -27,7 +27,7 @@ class GetCcRuleResult:
     """
     A collection of values returned by getCcRule.
     """
-    def __init__(__self__, accurate_group=None, cc_type=None, count_time=None, cron_confs=None, cron_enable=None, custom_response_page_id=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, insert_time=None, name=None, path_threshold=None, project_name=None, rule_id=None, rule_priority=None, rule_tag=None, single_threshold=None, update_time=None, url=None, ws_cdn_byte_threshold=None, ws_cdn_enable=None, ws_cdn_frame_threshold=None, ws_cdn_unit=None):
+    def __init__(__self__, accurate_group=None, cc_type=None, count_time=None, cron_confs=None, cron_enable=None, custom_response_page_id=None, effect_time=None, enable=None, exemption_time=None, field=None, host=None, id=None, insert_time=None, name=None, path_threshold=None, project_name=None, rule_id=None, rule_priority=None, rule_tag=None, single_threshold=None, update_time=None, url=None, waf_instance_id=None, ws_cdn_byte_threshold=None, ws_cdn_enable=None, ws_cdn_frame_threshold=None, ws_cdn_unit=None):
         if accurate_group and not isinstance(accurate_group, dict):
             raise TypeError("Expected argument 'accurate_group' to be a dict")
         pulumi.set(__self__, "accurate_group", accurate_group)
@@ -94,6 +94,9 @@ class GetCcRuleResult:
         if url and not isinstance(url, str):
             raise TypeError("Expected argument 'url' to be a str")
         pulumi.set(__self__, "url", url)
+        if waf_instance_id and not isinstance(waf_instance_id, str):
+            raise TypeError("Expected argument 'waf_instance_id' to be a str")
+        pulumi.set(__self__, "waf_instance_id", waf_instance_id)
         if ws_cdn_byte_threshold and not isinstance(ws_cdn_byte_threshold, int):
             raise TypeError("Expected argument 'ws_cdn_byte_threshold' to be a int")
         pulumi.set(__self__, "ws_cdn_byte_threshold", ws_cdn_byte_threshold)
@@ -284,6 +287,14 @@ class GetCcRuleResult:
         return pulumi.get(self, "url")
 
     @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> _builtins.str:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @_builtins.property
     @pulumi.getter(name="wsCdnByteThreshold")
     def ws_cdn_byte_threshold(self) -> _builtins.int:
         """
@@ -344,6 +355,7 @@ class AwaitableGetCcRuleResult(GetCcRuleResult):
             single_threshold=self.single_threshold,
             update_time=self.update_time,
             url=self.url,
+            waf_instance_id=self.waf_instance_id,
             ws_cdn_byte_threshold=self.ws_cdn_byte_threshold,
             ws_cdn_enable=self.ws_cdn_enable,
             ws_cdn_frame_threshold=self.ws_cdn_frame_threshold,
@@ -386,6 +398,7 @@ def get_cc_rule(id: Optional[_builtins.str] = None,
         single_threshold=pulumi.get(__ret__, 'single_threshold'),
         update_time=pulumi.get(__ret__, 'update_time'),
         url=pulumi.get(__ret__, 'url'),
+        waf_instance_id=pulumi.get(__ret__, 'waf_instance_id'),
         ws_cdn_byte_threshold=pulumi.get(__ret__, 'ws_cdn_byte_threshold'),
         ws_cdn_enable=pulumi.get(__ret__, 'ws_cdn_enable'),
         ws_cdn_frame_threshold=pulumi.get(__ret__, 'ws_cdn_frame_threshold'),
@@ -425,6 +438,7 @@ def get_cc_rule_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         single_threshold=pulumi.get(__response__, 'single_threshold'),
         update_time=pulumi.get(__response__, 'update_time'),
         url=pulumi.get(__response__, 'url'),
+        waf_instance_id=pulumi.get(__response__, 'waf_instance_id'),
         ws_cdn_byte_threshold=pulumi.get(__response__, 'ws_cdn_byte_threshold'),
         ws_cdn_enable=pulumi.get(__response__, 'ws_cdn_enable'),
         ws_cdn_frame_threshold=pulumi.get(__response__, 'ws_cdn_frame_threshold'),

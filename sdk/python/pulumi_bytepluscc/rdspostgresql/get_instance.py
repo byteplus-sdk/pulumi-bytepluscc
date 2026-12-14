@@ -27,7 +27,7 @@ class GetInstanceResult:
     """
     A collection of values returned by getInstance.
     """
-    def __init__(__self__, allow_list_ids=None, charge_detail=None, create_time=None, data_sync_mode=None, db_engine_version=None, endpoints=None, id=None, instance_id=None, instance_name=None, instance_status=None, instance_type=None, kms_trn=None, maintenance_window=None, memory=None, node_infos=None, node_number=None, node_spec=None, project_name=None, replication_slots=None, restore_to_existed_instance=None, storage_data_use=None, storage_log_use=None, storage_space=None, storage_temp_use=None, storage_type=None, storage_use=None, storage_wal_use=None, subnet_id=None, tags=None, tde_enable=None, update_time=None, vcpu=None, vpc_id=None, zone_id=None):
+    def __init__(__self__, allow_list_ids=None, charge_detail=None, create_time=None, data_sync_mode=None, db_engine_version=None, endpoints=None, id=None, instance_id=None, instance_name=None, instance_status=None, instance_type=None, kms_trn=None, maintenance_window=None, memory=None, node_infos=None, node_number=None, node_spec=None, parameters=None, project_name=None, replication_slots=None, restore_to_existed_instance=None, running_parameters=None, storage_data_use=None, storage_log_use=None, storage_space=None, storage_temp_use=None, storage_type=None, storage_use=None, storage_wal_use=None, subnet_id=None, tags=None, tde_enable=None, update_time=None, vcpu=None, vpc_id=None, zone_id=None):
         if allow_list_ids and not isinstance(allow_list_ids, list):
             raise TypeError("Expected argument 'allow_list_ids' to be a list")
         pulumi.set(__self__, "allow_list_ids", allow_list_ids)
@@ -79,6 +79,9 @@ class GetInstanceResult:
         if node_spec and not isinstance(node_spec, str):
             raise TypeError("Expected argument 'node_spec' to be a str")
         pulumi.set(__self__, "node_spec", node_spec)
+        if parameters and not isinstance(parameters, list):
+            raise TypeError("Expected argument 'parameters' to be a list")
+        pulumi.set(__self__, "parameters", parameters)
         if project_name and not isinstance(project_name, str):
             raise TypeError("Expected argument 'project_name' to be a str")
         pulumi.set(__self__, "project_name", project_name)
@@ -88,6 +91,9 @@ class GetInstanceResult:
         if restore_to_existed_instance and not isinstance(restore_to_existed_instance, dict):
             raise TypeError("Expected argument 'restore_to_existed_instance' to be a dict")
         pulumi.set(__self__, "restore_to_existed_instance", restore_to_existed_instance)
+        if running_parameters and not isinstance(running_parameters, list):
+            raise TypeError("Expected argument 'running_parameters' to be a list")
+        pulumi.set(__self__, "running_parameters", running_parameters)
         if storage_data_use and not isinstance(storage_data_use, float):
             raise TypeError("Expected argument 'storage_data_use' to be a float")
         pulumi.set(__self__, "storage_data_use", storage_data_use)
@@ -268,6 +274,14 @@ class GetInstanceResult:
         return pulumi.get(self, "node_spec")
 
     @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> Sequence['outputs.GetInstanceParameterResult']:
+        """
+        Configuration Parameter (Kernel Parameter)
+        """
+        return pulumi.get(self, "parameters")
+
+    @_builtins.property
     @pulumi.getter(name="projectName")
     def project_name(self) -> _builtins.str:
         """
@@ -290,6 +304,14 @@ class GetInstanceResult:
         Restore backup data to the current instance
         """
         return pulumi.get(self, "restore_to_existed_instance")
+
+    @_builtins.property
+    @pulumi.getter(name="runningParameters")
+    def running_parameters(self) -> Sequence['outputs.GetInstanceRunningParameterResult']:
+        """
+        Current Instance Parameter Configuration (Kernel Parameter)
+        """
+        return pulumi.get(self, "running_parameters")
 
     @_builtins.property
     @pulumi.getter(name="storageDataUse")
@@ -427,9 +449,11 @@ class AwaitableGetInstanceResult(GetInstanceResult):
             node_infos=self.node_infos,
             node_number=self.node_number,
             node_spec=self.node_spec,
+            parameters=self.parameters,
             project_name=self.project_name,
             replication_slots=self.replication_slots,
             restore_to_existed_instance=self.restore_to_existed_instance,
+            running_parameters=self.running_parameters,
             storage_data_use=self.storage_data_use,
             storage_log_use=self.storage_log_use,
             storage_space=self.storage_space,
@@ -477,9 +501,11 @@ def get_instance(id: Optional[_builtins.str] = None,
         node_infos=pulumi.get(__ret__, 'node_infos'),
         node_number=pulumi.get(__ret__, 'node_number'),
         node_spec=pulumi.get(__ret__, 'node_spec'),
+        parameters=pulumi.get(__ret__, 'parameters'),
         project_name=pulumi.get(__ret__, 'project_name'),
         replication_slots=pulumi.get(__ret__, 'replication_slots'),
         restore_to_existed_instance=pulumi.get(__ret__, 'restore_to_existed_instance'),
+        running_parameters=pulumi.get(__ret__, 'running_parameters'),
         storage_data_use=pulumi.get(__ret__, 'storage_data_use'),
         storage_log_use=pulumi.get(__ret__, 'storage_log_use'),
         storage_space=pulumi.get(__ret__, 'storage_space'),
@@ -524,9 +550,11 @@ def get_instance_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         node_infos=pulumi.get(__response__, 'node_infos'),
         node_number=pulumi.get(__response__, 'node_number'),
         node_spec=pulumi.get(__response__, 'node_spec'),
+        parameters=pulumi.get(__response__, 'parameters'),
         project_name=pulumi.get(__response__, 'project_name'),
         replication_slots=pulumi.get(__response__, 'replication_slots'),
         restore_to_existed_instance=pulumi.get(__response__, 'restore_to_existed_instance'),
+        running_parameters=pulumi.get(__response__, 'running_parameters'),
         storage_data_use=pulumi.get(__response__, 'storage_data_use'),
         storage_log_use=pulumi.get(__response__, 'storage_log_use'),
         storage_space=pulumi.get(__response__, 'storage_space'),
