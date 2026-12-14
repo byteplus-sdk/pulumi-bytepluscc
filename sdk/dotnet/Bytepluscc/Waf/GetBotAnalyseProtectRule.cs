@@ -156,6 +156,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// Last update time of the rule.
         /// </summary>
         public readonly string UpdateTime;
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across regions.
+        /// </summary>
+        public readonly string WafInstanceId;
 
         [OutputConstructor]
         private GetBotAnalyseProtectRuleResult(
@@ -203,7 +207,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
 
             string statisticalType,
 
-            string updateTime)
+            string updateTime,
+
+            string wafInstanceId)
         {
             AccurateGroup = accurateGroup;
             ActionAfterVerification = actionAfterVerification;
@@ -228,6 +234,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
             StatisticalDuration = statisticalDuration;
             StatisticalType = statisticalType;
             UpdateTime = updateTime;
+            WafInstanceId = wafInstanceId;
         }
     }
 }

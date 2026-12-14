@@ -7,8 +7,10 @@ import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceChargeDetail;
 import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceEndpoint;
 import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceMaintenanceWindow;
 import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceNodeInfo;
+import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceParameter;
 import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceReplicationSlot;
 import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceRestoreToExistedInstance;
+import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceRunningParameter;
 import com.byteplus.bytepluscc.rdspostgresql.outputs.GetInstanceTag;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -106,6 +108,11 @@ public final class GetInstanceResult {
      */
     private String nodeSpec;
     /**
+     * @return Configuration Parameter (Kernel Parameter)
+     * 
+     */
+    private List<GetInstanceParameter> parameters;
+    /**
      * @return Project. Default value: default project
      * 
      */
@@ -120,6 +127,11 @@ public final class GetInstanceResult {
      * 
      */
     private GetInstanceRestoreToExistedInstance restoreToExistedInstance;
+    /**
+     * @return Current Instance Parameter Configuration (Kernel Parameter)
+     * 
+     */
+    private List<GetInstanceRunningParameter> runningParameters;
     /**
      * @return Data file space used by the primary node. Unit: Byte
      * 
@@ -312,6 +324,13 @@ public final class GetInstanceResult {
         return this.nodeSpec;
     }
     /**
+     * @return Configuration Parameter (Kernel Parameter)
+     * 
+     */
+    public List<GetInstanceParameter> parameters() {
+        return this.parameters;
+    }
+    /**
      * @return Project. Default value: default project
      * 
      */
@@ -331,6 +350,13 @@ public final class GetInstanceResult {
      */
     public GetInstanceRestoreToExistedInstance restoreToExistedInstance() {
         return this.restoreToExistedInstance;
+    }
+    /**
+     * @return Current Instance Parameter Configuration (Kernel Parameter)
+     * 
+     */
+    public List<GetInstanceRunningParameter> runningParameters() {
+        return this.runningParameters;
     }
     /**
      * @return Data file space used by the primary node. Unit: Byte
@@ -457,9 +483,11 @@ public final class GetInstanceResult {
         private List<GetInstanceNodeInfo> nodeInfos;
         private Double nodeNumber;
         private String nodeSpec;
+        private List<GetInstanceParameter> parameters;
         private String projectName;
         private List<GetInstanceReplicationSlot> replicationSlots;
         private GetInstanceRestoreToExistedInstance restoreToExistedInstance;
+        private List<GetInstanceRunningParameter> runningParameters;
         private Double storageDataUse;
         private Double storageLogUse;
         private Double storageSpace;
@@ -494,9 +522,11 @@ public final class GetInstanceResult {
     	      this.nodeInfos = defaults.nodeInfos;
     	      this.nodeNumber = defaults.nodeNumber;
     	      this.nodeSpec = defaults.nodeSpec;
+    	      this.parameters = defaults.parameters;
     	      this.projectName = defaults.projectName;
     	      this.replicationSlots = defaults.replicationSlots;
     	      this.restoreToExistedInstance = defaults.restoreToExistedInstance;
+    	      this.runningParameters = defaults.runningParameters;
     	      this.storageDataUse = defaults.storageDataUse;
     	      this.storageLogUse = defaults.storageLogUse;
     	      this.storageSpace = defaults.storageSpace;
@@ -659,6 +689,17 @@ public final class GetInstanceResult {
             return this;
         }
         @CustomType.Setter
+        public Builder parameters(List<GetInstanceParameter> parameters) {
+            if (parameters == null) {
+              throw new MissingRequiredPropertyException("GetInstanceResult", "parameters");
+            }
+            this.parameters = parameters;
+            return this;
+        }
+        public Builder parameters(GetInstanceParameter... parameters) {
+            return parameters(List.of(parameters));
+        }
+        @CustomType.Setter
         public Builder projectName(String projectName) {
             if (projectName == null) {
               throw new MissingRequiredPropertyException("GetInstanceResult", "projectName");
@@ -684,6 +725,17 @@ public final class GetInstanceResult {
             }
             this.restoreToExistedInstance = restoreToExistedInstance;
             return this;
+        }
+        @CustomType.Setter
+        public Builder runningParameters(List<GetInstanceRunningParameter> runningParameters) {
+            if (runningParameters == null) {
+              throw new MissingRequiredPropertyException("GetInstanceResult", "runningParameters");
+            }
+            this.runningParameters = runningParameters;
+            return this;
+        }
+        public Builder runningParameters(GetInstanceRunningParameter... runningParameters) {
+            return runningParameters(List.of(runningParameters));
         }
         @CustomType.Setter
         public Builder storageDataUse(Double storageDataUse) {
@@ -819,9 +871,11 @@ public final class GetInstanceResult {
             _resultValue.nodeInfos = nodeInfos;
             _resultValue.nodeNumber = nodeNumber;
             _resultValue.nodeSpec = nodeSpec;
+            _resultValue.parameters = parameters;
             _resultValue.projectName = projectName;
             _resultValue.replicationSlots = replicationSlots;
             _resultValue.restoreToExistedInstance = restoreToExistedInstance;
+            _resultValue.runningParameters = runningParameters;
             _resultValue.storageDataUse = storageDataUse;
             _resultValue.storageLogUse = storageLogUse;
             _resultValue.storageSpace = storageSpace;

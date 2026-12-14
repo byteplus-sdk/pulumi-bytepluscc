@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import bytepluscc:waf/ipGroup:IpGroup example &#34;ip_group_id&#34;
+ * $ pulumi import bytepluscc:waf/ipGroup:IpGroup example &#34;ip_group_id|waf_instance_id&#34;
  * ```
  * 
  */
@@ -151,6 +151,20 @@ public class IpGroup extends com.pulumi.resources.CustomResource {
      */
     public Output<String> updateTime() {
         return this.updateTime;
+    }
+    /**
+     * WAF instance ID. Used to locate the instance across Regions.
+     * 
+     */
+    @Export(name="wafInstanceId", refs={String.class}, tree="[0]")
+    private Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate the instance across Regions.
+     * 
+     */
+    public Output<String> wafInstanceId() {
+        return this.wafInstanceId;
     }
 
     /**

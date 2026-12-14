@@ -32,19 +32,19 @@ import (
 //				DbEngineVersion: pulumi.String("PostgreSQL_14"),
 //				NodeInfos: rdspostgresql.InstanceNodeInfoArray{
 //					&rdspostgresql.InstanceNodeInfoArgs{
-//						Zone_id:   "cn-beijing-a",
+//						Zone_id:   "ap-southeast-1a",
 //						Node_spec: "rds.postgres.1c2g",
 //						Node_type: "Primary",
 //					},
 //					&rdspostgresql.InstanceNodeInfoArgs{
-//						Zone_id:   "cn-beijing-a",
+//						Zone_id:   "ap-southeast-1a",
 //						Node_spec: "rds.postgres.1c2g",
 //						Node_type: "Secondary",
 //					},
 //				},
 //				StorageType: pulumi.String("LocalSSD"),
-//				VpcId:       pulumi.String("vpc-***"),
-//				SubnetId:    pulumi.String("subnet-***"),
+//				VpcId:       pulumi.String("vpc-example"),
+//				SubnetId:    pulumi.String("subnet-example"),
 //				ChargeDetail: &rdspostgresql.InstanceChargeDetailArgs{
 //					Charge_type: "PostPaid",
 //				},
@@ -100,6 +100,9 @@ type Instance struct {
 	NodeNumber pulumi.Float64Output `pulumi:"nodeNumber"`
 	// Primary node specification
 	NodeSpec pulumi.StringOutput `pulumi:"nodeSpec"`
+	// Configuration Parameter (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Parameters InstanceParameterArrayOutput `pulumi:"parameters"`
 	// Project. Default value: default project
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
 	// Replication slot list for the instance
@@ -107,6 +110,9 @@ type Instance struct {
 	ReplicationSlots InstanceReplicationSlotArrayOutput `pulumi:"replicationSlots"`
 	// Restore backup data to the current instance
 	RestoreToExistedInstance InstanceRestoreToExistedInstanceOutput `pulumi:"restoreToExistedInstance"`
+	// Current Instance Parameter Configuration (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	RunningParameters InstanceRunningParameterArrayOutput `pulumi:"runningParameters"`
 	// Data file space used by the primary node. Unit: Byte
 	StorageDataUse pulumi.Float64Output `pulumi:"storageDataUse"`
 	// Log file space used by the primary node. Unit: Byte
@@ -220,6 +226,9 @@ type instanceState struct {
 	NodeNumber *float64 `pulumi:"nodeNumber"`
 	// Primary node specification
 	NodeSpec *string `pulumi:"nodeSpec"`
+	// Configuration Parameter (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Parameters []InstanceParameter `pulumi:"parameters"`
 	// Project. Default value: default project
 	ProjectName *string `pulumi:"projectName"`
 	// Replication slot list for the instance
@@ -227,6 +236,9 @@ type instanceState struct {
 	ReplicationSlots []InstanceReplicationSlot `pulumi:"replicationSlots"`
 	// Restore backup data to the current instance
 	RestoreToExistedInstance *InstanceRestoreToExistedInstance `pulumi:"restoreToExistedInstance"`
+	// Current Instance Parameter Configuration (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	RunningParameters []InstanceRunningParameter `pulumi:"runningParameters"`
 	// Data file space used by the primary node. Unit: Byte
 	StorageDataUse *float64 `pulumi:"storageDataUse"`
 	// Log file space used by the primary node. Unit: Byte
@@ -293,6 +305,9 @@ type InstanceState struct {
 	NodeNumber pulumi.Float64PtrInput
 	// Primary node specification
 	NodeSpec pulumi.StringPtrInput
+	// Configuration Parameter (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Parameters InstanceParameterArrayInput
 	// Project. Default value: default project
 	ProjectName pulumi.StringPtrInput
 	// Replication slot list for the instance
@@ -300,6 +315,9 @@ type InstanceState struct {
 	ReplicationSlots InstanceReplicationSlotArrayInput
 	// Restore backup data to the current instance
 	RestoreToExistedInstance InstanceRestoreToExistedInstancePtrInput
+	// Current Instance Parameter Configuration (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	RunningParameters InstanceRunningParameterArrayInput
 	// Data file space used by the primary node. Unit: Byte
 	StorageDataUse pulumi.Float64PtrInput
 	// Log file space used by the primary node. Unit: Byte
@@ -351,6 +369,9 @@ type instanceArgs struct {
 	// Instance specification configuration
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	NodeInfos []InstanceNodeInfo `pulumi:"nodeInfos"`
+	// Configuration Parameter (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Parameters []InstanceParameter `pulumi:"parameters"`
 	// Project. Default value: default project
 	ProjectName *string `pulumi:"projectName"`
 	// Replication slot list for the instance
@@ -390,6 +411,9 @@ type InstanceArgs struct {
 	// Instance specification configuration
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	NodeInfos InstanceNodeInfoArrayInput
+	// Configuration Parameter (Kernel Parameter)
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Parameters InstanceParameterArrayInput
 	// Project. Default value: default project
 	ProjectName pulumi.StringPtrInput
 	// Replication slot list for the instance
@@ -581,6 +605,12 @@ func (o InstanceOutput) NodeSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.NodeSpec }).(pulumi.StringOutput)
 }
 
+// Configuration Parameter (Kernel Parameter)
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o InstanceOutput) Parameters() InstanceParameterArrayOutput {
+	return o.ApplyT(func(v *Instance) InstanceParameterArrayOutput { return v.Parameters }).(InstanceParameterArrayOutput)
+}
+
 // Project. Default value: default project
 func (o InstanceOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.ProjectName }).(pulumi.StringOutput)
@@ -595,6 +625,12 @@ func (o InstanceOutput) ReplicationSlots() InstanceReplicationSlotArrayOutput {
 // Restore backup data to the current instance
 func (o InstanceOutput) RestoreToExistedInstance() InstanceRestoreToExistedInstanceOutput {
 	return o.ApplyT(func(v *Instance) InstanceRestoreToExistedInstanceOutput { return v.RestoreToExistedInstance }).(InstanceRestoreToExistedInstanceOutput)
+}
+
+// Current Instance Parameter Configuration (Kernel Parameter)
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o InstanceOutput) RunningParameters() InstanceRunningParameterArrayOutput {
+	return o.ApplyT(func(v *Instance) InstanceRunningParameterArrayOutput { return v.RunningParameters }).(InstanceRunningParameterArrayOutput)
 }
 
 // Data file space used by the primary node. Unit: Byte

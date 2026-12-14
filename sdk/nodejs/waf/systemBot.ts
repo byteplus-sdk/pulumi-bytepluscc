@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.
+ * Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is "domain name + sub-rule tag".
  *
  * ## Example Usage
  *
@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag"
+ * $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag|waf_instance_id"
  * ```
  */
 export class SystemBot extends pulumi.CustomResource {
@@ -63,7 +63,7 @@ export class SystemBot extends pulumi.CustomResource {
     /**
      * Category of the system Bot rule, such as llmCrawlerBot (large model crawler), userBot (user-triggered crawling), searchEngineBot (search engine), marketing (marketing tool), etc.
      */
-    declare public readonly botType: pulumi.Output<string>;
+    declare public /*out*/ readonly botType: pulumi.Output<string>;
     /**
      * Description of the sub-rule.
      */
@@ -92,13 +92,17 @@ export class SystemBot extends pulumi.CustomResource {
      */
     declare public readonly projectName: pulumi.Output<string>;
     /**
-     * Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      */
     declare public readonly ruleTag: pulumi.Output<string>;
     /**
      * Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
      */
     declare public readonly verificationExemptionTime: pulumi.Output<number>;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    declare public readonly wafInstanceId: pulumi.Output<string>;
 
     /**
      * Create a SystemBot resource with the given unique name, arguments, and options.
@@ -123,6 +127,7 @@ export class SystemBot extends pulumi.CustomResource {
             resourceInputs["projectName"] = state?.projectName;
             resourceInputs["ruleTag"] = state?.ruleTag;
             resourceInputs["verificationExemptionTime"] = state?.verificationExemptionTime;
+            resourceInputs["wafInstanceId"] = state?.wafInstanceId;
         } else {
             const args = argsOrState as SystemBotArgs | undefined;
             if (args?.host === undefined && !opts.urn) {
@@ -132,11 +137,12 @@ export class SystemBot extends pulumi.CustomResource {
                 throw new Error("Missing required property 'ruleTag'");
             }
             resourceInputs["action"] = args?.action;
-            resourceInputs["botType"] = args?.botType;
             resourceInputs["host"] = args?.host;
             resourceInputs["projectName"] = args?.projectName;
             resourceInputs["ruleTag"] = args?.ruleTag;
             resourceInputs["verificationExemptionTime"] = args?.verificationExemptionTime;
+            resourceInputs["wafInstanceId"] = args?.wafInstanceId;
+            resourceInputs["botType"] = undefined /*out*/;
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["enable"] = undefined /*out*/;
             resourceInputs["ipMatch"] = undefined /*out*/;
@@ -187,13 +193,17 @@ export interface SystemBotState {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
-     * Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      */
     ruleTag?: pulumi.Input<string | undefined>;
     /**
      * Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
      */
     verificationExemptionTime?: pulumi.Input<number | undefined>;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -205,10 +215,6 @@ export interface SystemBotArgs {
      */
     action?: pulumi.Input<string | undefined>;
     /**
-     * Category of the system Bot rule, such as llmCrawlerBot (large model crawler), userBot (user-triggered crawling), searchEngineBot (search engine), marketing (marketing tool), etc.
-     */
-    botType?: pulumi.Input<string | undefined>;
-    /**
      * Domain name to be protected by the system Bot rule.
      */
     host: pulumi.Input<string>;
@@ -217,11 +223,15 @@ export interface SystemBotArgs {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
-     * Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      */
     ruleTag: pulumi.Input<string>;
     /**
      * Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
      */
     verificationExemptionTime?: pulumi.Input<number | undefined>;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }

@@ -159,21 +159,6 @@ public final class NodePoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    @Import(name="retainResources")
-    private @Nullable Output<List<String>> retainResources;
-
-    /**
-     * @return When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    public Optional<Output<List<String>>> retainResources() {
-        return Optional.ofNullable(this.retainResources);
-    }
-
-    /**
      * Node pool status
      * 
      */
@@ -232,7 +217,6 @@ public final class NodePoolState extends com.pulumi.resources.ResourceArgs {
         this.nodeConfig = $.nodeConfig;
         this.nodePoolId = $.nodePoolId;
         this.nodeStatistics = $.nodeStatistics;
-        this.retainResources = $.retainResources;
         this.status = $.status;
         this.tags = $.tags;
         this.updatedTime = $.updatedTime;
@@ -443,37 +427,6 @@ public final class NodePoolState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder nodeStatistics(NodePoolNodeStatisticsArgs nodeStatistics) {
             return nodeStatistics(Output.of(nodeStatistics));
-        }
-
-        /**
-         * @param retainResources When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder retainResources(@Nullable Output<List<String>> retainResources) {
-            $.retainResources = retainResources;
-            return this;
-        }
-
-        /**
-         * @param retainResources When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder retainResources(List<String> retainResources) {
-            return retainResources(Output.of(retainResources));
-        }
-
-        /**
-         * @param retainResources When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder retainResources(String... retainResources) {
-            return retainResources(List.of(retainResources));
         }
 
         /**

@@ -6,8 +6,12 @@ package com.byteplus.bytepluscc.securitycenter;
 import com.byteplus.bytepluscc.Utilities;
 import com.byteplus.bytepluscc.securitycenter.inputs.GetAgentArgs;
 import com.byteplus.bytepluscc.securitycenter.inputs.GetAgentPlainArgs;
+import com.byteplus.bytepluscc.securitycenter.inputs.GetBaselineCheckConfigArgs;
+import com.byteplus.bytepluscc.securitycenter.inputs.GetBaselineCheckConfigPlainArgs;
 import com.byteplus.bytepluscc.securitycenter.outputs.GetAgentResult;
 import com.byteplus.bytepluscc.securitycenter.outputs.GetAgentsResult;
+import com.byteplus.bytepluscc.securitycenter.outputs.GetBaselineCheckConfigResult;
+import com.byteplus.bytepluscc.securitycenter.outputs.GetBaselineCheckConfigsResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -100,5 +104,89 @@ public final class SecuritycenterFunctions {
      */
     public static CompletableFuture<GetAgentsResult> getAgentsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("bytepluscc:securitycenter/getAgents:getAgents", TypeShape.of(GetAgentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigResult> getBaselineCheckConfig(GetBaselineCheckConfigArgs args) {
+        return getBaselineCheckConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigResult> getBaselineCheckConfigPlain(GetBaselineCheckConfigPlainArgs args) {
+        return getBaselineCheckConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigResult> getBaselineCheckConfig(GetBaselineCheckConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig", TypeShape.of(GetBaselineCheckConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigResult> getBaselineCheckConfig(GetBaselineCheckConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig", TypeShape.of(GetBaselineCheckConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigResult> getBaselineCheckConfigPlain(GetBaselineCheckConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig", TypeShape.of(GetBaselineCheckConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs() {
+        return getBaselineCheckConfigs(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigsResult> getBaselineCheckConfigsPlain() {
+        return getBaselineCheckConfigsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs(InvokeArgs args) {
+        return getBaselineCheckConfigs(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigsResult> getBaselineCheckConfigsPlain(InvokeArgs args) {
+        return getBaselineCheckConfigsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs", TypeShape.of(GetBaselineCheckConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs", TypeShape.of(GetBaselineCheckConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigsResult> getBaselineCheckConfigsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs", TypeShape.of(GetBaselineCheckConfigsResult.class), args, Utilities.withVersion(options));
     }
 }

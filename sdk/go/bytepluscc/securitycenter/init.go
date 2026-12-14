@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "bytepluscc:securitycenter/agent:Agent":
 		r = &Agent{}
+	case "bytepluscc:securitycenter/baselineCheckConfig:BaselineCheckConfig":
+		r = &BaselineCheckConfig{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -39,6 +41,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"bytepluscc",
 		"securitycenter/agent",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"bytepluscc",
+		"securitycenter/baselineCheckConfig",
 		&module{version},
 	)
 }

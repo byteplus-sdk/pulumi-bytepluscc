@@ -52,7 +52,7 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id"
+// $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id|waf_instance_id"
 // ```
 type CustomPage struct {
 	pulumi.CustomResourceState
@@ -93,6 +93,8 @@ type CustomPage struct {
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
 	// URL path where the rule takes effect.
 	Url pulumi.StringOutput `pulumi:"url"`
+	// WAF instance ID. Used to locate instances across Regions.
+	WafInstanceId pulumi.StringOutput `pulumi:"wafInstanceId"`
 }
 
 // NewCustomPage registers a new resource with the given unique name, arguments, and options.
@@ -182,6 +184,8 @@ type customPageState struct {
 	UpdateTime *string `pulumi:"updateTime"`
 	// URL path where the rule takes effect.
 	Url *string `pulumi:"url"`
+	// WAF instance ID. Used to locate instances across Regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 type CustomPageState struct {
@@ -221,6 +225,8 @@ type CustomPageState struct {
 	UpdateTime pulumi.StringPtrInput
 	// URL path where the rule takes effect.
 	Url pulumi.StringPtrInput
+	// WAF instance ID. Used to locate instances across Regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (CustomPageState) ElementType() reflect.Type {
@@ -258,6 +264,8 @@ type customPageArgs struct {
 	RedirectUrl *string `pulumi:"redirectUrl"`
 	// URL path where the rule takes effect.
 	Url string `pulumi:"url"`
+	// WAF instance ID. Used to locate instances across Regions.
+	WafInstanceId *string `pulumi:"wafInstanceId"`
 }
 
 // The set of arguments for constructing a CustomPage resource.
@@ -292,6 +300,8 @@ type CustomPageArgs struct {
 	RedirectUrl pulumi.StringPtrInput
 	// URL path where the rule takes effect.
 	Url pulumi.StringInput
+	// WAF instance ID. Used to locate instances across Regions.
+	WafInstanceId pulumi.StringPtrInput
 }
 
 func (CustomPageArgs) ElementType() reflect.Type {
@@ -469,6 +479,11 @@ func (o CustomPageOutput) UpdateTime() pulumi.StringOutput {
 // URL path where the rule takes effect.
 func (o CustomPageOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomPage) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
+}
+
+// WAF instance ID. Used to locate instances across Regions.
+func (o CustomPageOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *CustomPage) pulumi.StringOutput { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 type CustomPageArrayOutput struct{ *pulumi.OutputState }

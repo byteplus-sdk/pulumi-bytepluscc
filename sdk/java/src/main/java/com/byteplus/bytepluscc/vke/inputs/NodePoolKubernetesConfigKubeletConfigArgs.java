@@ -55,14 +55,14 @@ public final class NodePoolKubernetesConfigKubeletConfigArgs extends com.pulumi.
     }
 
     /**
-     * Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+     * Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
      * 
      */
     @Import(name="featureGates")
     private @Nullable Output<NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs> featureGates;
 
     /**
-     * @return Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+     * @return Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
      * 
      */
     public Optional<Output<NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs>> featureGates() {
@@ -315,7 +315,7 @@ public final class NodePoolKubernetesConfigKubeletConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param featureGates Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+         * @param featureGates Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class NodePoolKubernetesConfigKubeletConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param featureGates Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+         * @param featureGates Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
          * 
          * @return builder
          * 

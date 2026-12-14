@@ -27,7 +27,7 @@ class GetNodePoolResult:
     """
     A collection of values returned by getNodePool.
     """
-    def __init__(__self__, auto_scaling=None, cluster_id=None, created_time=None, id=None, kubernetes_config=None, management=None, name=None, node_config=None, node_pool_id=None, node_statistics=None, retain_resources=None, status=None, tags=None, updated_time=None):
+    def __init__(__self__, auto_scaling=None, cluster_id=None, created_time=None, id=None, kubernetes_config=None, management=None, name=None, node_config=None, node_pool_id=None, node_statistics=None, status=None, tags=None, updated_time=None):
         if auto_scaling and not isinstance(auto_scaling, dict):
             raise TypeError("Expected argument 'auto_scaling' to be a dict")
         pulumi.set(__self__, "auto_scaling", auto_scaling)
@@ -58,9 +58,6 @@ class GetNodePoolResult:
         if node_statistics and not isinstance(node_statistics, dict):
             raise TypeError("Expected argument 'node_statistics' to be a dict")
         pulumi.set(__self__, "node_statistics", node_statistics)
-        if retain_resources and not isinstance(retain_resources, list):
-            raise TypeError("Expected argument 'retain_resources' to be a list")
-        pulumi.set(__self__, "retain_resources", retain_resources)
         if status and not isinstance(status, dict):
             raise TypeError("Expected argument 'status' to be a dict")
         pulumi.set(__self__, "status", status)
@@ -152,14 +149,6 @@ class GetNodePoolResult:
         return pulumi.get(self, "node_statistics")
 
     @_builtins.property
-    @pulumi.getter(name="retainResources")
-    def retain_resources(self) -> Sequence[_builtins.str]:
-        """
-        When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-        """
-        return pulumi.get(self, "retain_resources")
-
-    @_builtins.property
     @pulumi.getter
     def status(self) -> 'outputs.GetNodePoolStatusResult':
         """
@@ -200,7 +189,6 @@ class AwaitableGetNodePoolResult(GetNodePoolResult):
             node_config=self.node_config,
             node_pool_id=self.node_pool_id,
             node_statistics=self.node_statistics,
-            retain_resources=self.retain_resources,
             status=self.status,
             tags=self.tags,
             updated_time=self.updated_time)
@@ -230,7 +218,6 @@ def get_node_pool(id: Optional[_builtins.str] = None,
         node_config=pulumi.get(__ret__, 'node_config'),
         node_pool_id=pulumi.get(__ret__, 'node_pool_id'),
         node_statistics=pulumi.get(__ret__, 'node_statistics'),
-        retain_resources=pulumi.get(__ret__, 'retain_resources'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         updated_time=pulumi.get(__ret__, 'updated_time'))
@@ -257,7 +244,6 @@ def get_node_pool_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         node_config=pulumi.get(__response__, 'node_config'),
         node_pool_id=pulumi.get(__response__, 'node_pool_id'),
         node_statistics=pulumi.get(__response__, 'node_statistics'),
-        retain_resources=pulumi.get(__response__, 'retain_resources'),
         status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),
         updated_time=pulumi.get(__response__, 'updated_time')))

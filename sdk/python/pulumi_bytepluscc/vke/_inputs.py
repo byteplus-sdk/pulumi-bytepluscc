@@ -33,10 +33,22 @@ __all__ = [
     'ClusterClusterConfigApiServerPublicAccessConfigPublicAccessNetworkConfigArgsDict',
     'ClusterIrsaConfigArgs',
     'ClusterIrsaConfigArgsDict',
+    'ClusterKubernetesConfigArgs',
+    'ClusterKubernetesConfigArgsDict',
+    'ClusterKubernetesConfigControlPlaneConfigArgs',
+    'ClusterKubernetesConfigControlPlaneConfigArgsDict',
+    'ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs',
+    'ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgsDict',
+    'ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs',
+    'ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgsDict',
+    'ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs',
+    'ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgsDict',
     'ClusterLoggingConfigArgs',
     'ClusterLoggingConfigArgsDict',
     'ClusterLoggingConfigLogSetupArgs',
     'ClusterLoggingConfigLogSetupArgsDict',
+    'ClusterMaintenanceWindowConfigArgs',
+    'ClusterMaintenanceWindowConfigArgsDict',
     'ClusterMonitoringConfigArgs',
     'ClusterMonitoringConfigArgsDict',
     'ClusterMonitoringConfigComponentConfigArgs',
@@ -731,6 +743,291 @@ class ClusterIrsaConfigArgs:
         pulumi.set(self, "open_id_config_url", value)
 
 
+class ClusterKubernetesConfigArgsDict(TypedDict):
+    control_plane_config: NotRequired[pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigArgsDict']]]
+    """
+    Custom parameter configuration for Kubernetes core components
+    """
+
+@pulumi.input_type
+class ClusterKubernetesConfigArgs:
+    def __init__(__self__, *,
+                 control_plane_config: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigArgs']] = None):
+        """
+        :param pulumi.Input['ClusterKubernetesConfigControlPlaneConfigArgs'] control_plane_config: Custom parameter configuration for Kubernetes core components
+        """
+        if control_plane_config is not None:
+            pulumi.set(__self__, "control_plane_config", control_plane_config)
+
+    @_builtins.property
+    @pulumi.getter(name="controlPlaneConfig")
+    def control_plane_config(self) -> pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigArgs']]:
+        """
+        Custom parameter configuration for Kubernetes core components
+        """
+        return pulumi.get(self, "control_plane_config")
+
+    @control_plane_config.setter
+    def control_plane_config(self, value: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigArgs']]):
+        pulumi.set(self, "control_plane_config", value)
+
+
+class ClusterKubernetesConfigControlPlaneConfigArgsDict(TypedDict):
+    kube_api_server_config: NotRequired[pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgsDict']]]
+    """
+    Custom parameter configuration for the kube-apiserver component
+    """
+
+@pulumi.input_type
+class ClusterKubernetesConfigControlPlaneConfigArgs:
+    def __init__(__self__, *,
+                 kube_api_server_config: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs']] = None):
+        """
+        :param pulumi.Input['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs'] kube_api_server_config: Custom parameter configuration for the kube-apiserver component
+        """
+        if kube_api_server_config is not None:
+            pulumi.set(__self__, "kube_api_server_config", kube_api_server_config)
+
+    @_builtins.property
+    @pulumi.getter(name="kubeApiServerConfig")
+    def kube_api_server_config(self) -> pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs']]:
+        """
+        Custom parameter configuration for the kube-apiserver component
+        """
+        return pulumi.get(self, "kube_api_server_config")
+
+    @kube_api_server_config.setter
+    def kube_api_server_config(self, value: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs']]):
+        pulumi.set(self, "kube_api_server_config", value)
+
+
+class ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgsDict(TypedDict):
+    admission_plugins: NotRequired[pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgsDict']]]
+    """
+    Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+    """
+    feature_gates: NotRequired[pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgsDict']]]
+    """
+    Feature gate configuration for kube-apiserver
+    """
+
+@pulumi.input_type
+class ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs:
+    def __init__(__self__, *,
+                 admission_plugins: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs']] = None,
+                 feature_gates: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs']] = None):
+        """
+        :param pulumi.Input['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs'] admission_plugins: Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+        :param pulumi.Input['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs'] feature_gates: Feature gate configuration for kube-apiserver
+        """
+        if admission_plugins is not None:
+            pulumi.set(__self__, "admission_plugins", admission_plugins)
+        if feature_gates is not None:
+            pulumi.set(__self__, "feature_gates", feature_gates)
+
+    @_builtins.property
+    @pulumi.getter(name="admissionPlugins")
+    def admission_plugins(self) -> pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs']]:
+        """
+        Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+        """
+        return pulumi.get(self, "admission_plugins")
+
+    @admission_plugins.setter
+    def admission_plugins(self, value: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs']]):
+        pulumi.set(self, "admission_plugins", value)
+
+    @_builtins.property
+    @pulumi.getter(name="featureGates")
+    def feature_gates(self) -> pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs']]:
+        """
+        Feature gate configuration for kube-apiserver
+        """
+        return pulumi.get(self, "feature_gates")
+
+    @feature_gates.setter
+    def feature_gates(self, value: pulumi.Input[Optional['ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs']]):
+        pulumi.set(self, "feature_gates", value)
+
+
+class ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgsDict(TypedDict):
+    always_pull_images: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+    """
+    pod_node_selector: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+    """
+    pod_toleration_restriction: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+    """
+
+@pulumi.input_type
+class ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs:
+    def __init__(__self__, *,
+                 always_pull_images: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_node_selector: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_toleration_restriction: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] always_pull_images: Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+        :param pulumi.Input[_builtins.bool] pod_node_selector: Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+        :param pulumi.Input[_builtins.bool] pod_toleration_restriction: Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+        """
+        if always_pull_images is not None:
+            pulumi.set(__self__, "always_pull_images", always_pull_images)
+        if pod_node_selector is not None:
+            pulumi.set(__self__, "pod_node_selector", pod_node_selector)
+        if pod_toleration_restriction is not None:
+            pulumi.set(__self__, "pod_toleration_restriction", pod_toleration_restriction)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysPullImages")
+    def always_pull_images(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+        """
+        return pulumi.get(self, "always_pull_images")
+
+    @always_pull_images.setter
+    def always_pull_images(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "always_pull_images", value)
+
+    @_builtins.property
+    @pulumi.getter(name="podNodeSelector")
+    def pod_node_selector(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+        """
+        return pulumi.get(self, "pod_node_selector")
+
+    @pod_node_selector.setter
+    def pod_node_selector(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "pod_node_selector", value)
+
+    @_builtins.property
+    @pulumi.getter(name="podTolerationRestriction")
+    def pod_toleration_restriction(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+        """
+        return pulumi.get(self, "pod_toleration_restriction")
+
+    @pod_toleration_restriction.setter
+    def pod_toleration_restriction(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "pod_toleration_restriction", value)
+
+
+class ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgsDict(TypedDict):
+    cluster_trust_bundle: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+    """
+    cluster_trust_bundle_projection: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+    """
+    image_volume: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+    """
+    pod_certificate_request: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+    """
+    sidecar_set_serverless_pod: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+    """
+
+@pulumi.input_type
+class ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs:
+    def __init__(__self__, *,
+                 cluster_trust_bundle: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_trust_bundle_projection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 image_volume: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_certificate_request: pulumi.Input[Optional[_builtins.bool]] = None,
+                 sidecar_set_serverless_pod: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] cluster_trust_bundle: Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+        :param pulumi.Input[_builtins.bool] cluster_trust_bundle_projection: Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+        :param pulumi.Input[_builtins.bool] image_volume: Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+        :param pulumi.Input[_builtins.bool] pod_certificate_request: Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+        :param pulumi.Input[_builtins.bool] sidecar_set_serverless_pod: Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+        """
+        if cluster_trust_bundle is not None:
+            pulumi.set(__self__, "cluster_trust_bundle", cluster_trust_bundle)
+        if cluster_trust_bundle_projection is not None:
+            pulumi.set(__self__, "cluster_trust_bundle_projection", cluster_trust_bundle_projection)
+        if image_volume is not None:
+            pulumi.set(__self__, "image_volume", image_volume)
+        if pod_certificate_request is not None:
+            pulumi.set(__self__, "pod_certificate_request", pod_certificate_request)
+        if sidecar_set_serverless_pod is not None:
+            pulumi.set(__self__, "sidecar_set_serverless_pod", sidecar_set_serverless_pod)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterTrustBundle")
+    def cluster_trust_bundle(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+        """
+        return pulumi.get(self, "cluster_trust_bundle")
+
+    @cluster_trust_bundle.setter
+    def cluster_trust_bundle(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "cluster_trust_bundle", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterTrustBundleProjection")
+    def cluster_trust_bundle_projection(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+        """
+        return pulumi.get(self, "cluster_trust_bundle_projection")
+
+    @cluster_trust_bundle_projection.setter
+    def cluster_trust_bundle_projection(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "cluster_trust_bundle_projection", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageVolume")
+    def image_volume(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+        """
+        return pulumi.get(self, "image_volume")
+
+    @image_volume.setter
+    def image_volume(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "image_volume", value)
+
+    @_builtins.property
+    @pulumi.getter(name="podCertificateRequest")
+    def pod_certificate_request(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+        """
+        return pulumi.get(self, "pod_certificate_request")
+
+    @pod_certificate_request.setter
+    def pod_certificate_request(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "pod_certificate_request", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sidecarSetServerlessPod")
+    def sidecar_set_serverless_pod(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+        """
+        return pulumi.get(self, "sidecar_set_serverless_pod")
+
+    @sidecar_set_serverless_pod.setter
+    def sidecar_set_serverless_pod(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "sidecar_set_serverless_pod", value)
+
+
 class ClusterLoggingConfigArgsDict(TypedDict):
     log_project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -850,6 +1147,55 @@ class ClusterLoggingConfigLogSetupArgs:
     @log_type.setter
     def log_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "log_type", value)
+
+
+class ClusterMaintenanceWindowConfigArgsDict(TypedDict):
+    exempt_end_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+    """
+    exempt_start_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+    """
+
+@pulumi.input_type
+class ClusterMaintenanceWindowConfigArgs:
+    def __init__(__self__, *,
+                 exempt_end_date: pulumi.Input[Optional[_builtins.str]] = None,
+                 exempt_start_date: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] exempt_end_date: End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+        :param pulumi.Input[_builtins.str] exempt_start_date: Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+        """
+        if exempt_end_date is not None:
+            pulumi.set(__self__, "exempt_end_date", exempt_end_date)
+        if exempt_start_date is not None:
+            pulumi.set(__self__, "exempt_start_date", exempt_start_date)
+
+    @_builtins.property
+    @pulumi.getter(name="exemptEndDate")
+    def exempt_end_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+        """
+        return pulumi.get(self, "exempt_end_date")
+
+    @exempt_end_date.setter
+    def exempt_end_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "exempt_end_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exemptStartDate")
+    def exempt_start_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+        """
+        return pulumi.get(self, "exempt_start_date")
+
+    @exempt_start_date.setter
+    def exempt_start_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "exempt_start_date", value)
 
 
 class ClusterMonitoringConfigArgsDict(TypedDict):
@@ -4437,7 +4783,7 @@ class NodePoolKubernetesConfigKubeletConfigArgsDict(TypedDict):
     """
     feature_gates: NotRequired[pulumi.Input[Optional['NodePoolKubernetesConfigKubeletConfigFeatureGatesArgsDict']]]
     """
-    Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+    Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
     """
     kube_api_burst: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -4502,7 +4848,7 @@ class NodePoolKubernetesConfigKubeletConfigArgs:
         :param pulumi.Input[_builtins.str] cpu_manager_policy: CPU manager policy. Options: none: Default policy. static: Allows Pods with certain resource characteristics on the node to have stronger CPU affinity and exclusivity.
         :param pulumi.Input[Sequence[pulumi.Input['NodePoolKubernetesConfigKubeletConfigEvictionHardArgs']]] eviction_hards: A set of hard thresholds that trigger Pod eviction. For detailed parameter explanations, see the Kubernetes official documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). To explicitly disable, set the threshold for any resource to 0% or 100%. Default values: memory.available: "100Mi", nodefs.available: "10%", nodefs.inodesFree: "5%", imagefs.available: "15%".
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input['NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs'] feature_gates: Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+        :param pulumi.Input['NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs'] feature_gates: Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
         :param pulumi.Input[_builtins.int] kube_api_burst: Maximum burst request count sent to APIServer per second. Integer value, range: 1–100, default is 10. Note: This value must be greater than or equal to the value of the KubeApiQps parameter.
         :param pulumi.Input[_builtins.int] kube_api_qps: Number of queries per second (QPS) to APIServer. Integer, range: 1–50, default is 5.
         :param pulumi.Input[Sequence[pulumi.Input['NodePoolKubernetesConfigKubeletConfigKubeReservedArgs']]] kube_reserveds: Resources reserved for Kubernetes system components on the node. By default, reserves half of the default value specified in the node resource reservation policy.
@@ -4572,7 +4918,7 @@ class NodePoolKubernetesConfigKubeletConfigArgs:
     @pulumi.getter(name="featureGates")
     def feature_gates(self) -> pulumi.Input[Optional['NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs']]:
         """
-        Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+        Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
         """
         return pulumi.get(self, "feature_gates")
 
@@ -4753,9 +5099,21 @@ class NodePoolKubernetesConfigKubeletConfigEvictionHardArgs:
 
 
 class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgsDict(TypedDict):
+    cluster_trust_bundle: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+    """
+    cluster_trust_bundle_projection: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+    """
     in_place_pod_vertical_scaling: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Enable Pod vertical scaling. Options: true: enabled. false: disabled.
+    """
+    pod_certificate_request: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
     """
     qo_s_resource_manager: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -4765,16 +5123,52 @@ class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgsDict(TypedDict):
 @pulumi.input_type
 class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs:
     def __init__(__self__, *,
+                 cluster_trust_bundle: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_trust_bundle_projection: pulumi.Input[Optional[_builtins.bool]] = None,
                  in_place_pod_vertical_scaling: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_certificate_request: pulumi.Input[Optional[_builtins.bool]] = None,
                  qo_s_resource_manager: pulumi.Input[Optional[_builtins.bool]] = None):
         """
+        :param pulumi.Input[_builtins.bool] cluster_trust_bundle: Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+        :param pulumi.Input[_builtins.bool] cluster_trust_bundle_projection: Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
         :param pulumi.Input[_builtins.bool] in_place_pod_vertical_scaling: Enable Pod vertical scaling. Options: true: enabled. false: disabled.
+        :param pulumi.Input[_builtins.bool] pod_certificate_request: Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
         :param pulumi.Input[_builtins.bool] qo_s_resource_manager: Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
         """
+        if cluster_trust_bundle is not None:
+            pulumi.set(__self__, "cluster_trust_bundle", cluster_trust_bundle)
+        if cluster_trust_bundle_projection is not None:
+            pulumi.set(__self__, "cluster_trust_bundle_projection", cluster_trust_bundle_projection)
         if in_place_pod_vertical_scaling is not None:
             pulumi.set(__self__, "in_place_pod_vertical_scaling", in_place_pod_vertical_scaling)
+        if pod_certificate_request is not None:
+            pulumi.set(__self__, "pod_certificate_request", pod_certificate_request)
         if qo_s_resource_manager is not None:
             pulumi.set(__self__, "qo_s_resource_manager", qo_s_resource_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterTrustBundle")
+    def cluster_trust_bundle(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+        """
+        return pulumi.get(self, "cluster_trust_bundle")
+
+    @cluster_trust_bundle.setter
+    def cluster_trust_bundle(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "cluster_trust_bundle", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterTrustBundleProjection")
+    def cluster_trust_bundle_projection(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+        """
+        return pulumi.get(self, "cluster_trust_bundle_projection")
+
+    @cluster_trust_bundle_projection.setter
+    def cluster_trust_bundle_projection(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "cluster_trust_bundle_projection", value)
 
     @_builtins.property
     @pulumi.getter(name="inPlacePodVerticalScaling")
@@ -4787,6 +5181,18 @@ class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs:
     @in_place_pod_vertical_scaling.setter
     def in_place_pod_vertical_scaling(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "in_place_pod_vertical_scaling", value)
+
+    @_builtins.property
+    @pulumi.getter(name="podCertificateRequest")
+    def pod_certificate_request(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+        """
+        return pulumi.get(self, "pod_certificate_request")
+
+    @pod_certificate_request.setter
+    def pod_certificate_request(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "pod_certificate_request", value)
 
     @_builtins.property
     @pulumi.getter(name="qoSResourceManager")

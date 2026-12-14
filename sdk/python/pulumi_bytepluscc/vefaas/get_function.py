@@ -27,7 +27,7 @@ class GetFunctionResult:
     """
     A collection of values returned by getFunction.
     """
-    def __init__(__self__, async_task_config=None, code_size=None, code_size_limit=None, command=None, cpu_strategy=None, creation_time=None, dependency_install_status=None, description=None, enable_apmplus=None, enable_dependency_install=None, envs=None, exclusive_mode=None, function_id=None, id=None, initializer_sec=None, instance_type=None, last_update_time=None, max_concurrency=None, memory_mb=None, name=None, nas_storage=None, owner=None, port=None, project_name=None, request_timeout=None, role=None, runtime=None, source=None, source_access_config=None, source_type=None, tags=None, tls_config=None, tos_mount_config=None, triggers_count=None, vpc_config=None):
+    def __init__(__self__, async_task_config=None, code_size=None, code_size_limit=None, command=None, cpu_strategy=None, creation_time=None, dependency_install_status=None, description=None, enable_apmplus=None, enable_dependency_install=None, envs=None, exclusive_mode=None, function_id=None, function_type=None, id=None, initializer_sec=None, instance_type=None, last_update_time=None, max_concurrency=None, memory_mb=None, name=None, nas_storage=None, owner=None, port=None, project_name=None, request_timeout=None, role=None, runtime=None, source=None, source_access_config=None, source_type=None, tags=None, tls_config=None, tos_mount_config=None, triggers_count=None, vpc_config=None):
         if async_task_config and not isinstance(async_task_config, dict):
             raise TypeError("Expected argument 'async_task_config' to be a dict")
         pulumi.set(__self__, "async_task_config", async_task_config)
@@ -67,6 +67,9 @@ class GetFunctionResult:
         if function_id and not isinstance(function_id, str):
             raise TypeError("Expected argument 'function_id' to be a str")
         pulumi.set(__self__, "function_id", function_id)
+        if function_type and not isinstance(function_type, str):
+            raise TypeError("Expected argument 'function_type' to be a str")
+        pulumi.set(__self__, "function_type", function_type)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -237,6 +240,14 @@ class GetFunctionResult:
         Function ID
         """
         return pulumi.get(self, "function_id")
+
+    @_builtins.property
+    @pulumi.getter(name="functionType")
+    def function_type(self) -> _builtins.str:
+        """
+        Function Type
+        """
+        return pulumi.get(self, "function_type")
 
     @_builtins.property
     @pulumi.getter
@@ -434,6 +445,7 @@ class AwaitableGetFunctionResult(GetFunctionResult):
             envs=self.envs,
             exclusive_mode=self.exclusive_mode,
             function_id=self.function_id,
+            function_type=self.function_type,
             id=self.id,
             initializer_sec=self.initializer_sec,
             instance_type=self.instance_type,
@@ -485,6 +497,7 @@ def get_function(id: Optional[_builtins.str] = None,
         envs=pulumi.get(__ret__, 'envs'),
         exclusive_mode=pulumi.get(__ret__, 'exclusive_mode'),
         function_id=pulumi.get(__ret__, 'function_id'),
+        function_type=pulumi.get(__ret__, 'function_type'),
         id=pulumi.get(__ret__, 'id'),
         initializer_sec=pulumi.get(__ret__, 'initializer_sec'),
         instance_type=pulumi.get(__ret__, 'instance_type'),
@@ -533,6 +546,7 @@ def get_function_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         envs=pulumi.get(__response__, 'envs'),
         exclusive_mode=pulumi.get(__response__, 'exclusive_mode'),
         function_id=pulumi.get(__response__, 'function_id'),
+        function_type=pulumi.get(__response__, 'function_type'),
         id=pulumi.get(__response__, 'id'),
         initializer_sec=pulumi.get(__response__, 'initializer_sec'),
         instance_type=pulumi.get(__response__, 'instance_type'),

@@ -27,7 +27,7 @@ class GetClusterResult:
     """
     A collection of values returned by getCluster.
     """
-    def __init__(__self__, cluster_config=None, cluster_id=None, created_time=None, delete_protection_enabled=None, description=None, id=None, irsa_config=None, kubernetes_version=None, kubernetes_version_create=None, logging_config=None, message=None, monitoring_config=None, name=None, node_statistics=None, pods_config=None, project_name=None, services_config=None, source_region=None, status=None, tags=None, type=None, updated_time=None):
+    def __init__(__self__, cluster_config=None, cluster_id=None, created_time=None, delete_protection_enabled=None, description=None, id=None, irsa_config=None, kubernetes_config=None, kubernetes_version=None, kubernetes_version_create=None, logging_config=None, maintenance_window_config=None, message=None, monitoring_config=None, name=None, node_statistics=None, pods_config=None, project_name=None, services_config=None, source_region=None, status=None, tags=None, type=None, updated_time=None):
         if cluster_config and not isinstance(cluster_config, dict):
             raise TypeError("Expected argument 'cluster_config' to be a dict")
         pulumi.set(__self__, "cluster_config", cluster_config)
@@ -49,6 +49,9 @@ class GetClusterResult:
         if irsa_config and not isinstance(irsa_config, dict):
             raise TypeError("Expected argument 'irsa_config' to be a dict")
         pulumi.set(__self__, "irsa_config", irsa_config)
+        if kubernetes_config and not isinstance(kubernetes_config, dict):
+            raise TypeError("Expected argument 'kubernetes_config' to be a dict")
+        pulumi.set(__self__, "kubernetes_config", kubernetes_config)
         if kubernetes_version and not isinstance(kubernetes_version, str):
             raise TypeError("Expected argument 'kubernetes_version' to be a str")
         pulumi.set(__self__, "kubernetes_version", kubernetes_version)
@@ -58,6 +61,9 @@ class GetClusterResult:
         if logging_config and not isinstance(logging_config, dict):
             raise TypeError("Expected argument 'logging_config' to be a dict")
         pulumi.set(__self__, "logging_config", logging_config)
+        if maintenance_window_config and not isinstance(maintenance_window_config, dict):
+            raise TypeError("Expected argument 'maintenance_window_config' to be a dict")
+        pulumi.set(__self__, "maintenance_window_config", maintenance_window_config)
         if message and not isinstance(message, str):
             raise TypeError("Expected argument 'message' to be a str")
         pulumi.set(__self__, "message", message)
@@ -152,6 +158,14 @@ class GetClusterResult:
         return pulumi.get(self, "irsa_config")
 
     @_builtins.property
+    @pulumi.getter(name="kubernetesConfig")
+    def kubernetes_config(self) -> 'outputs.GetClusterKubernetesConfigResult':
+        """
+        Cluster Kubernetes-related parameter settings
+        """
+        return pulumi.get(self, "kubernetes_config")
+
+    @_builtins.property
     @pulumi.getter(name="kubernetesVersion")
     def kubernetes_version(self) -> _builtins.str:
         """
@@ -174,6 +188,14 @@ class GetClusterResult:
         Cluster log configuration information.
         """
         return pulumi.get(self, "logging_config")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceWindowConfig")
+    def maintenance_window_config(self) -> 'outputs.GetClusterMaintenanceWindowConfigResult':
+        """
+        Cluster maintenance configuration information
+        """
+        return pulumi.get(self, "maintenance_window_config")
 
     @_builtins.property
     @pulumi.getter
@@ -285,9 +307,11 @@ class AwaitableGetClusterResult(GetClusterResult):
             description=self.description,
             id=self.id,
             irsa_config=self.irsa_config,
+            kubernetes_config=self.kubernetes_config,
             kubernetes_version=self.kubernetes_version,
             kubernetes_version_create=self.kubernetes_version_create,
             logging_config=self.logging_config,
+            maintenance_window_config=self.maintenance_window_config,
             message=self.message,
             monitoring_config=self.monitoring_config,
             name=self.name,
@@ -323,9 +347,11 @@ def get_cluster(id: Optional[_builtins.str] = None,
         description=pulumi.get(__ret__, 'description'),
         id=pulumi.get(__ret__, 'id'),
         irsa_config=pulumi.get(__ret__, 'irsa_config'),
+        kubernetes_config=pulumi.get(__ret__, 'kubernetes_config'),
         kubernetes_version=pulumi.get(__ret__, 'kubernetes_version'),
         kubernetes_version_create=pulumi.get(__ret__, 'kubernetes_version_create'),
         logging_config=pulumi.get(__ret__, 'logging_config'),
+        maintenance_window_config=pulumi.get(__ret__, 'maintenance_window_config'),
         message=pulumi.get(__ret__, 'message'),
         monitoring_config=pulumi.get(__ret__, 'monitoring_config'),
         name=pulumi.get(__ret__, 'name'),
@@ -358,9 +384,11 @@ def get_cluster_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         description=pulumi.get(__response__, 'description'),
         id=pulumi.get(__response__, 'id'),
         irsa_config=pulumi.get(__response__, 'irsa_config'),
+        kubernetes_config=pulumi.get(__response__, 'kubernetes_config'),
         kubernetes_version=pulumi.get(__response__, 'kubernetes_version'),
         kubernetes_version_create=pulumi.get(__response__, 'kubernetes_version_create'),
         logging_config=pulumi.get(__response__, 'logging_config'),
+        maintenance_window_config=pulumi.get(__response__, 'maintenance_window_config'),
         message=pulumi.get(__response__, 'message'),
         monitoring_config=pulumi.get(__response__, 'monitoring_config'),
         name=pulumi.get(__response__, 'name'),

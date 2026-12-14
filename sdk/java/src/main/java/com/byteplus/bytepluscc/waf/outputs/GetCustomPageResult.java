@@ -107,6 +107,11 @@ public final class GetCustomPageResult {
      * 
      */
     private String url;
+    /**
+     * @return WAF instance ID. Used to locate instances across Regions.
+     * 
+     */
+    private String wafInstanceId;
 
     private GetCustomPageResult() {}
     /**
@@ -242,6 +247,13 @@ public final class GetCustomPageResult {
     public String url() {
         return this.url;
     }
+    /**
+     * @return WAF instance ID. Used to locate instances across Regions.
+     * 
+     */
+    public String wafInstanceId() {
+        return this.wafInstanceId;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -271,6 +283,7 @@ public final class GetCustomPageResult {
         private String ruleTag;
         private String updateTime;
         private String url;
+        private String wafInstanceId;
         public Builder() {}
         public Builder(GetCustomPageResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -293,6 +306,7 @@ public final class GetCustomPageResult {
     	      this.ruleTag = defaults.ruleTag;
     	      this.updateTime = defaults.updateTime;
     	      this.url = defaults.url;
+    	      this.wafInstanceId = defaults.wafInstanceId;
         }
 
         @CustomType.Setter
@@ -447,6 +461,14 @@ public final class GetCustomPageResult {
             this.url = url;
             return this;
         }
+        @CustomType.Setter
+        public Builder wafInstanceId(String wafInstanceId) {
+            if (wafInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetCustomPageResult", "wafInstanceId");
+            }
+            this.wafInstanceId = wafInstanceId;
+            return this;
+        }
         public GetCustomPageResult build() {
             final var _resultValue = new GetCustomPageResult();
             _resultValue.accurate = accurate;
@@ -468,6 +490,7 @@ public final class GetCustomPageResult {
             _resultValue.ruleTag = ruleTag;
             _resultValue.updateTime = updateTime;
             _resultValue.url = url;
+            _resultValue.wafInstanceId = wafInstanceId;
             return _resultValue;
         }
     }

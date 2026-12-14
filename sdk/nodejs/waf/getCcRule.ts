@@ -119,6 +119,10 @@ export interface GetCcRuleResult {
      */
     readonly url: string;
     /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    readonly wafInstanceId: string;
+    /**
      * Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
      */
     readonly wsCdnByteThreshold: number;

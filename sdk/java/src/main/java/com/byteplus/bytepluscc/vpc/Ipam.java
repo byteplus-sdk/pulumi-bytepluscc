@@ -31,7 +31,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.byteplus.bytepluscc.vpc.Ipam;
  * import com.byteplus.bytepluscc.vpc.IpamArgs;
- * import com.pulumi.bytepluscc.vpc.inputs.IpamTagArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -46,19 +45,8 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Ipam("example", IpamArgs.builder()
- *             .operatingRegions("cn-beijing")
- *             .projectName("default")
- *             .ipamName("tf-ipam-full")
- *             .description("created by terraform full case")
- *             .tags(            
- *                 IpamTagArgs.builder()
- *                     .key("case")
- *                     .value("tf-c02")
- *                     .build(),
- *                 IpamTagArgs.builder()
- *                     .key("env")
- *                     .value("terraform")
- *                     .build())
+ *             .operatingRegions("ap-southeast-1")
+ *             .ipamName("VpcIpamDemo")
  *             .build());
  * 
  *     }

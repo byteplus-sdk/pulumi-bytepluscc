@@ -43,7 +43,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id"
+    /// $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id|waf_instance_id"
     /// ```
     /// </summary>
     [ByteplusccResourceType("bytepluscc:waf/customPage:CustomPage")]
@@ -156,6 +156,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Output("url")]
         public Output<string> Url { get; private set; } = null!;
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across Regions.
+        /// </summary>
+        [Output("wafInstanceId")]
+        public Output<string> WafInstanceId { get; private set; } = null!;
 
 
         /// <summary>
@@ -294,6 +300,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         [Input("url", required: true)]
         public Input<string> Url { get; set; } = null!;
 
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across Regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
+
         public CustomPageArgs()
         {
         }
@@ -409,6 +421,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across Regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         public CustomPageState()
         {

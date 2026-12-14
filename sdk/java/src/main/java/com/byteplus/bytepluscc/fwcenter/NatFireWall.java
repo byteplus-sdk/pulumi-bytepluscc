@@ -44,12 +44,11 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new NatFireWall("example", NatFireWallArgs.builder()
- *             .natGatewayId("ngw-xxxxxx")
+ *             .natGatewayId("ngw-example")
  *             .natFirewallName("example")
  *             .firewallCidr("192.168.208.0/28")
  *             .bandwidth(100)
- *             .projectName("default")
- *             .cloudFirewallId("CloudFirewallxxxxxxxx")
+ *             .cloudFirewallId("CloudFirewallExample")
  *             .build());
  * 
  *     }

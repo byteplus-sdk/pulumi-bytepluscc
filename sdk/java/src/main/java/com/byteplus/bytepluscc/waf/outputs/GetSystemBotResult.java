@@ -23,6 +23,7 @@ public final class GetSystemBotResult {
     private String projectName;
     private String ruleTag;
     private Integer verificationExemptionTime;
+    private String wafInstanceId;
 
     private GetSystemBotResult() {}
     public String action() {
@@ -58,6 +59,9 @@ public final class GetSystemBotResult {
     public Integer verificationExemptionTime() {
         return this.verificationExemptionTime;
     }
+    public String wafInstanceId() {
+        return this.wafInstanceId;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -79,6 +83,7 @@ public final class GetSystemBotResult {
         private String projectName;
         private String ruleTag;
         private Integer verificationExemptionTime;
+        private String wafInstanceId;
         public Builder() {}
         public Builder(GetSystemBotResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -93,6 +98,7 @@ public final class GetSystemBotResult {
     	      this.projectName = defaults.projectName;
     	      this.ruleTag = defaults.ruleTag;
     	      this.verificationExemptionTime = defaults.verificationExemptionTime;
+    	      this.wafInstanceId = defaults.wafInstanceId;
         }
 
         @CustomType.Setter
@@ -183,6 +189,14 @@ public final class GetSystemBotResult {
             this.verificationExemptionTime = verificationExemptionTime;
             return this;
         }
+        @CustomType.Setter
+        public Builder wafInstanceId(String wafInstanceId) {
+            if (wafInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetSystemBotResult", "wafInstanceId");
+            }
+            this.wafInstanceId = wafInstanceId;
+            return this;
+        }
         public GetSystemBotResult build() {
             final var _resultValue = new GetSystemBotResult();
             _resultValue.action = action;
@@ -196,6 +210,7 @@ public final class GetSystemBotResult {
             _resultValue.projectName = projectName;
             _resultValue.ruleTag = ruleTag;
             _resultValue.verificationExemptionTime = verificationExemptionTime;
+            _resultValue.wafInstanceId = wafInstanceId;
             return _resultValue;
         }
     }

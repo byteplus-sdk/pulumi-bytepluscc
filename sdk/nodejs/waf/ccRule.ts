@@ -38,7 +38,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id"
+ * $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id|waf_instance_id"
  * ```
  */
 export class CcRule extends pulumi.CustomResource {
@@ -155,6 +155,10 @@ export class CcRule extends pulumi.CustomResource {
      */
     declare public readonly url: pulumi.Output<string>;
     /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    declare public readonly wafInstanceId: pulumi.Output<string>;
+    /**
      * Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
      */
     declare public readonly wsCdnByteThreshold: pulumi.Output<number>;
@@ -205,6 +209,7 @@ export class CcRule extends pulumi.CustomResource {
             resourceInputs["singleThreshold"] = state?.singleThreshold;
             resourceInputs["updateTime"] = state?.updateTime;
             resourceInputs["url"] = state?.url;
+            resourceInputs["wafInstanceId"] = state?.wafInstanceId;
             resourceInputs["wsCdnByteThreshold"] = state?.wsCdnByteThreshold;
             resourceInputs["wsCdnEnable"] = state?.wsCdnEnable;
             resourceInputs["wsCdnFrameThreshold"] = state?.wsCdnFrameThreshold;
@@ -258,6 +263,7 @@ export class CcRule extends pulumi.CustomResource {
             resourceInputs["rulePriority"] = args?.rulePriority;
             resourceInputs["singleThreshold"] = args?.singleThreshold;
             resourceInputs["url"] = args?.url;
+            resourceInputs["wafInstanceId"] = args?.wafInstanceId;
             resourceInputs["wsCdnByteThreshold"] = args?.wsCdnByteThreshold;
             resourceInputs["wsCdnEnable"] = args?.wsCdnEnable;
             resourceInputs["wsCdnFrameThreshold"] = args?.wsCdnFrameThreshold;
@@ -362,6 +368,10 @@ export interface CcRuleState {
      */
     url?: pulumi.Input<string | undefined>;
     /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
+    /**
      * Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
      */
     wsCdnByteThreshold?: pulumi.Input<number | undefined>;
@@ -452,6 +462,10 @@ export interface CcRuleArgs {
      * URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
      */
     url: pulumi.Input<string>;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
     /**
      * Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
      */

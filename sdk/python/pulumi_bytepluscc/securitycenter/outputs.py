@@ -17,8 +17,10 @@ from .. import _utilities
 __all__ = [
     'AgentAutoProtectConfig',
     'AgentEcsInstance',
+    'BaselineCheckConfigBaselineList',
     'GetAgentAutoProtectConfigResult',
     'GetAgentEcsInstanceResult',
+    'GetBaselineCheckConfigBaselineListResult',
 ]
 
 @pulumi.output_type
@@ -388,6 +390,56 @@ class AgentEcsInstance(dict):
 
 
 @pulumi.output_type
+class BaselineCheckConfigBaselineList(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "baselineIdLists":
+            suggest = "baseline_id_lists"
+        elif key == "groupId":
+            suggest = "group_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BaselineCheckConfigBaselineList. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BaselineCheckConfigBaselineList.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BaselineCheckConfigBaselineList.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 baseline_id_lists: Optional[Sequence[_builtins.int]] = None,
+                 group_id: Optional[_builtins.int] = None):
+        """
+        :param Sequence[_builtins.int] baseline_id_lists: BaselineIDList identifier value, can be obtained from the corresponding resource list API
+        :param _builtins.int group_id: GroupID identifier value, can be obtained from the corresponding resource list API
+        """
+        if baseline_id_lists is not None:
+            pulumi.set(__self__, "baseline_id_lists", baseline_id_lists)
+        if group_id is not None:
+            pulumi.set(__self__, "group_id", group_id)
+
+    @_builtins.property
+    @pulumi.getter(name="baselineIdLists")
+    def baseline_id_lists(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        BaselineIDList identifier value, can be obtained from the corresponding resource list API
+        """
+        return pulumi.get(self, "baseline_id_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> Optional[_builtins.int]:
+        """
+        GroupID identifier value, can be obtained from the corresponding resource list API
+        """
+        return pulumi.get(self, "group_id")
+
+
+@pulumi.output_type
 class GetAgentAutoProtectConfigResult(dict):
     def __init__(__self__, *,
                  enable: _builtins.bool,
@@ -663,5 +715,34 @@ class GetAgentEcsInstanceResult(dict):
         Zone ID
         """
         return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetBaselineCheckConfigBaselineListResult(dict):
+    def __init__(__self__, *,
+                 baseline_id_lists: Sequence[_builtins.int],
+                 group_id: _builtins.int):
+        """
+        :param Sequence[_builtins.int] baseline_id_lists: BaselineIDList identifier value, can be obtained from the corresponding resource list API
+        :param _builtins.int group_id: GroupID identifier value, can be obtained from the corresponding resource list API
+        """
+        pulumi.set(__self__, "baseline_id_lists", baseline_id_lists)
+        pulumi.set(__self__, "group_id", group_id)
+
+    @_builtins.property
+    @pulumi.getter(name="baselineIdLists")
+    def baseline_id_lists(self) -> Sequence[_builtins.int]:
+        """
+        BaselineIDList identifier value, can be obtained from the corresponding resource list API
+        """
+        return pulumi.get(self, "baseline_id_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> _builtins.int:
+        """
+        GroupID identifier value, can be obtained from the corresponding resource list API
+        """
+        return pulumi.get(self, "group_id")
 
 

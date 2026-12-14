@@ -82,6 +82,10 @@ export interface GetCustomBotResult {
      * Verification exemption time
      */
     readonly verificationExemptionTime: number;
+    /**
+     * WAF instance ID. Used to identify instances across regions.
+     */
+    readonly wafInstanceId: string;
 }
 /**
  * Data Source schema for Byteplus::WAF::CustomBot

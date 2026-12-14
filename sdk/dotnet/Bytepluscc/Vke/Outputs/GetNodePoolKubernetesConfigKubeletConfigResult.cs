@@ -23,7 +23,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Vke.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNodePoolKubernetesConfigKubeletConfigEvictionHardResult> EvictionHards;
         /// <summary>
-        /// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+        /// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
         /// </summary>
         public readonly Outputs.GetNodePoolKubernetesConfigKubeletConfigFeatureGatesResult FeatureGates;
         /// <summary>

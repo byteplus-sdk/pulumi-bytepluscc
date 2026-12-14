@@ -50,8 +50,6 @@ type LookupNodePoolResult struct {
 	NodePoolId string `pulumi:"nodePoolId"`
 	// Node statistics in the node pool.
 	NodeStatistics GetNodePoolNodeStatistics `pulumi:"nodeStatistics"`
-	// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-	RetainResources []string `pulumi:"retainResources"`
 	// Node pool status
 	Status GetNodePoolStatus `pulumi:"status"`
 	// Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
@@ -142,11 +140,6 @@ func (o LookupNodePoolResultOutput) NodePoolId() pulumi.StringOutput {
 // Node statistics in the node pool.
 func (o LookupNodePoolResultOutput) NodeStatistics() GetNodePoolNodeStatisticsOutput {
 	return o.ApplyT(func(v LookupNodePoolResult) GetNodePoolNodeStatistics { return v.NodeStatistics }).(GetNodePoolNodeStatisticsOutput)
-}
-
-// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-func (o LookupNodePoolResultOutput) RetainResources() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v LookupNodePoolResult) []string { return v.RetainResources }).(pulumi.StringArrayOutput)
 }
 
 // Node pool status

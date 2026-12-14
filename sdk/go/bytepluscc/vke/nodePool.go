@@ -217,8 +217,6 @@ type NodePool struct {
 	NodePoolId pulumi.StringOutput `pulumi:"nodePoolId"`
 	// Node statistics in the node pool.
 	NodeStatistics NodePoolNodeStatisticsOutput `pulumi:"nodeStatistics"`
-	// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-	RetainResources pulumi.StringArrayOutput `pulumi:"retainResources"`
 	// Node pool status
 	Status NodePoolStatusOutput `pulumi:"status"`
 	// Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
@@ -279,8 +277,6 @@ type nodePoolState struct {
 	NodePoolId *string `pulumi:"nodePoolId"`
 	// Node statistics in the node pool.
 	NodeStatistics *NodePoolNodeStatistics `pulumi:"nodeStatistics"`
-	// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-	RetainResources []string `pulumi:"retainResources"`
 	// Node pool status
 	Status *NodePoolStatus `pulumi:"status"`
 	// Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
@@ -309,8 +305,6 @@ type NodePoolState struct {
 	NodePoolId pulumi.StringPtrInput
 	// Node statistics in the node pool.
 	NodeStatistics NodePoolNodeStatisticsPtrInput
-	// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-	RetainResources pulumi.StringArrayInput
 	// Node pool status
 	Status NodePoolStatusPtrInput
 	// Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
@@ -337,8 +331,6 @@ type nodePoolArgs struct {
 	Name *string `pulumi:"name"`
 	// Cloud server (ECS) instance configuration in the node pool
 	NodeConfig *NodePoolNodeConfig `pulumi:"nodeConfig"`
-	// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-	RetainResources []string `pulumi:"retainResources"`
 	// Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags []NodePoolTag `pulumi:"tags"`
@@ -358,8 +350,6 @@ type NodePoolArgs struct {
 	Name pulumi.StringPtrInput
 	// Cloud server (ECS) instance configuration in the node pool
 	NodeConfig NodePoolNodeConfigPtrInput
-	// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-	RetainResources pulumi.StringArrayInput
 	// Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags NodePoolTagArrayInput
@@ -495,11 +485,6 @@ func (o NodePoolOutput) NodePoolId() pulumi.StringOutput {
 // Node statistics in the node pool.
 func (o NodePoolOutput) NodeStatistics() NodePoolNodeStatisticsOutput {
 	return o.ApplyT(func(v *NodePool) NodePoolNodeStatisticsOutput { return v.NodeStatistics }).(NodePoolNodeStatisticsOutput)
-}
-
-// When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-func (o NodePoolOutput) RetainResources() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *NodePool) pulumi.StringArrayOutput { return v.RetainResources }).(pulumi.StringArrayOutput)
 }
 
 // Node pool status

@@ -9,6 +9,8 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class IpGroupArgs extends com.pulumi.resources.ResourceArgs {
@@ -45,11 +47,27 @@ public final class IpGroupArgs extends com.pulumi.resources.ResourceArgs {
         return this.name;
     }
 
+    /**
+     * WAF instance ID. Used to locate the instance across Regions.
+     * 
+     */
+    @Import(name="wafInstanceId")
+    private @Nullable Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate the instance across Regions.
+     * 
+     */
+    public Optional<Output<String>> wafInstanceId() {
+        return Optional.ofNullable(this.wafInstanceId);
+    }
+
     private IpGroupArgs() {}
 
     private IpGroupArgs(IpGroupArgs $) {
         this.ipLists = $.ipLists;
         this.name = $.name;
+        this.wafInstanceId = $.wafInstanceId;
     }
 
     public static Builder builder() {
@@ -120,6 +138,27 @@ public final class IpGroupArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate the instance across Regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(@Nullable Output<String> wafInstanceId) {
+            $.wafInstanceId = wafInstanceId;
+            return this;
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate the instance across Regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(String wafInstanceId) {
+            return wafInstanceId(Output.of(wafInstanceId));
         }
 
         public IpGroupArgs build() {

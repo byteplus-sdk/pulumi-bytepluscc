@@ -37,7 +37,8 @@ class BotAnalyseProtectRuleArgs:
                  path_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  single_proportion: pulumi.Input[Optional[_builtins.float]] = None,
-                 single_threshold: pulumi.Input[Optional[_builtins.int]] = None):
+                 single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a BotAnalyseProtectRule resource.
 
@@ -59,6 +60,7 @@ class BotAnalyseProtectRuleArgs:
         :param pulumi.Input[_builtins.str] project_name: Project name, which is the project associated with the current resource. Only projects with permissions under the current identity can be associated.
         :param pulumi.Input[_builtins.float] single_proportion: Ratio threshold for a single statistical object. Enabled only when StatisticalType=3 (repeat ratio). Value range: [0, 1).
         :param pulumi.Input[_builtins.int] single_threshold: Threshold for the number of times per statistical object. Used only when StatisticalType=1. Range 1~300000.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across regions.
         """
         pulumi.set(__self__, "action_type", action_type)
         pulumi.set(__self__, "enable", enable)
@@ -85,6 +87,8 @@ class BotAnalyseProtectRuleArgs:
             pulumi.set(__self__, "single_proportion", single_proportion)
         if single_threshold is not None:
             pulumi.set(__self__, "single_threshold", single_threshold)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter(name="actionType")
@@ -291,6 +295,18 @@ class BotAnalyseProtectRuleArgs:
     def single_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "single_threshold", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate the instance across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.input_type
 class _BotAnalyseProtectRuleState:
@@ -316,7 +332,8 @@ class _BotAnalyseProtectRuleState:
                  single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  statistical_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  statistical_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 update_time: pulumi.Input[Optional[_builtins.str]] = None):
+                 update_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering BotAnalyseProtectRule resources.
 
@@ -343,6 +360,7 @@ class _BotAnalyseProtectRuleState:
         :param pulumi.Input[_builtins.int] statistical_duration: Statistical time window, in seconds. Frequency limit scenario (StatisticalType=1): 5~1800; repeat statistics scenario (StatisticalType=2/3): 1~60.
         :param pulumi.Input[_builtins.str] statistical_type: Statistical method. "1": access frequency; "2": repeat count; "3": repeat ratio.
         :param pulumi.Input[_builtins.str] update_time: Last update time of the rule.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across regions.
         """
         if accurate_group is not None:
             pulumi.set(__self__, "accurate_group", accurate_group)
@@ -388,6 +406,8 @@ class _BotAnalyseProtectRuleState:
             pulumi.set(__self__, "statistical_type", statistical_type)
         if update_time is not None:
             pulumi.set(__self__, "update_time", update_time)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter(name="accurateGroup")
@@ -654,6 +674,18 @@ class _BotAnalyseProtectRuleState:
     def update_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "update_time", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate the instance across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.type_token("bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule")
 class BotAnalyseProtectRule(pulumi.CustomResource):
@@ -678,6 +710,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
                  single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  statistical_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  statistical_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         WAF Bot statistical protection rule. Applies to Bot frequency limit (StatisticalType=1) and Bot repeat statistics (StatisticalType=2/3) scenarios. Restricts requests based on objects such as request IP, Session, Header, etc.
@@ -705,7 +738,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type"
+        $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type|waf_instance_id"
         ```
 
 
@@ -729,6 +762,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] single_threshold: Threshold for the number of times per statistical object. Used only when StatisticalType=1. Range 1~300000.
         :param pulumi.Input[_builtins.int] statistical_duration: Statistical time window, in seconds. Frequency limit scenario (StatisticalType=1): 5~1800; repeat statistics scenario (StatisticalType=2/3): 1~60.
         :param pulumi.Input[_builtins.str] statistical_type: Statistical method. "1": access frequency; "2": repeat count; "3": repeat ratio.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across regions.
         """
         ...
     @overload
@@ -762,7 +796,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type"
+        $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type|waf_instance_id"
         ```
 
 
@@ -798,6 +832,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
                  single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  statistical_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  statistical_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -842,6 +877,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
             if statistical_type is None and not opts.urn:
                 raise TypeError("Missing required property 'statistical_type'")
             __props__.__dict__["statistical_type"] = statistical_type
+            __props__.__dict__["waf_instance_id"] = waf_instance_id
             __props__.__dict__["action_after_verification"] = None
             __props__.__dict__["pass_ratio"] = None
             __props__.__dict__["rule_id"] = None
@@ -878,7 +914,8 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
             single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
             statistical_duration: pulumi.Input[Optional[_builtins.int]] = None,
             statistical_type: pulumi.Input[Optional[_builtins.str]] = None,
-            update_time: pulumi.Input[Optional[_builtins.str]] = None) -> 'BotAnalyseProtectRule':
+            update_time: pulumi.Input[Optional[_builtins.str]] = None,
+            waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'BotAnalyseProtectRule':
         """
         Get an existing BotAnalyseProtectRule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -909,6 +946,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] statistical_duration: Statistical time window, in seconds. Frequency limit scenario (StatisticalType=1): 5~1800; repeat statistics scenario (StatisticalType=2/3): 1~60.
         :param pulumi.Input[_builtins.str] statistical_type: Statistical method. "1": access frequency; "2": repeat count; "3": repeat ratio.
         :param pulumi.Input[_builtins.str] update_time: Last update time of the rule.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across regions.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -936,6 +974,7 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
         __props__.__dict__["statistical_duration"] = statistical_duration
         __props__.__dict__["statistical_type"] = statistical_type
         __props__.__dict__["update_time"] = update_time
+        __props__.__dict__["waf_instance_id"] = waf_instance_id
         return BotAnalyseProtectRule(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -1114,4 +1153,12 @@ class BotAnalyseProtectRule(pulumi.CustomResource):
         Last update time of the rule.
         """
         return pulumi.get(self, "update_time")
+
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        WAF instance ID. Used to locate the instance across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
 

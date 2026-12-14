@@ -22,29 +22,29 @@ class SystemBotArgs:
                  host: pulumi.Input[_builtins.str],
                  rule_tag: pulumi.Input[_builtins.str],
                  action: pulumi.Input[Optional[_builtins.str]] = None,
-                 bot_type: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None):
+                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a SystemBot resource.
 
         :param pulumi.Input[_builtins.str] host: Domain name to be protected by the system Bot rule.
-        :param pulumi.Input[_builtins.str] rule_tag: Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        :param pulumi.Input[_builtins.str] rule_tag: The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         :param pulumi.Input[_builtins.str] action: Action taken when this sub-rule is triggered. Values: observe, block, etc.
-        :param pulumi.Input[_builtins.str] bot_type: Category of the system Bot rule, such as llm_crawler_bot (large model crawler), user_bot (user-triggered crawling), search_engine_bot (search engine), marketing (marketing tool), etc.
         :param pulumi.Input[_builtins.str] project_name: Project name to which the resource belongs.
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         pulumi.set(__self__, "host", host)
         pulumi.set(__self__, "rule_tag", rule_tag)
         if action is not None:
             pulumi.set(__self__, "action", action)
-        if bot_type is not None:
-            pulumi.set(__self__, "bot_type", bot_type)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
         if verification_exemption_time is not None:
             pulumi.set(__self__, "verification_exemption_time", verification_exemption_time)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -62,7 +62,7 @@ class SystemBotArgs:
     @pulumi.getter(name="ruleTag")
     def rule_tag(self) -> pulumi.Input[_builtins.str]:
         """
-        Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         """
         return pulumi.get(self, "rule_tag")
 
@@ -81,18 +81,6 @@ class SystemBotArgs:
     @action.setter
     def action(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action", value)
-
-    @_builtins.property
-    @pulumi.getter(name="botType")
-    def bot_type(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Category of the system Bot rule, such as llm_crawler_bot (large model crawler), user_bot (user-triggered crawling), search_engine_bot (search engine), marketing (marketing tool), etc.
-        """
-        return pulumi.get(self, "bot_type")
-
-    @bot_type.setter
-    def bot_type(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "bot_type", value)
 
     @_builtins.property
     @pulumi.getter(name="projectName")
@@ -118,6 +106,18 @@ class SystemBotArgs:
     def verification_exemption_time(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "verification_exemption_time", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.input_type
 class _SystemBotState:
@@ -131,7 +131,8 @@ class _SystemBotState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
-                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None):
+                 verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering SystemBot resources.
 
@@ -146,8 +147,9 @@ class _SystemBotState:
         :param pulumi.Input[_builtins.bool] ip_match: Whether this sub-rule supports IP-based matching.
         :param pulumi.Input[_builtins.str] name: Sub-rule name.
         :param pulumi.Input[_builtins.str] project_name: Project name to which the resource belongs.
-        :param pulumi.Input[_builtins.str] rule_tag: Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        :param pulumi.Input[_builtins.str] rule_tag: The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -169,6 +171,8 @@ class _SystemBotState:
             pulumi.set(__self__, "rule_tag", rule_tag)
         if verification_exemption_time is not None:
             pulumi.set(__self__, "verification_exemption_time", verification_exemption_time)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -273,7 +277,7 @@ class _SystemBotState:
     @pulumi.getter(name="ruleTag")
     def rule_tag(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         """
         return pulumi.get(self, "rule_tag")
 
@@ -293,6 +297,18 @@ class _SystemBotState:
     def verification_exemption_time(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "verification_exemption_time", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.type_token("bytepluscc:waf/systemBot:SystemBot")
 class SystemBot(pulumi.CustomResource):
@@ -301,14 +317,14 @@ class SystemBot(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  action: pulumi.Input[Optional[_builtins.str]] = None,
-                 bot_type: pulumi.Input[Optional[_builtins.str]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
                  verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.
+        Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is "domain name + sub-rule tag".
 
         ## Example Usage
 
@@ -327,18 +343,18 @@ class SystemBot(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag"
+        $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag|waf_instance_id"
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] action: Action taken when this sub-rule is triggered. Values: observe, block, etc.
-        :param pulumi.Input[_builtins.str] bot_type: Category of the system Bot rule, such as llm_crawler_bot (large model crawler), user_bot (user-triggered crawling), search_engine_bot (search engine), marketing (marketing tool), etc.
         :param pulumi.Input[_builtins.str] host: Domain name to be protected by the system Bot rule.
         :param pulumi.Input[_builtins.str] project_name: Project name to which the resource belongs.
-        :param pulumi.Input[_builtins.str] rule_tag: Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        :param pulumi.Input[_builtins.str] rule_tag: The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         ...
     @overload
@@ -347,7 +363,7 @@ class SystemBot(pulumi.CustomResource):
                  args: SystemBotArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.
+        Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is "domain name + sub-rule tag".
 
         ## Example Usage
 
@@ -366,7 +382,7 @@ class SystemBot(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag"
+        $ pulumi import bytepluscc:waf/systemBot:SystemBot example "host|rule_tag|waf_instance_id"
         ```
 
 
@@ -386,11 +402,11 @@ class SystemBot(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  action: pulumi.Input[Optional[_builtins.str]] = None,
-                 bot_type: pulumi.Input[Optional[_builtins.str]] = None,
                  host: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
                  verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -401,7 +417,6 @@ class SystemBot(pulumi.CustomResource):
             __props__ = SystemBotArgs.__new__(SystemBotArgs)
 
             __props__.__dict__["action"] = action
-            __props__.__dict__["bot_type"] = bot_type
             if host is None and not opts.urn:
                 raise TypeError("Missing required property 'host'")
             __props__.__dict__["host"] = host
@@ -410,6 +425,8 @@ class SystemBot(pulumi.CustomResource):
                 raise TypeError("Missing required property 'rule_tag'")
             __props__.__dict__["rule_tag"] = rule_tag
             __props__.__dict__["verification_exemption_time"] = verification_exemption_time
+            __props__.__dict__["waf_instance_id"] = waf_instance_id
+            __props__.__dict__["bot_type"] = None
             __props__.__dict__["description"] = None
             __props__.__dict__["enable"] = None
             __props__.__dict__["ip_match"] = None
@@ -433,7 +450,8 @@ class SystemBot(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             project_name: pulumi.Input[Optional[_builtins.str]] = None,
             rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
-            verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None) -> 'SystemBot':
+            verification_exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
+            waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'SystemBot':
         """
         Get an existing SystemBot resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -452,8 +470,9 @@ class SystemBot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] ip_match: Whether this sub-rule supports IP-based matching.
         :param pulumi.Input[_builtins.str] name: Sub-rule name.
         :param pulumi.Input[_builtins.str] project_name: Project name to which the resource belongs.
-        :param pulumi.Input[_builtins.str] rule_tag: Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        :param pulumi.Input[_builtins.str] rule_tag: The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         :param pulumi.Input[_builtins.int] verification_exemption_time: Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -469,6 +488,7 @@ class SystemBot(pulumi.CustomResource):
         __props__.__dict__["project_name"] = project_name
         __props__.__dict__["rule_tag"] = rule_tag
         __props__.__dict__["verification_exemption_time"] = verification_exemption_time
+        __props__.__dict__["waf_instance_id"] = waf_instance_id
         return SystemBot(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -542,7 +562,7 @@ class SystemBot(pulumi.CustomResource):
     @pulumi.getter(name="ruleTag")
     def rule_tag(self) -> pulumi.Output[_builtins.str]:
         """
-        Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+        The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
         """
         return pulumi.get(self, "rule_tag")
 
@@ -553,4 +573,12 @@ class SystemBot(pulumi.CustomResource):
         Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
         """
         return pulumi.get(self, "verification_exemption_time")
+
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
 

@@ -45,12 +45,16 @@ __all__ = [
     'InstanceMaintenanceWindowDayOfWeekMaintenanceTimeArgsDict',
     'InstanceNodeInfoArgs',
     'InstanceNodeInfoArgsDict',
+    'InstanceParameterArgs',
+    'InstanceParameterArgsDict',
     'InstanceReplicationSlotArgs',
     'InstanceReplicationSlotArgsDict',
     'InstanceRestoreToExistedInstanceArgs',
     'InstanceRestoreToExistedInstanceArgsDict',
     'InstanceRestoreToExistedInstanceDatabaseArgs',
     'InstanceRestoreToExistedInstanceDatabaseArgsDict',
+    'InstanceRunningParameterArgs',
+    'InstanceRunningParameterArgsDict',
     'InstanceTagArgs',
     'InstanceTagArgsDict',
     'ParameterTemplateTemplateParamArgs',
@@ -2180,6 +2184,55 @@ class InstanceNodeInfoArgs:
         pulumi.set(self, "vcpu", value)
 
 
+class InstanceParameterArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Name
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Value (current instance value)
+    """
+
+@pulumi.input_type
+class InstanceParameterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Parameter Name
+        :param pulumi.Input[_builtins.str] value: Parameter Value (current instance value)
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Name
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Value (current instance value)
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
 class InstanceReplicationSlotArgsDict(TypedDict):
     database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2488,6 +2541,175 @@ class InstanceRestoreToExistedInstanceDatabaseArgs:
     @new_db_name.setter
     def new_db_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "new_db_name", value)
+
+
+class InstanceRunningParameterArgsDict(TypedDict):
+    checking_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Value Range
+    """
+    default_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Default Parameter Value (as provided in the default template for this instance)
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Description (English)
+    """
+    description_zh: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Description (Chinese)
+    """
+    force_restart: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Takes effect after restart: `true` or `false`
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Name
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Parameter Value (current instance value)
+    """
+
+@pulumi.input_type
+class InstanceRunningParameterArgs:
+    def __init__(__self__, *,
+                 checking_code: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 description_zh: pulumi.Input[Optional[_builtins.str]] = None,
+                 force_restart: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] checking_code: Parameter Value Range
+        :param pulumi.Input[_builtins.str] default_value: Default Parameter Value (as provided in the default template for this instance)
+        :param pulumi.Input[_builtins.str] description: Parameter Description (English)
+        :param pulumi.Input[_builtins.str] description_zh: Parameter Description (Chinese)
+        :param pulumi.Input[_builtins.bool] force_restart: Takes effect after restart: `true` or `false`
+        :param pulumi.Input[_builtins.str] name: Parameter Name
+        :param pulumi.Input[_builtins.str] type: Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+        :param pulumi.Input[_builtins.str] value: Parameter Value (current instance value)
+        """
+        if checking_code is not None:
+            pulumi.set(__self__, "checking_code", checking_code)
+        if default_value is not None:
+            pulumi.set(__self__, "default_value", default_value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if description_zh is not None:
+            pulumi.set(__self__, "description_zh", description_zh)
+        if force_restart is not None:
+            pulumi.set(__self__, "force_restart", force_restart)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="checkingCode")
+    def checking_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Value Range
+        """
+        return pulumi.get(self, "checking_code")
+
+    @checking_code.setter
+    def checking_code(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "checking_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default Parameter Value (as provided in the default template for this instance)
+        """
+        return pulumi.get(self, "default_value")
+
+    @default_value.setter
+    def default_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Description (English)
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionZh")
+    def description_zh(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Description (Chinese)
+        """
+        return pulumi.get(self, "description_zh")
+
+    @description_zh.setter
+    def description_zh(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description_zh", value)
+
+    @_builtins.property
+    @pulumi.getter(name="forceRestart")
+    def force_restart(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Takes effect after restart: `true` or `false`
+        """
+        return pulumi.get(self, "force_restart")
+
+    @force_restart.setter
+    def force_restart(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "force_restart", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Name
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Parameter Value (current instance value)
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
 
 
 class InstanceTagArgsDict(TypedDict):

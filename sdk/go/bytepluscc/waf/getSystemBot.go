@@ -40,6 +40,7 @@ type LookupSystemBotResult struct {
 	ProjectName               string `pulumi:"projectName"`
 	RuleTag                   string `pulumi:"ruleTag"`
 	VerificationExemptionTime int    `pulumi:"verificationExemptionTime"`
+	WafInstanceId             string `pulumi:"wafInstanceId"`
 }
 
 func LookupSystemBotOutput(ctx *pulumi.Context, args LookupSystemBotOutputArgs, opts ...pulumi.InvokeOption) LookupSystemBotResultOutput {
@@ -117,6 +118,10 @@ func (o LookupSystemBotResultOutput) RuleTag() pulumi.StringOutput {
 
 func (o LookupSystemBotResultOutput) VerificationExemptionTime() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupSystemBotResult) int { return v.VerificationExemptionTime }).(pulumi.IntOutput)
+}
+
+func (o LookupSystemBotResultOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSystemBotResult) string { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 func init() {

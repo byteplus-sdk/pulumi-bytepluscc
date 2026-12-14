@@ -24,7 +24,8 @@ class HostGroupArgs:
                  host_lists: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  name: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
-                 project_name: pulumi.Input[Optional[_builtins.str]] = None):
+                 project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a HostGroup resource.
 
@@ -32,6 +33,7 @@ class HostGroupArgs:
         :param pulumi.Input[_builtins.str] name: Domain group name.
         :param pulumi.Input[_builtins.str] description: Domain group description.
         :param pulumi.Input[_builtins.str] project_name: Project name.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         pulumi.set(__self__, "host_lists", host_lists)
         pulumi.set(__self__, "name", name)
@@ -39,6 +41,8 @@ class HostGroupArgs:
             pulumi.set(__self__, "description", description)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter(name="hostLists")
@@ -88,6 +92,18 @@ class HostGroupArgs:
     def project_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.input_type
 class _HostGroupState:
@@ -99,7 +115,8 @@ class _HostGroupState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  related_rules: pulumi.Input[Optional[Sequence[pulumi.Input['HostGroupRelatedRuleArgs']]]] = None,
-                 update_time: pulumi.Input[Optional[_builtins.str]] = None):
+                 update_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering HostGroup resources.
 
@@ -112,6 +129,7 @@ class _HostGroupState:
         :param pulumi.Input[Sequence[pulumi.Input['HostGroupRelatedRuleArgs']]] related_rules: Associated rule list.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] update_time: Domain group update time.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -129,6 +147,8 @@ class _HostGroupState:
             pulumi.set(__self__, "related_rules", related_rules)
         if update_time is not None:
             pulumi.set(__self__, "update_time", update_time)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -227,6 +247,18 @@ class _HostGroupState:
     def update_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "update_time", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.type_token("bytepluscc:waf/hostGroup:HostGroup")
 class HostGroup(pulumi.CustomResource):
@@ -238,6 +270,7 @@ class HostGroup(pulumi.CustomResource):
                  host_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Domain groups are used for centralized management of multiple domains. You can batch associate rules and manage them collectively.
@@ -258,7 +291,7 @@ class HostGroup(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id"
+        $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id|waf_instance_id"
         ```
 
 
@@ -268,6 +301,7 @@ class HostGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] host_lists: Domains in the domain group. The list can be filtered by the first element.
         :param pulumi.Input[_builtins.str] name: Domain group name.
         :param pulumi.Input[_builtins.str] project_name: Project name.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         ...
     @overload
@@ -294,7 +328,7 @@ class HostGroup(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id"
+        $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id|waf_instance_id"
         ```
 
 
@@ -317,6 +351,7 @@ class HostGroup(pulumi.CustomResource):
                  host_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -334,6 +369,7 @@ class HostGroup(pulumi.CustomResource):
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["project_name"] = project_name
+            __props__.__dict__["waf_instance_id"] = waf_instance_id
             __props__.__dict__["host_count"] = None
             __props__.__dict__["host_group_id"] = None
             __props__.__dict__["related_rules"] = None
@@ -355,7 +391,8 @@ class HostGroup(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             project_name: pulumi.Input[Optional[_builtins.str]] = None,
             related_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HostGroupRelatedRuleArgs', 'HostGroupRelatedRuleArgsDict']]]]] = None,
-            update_time: pulumi.Input[Optional[_builtins.str]] = None) -> 'HostGroup':
+            update_time: pulumi.Input[Optional[_builtins.str]] = None,
+            waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'HostGroup':
         """
         Get an existing HostGroup resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -372,6 +409,7 @@ class HostGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['HostGroupRelatedRuleArgs', 'HostGroupRelatedRuleArgsDict']]]] related_rules: Associated rule list.
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] update_time: Domain group update time.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -385,6 +423,7 @@ class HostGroup(pulumi.CustomResource):
         __props__.__dict__["project_name"] = project_name
         __props__.__dict__["related_rules"] = related_rules
         __props__.__dict__["update_time"] = update_time
+        __props__.__dict__["waf_instance_id"] = waf_instance_id
         return HostGroup(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -451,4 +490,12 @@ class HostGroup(pulumi.CustomResource):
         Domain group update time.
         """
         return pulumi.get(self, "update_time")
+
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
 

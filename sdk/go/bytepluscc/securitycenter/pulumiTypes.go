@@ -705,6 +705,112 @@ func (o AgentEcsInstancePtrOutput) ZoneId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type BaselineCheckConfigBaselineList struct {
+	// BaselineIDList identifier value, can be obtained from the corresponding resource list API
+	BaselineIdLists []int `pulumi:"baselineIdLists"`
+	// GroupID identifier value, can be obtained from the corresponding resource list API
+	GroupId *int `pulumi:"groupId"`
+}
+
+// BaselineCheckConfigBaselineListInput is an input type that accepts BaselineCheckConfigBaselineListArgs and BaselineCheckConfigBaselineListOutput values.
+// You can construct a concrete instance of `BaselineCheckConfigBaselineListInput` via:
+//
+//	BaselineCheckConfigBaselineListArgs{...}
+type BaselineCheckConfigBaselineListInput interface {
+	pulumi.Input
+
+	ToBaselineCheckConfigBaselineListOutput() BaselineCheckConfigBaselineListOutput
+	ToBaselineCheckConfigBaselineListOutputWithContext(context.Context) BaselineCheckConfigBaselineListOutput
+}
+
+type BaselineCheckConfigBaselineListArgs struct {
+	// BaselineIDList identifier value, can be obtained from the corresponding resource list API
+	BaselineIdLists pulumi.IntArrayInput `pulumi:"baselineIdLists"`
+	// GroupID identifier value, can be obtained from the corresponding resource list API
+	GroupId pulumi.IntPtrInput `pulumi:"groupId"`
+}
+
+func (BaselineCheckConfigBaselineListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (i BaselineCheckConfigBaselineListArgs) ToBaselineCheckConfigBaselineListOutput() BaselineCheckConfigBaselineListOutput {
+	return i.ToBaselineCheckConfigBaselineListOutputWithContext(context.Background())
+}
+
+func (i BaselineCheckConfigBaselineListArgs) ToBaselineCheckConfigBaselineListOutputWithContext(ctx context.Context) BaselineCheckConfigBaselineListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BaselineCheckConfigBaselineListOutput)
+}
+
+// BaselineCheckConfigBaselineListArrayInput is an input type that accepts BaselineCheckConfigBaselineListArray and BaselineCheckConfigBaselineListArrayOutput values.
+// You can construct a concrete instance of `BaselineCheckConfigBaselineListArrayInput` via:
+//
+//	BaselineCheckConfigBaselineListArray{ BaselineCheckConfigBaselineListArgs{...} }
+type BaselineCheckConfigBaselineListArrayInput interface {
+	pulumi.Input
+
+	ToBaselineCheckConfigBaselineListArrayOutput() BaselineCheckConfigBaselineListArrayOutput
+	ToBaselineCheckConfigBaselineListArrayOutputWithContext(context.Context) BaselineCheckConfigBaselineListArrayOutput
+}
+
+type BaselineCheckConfigBaselineListArray []BaselineCheckConfigBaselineListInput
+
+func (BaselineCheckConfigBaselineListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (i BaselineCheckConfigBaselineListArray) ToBaselineCheckConfigBaselineListArrayOutput() BaselineCheckConfigBaselineListArrayOutput {
+	return i.ToBaselineCheckConfigBaselineListArrayOutputWithContext(context.Background())
+}
+
+func (i BaselineCheckConfigBaselineListArray) ToBaselineCheckConfigBaselineListArrayOutputWithContext(ctx context.Context) BaselineCheckConfigBaselineListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BaselineCheckConfigBaselineListArrayOutput)
+}
+
+type BaselineCheckConfigBaselineListOutput struct{ *pulumi.OutputState }
+
+func (BaselineCheckConfigBaselineListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (o BaselineCheckConfigBaselineListOutput) ToBaselineCheckConfigBaselineListOutput() BaselineCheckConfigBaselineListOutput {
+	return o
+}
+
+func (o BaselineCheckConfigBaselineListOutput) ToBaselineCheckConfigBaselineListOutputWithContext(ctx context.Context) BaselineCheckConfigBaselineListOutput {
+	return o
+}
+
+// BaselineIDList identifier value, can be obtained from the corresponding resource list API
+func (o BaselineCheckConfigBaselineListOutput) BaselineIdLists() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v BaselineCheckConfigBaselineList) []int { return v.BaselineIdLists }).(pulumi.IntArrayOutput)
+}
+
+// GroupID identifier value, can be obtained from the corresponding resource list API
+func (o BaselineCheckConfigBaselineListOutput) GroupId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v BaselineCheckConfigBaselineList) *int { return v.GroupId }).(pulumi.IntPtrOutput)
+}
+
+type BaselineCheckConfigBaselineListArrayOutput struct{ *pulumi.OutputState }
+
+func (BaselineCheckConfigBaselineListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (o BaselineCheckConfigBaselineListArrayOutput) ToBaselineCheckConfigBaselineListArrayOutput() BaselineCheckConfigBaselineListArrayOutput {
+	return o
+}
+
+func (o BaselineCheckConfigBaselineListArrayOutput) ToBaselineCheckConfigBaselineListArrayOutputWithContext(ctx context.Context) BaselineCheckConfigBaselineListArrayOutput {
+	return o
+}
+
+func (o BaselineCheckConfigBaselineListArrayOutput) Index(i pulumi.IntInput) BaselineCheckConfigBaselineListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BaselineCheckConfigBaselineList {
+		return vs[0].([]BaselineCheckConfigBaselineList)[vs[1].(int)]
+	}).(BaselineCheckConfigBaselineListOutput)
+}
+
 type GetAgentAutoProtectConfig struct {
 	// Enable auto protection
 	Enable bool `pulumi:"enable"`
@@ -1007,17 +1113,131 @@ func (o GetAgentEcsInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentEcsInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
 
+type GetBaselineCheckConfigBaselineList struct {
+	// BaselineIDList identifier value, can be obtained from the corresponding resource list API
+	BaselineIdLists []int `pulumi:"baselineIdLists"`
+	// GroupID identifier value, can be obtained from the corresponding resource list API
+	GroupId int `pulumi:"groupId"`
+}
+
+// GetBaselineCheckConfigBaselineListInput is an input type that accepts GetBaselineCheckConfigBaselineListArgs and GetBaselineCheckConfigBaselineListOutput values.
+// You can construct a concrete instance of `GetBaselineCheckConfigBaselineListInput` via:
+//
+//	GetBaselineCheckConfigBaselineListArgs{...}
+type GetBaselineCheckConfigBaselineListInput interface {
+	pulumi.Input
+
+	ToGetBaselineCheckConfigBaselineListOutput() GetBaselineCheckConfigBaselineListOutput
+	ToGetBaselineCheckConfigBaselineListOutputWithContext(context.Context) GetBaselineCheckConfigBaselineListOutput
+}
+
+type GetBaselineCheckConfigBaselineListArgs struct {
+	// BaselineIDList identifier value, can be obtained from the corresponding resource list API
+	BaselineIdLists pulumi.IntArrayInput `pulumi:"baselineIdLists"`
+	// GroupID identifier value, can be obtained from the corresponding resource list API
+	GroupId pulumi.IntInput `pulumi:"groupId"`
+}
+
+func (GetBaselineCheckConfigBaselineListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (i GetBaselineCheckConfigBaselineListArgs) ToGetBaselineCheckConfigBaselineListOutput() GetBaselineCheckConfigBaselineListOutput {
+	return i.ToGetBaselineCheckConfigBaselineListOutputWithContext(context.Background())
+}
+
+func (i GetBaselineCheckConfigBaselineListArgs) ToGetBaselineCheckConfigBaselineListOutputWithContext(ctx context.Context) GetBaselineCheckConfigBaselineListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBaselineCheckConfigBaselineListOutput)
+}
+
+// GetBaselineCheckConfigBaselineListArrayInput is an input type that accepts GetBaselineCheckConfigBaselineListArray and GetBaselineCheckConfigBaselineListArrayOutput values.
+// You can construct a concrete instance of `GetBaselineCheckConfigBaselineListArrayInput` via:
+//
+//	GetBaselineCheckConfigBaselineListArray{ GetBaselineCheckConfigBaselineListArgs{...} }
+type GetBaselineCheckConfigBaselineListArrayInput interface {
+	pulumi.Input
+
+	ToGetBaselineCheckConfigBaselineListArrayOutput() GetBaselineCheckConfigBaselineListArrayOutput
+	ToGetBaselineCheckConfigBaselineListArrayOutputWithContext(context.Context) GetBaselineCheckConfigBaselineListArrayOutput
+}
+
+type GetBaselineCheckConfigBaselineListArray []GetBaselineCheckConfigBaselineListInput
+
+func (GetBaselineCheckConfigBaselineListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (i GetBaselineCheckConfigBaselineListArray) ToGetBaselineCheckConfigBaselineListArrayOutput() GetBaselineCheckConfigBaselineListArrayOutput {
+	return i.ToGetBaselineCheckConfigBaselineListArrayOutputWithContext(context.Background())
+}
+
+func (i GetBaselineCheckConfigBaselineListArray) ToGetBaselineCheckConfigBaselineListArrayOutputWithContext(ctx context.Context) GetBaselineCheckConfigBaselineListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBaselineCheckConfigBaselineListArrayOutput)
+}
+
+type GetBaselineCheckConfigBaselineListOutput struct{ *pulumi.OutputState }
+
+func (GetBaselineCheckConfigBaselineListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (o GetBaselineCheckConfigBaselineListOutput) ToGetBaselineCheckConfigBaselineListOutput() GetBaselineCheckConfigBaselineListOutput {
+	return o
+}
+
+func (o GetBaselineCheckConfigBaselineListOutput) ToGetBaselineCheckConfigBaselineListOutputWithContext(ctx context.Context) GetBaselineCheckConfigBaselineListOutput {
+	return o
+}
+
+// BaselineIDList identifier value, can be obtained from the corresponding resource list API
+func (o GetBaselineCheckConfigBaselineListOutput) BaselineIdLists() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetBaselineCheckConfigBaselineList) []int { return v.BaselineIdLists }).(pulumi.IntArrayOutput)
+}
+
+// GroupID identifier value, can be obtained from the corresponding resource list API
+func (o GetBaselineCheckConfigBaselineListOutput) GroupId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBaselineCheckConfigBaselineList) int { return v.GroupId }).(pulumi.IntOutput)
+}
+
+type GetBaselineCheckConfigBaselineListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBaselineCheckConfigBaselineListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBaselineCheckConfigBaselineList)(nil)).Elem()
+}
+
+func (o GetBaselineCheckConfigBaselineListArrayOutput) ToGetBaselineCheckConfigBaselineListArrayOutput() GetBaselineCheckConfigBaselineListArrayOutput {
+	return o
+}
+
+func (o GetBaselineCheckConfigBaselineListArrayOutput) ToGetBaselineCheckConfigBaselineListArrayOutputWithContext(ctx context.Context) GetBaselineCheckConfigBaselineListArrayOutput {
+	return o
+}
+
+func (o GetBaselineCheckConfigBaselineListArrayOutput) Index(i pulumi.IntInput) GetBaselineCheckConfigBaselineListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBaselineCheckConfigBaselineList {
+		return vs[0].([]GetBaselineCheckConfigBaselineList)[vs[1].(int)]
+	}).(GetBaselineCheckConfigBaselineListOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AgentAutoProtectConfigInput)(nil)).Elem(), AgentAutoProtectConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AgentAutoProtectConfigPtrInput)(nil)).Elem(), AgentAutoProtectConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AgentEcsInstanceInput)(nil)).Elem(), AgentEcsInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AgentEcsInstancePtrInput)(nil)).Elem(), AgentEcsInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BaselineCheckConfigBaselineListInput)(nil)).Elem(), BaselineCheckConfigBaselineListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BaselineCheckConfigBaselineListArrayInput)(nil)).Elem(), BaselineCheckConfigBaselineListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAgentAutoProtectConfigInput)(nil)).Elem(), GetAgentAutoProtectConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAgentEcsInstanceInput)(nil)).Elem(), GetAgentEcsInstanceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBaselineCheckConfigBaselineListInput)(nil)).Elem(), GetBaselineCheckConfigBaselineListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBaselineCheckConfigBaselineListArrayInput)(nil)).Elem(), GetBaselineCheckConfigBaselineListArray{})
 	pulumi.RegisterOutputType(AgentAutoProtectConfigOutput{})
 	pulumi.RegisterOutputType(AgentAutoProtectConfigPtrOutput{})
 	pulumi.RegisterOutputType(AgentEcsInstanceOutput{})
 	pulumi.RegisterOutputType(AgentEcsInstancePtrOutput{})
+	pulumi.RegisterOutputType(BaselineCheckConfigBaselineListOutput{})
+	pulumi.RegisterOutputType(BaselineCheckConfigBaselineListArrayOutput{})
 	pulumi.RegisterOutputType(GetAgentAutoProtectConfigOutput{})
 	pulumi.RegisterOutputType(GetAgentEcsInstanceOutput{})
+	pulumi.RegisterOutputType(GetBaselineCheckConfigBaselineListOutput{})
+	pulumi.RegisterOutputType(GetBaselineCheckConfigBaselineListArrayOutput{})
 }

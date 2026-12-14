@@ -33,21 +33,6 @@ public final class SystemBotArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Category of the system Bot rule, such as&lt;span pulumi-lang-nodejs=&#34; llmCrawlerBot &#34; pulumi-lang-dotnet=&#34; LlmCrawlerBot &#34; pulumi-lang-go=&#34; llmCrawlerBot &#34; pulumi-lang-python=&#34; llm_crawler_bot &#34; pulumi-lang-yaml=&#34; llmCrawlerBot &#34; pulumi-lang-java=&#34; llmCrawlerBot &#34; pulumi-lang-hcl=&#34; llm_crawler_bot &#34;&gt; llmCrawlerBot &lt;/span&gt;(large model crawler),&lt;span pulumi-lang-nodejs=&#34; userBot &#34; pulumi-lang-dotnet=&#34; UserBot &#34; pulumi-lang-go=&#34; userBot &#34; pulumi-lang-python=&#34; user_bot &#34; pulumi-lang-yaml=&#34; userBot &#34; pulumi-lang-java=&#34; userBot &#34; pulumi-lang-hcl=&#34; user_bot &#34;&gt; userBot &lt;/span&gt;(user-triggered crawling),&lt;span pulumi-lang-nodejs=&#34; searchEngineBot &#34; pulumi-lang-dotnet=&#34; SearchEngineBot &#34; pulumi-lang-go=&#34; searchEngineBot &#34; pulumi-lang-python=&#34; search_engine_bot &#34; pulumi-lang-yaml=&#34; searchEngineBot &#34; pulumi-lang-java=&#34; searchEngineBot &#34; pulumi-lang-hcl=&#34; search_engine_bot &#34;&gt; searchEngineBot &lt;/span&gt;(search engine), marketing (marketing tool), etc.
-     * 
-     */
-    @Import(name="botType")
-    private @Nullable Output<String> botType;
-
-    /**
-     * @return Category of the system Bot rule, such as&lt;span pulumi-lang-nodejs=&#34; llmCrawlerBot &#34; pulumi-lang-dotnet=&#34; LlmCrawlerBot &#34; pulumi-lang-go=&#34; llmCrawlerBot &#34; pulumi-lang-python=&#34; llm_crawler_bot &#34; pulumi-lang-yaml=&#34; llmCrawlerBot &#34; pulumi-lang-java=&#34; llmCrawlerBot &#34; pulumi-lang-hcl=&#34; llm_crawler_bot &#34;&gt; llmCrawlerBot &lt;/span&gt;(large model crawler),&lt;span pulumi-lang-nodejs=&#34; userBot &#34; pulumi-lang-dotnet=&#34; UserBot &#34; pulumi-lang-go=&#34; userBot &#34; pulumi-lang-python=&#34; user_bot &#34; pulumi-lang-yaml=&#34; userBot &#34; pulumi-lang-java=&#34; userBot &#34; pulumi-lang-hcl=&#34; user_bot &#34;&gt; userBot &lt;/span&gt;(user-triggered crawling),&lt;span pulumi-lang-nodejs=&#34; searchEngineBot &#34; pulumi-lang-dotnet=&#34; SearchEngineBot &#34; pulumi-lang-go=&#34; searchEngineBot &#34; pulumi-lang-python=&#34; search_engine_bot &#34; pulumi-lang-yaml=&#34; searchEngineBot &#34; pulumi-lang-java=&#34; searchEngineBot &#34; pulumi-lang-hcl=&#34; search_engine_bot &#34;&gt; searchEngineBot &lt;/span&gt;(search engine), marketing (marketing tool), etc.
-     * 
-     */
-    public Optional<Output<String>> botType() {
-        return Optional.ofNullable(this.botType);
-    }
-
-    /**
      * Domain name to be protected by the system Bot rule.
      * 
      */
@@ -78,14 +63,14 @@ public final class SystemBotArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      * 
      */
     @Import(name="ruleTag", required=true)
     private Output<String> ruleTag;
 
     /**
-     * @return Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * @return The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      * 
      */
     public Output<String> ruleTag() {
@@ -107,15 +92,30 @@ public final class SystemBotArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.verificationExemptionTime);
     }
 
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    @Import(name="wafInstanceId")
+    private @Nullable Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public Optional<Output<String>> wafInstanceId() {
+        return Optional.ofNullable(this.wafInstanceId);
+    }
+
     private SystemBotArgs() {}
 
     private SystemBotArgs(SystemBotArgs $) {
         this.action = $.action;
-        this.botType = $.botType;
         this.host = $.host;
         this.projectName = $.projectName;
         this.ruleTag = $.ruleTag;
         this.verificationExemptionTime = $.verificationExemptionTime;
+        this.wafInstanceId = $.wafInstanceId;
     }
 
     public static Builder builder() {
@@ -155,27 +155,6 @@ public final class SystemBotArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder action(String action) {
             return action(Output.of(action));
-        }
-
-        /**
-         * @param botType Category of the system Bot rule, such as&lt;span pulumi-lang-nodejs=&#34; llmCrawlerBot &#34; pulumi-lang-dotnet=&#34; LlmCrawlerBot &#34; pulumi-lang-go=&#34; llmCrawlerBot &#34; pulumi-lang-python=&#34; llm_crawler_bot &#34; pulumi-lang-yaml=&#34; llmCrawlerBot &#34; pulumi-lang-java=&#34; llmCrawlerBot &#34; pulumi-lang-hcl=&#34; llm_crawler_bot &#34;&gt; llmCrawlerBot &lt;/span&gt;(large model crawler),&lt;span pulumi-lang-nodejs=&#34; userBot &#34; pulumi-lang-dotnet=&#34; UserBot &#34; pulumi-lang-go=&#34; userBot &#34; pulumi-lang-python=&#34; user_bot &#34; pulumi-lang-yaml=&#34; userBot &#34; pulumi-lang-java=&#34; userBot &#34; pulumi-lang-hcl=&#34; user_bot &#34;&gt; userBot &lt;/span&gt;(user-triggered crawling),&lt;span pulumi-lang-nodejs=&#34; searchEngineBot &#34; pulumi-lang-dotnet=&#34; SearchEngineBot &#34; pulumi-lang-go=&#34; searchEngineBot &#34; pulumi-lang-python=&#34; search_engine_bot &#34; pulumi-lang-yaml=&#34; searchEngineBot &#34; pulumi-lang-java=&#34; searchEngineBot &#34; pulumi-lang-hcl=&#34; search_engine_bot &#34;&gt; searchEngineBot &lt;/span&gt;(search engine), marketing (marketing tool), etc.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder botType(@Nullable Output<String> botType) {
-            $.botType = botType;
-            return this;
-        }
-
-        /**
-         * @param botType Category of the system Bot rule, such as&lt;span pulumi-lang-nodejs=&#34; llmCrawlerBot &#34; pulumi-lang-dotnet=&#34; LlmCrawlerBot &#34; pulumi-lang-go=&#34; llmCrawlerBot &#34; pulumi-lang-python=&#34; llm_crawler_bot &#34; pulumi-lang-yaml=&#34; llmCrawlerBot &#34; pulumi-lang-java=&#34; llmCrawlerBot &#34; pulumi-lang-hcl=&#34; llm_crawler_bot &#34;&gt; llmCrawlerBot &lt;/span&gt;(large model crawler),&lt;span pulumi-lang-nodejs=&#34; userBot &#34; pulumi-lang-dotnet=&#34; UserBot &#34; pulumi-lang-go=&#34; userBot &#34; pulumi-lang-python=&#34; user_bot &#34; pulumi-lang-yaml=&#34; userBot &#34; pulumi-lang-java=&#34; userBot &#34; pulumi-lang-hcl=&#34; user_bot &#34;&gt; userBot &lt;/span&gt;(user-triggered crawling),&lt;span pulumi-lang-nodejs=&#34; searchEngineBot &#34; pulumi-lang-dotnet=&#34; SearchEngineBot &#34; pulumi-lang-go=&#34; searchEngineBot &#34; pulumi-lang-python=&#34; search_engine_bot &#34; pulumi-lang-yaml=&#34; searchEngineBot &#34; pulumi-lang-java=&#34; searchEngineBot &#34; pulumi-lang-hcl=&#34; search_engine_bot &#34;&gt; searchEngineBot &lt;/span&gt;(search engine), marketing (marketing tool), etc.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder botType(String botType) {
-            return botType(Output.of(botType));
         }
 
         /**
@@ -221,7 +200,7 @@ public final class SystemBotArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleTag Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+         * @param ruleTag The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
          * 
          * @return builder
          * 
@@ -232,7 +211,7 @@ public final class SystemBotArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleTag Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+         * @param ruleTag The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
          * 
          * @return builder
          * 
@@ -260,6 +239,27 @@ public final class SystemBotArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder verificationExemptionTime(Integer verificationExemptionTime) {
             return verificationExemptionTime(Output.of(verificationExemptionTime));
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(@Nullable Output<String> wafInstanceId) {
+            $.wafInstanceId = wafInstanceId;
+            return this;
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(String wafInstanceId) {
+            return wafInstanceId(Output.of(wafInstanceId));
         }
 
         public SystemBotArgs build() {

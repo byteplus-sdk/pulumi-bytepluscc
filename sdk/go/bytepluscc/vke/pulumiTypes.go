@@ -1517,6 +1517,848 @@ func (o ClusterIrsaConfigPtrOutput) OpenIdConfigUrl() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type ClusterKubernetesConfig struct {
+	// Custom parameter configuration for Kubernetes core components
+	ControlPlaneConfig *ClusterKubernetesConfigControlPlaneConfig `pulumi:"controlPlaneConfig"`
+}
+
+// ClusterKubernetesConfigInput is an input type that accepts ClusterKubernetesConfigArgs and ClusterKubernetesConfigOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigInput` via:
+//
+//	ClusterKubernetesConfigArgs{...}
+type ClusterKubernetesConfigInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigOutput() ClusterKubernetesConfigOutput
+	ToClusterKubernetesConfigOutputWithContext(context.Context) ClusterKubernetesConfigOutput
+}
+
+type ClusterKubernetesConfigArgs struct {
+	// Custom parameter configuration for Kubernetes core components
+	ControlPlaneConfig ClusterKubernetesConfigControlPlaneConfigPtrInput `pulumi:"controlPlaneConfig"`
+}
+
+func (ClusterKubernetesConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfig)(nil)).Elem()
+}
+
+func (i ClusterKubernetesConfigArgs) ToClusterKubernetesConfigOutput() ClusterKubernetesConfigOutput {
+	return i.ToClusterKubernetesConfigOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigArgs) ToClusterKubernetesConfigOutputWithContext(ctx context.Context) ClusterKubernetesConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigOutput)
+}
+
+func (i ClusterKubernetesConfigArgs) ToClusterKubernetesConfigPtrOutput() ClusterKubernetesConfigPtrOutput {
+	return i.ToClusterKubernetesConfigPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigArgs) ToClusterKubernetesConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigOutput).ToClusterKubernetesConfigPtrOutputWithContext(ctx)
+}
+
+// ClusterKubernetesConfigPtrInput is an input type that accepts ClusterKubernetesConfigArgs, ClusterKubernetesConfigPtr and ClusterKubernetesConfigPtrOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigPtrInput` via:
+//
+//	        ClusterKubernetesConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterKubernetesConfigPtrInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigPtrOutput() ClusterKubernetesConfigPtrOutput
+	ToClusterKubernetesConfigPtrOutputWithContext(context.Context) ClusterKubernetesConfigPtrOutput
+}
+
+type clusterKubernetesConfigPtrType ClusterKubernetesConfigArgs
+
+func ClusterKubernetesConfigPtr(v *ClusterKubernetesConfigArgs) ClusterKubernetesConfigPtrInput {
+	return (*clusterKubernetesConfigPtrType)(v)
+}
+
+func (*clusterKubernetesConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfig)(nil)).Elem()
+}
+
+func (i *clusterKubernetesConfigPtrType) ToClusterKubernetesConfigPtrOutput() ClusterKubernetesConfigPtrOutput {
+	return i.ToClusterKubernetesConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterKubernetesConfigPtrType) ToClusterKubernetesConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigPtrOutput)
+}
+
+type ClusterKubernetesConfigOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfig)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigOutput) ToClusterKubernetesConfigOutput() ClusterKubernetesConfigOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigOutput) ToClusterKubernetesConfigOutputWithContext(ctx context.Context) ClusterKubernetesConfigOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigOutput) ToClusterKubernetesConfigPtrOutput() ClusterKubernetesConfigPtrOutput {
+	return o.ToClusterKubernetesConfigPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterKubernetesConfigOutput) ToClusterKubernetesConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterKubernetesConfig) *ClusterKubernetesConfig {
+		return &v
+	}).(ClusterKubernetesConfigPtrOutput)
+}
+
+// Custom parameter configuration for Kubernetes core components
+func (o ClusterKubernetesConfigOutput) ControlPlaneConfig() ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfig) *ClusterKubernetesConfigControlPlaneConfig {
+		return v.ControlPlaneConfig
+	}).(ClusterKubernetesConfigControlPlaneConfigPtrOutput)
+}
+
+type ClusterKubernetesConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfig)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigPtrOutput) ToClusterKubernetesConfigPtrOutput() ClusterKubernetesConfigPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigPtrOutput) ToClusterKubernetesConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigPtrOutput) Elem() ClusterKubernetesConfigOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfig) ClusterKubernetesConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterKubernetesConfig
+		return ret
+	}).(ClusterKubernetesConfigOutput)
+}
+
+// Custom parameter configuration for Kubernetes core components
+func (o ClusterKubernetesConfigPtrOutput) ControlPlaneConfig() ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfig) *ClusterKubernetesConfigControlPlaneConfig {
+		if v == nil {
+			return nil
+		}
+		return v.ControlPlaneConfig
+	}).(ClusterKubernetesConfigControlPlaneConfigPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfig struct {
+	// Custom parameter configuration for the kube-apiserver component
+	KubeApiServerConfig *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig `pulumi:"kubeApiServerConfig"`
+}
+
+// ClusterKubernetesConfigControlPlaneConfigInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigArgs and ClusterKubernetesConfigControlPlaneConfigOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigInput` via:
+//
+//	ClusterKubernetesConfigControlPlaneConfigArgs{...}
+type ClusterKubernetesConfigControlPlaneConfigInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigOutput() ClusterKubernetesConfigControlPlaneConfigOutput
+	ToClusterKubernetesConfigControlPlaneConfigOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigOutput
+}
+
+type ClusterKubernetesConfigControlPlaneConfigArgs struct {
+	// Custom parameter configuration for the kube-apiserver component
+	KubeApiServerConfig ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrInput `pulumi:"kubeApiServerConfig"`
+}
+
+func (ClusterKubernetesConfigControlPlaneConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfig)(nil)).Elem()
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigArgs) ToClusterKubernetesConfigControlPlaneConfigOutput() ClusterKubernetesConfigControlPlaneConfigOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigArgs) ToClusterKubernetesConfigControlPlaneConfigOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigOutput)
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigArgs) ToClusterKubernetesConfigControlPlaneConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigArgs) ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigOutput).ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(ctx)
+}
+
+// ClusterKubernetesConfigControlPlaneConfigPtrInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigArgs, ClusterKubernetesConfigControlPlaneConfigPtr and ClusterKubernetesConfigControlPlaneConfigPtrOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigPtrInput` via:
+//
+//	        ClusterKubernetesConfigControlPlaneConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterKubernetesConfigControlPlaneConfigPtrInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigPtrOutput
+	ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigPtrOutput
+}
+
+type clusterKubernetesConfigControlPlaneConfigPtrType ClusterKubernetesConfigControlPlaneConfigArgs
+
+func ClusterKubernetesConfigControlPlaneConfigPtr(v *ClusterKubernetesConfigControlPlaneConfigArgs) ClusterKubernetesConfigControlPlaneConfigPtrInput {
+	return (*clusterKubernetesConfigControlPlaneConfigPtrType)(v)
+}
+
+func (*clusterKubernetesConfigControlPlaneConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfig)(nil)).Elem()
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigPtrType) ToClusterKubernetesConfigControlPlaneConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigPtrType) ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfig)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigOutput) ToClusterKubernetesConfigControlPlaneConfigOutput() ClusterKubernetesConfigControlPlaneConfigOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigOutput) ToClusterKubernetesConfigControlPlaneConfigOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigOutput) ToClusterKubernetesConfigControlPlaneConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return o.ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigOutput) ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterKubernetesConfigControlPlaneConfig) *ClusterKubernetesConfigControlPlaneConfig {
+		return &v
+	}).(ClusterKubernetesConfigControlPlaneConfigPtrOutput)
+}
+
+// Custom parameter configuration for the kube-apiserver component
+func (o ClusterKubernetesConfigControlPlaneConfigOutput) KubeApiServerConfig() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfig) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+		return v.KubeApiServerConfig
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfig)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigPtrOutput) ToClusterKubernetesConfigControlPlaneConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigPtrOutput) ToClusterKubernetesConfigControlPlaneConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigPtrOutput) Elem() ClusterKubernetesConfigControlPlaneConfigOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfig) ClusterKubernetesConfigControlPlaneConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterKubernetesConfigControlPlaneConfig
+		return ret
+	}).(ClusterKubernetesConfigControlPlaneConfigOutput)
+}
+
+// Custom parameter configuration for the kube-apiserver component
+func (o ClusterKubernetesConfigControlPlaneConfigPtrOutput) KubeApiServerConfig() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfig) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+		if v == nil {
+			return nil
+		}
+		return v.KubeApiServerConfig
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig struct {
+	// Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+	AdmissionPlugins *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins `pulumi:"admissionPlugins"`
+	// Feature gate configuration for kube-apiserver
+	FeatureGates *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates `pulumi:"featureGates"`
+}
+
+// ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs and ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput` via:
+//
+//	ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs{...}
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs struct {
+	// Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+	AdmissionPlugins ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrInput `pulumi:"admissionPlugins"`
+	// Feature gate configuration for kube-apiserver
+	FeatureGates ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrInput `pulumi:"featureGates"`
+}
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig)(nil)).Elem()
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput)
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput).ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(ctx)
+}
+
+// ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs, ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtr and ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrInput` via:
+//
+//	        ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput
+}
+
+type clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrType ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs
+
+func ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtr(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrInput {
+	return (*clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrType)(v)
+}
+
+func (*clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig)(nil)).Elem()
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrType) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrType) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return o.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+		return &v
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput)
+}
+
+// Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) AdmissionPlugins() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+		return v.AdmissionPlugins
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput)
+}
+
+// Feature gate configuration for kube-apiserver
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) FeatureGates() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+		return v.FeatureGates
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput) Elem() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig
+		return ret
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput)
+}
+
+// Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput) AdmissionPlugins() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+		if v == nil {
+			return nil
+		}
+		return v.AdmissionPlugins
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput)
+}
+
+// Feature gate configuration for kube-apiserver
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput) FeatureGates() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+		if v == nil {
+			return nil
+		}
+		return v.FeatureGates
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins struct {
+	// Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+	AlwaysPullImages *bool `pulumi:"alwaysPullImages"`
+	// Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+	PodNodeSelector *bool `pulumi:"podNodeSelector"`
+	// Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+	PodTolerationRestriction *bool `pulumi:"podTolerationRestriction"`
+}
+
+// ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs and ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput` via:
+//
+//	ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs{...}
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs struct {
+	// Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+	AlwaysPullImages pulumi.BoolPtrInput `pulumi:"alwaysPullImages"`
+	// Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+	PodNodeSelector pulumi.BoolPtrInput `pulumi:"podNodeSelector"`
+	// Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+	PodTolerationRestriction pulumi.BoolPtrInput `pulumi:"podTolerationRestriction"`
+}
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins)(nil)).Elem()
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput)
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput).ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(ctx)
+}
+
+// ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs, ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtr and ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrInput` via:
+//
+//	        ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput
+}
+
+type clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrType ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs
+
+func ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtr(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrInput {
+	return (*clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrType)(v)
+}
+
+func (*clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins)(nil)).Elem()
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrType) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrType) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return o.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+		return &v
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput)
+}
+
+// Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) AlwaysPullImages() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) *bool {
+		return v.AlwaysPullImages
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) PodNodeSelector() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) *bool {
+		return v.PodNodeSelector
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) PodTolerationRestriction() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) *bool {
+		return v.PodTolerationRestriction
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput) Elem() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins
+		return ret
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput)
+}
+
+// Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput) AlwaysPullImages() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AlwaysPullImages
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput) PodNodeSelector() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PodNodeSelector
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput) PodTolerationRestriction() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PodTolerationRestriction
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates struct {
+	// Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+	ClusterTrustBundle *bool `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+	ClusterTrustBundleProjection *bool `pulumi:"clusterTrustBundleProjection"`
+	// Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+	ImageVolume *bool `pulumi:"imageVolume"`
+	// Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+	PodCertificateRequest *bool `pulumi:"podCertificateRequest"`
+	// Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+	SidecarSetServerlessPod *bool `pulumi:"sidecarSetServerlessPod"`
+}
+
+// ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs and ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput` via:
+//
+//	ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs{...}
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs struct {
+	// Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+	ClusterTrustBundle pulumi.BoolPtrInput `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+	ClusterTrustBundleProjection pulumi.BoolPtrInput `pulumi:"clusterTrustBundleProjection"`
+	// Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+	ImageVolume pulumi.BoolPtrInput `pulumi:"imageVolume"`
+	// Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+	PodCertificateRequest pulumi.BoolPtrInput `pulumi:"podCertificateRequest"`
+	// Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+	SidecarSetServerlessPod pulumi.BoolPtrInput `pulumi:"sidecarSetServerlessPod"`
+}
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates)(nil)).Elem()
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput)
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput).ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(ctx)
+}
+
+// ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrInput is an input type that accepts ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs, ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtr and ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput values.
+// You can construct a concrete instance of `ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrInput` via:
+//
+//	        ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrInput interface {
+	pulumi.Input
+
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput
+	ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput
+}
+
+type clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrType ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs
+
+func ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtr(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrInput {
+	return (*clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrType)(v)
+}
+
+func (*clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates)(nil)).Elem()
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrType) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return i.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrType) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return o.ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+		return &v
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput)
+}
+
+// Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ClusterTrustBundle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		return v.ClusterTrustBundle
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ClusterTrustBundleProjection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		return v.ClusterTrustBundleProjection
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ImageVolume() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		return v.ImageVolume
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) PodCertificateRequest() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		return v.PodCertificateRequest
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) SidecarSetServerlessPod() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		return v.SidecarSetServerlessPod
+	}).(pulumi.BoolPtrOutput)
+}
+
+type ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates)(nil)).Elem()
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) ToClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutputWithContext(ctx context.Context) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput {
+	return o
+}
+
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) Elem() ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates
+		return ret
+	}).(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput)
+}
+
+// Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) ClusterTrustBundle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterTrustBundle
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) ClusterTrustBundleProjection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterTrustBundleProjection
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) ImageVolume() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ImageVolume
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) PodCertificateRequest() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PodCertificateRequest
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+func (o ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput) SidecarSetServerlessPod() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SidecarSetServerlessPod
+	}).(pulumi.BoolPtrOutput)
+}
+
 type ClusterLoggingConfig struct {
 	// Cluster log project (Log Project) ID. If empty, the cluster log project has not been created.
 	LogProjectId *string `pulumi:"logProjectId"`
@@ -1790,6 +2632,162 @@ func (o ClusterLoggingConfigLogSetupArrayOutput) Index(i pulumi.IntInput) Cluste
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterLoggingConfigLogSetup {
 		return vs[0].([]ClusterLoggingConfigLogSetup)[vs[1].(int)]
 	}).(ClusterLoggingConfigLogSetupOutput)
+}
+
+type ClusterMaintenanceWindowConfig struct {
+	// End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+	ExemptEndDate *string `pulumi:"exemptEndDate"`
+	// Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+	ExemptStartDate *string `pulumi:"exemptStartDate"`
+}
+
+// ClusterMaintenanceWindowConfigInput is an input type that accepts ClusterMaintenanceWindowConfigArgs and ClusterMaintenanceWindowConfigOutput values.
+// You can construct a concrete instance of `ClusterMaintenanceWindowConfigInput` via:
+//
+//	ClusterMaintenanceWindowConfigArgs{...}
+type ClusterMaintenanceWindowConfigInput interface {
+	pulumi.Input
+
+	ToClusterMaintenanceWindowConfigOutput() ClusterMaintenanceWindowConfigOutput
+	ToClusterMaintenanceWindowConfigOutputWithContext(context.Context) ClusterMaintenanceWindowConfigOutput
+}
+
+type ClusterMaintenanceWindowConfigArgs struct {
+	// End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+	ExemptEndDate pulumi.StringPtrInput `pulumi:"exemptEndDate"`
+	// Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+	ExemptStartDate pulumi.StringPtrInput `pulumi:"exemptStartDate"`
+}
+
+func (ClusterMaintenanceWindowConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterMaintenanceWindowConfig)(nil)).Elem()
+}
+
+func (i ClusterMaintenanceWindowConfigArgs) ToClusterMaintenanceWindowConfigOutput() ClusterMaintenanceWindowConfigOutput {
+	return i.ToClusterMaintenanceWindowConfigOutputWithContext(context.Background())
+}
+
+func (i ClusterMaintenanceWindowConfigArgs) ToClusterMaintenanceWindowConfigOutputWithContext(ctx context.Context) ClusterMaintenanceWindowConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterMaintenanceWindowConfigOutput)
+}
+
+func (i ClusterMaintenanceWindowConfigArgs) ToClusterMaintenanceWindowConfigPtrOutput() ClusterMaintenanceWindowConfigPtrOutput {
+	return i.ToClusterMaintenanceWindowConfigPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterMaintenanceWindowConfigArgs) ToClusterMaintenanceWindowConfigPtrOutputWithContext(ctx context.Context) ClusterMaintenanceWindowConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterMaintenanceWindowConfigOutput).ToClusterMaintenanceWindowConfigPtrOutputWithContext(ctx)
+}
+
+// ClusterMaintenanceWindowConfigPtrInput is an input type that accepts ClusterMaintenanceWindowConfigArgs, ClusterMaintenanceWindowConfigPtr and ClusterMaintenanceWindowConfigPtrOutput values.
+// You can construct a concrete instance of `ClusterMaintenanceWindowConfigPtrInput` via:
+//
+//	        ClusterMaintenanceWindowConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterMaintenanceWindowConfigPtrInput interface {
+	pulumi.Input
+
+	ToClusterMaintenanceWindowConfigPtrOutput() ClusterMaintenanceWindowConfigPtrOutput
+	ToClusterMaintenanceWindowConfigPtrOutputWithContext(context.Context) ClusterMaintenanceWindowConfigPtrOutput
+}
+
+type clusterMaintenanceWindowConfigPtrType ClusterMaintenanceWindowConfigArgs
+
+func ClusterMaintenanceWindowConfigPtr(v *ClusterMaintenanceWindowConfigArgs) ClusterMaintenanceWindowConfigPtrInput {
+	return (*clusterMaintenanceWindowConfigPtrType)(v)
+}
+
+func (*clusterMaintenanceWindowConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterMaintenanceWindowConfig)(nil)).Elem()
+}
+
+func (i *clusterMaintenanceWindowConfigPtrType) ToClusterMaintenanceWindowConfigPtrOutput() ClusterMaintenanceWindowConfigPtrOutput {
+	return i.ToClusterMaintenanceWindowConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterMaintenanceWindowConfigPtrType) ToClusterMaintenanceWindowConfigPtrOutputWithContext(ctx context.Context) ClusterMaintenanceWindowConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterMaintenanceWindowConfigPtrOutput)
+}
+
+type ClusterMaintenanceWindowConfigOutput struct{ *pulumi.OutputState }
+
+func (ClusterMaintenanceWindowConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterMaintenanceWindowConfig)(nil)).Elem()
+}
+
+func (o ClusterMaintenanceWindowConfigOutput) ToClusterMaintenanceWindowConfigOutput() ClusterMaintenanceWindowConfigOutput {
+	return o
+}
+
+func (o ClusterMaintenanceWindowConfigOutput) ToClusterMaintenanceWindowConfigOutputWithContext(ctx context.Context) ClusterMaintenanceWindowConfigOutput {
+	return o
+}
+
+func (o ClusterMaintenanceWindowConfigOutput) ToClusterMaintenanceWindowConfigPtrOutput() ClusterMaintenanceWindowConfigPtrOutput {
+	return o.ToClusterMaintenanceWindowConfigPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterMaintenanceWindowConfigOutput) ToClusterMaintenanceWindowConfigPtrOutputWithContext(ctx context.Context) ClusterMaintenanceWindowConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterMaintenanceWindowConfig) *ClusterMaintenanceWindowConfig {
+		return &v
+	}).(ClusterMaintenanceWindowConfigPtrOutput)
+}
+
+// End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+func (o ClusterMaintenanceWindowConfigOutput) ExemptEndDate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterMaintenanceWindowConfig) *string { return v.ExemptEndDate }).(pulumi.StringPtrOutput)
+}
+
+// Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+func (o ClusterMaintenanceWindowConfigOutput) ExemptStartDate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterMaintenanceWindowConfig) *string { return v.ExemptStartDate }).(pulumi.StringPtrOutput)
+}
+
+type ClusterMaintenanceWindowConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterMaintenanceWindowConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterMaintenanceWindowConfig)(nil)).Elem()
+}
+
+func (o ClusterMaintenanceWindowConfigPtrOutput) ToClusterMaintenanceWindowConfigPtrOutput() ClusterMaintenanceWindowConfigPtrOutput {
+	return o
+}
+
+func (o ClusterMaintenanceWindowConfigPtrOutput) ToClusterMaintenanceWindowConfigPtrOutputWithContext(ctx context.Context) ClusterMaintenanceWindowConfigPtrOutput {
+	return o
+}
+
+func (o ClusterMaintenanceWindowConfigPtrOutput) Elem() ClusterMaintenanceWindowConfigOutput {
+	return o.ApplyT(func(v *ClusterMaintenanceWindowConfig) ClusterMaintenanceWindowConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterMaintenanceWindowConfig
+		return ret
+	}).(ClusterMaintenanceWindowConfigOutput)
+}
+
+// End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+func (o ClusterMaintenanceWindowConfigPtrOutput) ExemptEndDate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterMaintenanceWindowConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExemptEndDate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+func (o ClusterMaintenanceWindowConfigPtrOutput) ExemptStartDate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterMaintenanceWindowConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExemptStartDate
+	}).(pulumi.StringPtrOutput)
 }
 
 type ClusterMonitoringConfig struct {
@@ -8745,7 +9743,7 @@ type NodePoolKubernetesConfigKubeletConfig struct {
 	// A set of hard thresholds that trigger Pod eviction. For detailed parameter explanations, see the Kubernetes official documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). To explicitly disable, set the threshold for any resource to 0% or 100%. Default values: memory.available: "100Mi", nodefs.available: "10%", nodefs.inodesFree: "5%", imagefs.available: "15%".
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	EvictionHards []NodePoolKubernetesConfigKubeletConfigEvictionHard `pulumi:"evictionHards"`
-	// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+	// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
 	FeatureGates *NodePoolKubernetesConfigKubeletConfigFeatureGates `pulumi:"featureGates"`
 	// Maximum burst request count sent to APIServer per second. Integer value, range: 1–100, default is 10. Note: This value must be greater than or equal to the value of the KubeApiQps parameter.
 	KubeApiBurst *int `pulumi:"kubeApiBurst"`
@@ -8788,7 +9786,7 @@ type NodePoolKubernetesConfigKubeletConfigArgs struct {
 	// A set of hard thresholds that trigger Pod eviction. For detailed parameter explanations, see the Kubernetes official documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). To explicitly disable, set the threshold for any resource to 0% or 100%. Default values: memory.available: "100Mi", nodefs.available: "10%", nodefs.inodesFree: "5%", imagefs.available: "15%".
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	EvictionHards NodePoolKubernetesConfigKubeletConfigEvictionHardArrayInput `pulumi:"evictionHards"`
-	// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+	// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
 	FeatureGates NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrInput `pulumi:"featureGates"`
 	// Maximum burst request count sent to APIServer per second. Integer value, range: 1–100, default is 10. Note: This value must be greater than or equal to the value of the KubeApiQps parameter.
 	KubeApiBurst pulumi.IntPtrInput `pulumi:"kubeApiBurst"`
@@ -8904,7 +9902,7 @@ func (o NodePoolKubernetesConfigKubeletConfigOutput) EvictionHards() NodePoolKub
 	}).(NodePoolKubernetesConfigKubeletConfigEvictionHardArrayOutput)
 }
 
-// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
 func (o NodePoolKubernetesConfigKubeletConfigOutput) FeatureGates() NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput {
 	return o.ApplyT(func(v NodePoolKubernetesConfigKubeletConfig) *NodePoolKubernetesConfigKubeletConfigFeatureGates {
 		return v.FeatureGates
@@ -9012,7 +10010,7 @@ func (o NodePoolKubernetesConfigKubeletConfigPtrOutput) EvictionHards() NodePool
 	}).(NodePoolKubernetesConfigKubeletConfigEvictionHardArrayOutput)
 }
 
-// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
 func (o NodePoolKubernetesConfigKubeletConfigPtrOutput) FeatureGates() NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput {
 	return o.ApplyT(func(v *NodePoolKubernetesConfigKubeletConfig) *NodePoolKubernetesConfigKubeletConfigFeatureGates {
 		if v == nil {
@@ -9231,8 +10229,14 @@ func (o NodePoolKubernetesConfigKubeletConfigEvictionHardArrayOutput) Index(i pu
 }
 
 type NodePoolKubernetesConfigKubeletConfigFeatureGates struct {
+	// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+	ClusterTrustBundle *bool `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+	ClusterTrustBundleProjection *bool `pulumi:"clusterTrustBundleProjection"`
 	// Enable Pod vertical scaling. Options: true: enabled. false: disabled.
 	InPlacePodVerticalScaling *bool `pulumi:"inPlacePodVerticalScaling"`
+	// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+	PodCertificateRequest *bool `pulumi:"podCertificateRequest"`
 	// Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
 	QoSResourceManager *bool `pulumi:"qoSResourceManager"`
 }
@@ -9249,8 +10253,14 @@ type NodePoolKubernetesConfigKubeletConfigFeatureGatesInput interface {
 }
 
 type NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs struct {
+	// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+	ClusterTrustBundle pulumi.BoolPtrInput `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+	ClusterTrustBundleProjection pulumi.BoolPtrInput `pulumi:"clusterTrustBundleProjection"`
 	// Enable Pod vertical scaling. Options: true: enabled. false: disabled.
 	InPlacePodVerticalScaling pulumi.BoolPtrInput `pulumi:"inPlacePodVerticalScaling"`
+	// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+	PodCertificateRequest pulumi.BoolPtrInput `pulumi:"podCertificateRequest"`
 	// Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
 	QoSResourceManager pulumi.BoolPtrInput `pulumi:"qoSResourceManager"`
 }
@@ -9332,9 +10342,24 @@ func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) ToNodePoolKuber
 	}).(NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput)
 }
 
+// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) ClusterTrustBundle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool { return v.ClusterTrustBundle }).(pulumi.BoolPtrOutput)
+}
+
+// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) ClusterTrustBundleProjection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool { return v.ClusterTrustBundleProjection }).(pulumi.BoolPtrOutput)
+}
+
 // Enable Pod vertical scaling. Options: true: enabled. false: disabled.
 func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) InPlacePodVerticalScaling() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool { return v.InPlacePodVerticalScaling }).(pulumi.BoolPtrOutput)
+}
+
+// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) PodCertificateRequest() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool { return v.PodCertificateRequest }).(pulumi.BoolPtrOutput)
 }
 
 // Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
@@ -9366,6 +10391,26 @@ func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput) Elem() NodeP
 	}).(NodePoolKubernetesConfigKubeletConfigFeatureGatesOutput)
 }
 
+// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput) ClusterTrustBundle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterTrustBundle
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput) ClusterTrustBundleProjection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterTrustBundleProjection
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Enable Pod vertical scaling. Options: true: enabled. false: disabled.
 func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput) InPlacePodVerticalScaling() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool {
@@ -9373,6 +10418,16 @@ func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput) InPlacePodVe
 			return nil
 		}
 		return v.InPlacePodVerticalScaling
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+func (o NodePoolKubernetesConfigKubeletConfigFeatureGatesPtrOutput) PodCertificateRequest() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NodePoolKubernetesConfigKubeletConfigFeatureGates) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PodCertificateRequest
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -13889,6 +14944,353 @@ func (o GetClusterIrsaConfigOutput) OpenIdConfigUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterIrsaConfig) string { return v.OpenIdConfigUrl }).(pulumi.StringOutput)
 }
 
+type GetClusterKubernetesConfig struct {
+	// Custom parameter configuration for Kubernetes core components
+	ControlPlaneConfig GetClusterKubernetesConfigControlPlaneConfig `pulumi:"controlPlaneConfig"`
+}
+
+// GetClusterKubernetesConfigInput is an input type that accepts GetClusterKubernetesConfigArgs and GetClusterKubernetesConfigOutput values.
+// You can construct a concrete instance of `GetClusterKubernetesConfigInput` via:
+//
+//	GetClusterKubernetesConfigArgs{...}
+type GetClusterKubernetesConfigInput interface {
+	pulumi.Input
+
+	ToGetClusterKubernetesConfigOutput() GetClusterKubernetesConfigOutput
+	ToGetClusterKubernetesConfigOutputWithContext(context.Context) GetClusterKubernetesConfigOutput
+}
+
+type GetClusterKubernetesConfigArgs struct {
+	// Custom parameter configuration for Kubernetes core components
+	ControlPlaneConfig GetClusterKubernetesConfigControlPlaneConfigInput `pulumi:"controlPlaneConfig"`
+}
+
+func (GetClusterKubernetesConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfig)(nil)).Elem()
+}
+
+func (i GetClusterKubernetesConfigArgs) ToGetClusterKubernetesConfigOutput() GetClusterKubernetesConfigOutput {
+	return i.ToGetClusterKubernetesConfigOutputWithContext(context.Background())
+}
+
+func (i GetClusterKubernetesConfigArgs) ToGetClusterKubernetesConfigOutputWithContext(ctx context.Context) GetClusterKubernetesConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterKubernetesConfigOutput)
+}
+
+type GetClusterKubernetesConfigOutput struct{ *pulumi.OutputState }
+
+func (GetClusterKubernetesConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfig)(nil)).Elem()
+}
+
+func (o GetClusterKubernetesConfigOutput) ToGetClusterKubernetesConfigOutput() GetClusterKubernetesConfigOutput {
+	return o
+}
+
+func (o GetClusterKubernetesConfigOutput) ToGetClusterKubernetesConfigOutputWithContext(ctx context.Context) GetClusterKubernetesConfigOutput {
+	return o
+}
+
+// Custom parameter configuration for Kubernetes core components
+func (o GetClusterKubernetesConfigOutput) ControlPlaneConfig() GetClusterKubernetesConfigControlPlaneConfigOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfig) GetClusterKubernetesConfigControlPlaneConfig {
+		return v.ControlPlaneConfig
+	}).(GetClusterKubernetesConfigControlPlaneConfigOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfig struct {
+	// Custom parameter configuration for the kube-apiserver component
+	KubeApiServerConfig GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig `pulumi:"kubeApiServerConfig"`
+}
+
+// GetClusterKubernetesConfigControlPlaneConfigInput is an input type that accepts GetClusterKubernetesConfigControlPlaneConfigArgs and GetClusterKubernetesConfigControlPlaneConfigOutput values.
+// You can construct a concrete instance of `GetClusterKubernetesConfigControlPlaneConfigInput` via:
+//
+//	GetClusterKubernetesConfigControlPlaneConfigArgs{...}
+type GetClusterKubernetesConfigControlPlaneConfigInput interface {
+	pulumi.Input
+
+	ToGetClusterKubernetesConfigControlPlaneConfigOutput() GetClusterKubernetesConfigControlPlaneConfigOutput
+	ToGetClusterKubernetesConfigControlPlaneConfigOutputWithContext(context.Context) GetClusterKubernetesConfigControlPlaneConfigOutput
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigArgs struct {
+	// Custom parameter configuration for the kube-apiserver component
+	KubeApiServerConfig GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput `pulumi:"kubeApiServerConfig"`
+}
+
+func (GetClusterKubernetesConfigControlPlaneConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfig)(nil)).Elem()
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigArgs) ToGetClusterKubernetesConfigControlPlaneConfigOutput() GetClusterKubernetesConfigControlPlaneConfigOutput {
+	return i.ToGetClusterKubernetesConfigControlPlaneConfigOutputWithContext(context.Background())
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigArgs) ToGetClusterKubernetesConfigControlPlaneConfigOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterKubernetesConfigControlPlaneConfigOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigOutput struct{ *pulumi.OutputState }
+
+func (GetClusterKubernetesConfigControlPlaneConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfig)(nil)).Elem()
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigOutput) ToGetClusterKubernetesConfigControlPlaneConfigOutput() GetClusterKubernetesConfigControlPlaneConfigOutput {
+	return o
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigOutput) ToGetClusterKubernetesConfigControlPlaneConfigOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigOutput {
+	return o
+}
+
+// Custom parameter configuration for the kube-apiserver component
+func (o GetClusterKubernetesConfigControlPlaneConfigOutput) KubeApiServerConfig() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfig) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+		return v.KubeApiServerConfig
+	}).(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig struct {
+	// Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+	AdmissionPlugins GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins `pulumi:"admissionPlugins"`
+	// Feature gate configuration for kube-apiserver
+	FeatureGates GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates `pulumi:"featureGates"`
+}
+
+// GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput is an input type that accepts GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs and GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput values.
+// You can construct a concrete instance of `GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput` via:
+//
+//	GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs{...}
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput interface {
+	pulumi.Input
+
+	ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput
+	ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs struct {
+	// Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+	AdmissionPlugins GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput `pulumi:"admissionPlugins"`
+	// Feature gate configuration for kube-apiserver
+	FeatureGates GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput `pulumi:"featureGates"`
+}
+
+func (GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig)(nil)).Elem()
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return i.ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(context.Background())
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput struct{ *pulumi.OutputState }
+
+func (GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig)(nil)).Elem()
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return o
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput {
+	return o
+}
+
+// Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) AdmissionPlugins() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+		return v.AdmissionPlugins
+	}).(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput)
+}
+
+// Feature gate configuration for kube-apiserver
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput) FeatureGates() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+		return v.FeatureGates
+	}).(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins struct {
+	// Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+	AlwaysPullImages bool `pulumi:"alwaysPullImages"`
+	// Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+	PodNodeSelector bool `pulumi:"podNodeSelector"`
+	// Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+	PodTolerationRestriction bool `pulumi:"podTolerationRestriction"`
+}
+
+// GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput is an input type that accepts GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs and GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput values.
+// You can construct a concrete instance of `GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput` via:
+//
+//	GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs{...}
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput interface {
+	pulumi.Input
+
+	ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput
+	ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs struct {
+	// Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+	AlwaysPullImages pulumi.BoolInput `pulumi:"alwaysPullImages"`
+	// Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+	PodNodeSelector pulumi.BoolInput `pulumi:"podNodeSelector"`
+	// Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+	PodTolerationRestriction pulumi.BoolInput `pulumi:"podTolerationRestriction"`
+}
+
+func (GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins)(nil)).Elem()
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return i.ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(context.Background())
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput struct{ *pulumi.OutputState }
+
+func (GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins)(nil)).Elem()
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return o
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput {
+	return o
+}
+
+// Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) AlwaysPullImages() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) bool {
+		return v.AlwaysPullImages
+	}).(pulumi.BoolOutput)
+}
+
+// Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) PodNodeSelector() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) bool {
+		return v.PodNodeSelector
+	}).(pulumi.BoolOutput)
+}
+
+// Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput) PodTolerationRestriction() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins) bool {
+		return v.PodTolerationRestriction
+	}).(pulumi.BoolOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates struct {
+	// Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+	ClusterTrustBundle bool `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+	ClusterTrustBundleProjection bool `pulumi:"clusterTrustBundleProjection"`
+	// Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+	ImageVolume bool `pulumi:"imageVolume"`
+	// Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+	PodCertificateRequest bool `pulumi:"podCertificateRequest"`
+	// Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+	SidecarSetServerlessPod bool `pulumi:"sidecarSetServerlessPod"`
+}
+
+// GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput is an input type that accepts GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs and GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput values.
+// You can construct a concrete instance of `GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput` via:
+//
+//	GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs{...}
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput interface {
+	pulumi.Input
+
+	ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput
+	ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs struct {
+	// Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+	ClusterTrustBundle pulumi.BoolInput `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+	ClusterTrustBundleProjection pulumi.BoolInput `pulumi:"clusterTrustBundleProjection"`
+	// Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+	ImageVolume pulumi.BoolInput `pulumi:"imageVolume"`
+	// Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+	PodCertificateRequest pulumi.BoolInput `pulumi:"podCertificateRequest"`
+	// Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+	SidecarSetServerlessPod pulumi.BoolInput `pulumi:"sidecarSetServerlessPod"`
+}
+
+func (GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates)(nil)).Elem()
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return i.ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(context.Background())
+}
+
+func (i GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput)
+}
+
+type GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput struct{ *pulumi.OutputState }
+
+func (GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates)(nil)).Elem()
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput() GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return o
+}
+
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ToGetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutputWithContext(ctx context.Context) GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput {
+	return o
+}
+
+// Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ClusterTrustBundle() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) bool {
+		return v.ClusterTrustBundle
+	}).(pulumi.BoolOutput)
+}
+
+// Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ClusterTrustBundleProjection() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) bool {
+		return v.ClusterTrustBundleProjection
+	}).(pulumi.BoolOutput)
+}
+
+// Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) ImageVolume() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) bool {
+		return v.ImageVolume
+	}).(pulumi.BoolOutput)
+}
+
+// Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) PodCertificateRequest() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) bool {
+		return v.PodCertificateRequest
+	}).(pulumi.BoolOutput)
+}
+
+// Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+func (o GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput) SidecarSetServerlessPod() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates) bool {
+		return v.SidecarSetServerlessPod
+	}).(pulumi.BoolOutput)
+}
+
 type GetClusterLoggingConfig struct {
 	// Cluster log project (Log Project) ID. If empty, the cluster log project has not been created.
 	LogProjectId string `pulumi:"logProjectId"`
@@ -14072,6 +15474,67 @@ func (o GetClusterLoggingConfigLogSetupArrayOutput) Index(i pulumi.IntInput) Get
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClusterLoggingConfigLogSetup {
 		return vs[0].([]GetClusterLoggingConfigLogSetup)[vs[1].(int)]
 	}).(GetClusterLoggingConfigLogSetupOutput)
+}
+
+type GetClusterMaintenanceWindowConfig struct {
+	// End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+	ExemptEndDate string `pulumi:"exemptEndDate"`
+	// Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+	ExemptStartDate string `pulumi:"exemptStartDate"`
+}
+
+// GetClusterMaintenanceWindowConfigInput is an input type that accepts GetClusterMaintenanceWindowConfigArgs and GetClusterMaintenanceWindowConfigOutput values.
+// You can construct a concrete instance of `GetClusterMaintenanceWindowConfigInput` via:
+//
+//	GetClusterMaintenanceWindowConfigArgs{...}
+type GetClusterMaintenanceWindowConfigInput interface {
+	pulumi.Input
+
+	ToGetClusterMaintenanceWindowConfigOutput() GetClusterMaintenanceWindowConfigOutput
+	ToGetClusterMaintenanceWindowConfigOutputWithContext(context.Context) GetClusterMaintenanceWindowConfigOutput
+}
+
+type GetClusterMaintenanceWindowConfigArgs struct {
+	// End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+	ExemptEndDate pulumi.StringInput `pulumi:"exemptEndDate"`
+	// Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+	ExemptStartDate pulumi.StringInput `pulumi:"exemptStartDate"`
+}
+
+func (GetClusterMaintenanceWindowConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterMaintenanceWindowConfig)(nil)).Elem()
+}
+
+func (i GetClusterMaintenanceWindowConfigArgs) ToGetClusterMaintenanceWindowConfigOutput() GetClusterMaintenanceWindowConfigOutput {
+	return i.ToGetClusterMaintenanceWindowConfigOutputWithContext(context.Background())
+}
+
+func (i GetClusterMaintenanceWindowConfigArgs) ToGetClusterMaintenanceWindowConfigOutputWithContext(ctx context.Context) GetClusterMaintenanceWindowConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterMaintenanceWindowConfigOutput)
+}
+
+type GetClusterMaintenanceWindowConfigOutput struct{ *pulumi.OutputState }
+
+func (GetClusterMaintenanceWindowConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterMaintenanceWindowConfig)(nil)).Elem()
+}
+
+func (o GetClusterMaintenanceWindowConfigOutput) ToGetClusterMaintenanceWindowConfigOutput() GetClusterMaintenanceWindowConfigOutput {
+	return o
+}
+
+func (o GetClusterMaintenanceWindowConfigOutput) ToGetClusterMaintenanceWindowConfigOutputWithContext(ctx context.Context) GetClusterMaintenanceWindowConfigOutput {
+	return o
+}
+
+// End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+func (o GetClusterMaintenanceWindowConfigOutput) ExemptEndDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClusterMaintenanceWindowConfig) string { return v.ExemptEndDate }).(pulumi.StringOutput)
+}
+
+// Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+func (o GetClusterMaintenanceWindowConfigOutput) ExemptStartDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClusterMaintenanceWindowConfig) string { return v.ExemptStartDate }).(pulumi.StringOutput)
 }
 
 type GetClusterMonitoringConfig struct {
@@ -17841,7 +19304,7 @@ type GetNodePoolKubernetesConfigKubeletConfig struct {
 	CpuManagerPolicy string `pulumi:"cpuManagerPolicy"`
 	// A set of hard thresholds that trigger Pod eviction. For detailed parameter explanations, see the Kubernetes official documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). To explicitly disable, set the threshold for any resource to 0% or 100%. Default values: memory.available: "100Mi", nodefs.available: "10%", nodefs.inodesFree: "5%", imagefs.available: "15%".
 	EvictionHards []GetNodePoolKubernetesConfigKubeletConfigEvictionHard `pulumi:"evictionHards"`
-	// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+	// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
 	FeatureGates GetNodePoolKubernetesConfigKubeletConfigFeatureGates `pulumi:"featureGates"`
 	// Maximum burst request count sent to APIServer per second. Integer value, range: 1–100, default is 10. Note: This value must be greater than or equal to the value of the KubeApiQps parameter.
 	KubeApiBurst int `pulumi:"kubeApiBurst"`
@@ -17881,7 +19344,7 @@ type GetNodePoolKubernetesConfigKubeletConfigArgs struct {
 	CpuManagerPolicy pulumi.StringInput `pulumi:"cpuManagerPolicy"`
 	// A set of hard thresholds that trigger Pod eviction. For detailed parameter explanations, see the Kubernetes official documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). To explicitly disable, set the threshold for any resource to 0% or 100%. Default values: memory.available: "100Mi", nodefs.available: "10%", nodefs.inodesFree: "5%", imagefs.available: "15%".
 	EvictionHards GetNodePoolKubernetesConfigKubeletConfigEvictionHardArrayInput `pulumi:"evictionHards"`
-	// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+	// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
 	FeatureGates GetNodePoolKubernetesConfigKubeletConfigFeatureGatesInput `pulumi:"featureGates"`
 	// Maximum burst request count sent to APIServer per second. Integer value, range: 1–100, default is 10. Note: This value must be greater than or equal to the value of the KubeApiQps parameter.
 	KubeApiBurst pulumi.IntInput `pulumi:"kubeApiBurst"`
@@ -17943,7 +19406,7 @@ func (o GetNodePoolKubernetesConfigKubeletConfigOutput) EvictionHards() GetNodeP
 	}).(GetNodePoolKubernetesConfigKubeletConfigEvictionHardArrayOutput)
 }
 
-// Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+// Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
 func (o GetNodePoolKubernetesConfigKubeletConfigOutput) FeatureGates() GetNodePoolKubernetesConfigKubeletConfigFeatureGatesOutput {
 	return o.ApplyT(func(v GetNodePoolKubernetesConfigKubeletConfig) GetNodePoolKubernetesConfigKubeletConfigFeatureGates {
 		return v.FeatureGates
@@ -18111,8 +19574,14 @@ func (o GetNodePoolKubernetesConfigKubeletConfigEvictionHardArrayOutput) Index(i
 }
 
 type GetNodePoolKubernetesConfigKubeletConfigFeatureGates struct {
+	// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+	ClusterTrustBundle bool `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+	ClusterTrustBundleProjection bool `pulumi:"clusterTrustBundleProjection"`
 	// Enable Pod vertical scaling. Options: true: enabled. false: disabled.
 	InPlacePodVerticalScaling bool `pulumi:"inPlacePodVerticalScaling"`
+	// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+	PodCertificateRequest bool `pulumi:"podCertificateRequest"`
 	// Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
 	QoSResourceManager bool `pulumi:"qoSResourceManager"`
 }
@@ -18129,8 +19598,14 @@ type GetNodePoolKubernetesConfigKubeletConfigFeatureGatesInput interface {
 }
 
 type GetNodePoolKubernetesConfigKubeletConfigFeatureGatesArgs struct {
+	// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+	ClusterTrustBundle pulumi.BoolInput `pulumi:"clusterTrustBundle"`
+	// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+	ClusterTrustBundleProjection pulumi.BoolInput `pulumi:"clusterTrustBundleProjection"`
 	// Enable Pod vertical scaling. Options: true: enabled. false: disabled.
 	InPlacePodVerticalScaling pulumi.BoolInput `pulumi:"inPlacePodVerticalScaling"`
+	// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+	PodCertificateRequest pulumi.BoolInput `pulumi:"podCertificateRequest"`
 	// Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
 	QoSResourceManager pulumi.BoolInput `pulumi:"qoSResourceManager"`
 }
@@ -18161,9 +19636,26 @@ func (o GetNodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) ToGetNodePoo
 	return o
 }
 
+// Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+func (o GetNodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) ClusterTrustBundle() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetNodePoolKubernetesConfigKubeletConfigFeatureGates) bool { return v.ClusterTrustBundle }).(pulumi.BoolOutput)
+}
+
+// Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+func (o GetNodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) ClusterTrustBundleProjection() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetNodePoolKubernetesConfigKubeletConfigFeatureGates) bool {
+		return v.ClusterTrustBundleProjection
+	}).(pulumi.BoolOutput)
+}
+
 // Enable Pod vertical scaling. Options: true: enabled. false: disabled.
 func (o GetNodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) InPlacePodVerticalScaling() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNodePoolKubernetesConfigKubeletConfigFeatureGates) bool { return v.InPlacePodVerticalScaling }).(pulumi.BoolOutput)
+}
+
+// Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+func (o GetNodePoolKubernetesConfigKubeletConfigFeatureGatesOutput) PodCertificateRequest() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetNodePoolKubernetesConfigKubeletConfigFeatureGates) bool { return v.PodCertificateRequest }).(pulumi.BoolOutput)
 }
 
 // Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
@@ -20353,10 +21845,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterClusterConfigApiServerPublicAccessConfigPublicAccessNetworkConfigPtrInput)(nil)).Elem(), ClusterClusterConfigApiServerPublicAccessConfigPublicAccessNetworkConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterIrsaConfigInput)(nil)).Elem(), ClusterIrsaConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterIrsaConfigPtrInput)(nil)).Elem(), ClusterIrsaConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigInput)(nil)).Elem(), ClusterKubernetesConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigPtrInput)(nil)).Elem(), ClusterKubernetesConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigPtrInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrInput)(nil)).Elem(), ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigInput)(nil)).Elem(), ClusterLoggingConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigPtrInput)(nil)).Elem(), ClusterLoggingConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigLogSetupInput)(nil)).Elem(), ClusterLoggingConfigLogSetupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigLogSetupArrayInput)(nil)).Elem(), ClusterLoggingConfigLogSetupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMaintenanceWindowConfigInput)(nil)).Elem(), ClusterMaintenanceWindowConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMaintenanceWindowConfigPtrInput)(nil)).Elem(), ClusterMaintenanceWindowConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMonitoringConfigInput)(nil)).Elem(), ClusterMonitoringConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMonitoringConfigPtrInput)(nil)).Elem(), ClusterMonitoringConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMonitoringConfigComponentConfigInput)(nil)).Elem(), ClusterMonitoringConfigComponentConfigArgs{})
@@ -20495,9 +21999,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterClusterConfigApiServerPublicAccessConfigInput)(nil)).Elem(), GetClusterClusterConfigApiServerPublicAccessConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterClusterConfigApiServerPublicAccessConfigPublicAccessNetworkConfigInput)(nil)).Elem(), GetClusterClusterConfigApiServerPublicAccessConfigPublicAccessNetworkConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterIrsaConfigInput)(nil)).Elem(), GetClusterIrsaConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterKubernetesConfigInput)(nil)).Elem(), GetClusterKubernetesConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigInput)(nil)).Elem(), GetClusterKubernetesConfigControlPlaneConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigInput)(nil)).Elem(), GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsInput)(nil)).Elem(), GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesInput)(nil)).Elem(), GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterLoggingConfigInput)(nil)).Elem(), GetClusterLoggingConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterLoggingConfigLogSetupInput)(nil)).Elem(), GetClusterLoggingConfigLogSetupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterLoggingConfigLogSetupArrayInput)(nil)).Elem(), GetClusterLoggingConfigLogSetupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterMaintenanceWindowConfigInput)(nil)).Elem(), GetClusterMaintenanceWindowConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterMonitoringConfigInput)(nil)).Elem(), GetClusterMonitoringConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterMonitoringConfigComponentConfigInput)(nil)).Elem(), GetClusterMonitoringConfigComponentConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterMonitoringConfigComponentConfigArrayInput)(nil)).Elem(), GetClusterMonitoringConfigComponentConfigArray{})
@@ -20604,10 +22114,22 @@ func init() {
 	pulumi.RegisterOutputType(ClusterClusterConfigApiServerPublicAccessConfigPublicAccessNetworkConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterIrsaConfigOutput{})
 	pulumi.RegisterOutputType(ClusterIrsaConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsPtrOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput{})
+	pulumi.RegisterOutputType(ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesPtrOutput{})
 	pulumi.RegisterOutputType(ClusterLoggingConfigOutput{})
 	pulumi.RegisterOutputType(ClusterLoggingConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterLoggingConfigLogSetupOutput{})
 	pulumi.RegisterOutputType(ClusterLoggingConfigLogSetupArrayOutput{})
+	pulumi.RegisterOutputType(ClusterMaintenanceWindowConfigOutput{})
+	pulumi.RegisterOutputType(ClusterMaintenanceWindowConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterMonitoringConfigOutput{})
 	pulumi.RegisterOutputType(ClusterMonitoringConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterMonitoringConfigComponentConfigOutput{})
@@ -20746,9 +22268,15 @@ func init() {
 	pulumi.RegisterOutputType(GetClusterClusterConfigApiServerPublicAccessConfigOutput{})
 	pulumi.RegisterOutputType(GetClusterClusterConfigApiServerPublicAccessConfigPublicAccessNetworkConfigOutput{})
 	pulumi.RegisterOutputType(GetClusterIrsaConfigOutput{})
+	pulumi.RegisterOutputType(GetClusterKubernetesConfigOutput{})
+	pulumi.RegisterOutputType(GetClusterKubernetesConfigControlPlaneConfigOutput{})
+	pulumi.RegisterOutputType(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigOutput{})
+	pulumi.RegisterOutputType(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPluginsOutput{})
+	pulumi.RegisterOutputType(GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGatesOutput{})
 	pulumi.RegisterOutputType(GetClusterLoggingConfigOutput{})
 	pulumi.RegisterOutputType(GetClusterLoggingConfigLogSetupOutput{})
 	pulumi.RegisterOutputType(GetClusterLoggingConfigLogSetupArrayOutput{})
+	pulumi.RegisterOutputType(GetClusterMaintenanceWindowConfigOutput{})
 	pulumi.RegisterOutputType(GetClusterMonitoringConfigOutput{})
 	pulumi.RegisterOutputType(GetClusterMonitoringConfigComponentConfigOutput{})
 	pulumi.RegisterOutputType(GetClusterMonitoringConfigComponentConfigArrayOutput{})

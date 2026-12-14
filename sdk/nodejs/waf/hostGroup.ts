@@ -26,7 +26,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id"
+ * $ pulumi import bytepluscc:waf/hostGroup:HostGroup example "host_group_id|waf_instance_id"
  * ```
  */
 export class HostGroup extends pulumi.CustomResource {
@@ -90,6 +90,10 @@ export class HostGroup extends pulumi.CustomResource {
      * Domain group update time.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    declare public readonly wafInstanceId: pulumi.Output<string>;
 
     /**
      * Create a HostGroup resource with the given unique name, arguments, and options.
@@ -112,6 +116,7 @@ export class HostGroup extends pulumi.CustomResource {
             resourceInputs["projectName"] = state?.projectName;
             resourceInputs["relatedRules"] = state?.relatedRules;
             resourceInputs["updateTime"] = state?.updateTime;
+            resourceInputs["wafInstanceId"] = state?.wafInstanceId;
         } else {
             const args = argsOrState as HostGroupArgs | undefined;
             if (args?.hostLists === undefined && !opts.urn) {
@@ -124,6 +129,7 @@ export class HostGroup extends pulumi.CustomResource {
             resourceInputs["hostLists"] = args?.hostLists;
             resourceInputs["name"] = args?.name;
             resourceInputs["projectName"] = args?.projectName;
+            resourceInputs["wafInstanceId"] = args?.wafInstanceId;
             resourceInputs["hostCount"] = undefined /*out*/;
             resourceInputs["hostGroupId"] = undefined /*out*/;
             resourceInputs["relatedRules"] = undefined /*out*/;
@@ -171,6 +177,10 @@ export interface HostGroupState {
      * Domain group update time.
      */
     updateTime?: pulumi.Input<string | undefined>;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -193,4 +203,8 @@ export interface HostGroupArgs {
      * Project name.
      */
     projectName?: pulumi.Input<string | undefined>;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }

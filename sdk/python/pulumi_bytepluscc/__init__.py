@@ -35,6 +35,8 @@ if typing.TYPE_CHECKING:
     cloudidentity = __cloudidentity
     import pulumi_bytepluscc.cloudmonitor as __cloudmonitor
     cloudmonitor = __cloudmonitor
+    import pulumi_bytepluscc.cloudtrail as __cloudtrail
+    cloudtrail = __cloudtrail
     import pulumi_bytepluscc.config as __config
     config = __config
     import pulumi_bytepluscc.cr as __cr
@@ -126,6 +128,7 @@ else:
     clb = _utilities.lazy_import('pulumi_bytepluscc.clb')
     cloudidentity = _utilities.lazy_import('pulumi_bytepluscc.cloudidentity')
     cloudmonitor = _utilities.lazy_import('pulumi_bytepluscc.cloudmonitor')
+    cloudtrail = _utilities.lazy_import('pulumi_bytepluscc.cloudtrail')
     config = _utilities.lazy_import('pulumi_bytepluscc.config')
     cr = _utilities.lazy_import('pulumi_bytepluscc.cr')
     directconnect = _utilities.lazy_import('pulumi_bytepluscc.directconnect')
@@ -623,6 +626,14 @@ _utilities.register(
   "fqn": "pulumi_bytepluscc.cloudmonitor",
   "classes": {
    "bytepluscc:cloudmonitor/rule:Rule": "Rule"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
+  "mod": "cloudtrail/trail",
+  "fqn": "pulumi_bytepluscc.cloudtrail",
+  "classes": {
+   "bytepluscc:cloudtrail/trail:Trail": "Trail"
   }
  },
  {
@@ -1703,6 +1714,14 @@ _utilities.register(
   "fqn": "pulumi_bytepluscc.securitycenter",
   "classes": {
    "bytepluscc:securitycenter/agent:Agent": "Agent"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
+  "mod": "securitycenter/baselineCheckConfig",
+  "fqn": "pulumi_bytepluscc.securitycenter",
+  "classes": {
+   "bytepluscc:securitycenter/baselineCheckConfig:BaselineCheckConfig": "BaselineCheckConfig"
   }
  },
  {

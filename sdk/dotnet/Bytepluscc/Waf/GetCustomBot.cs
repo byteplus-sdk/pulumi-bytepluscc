@@ -116,6 +116,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// Verification exemption time
         /// </summary>
         public readonly int VerificationExemptionTime;
+        /// <summary>
+        /// WAF instance ID. Used to identify instances across regions.
+        /// </summary>
+        public readonly string WafInstanceId;
 
         [OutputConstructor]
         private GetCustomBotResult(
@@ -143,7 +147,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
 
             string updateTime,
 
-            int verificationExemptionTime)
+            int verificationExemptionTime,
+
+            string wafInstanceId)
         {
             Accurate = accurate;
             Action = action;
@@ -158,6 +164,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
             RuleTag = ruleTag;
             UpdateTime = updateTime;
             VerificationExemptionTime = verificationExemptionTime;
+            WafInstanceId = wafInstanceId;
         }
     }
 }

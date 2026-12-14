@@ -113,21 +113,6 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    @Import(name="retainResources")
-    private @Nullable Output<List<String>> retainResources;
-
-    /**
-     * @return When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-     * 
-     */
-    public Optional<Output<List<String>>> retainResources() {
-        return Optional.ofNullable(this.retainResources);
-    }
-
-    /**
      * Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags.
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
@@ -153,7 +138,6 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
         this.management = $.management;
         this.name = $.name;
         this.nodeConfig = $.nodeConfig;
-        this.retainResources = $.retainResources;
         this.tags = $.tags;
     }
 
@@ -299,37 +283,6 @@ public final class NodePoolArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder nodeConfig(NodePoolNodeConfigArgs nodeConfig) {
             return nodeConfig(Output.of(nodeConfig));
-        }
-
-        /**
-         * @param retainResources When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder retainResources(@Nullable Output<List<String>> retainResources) {
-            $.retainResources = retainResources;
-            return this;
-        }
-
-        /**
-         * @param retainResources When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder retainResources(List<String> retainResources) {
-            return retainResources(Output.of(retainResources));
-        }
-
-        /**
-         * @param retainResources When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder retainResources(String... retainResources) {
-            return retainResources(List.of(retainResources));
         }
 
         /**

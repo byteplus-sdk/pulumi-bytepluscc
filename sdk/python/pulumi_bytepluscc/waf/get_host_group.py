@@ -27,7 +27,7 @@ class GetHostGroupResult:
     """
     A collection of values returned by getHostGroup.
     """
-    def __init__(__self__, description=None, host_count=None, host_group_id=None, host_lists=None, id=None, name=None, project_name=None, related_rules=None, update_time=None):
+    def __init__(__self__, description=None, host_count=None, host_group_id=None, host_lists=None, id=None, name=None, project_name=None, related_rules=None, update_time=None, waf_instance_id=None):
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
@@ -55,6 +55,9 @@ class GetHostGroupResult:
         if update_time and not isinstance(update_time, str):
             raise TypeError("Expected argument 'update_time' to be a str")
         pulumi.set(__self__, "update_time", update_time)
+        if waf_instance_id and not isinstance(waf_instance_id, str):
+            raise TypeError("Expected argument 'waf_instance_id' to be a str")
+        pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -128,6 +131,14 @@ class GetHostGroupResult:
         """
         return pulumi.get(self, "update_time")
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> _builtins.str:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
 
 class AwaitableGetHostGroupResult(GetHostGroupResult):
     # pylint: disable=using-constant-test
@@ -143,7 +154,8 @@ class AwaitableGetHostGroupResult(GetHostGroupResult):
             name=self.name,
             project_name=self.project_name,
             related_rules=self.related_rules,
-            update_time=self.update_time)
+            update_time=self.update_time,
+            waf_instance_id=self.waf_instance_id)
 
 
 def get_host_group(id: Optional[_builtins.str] = None,
@@ -168,7 +180,8 @@ def get_host_group(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         project_name=pulumi.get(__ret__, 'project_name'),
         related_rules=pulumi.get(__ret__, 'related_rules'),
-        update_time=pulumi.get(__ret__, 'update_time'))
+        update_time=pulumi.get(__ret__, 'update_time'),
+        waf_instance_id=pulumi.get(__ret__, 'waf_instance_id'))
 def get_host_group_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHostGroupResult]:
     """
@@ -190,4 +203,5 @@ def get_host_group_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         name=pulumi.get(__response__, 'name'),
         project_name=pulumi.get(__response__, 'project_name'),
         related_rules=pulumi.get(__response__, 'related_rules'),
-        update_time=pulumi.get(__response__, 'update_time')))
+        update_time=pulumi.get(__response__, 'update_time'),
+        waf_instance_id=pulumi.get(__response__, 'waf_instance_id')))

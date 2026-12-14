@@ -10,6 +10,11 @@ export type Agent = import("./agent").Agent;
 export const Agent: typeof import("./agent").Agent = null as any;
 utilities.lazyLoad(exports, ["Agent"], () => require("./agent"));
 
+export { BaselineCheckConfigArgs, BaselineCheckConfigState } from "./baselineCheckConfig";
+export type BaselineCheckConfig = import("./baselineCheckConfig").BaselineCheckConfig;
+export const BaselineCheckConfig: typeof import("./baselineCheckConfig").BaselineCheckConfig = null as any;
+utilities.lazyLoad(exports, ["BaselineCheckConfig"], () => require("./baselineCheckConfig"));
+
 export { GetAgentArgs, GetAgentResult, GetAgentOutputArgs } from "./getAgent";
 export const getAgent: typeof import("./getAgent").getAgent = null as any;
 export const getAgentOutput: typeof import("./getAgent").getAgentOutput = null as any;
@@ -20,6 +25,16 @@ export const getAgents: typeof import("./getAgents").getAgents = null as any;
 export const getAgentsOutput: typeof import("./getAgents").getAgentsOutput = null as any;
 utilities.lazyLoad(exports, ["getAgents","getAgentsOutput"], () => require("./getAgents"));
 
+export { GetBaselineCheckConfigArgs, GetBaselineCheckConfigResult, GetBaselineCheckConfigOutputArgs } from "./getBaselineCheckConfig";
+export const getBaselineCheckConfig: typeof import("./getBaselineCheckConfig").getBaselineCheckConfig = null as any;
+export const getBaselineCheckConfigOutput: typeof import("./getBaselineCheckConfig").getBaselineCheckConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getBaselineCheckConfig","getBaselineCheckConfigOutput"], () => require("./getBaselineCheckConfig"));
+
+export { GetBaselineCheckConfigsResult } from "./getBaselineCheckConfigs";
+export const getBaselineCheckConfigs: typeof import("./getBaselineCheckConfigs").getBaselineCheckConfigs = null as any;
+export const getBaselineCheckConfigsOutput: typeof import("./getBaselineCheckConfigs").getBaselineCheckConfigsOutput = null as any;
+utilities.lazyLoad(exports, ["getBaselineCheckConfigs","getBaselineCheckConfigsOutput"], () => require("./getBaselineCheckConfigs"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -27,9 +42,12 @@ const _module = {
         switch (type) {
             case "bytepluscc:securitycenter/agent:Agent":
                 return new Agent(name, <any>undefined, { urn })
+            case "bytepluscc:securitycenter/baselineCheckConfig:BaselineCheckConfig":
+                return new BaselineCheckConfig(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
 pulumi.runtime.registerResourceModule("bytepluscc", "securitycenter/agent", _module)
+pulumi.runtime.registerResourceModule("bytepluscc", "securitycenter/baselineCheckConfig", _module)

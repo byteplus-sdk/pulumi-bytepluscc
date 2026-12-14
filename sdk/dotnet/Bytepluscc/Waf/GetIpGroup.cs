@@ -92,6 +92,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// Last Updated
         /// </summary>
         public readonly string UpdateTime;
+        /// <summary>
+        /// WAF instance ID. Used to locate the instance across Regions.
+        /// </summary>
+        public readonly string WafInstanceId;
 
         [OutputConstructor]
         private GetIpGroupResult(
@@ -107,7 +111,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
 
             ImmutableArray<Outputs.GetIpGroupRelatedRuleResult> relatedRules,
 
-            string updateTime)
+            string updateTime,
+
+            string wafInstanceId)
         {
             Id = id;
             IpCount = ipCount;
@@ -116,6 +122,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
             Name = name;
             RelatedRules = relatedRules;
             UpdateTime = updateTime;
+            WafInstanceId = wafInstanceId;
         }
     }
 }

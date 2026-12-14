@@ -447,6 +447,7 @@ class _FunctionState:
                  envs: pulumi.Input[Optional[Sequence[pulumi.Input['FunctionEnvArgs']]]] = None,
                  exclusive_mode: pulumi.Input[Optional[_builtins.bool]] = None,
                  function_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 function_type: pulumi.Input[Optional[_builtins.str]] = None,
                  initializer_sec: pulumi.Input[Optional[_builtins.int]] = None,
                  instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  last_update_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -485,6 +486,7 @@ class _FunctionState:
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.bool] exclusive_mode: Exclusive mode switch. true: disables multi-concurrency per instance, i.e., exclusive mode where a single instance can only handle one request at a time. false (default): enables multi-concurrency per instance, i.e., non-exclusive mode where a single instance can handle multiple requests at the same time. You can set the maximum concurrent requests per instance using MaxConcurrency.
         :param pulumi.Input[_builtins.str] function_id: Function ID
+        :param pulumi.Input[_builtins.str] function_type: Function Type
         :param pulumi.Input[_builtins.int] initializer_sec: Function initialization timeout configuration
         :param pulumi.Input[_builtins.str] instance_type: Instance type of the function instance. Null value: CPU instance. Non-null value: GPU instance.
         :param pulumi.Input[_builtins.str] last_update_time: Function update time.
@@ -534,6 +536,8 @@ class _FunctionState:
             pulumi.set(__self__, "exclusive_mode", exclusive_mode)
         if function_id is not None:
             pulumi.set(__self__, "function_id", function_id)
+        if function_type is not None:
+            pulumi.set(__self__, "function_type", function_type)
         if initializer_sec is not None:
             pulumi.set(__self__, "initializer_sec", initializer_sec)
         if instance_type is not None:
@@ -733,6 +737,18 @@ class _FunctionState:
     @function_id.setter
     def function_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "function_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="functionType")
+    def function_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Function Type
+        """
+        return pulumi.get(self, "function_type")
+
+    @function_type.setter
+    def function_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "function_type", value)
 
     @_builtins.property
     @pulumi.getter(name="initializerSec")
@@ -1032,71 +1048,10 @@ class Function(pulumi.CustomResource):
         vefaas_function_demo = bytepluscc.vefaas.Function("VefaasFunctionDemo",
             name="VefaasFunction1001",
             runtime="native/v1",
-            exclusive_mode=False,
-            max_concurrency=10,
-            memory_mb=512,
-            request_timeout=30,
-            port=8000,
-            vpc_config={
-                "enable_vpc": True,
-                "vpc_id": "vpc-rrco37ovjq4gxxxxxxx",
-                "subnet_ids": ["subnet-rrwqhg3qzxxxxxxxx"],
-                "security_group_ids": ["sg-rrco3fkzzy0wxxxxxxxxxxxx"],
-                "enable_shared_internet_access": True,
-            },
             command="./run.sh",
-            enable_apmplus=False,
-            project_name="default",
-            nas_storage={
-                "enable_nas": True,
-                "nas_configs": [{
-                    "remotePath": "/",
-                    "localMountPath": "/mnt/nas",
-                    "mountPointId": "mount-xxxxxxx",
-                    "fileSystemId": "enas-cnbja0bxxxxxxx",
-                    "gid": 1000,
-                    "uid": 1000,
-                }],
-            },
-            tos_mount_config={
-                "enable_tos": True,
-                "credentials": {
-                    "access_key_id": "AK**************",
-                    "secret_access_key": "*****************==",
-                },
-                "mount_points": [{
-                    "bucketPath": "/",
-                    "localMountPath": "/mnt/tos",
-                    "readOnly": False,
-                    "bucketName": "ccapi-register-test",
-                    "endpoint": "http://tos-cn-beijing.ivolces.com",
-                }],
-            },
-            envs=[{
-                "key": "env",
-                "value": "test",
-            }],
-            async_task_config={
-                "enable_async_task": True,
-                "max_retry": 2,
-                "destination_config": {
-                    "onFailure": {
-                        "destination": "https://ccapi-failure.com",
-                    },
-                    "onSuccess": {
-                        "destination": "https://ccapi-success.com",
-                    },
-                },
-            },
-            role="trn:iam::*******:role/xxxxxxx",
-            tls_config={
-                "enable_log": True,
-                "tls_project_id": "9248d829-21b0-43e2-a2f6-xxxxxxxxx",
-                "tls_topic_id": "84baf7cf-0f60-44e0-a5f6-xxxxxxxxx",
-            },
-            source="https://vefaas-prod-xxxxxxxxxPAYLOAD&X-Tos-Credential=AKxxxxxxxxxxxxFtos-cn-beijing.volces.com%2Ftos%2Frequest&X-Tos-Date=20260327T080542Z&X-Tos-Expires=1800&X-Tos-SignedHeaders=host&X-Tos-Signature=5a60f816def2be59baxxxxxxxxxxxxx",
+            port=8000,
             source_type="tos",
-            enable_dependency_install=True)
+            source="example-function-code:function.zip")
         ```
 
         ## Import
@@ -1154,71 +1109,10 @@ class Function(pulumi.CustomResource):
         vefaas_function_demo = bytepluscc.vefaas.Function("VefaasFunctionDemo",
             name="VefaasFunction1001",
             runtime="native/v1",
-            exclusive_mode=False,
-            max_concurrency=10,
-            memory_mb=512,
-            request_timeout=30,
-            port=8000,
-            vpc_config={
-                "enable_vpc": True,
-                "vpc_id": "vpc-rrco37ovjq4gxxxxxxx",
-                "subnet_ids": ["subnet-rrwqhg3qzxxxxxxxx"],
-                "security_group_ids": ["sg-rrco3fkzzy0wxxxxxxxxxxxx"],
-                "enable_shared_internet_access": True,
-            },
             command="./run.sh",
-            enable_apmplus=False,
-            project_name="default",
-            nas_storage={
-                "enable_nas": True,
-                "nas_configs": [{
-                    "remotePath": "/",
-                    "localMountPath": "/mnt/nas",
-                    "mountPointId": "mount-xxxxxxx",
-                    "fileSystemId": "enas-cnbja0bxxxxxxx",
-                    "gid": 1000,
-                    "uid": 1000,
-                }],
-            },
-            tos_mount_config={
-                "enable_tos": True,
-                "credentials": {
-                    "access_key_id": "AK**************",
-                    "secret_access_key": "*****************==",
-                },
-                "mount_points": [{
-                    "bucketPath": "/",
-                    "localMountPath": "/mnt/tos",
-                    "readOnly": False,
-                    "bucketName": "ccapi-register-test",
-                    "endpoint": "http://tos-cn-beijing.ivolces.com",
-                }],
-            },
-            envs=[{
-                "key": "env",
-                "value": "test",
-            }],
-            async_task_config={
-                "enable_async_task": True,
-                "max_retry": 2,
-                "destination_config": {
-                    "onFailure": {
-                        "destination": "https://ccapi-failure.com",
-                    },
-                    "onSuccess": {
-                        "destination": "https://ccapi-success.com",
-                    },
-                },
-            },
-            role="trn:iam::*******:role/xxxxxxx",
-            tls_config={
-                "enable_log": True,
-                "tls_project_id": "9248d829-21b0-43e2-a2f6-xxxxxxxxx",
-                "tls_topic_id": "84baf7cf-0f60-44e0-a5f6-xxxxxxxxx",
-            },
-            source="https://vefaas-prod-xxxxxxxxxPAYLOAD&X-Tos-Credential=AKxxxxxxxxxxxxFtos-cn-beijing.volces.com%2Ftos%2Frequest&X-Tos-Date=20260327T080542Z&X-Tos-Expires=1800&X-Tos-SignedHeaders=host&X-Tos-Signature=5a60f816def2be59baxxxxxxxxxxxxx",
+            port=8000,
             source_type="tos",
-            enable_dependency_install=True)
+            source="example-function-code:function.zip")
         ```
 
         ## Import
@@ -1307,6 +1201,7 @@ class Function(pulumi.CustomResource):
             __props__.__dict__["creation_time"] = None
             __props__.__dict__["dependency_install_status"] = None
             __props__.__dict__["function_id"] = None
+            __props__.__dict__["function_type"] = None
             __props__.__dict__["instance_type"] = None
             __props__.__dict__["last_update_time"] = None
             __props__.__dict__["owner"] = None
@@ -1334,6 +1229,7 @@ class Function(pulumi.CustomResource):
             envs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FunctionEnvArgs', 'FunctionEnvArgsDict']]]]] = None,
             exclusive_mode: pulumi.Input[Optional[_builtins.bool]] = None,
             function_id: pulumi.Input[Optional[_builtins.str]] = None,
+            function_type: pulumi.Input[Optional[_builtins.str]] = None,
             initializer_sec: pulumi.Input[Optional[_builtins.int]] = None,
             instance_type: pulumi.Input[Optional[_builtins.str]] = None,
             last_update_time: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1376,6 +1272,7 @@ class Function(pulumi.CustomResource):
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.bool] exclusive_mode: Exclusive mode switch. true: disables multi-concurrency per instance, i.e., exclusive mode where a single instance can only handle one request at a time. false (default): enables multi-concurrency per instance, i.e., non-exclusive mode where a single instance can handle multiple requests at the same time. You can set the maximum concurrent requests per instance using MaxConcurrency.
         :param pulumi.Input[_builtins.str] function_id: Function ID
+        :param pulumi.Input[_builtins.str] function_type: Function Type
         :param pulumi.Input[_builtins.int] initializer_sec: Function initialization timeout configuration
         :param pulumi.Input[_builtins.str] instance_type: Instance type of the function instance. Null value: CPU instance. Non-null value: GPU instance.
         :param pulumi.Input[_builtins.str] last_update_time: Function update time.
@@ -1416,6 +1313,7 @@ class Function(pulumi.CustomResource):
         __props__.__dict__["envs"] = envs
         __props__.__dict__["exclusive_mode"] = exclusive_mode
         __props__.__dict__["function_id"] = function_id
+        __props__.__dict__["function_type"] = function_type
         __props__.__dict__["initializer_sec"] = initializer_sec
         __props__.__dict__["instance_type"] = instance_type
         __props__.__dict__["last_update_time"] = last_update_time
@@ -1543,6 +1441,14 @@ class Function(pulumi.CustomResource):
         Function ID
         """
         return pulumi.get(self, "function_id")
+
+    @_builtins.property
+    @pulumi.getter(name="functionType")
+    def function_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Function Type
+        """
+        return pulumi.get(self, "function_type")
 
     @_builtins.property
     @pulumi.getter(name="initializerSec")

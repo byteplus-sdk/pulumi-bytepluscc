@@ -18,71 +18,10 @@ import * as utilities from "../utilities";
  * const vefaasFunctionDemo = new bytepluscc.vefaas.Function("VefaasFunctionDemo", {
  *     name: "VefaasFunction1001",
  *     runtime: "native/v1",
- *     exclusiveMode: false,
- *     maxConcurrency: 10,
- *     memoryMb: 512,
- *     requestTimeout: 30,
- *     port: 8000,
- *     vpcConfig: {
- *         enable_vpc: true,
- *         vpc_id: "vpc-rrco37ovjq4gxxxxxxx",
- *         subnet_ids: ["subnet-rrwqhg3qzxxxxxxxx"],
- *         security_group_ids: ["sg-rrco3fkzzy0wxxxxxxxxxxxx"],
- *         enable_shared_internet_access: true,
- *     },
  *     command: "./run.sh",
- *     enableApmplus: false,
- *     projectName: "default",
- *     nasStorage: {
- *         enable_nas: true,
- *         nas_configs: [{
- *             remotePath: "/",
- *             localMountPath: "/mnt/nas",
- *             mountPointId: "mount-xxxxxxx",
- *             fileSystemId: "enas-cnbja0bxxxxxxx",
- *             gid: 1000,
- *             uid: 1000,
- *         }],
- *     },
- *     tosMountConfig: {
- *         enable_tos: true,
- *         credentials: {
- *             accessKeyId: "AK**************",
- *             secretAccessKey: "*****************==",
- *         },
- *         mount_points: [{
- *             bucketPath: "/",
- *             localMountPath: "/mnt/tos",
- *             readOnly: false,
- *             bucketName: "ccapi-register-test",
- *             endpoint: "http://tos-cn-beijing.ivolces.com",
- *         }],
- *     },
- *     envs: [{
- *         key: "env",
- *         value: "test",
- *     }],
- *     asyncTaskConfig: {
- *         enable_async_task: true,
- *         max_retry: 2,
- *         destination_config: {
- *             onFailure: {
- *                 destination: "https://ccapi-failure.com",
- *             },
- *             onSuccess: {
- *                 destination: "https://ccapi-success.com",
- *             },
- *         },
- *     },
- *     role: "trn:iam::*******:role/xxxxxxx",
- *     tlsConfig: {
- *         enable_log: true,
- *         tls_project_id: "9248d829-21b0-43e2-a2f6-xxxxxxxxx",
- *         tls_topic_id: "84baf7cf-0f60-44e0-a5f6-xxxxxxxxx",
- *     },
- *     source: "https://vefaas-prod-xxxxxxxxxPAYLOAD&X-Tos-Credential=AKxxxxxxxxxxxxFtos-cn-beijing.volces.com%2Ftos%2Frequest&X-Tos-Date=20260327T080542Z&X-Tos-Expires=1800&X-Tos-SignedHeaders=host&X-Tos-Signature=5a60f816def2be59baxxxxxxxxxxxxx",
+ *     port: 8000,
  *     sourceType: "tos",
- *     enableDependencyInstall: true,
+ *     source: "example-function-code:function.zip",
  * });
  * ```
  *
@@ -173,6 +112,10 @@ export class Function extends pulumi.CustomResource {
      * Function ID
      */
     declare public /*out*/ readonly functionId: pulumi.Output<string>;
+    /**
+     * Function Type
+     */
+    declare public /*out*/ readonly functionType: pulumi.Output<string>;
     /**
      * Function initialization timeout configuration
      */
@@ -285,6 +228,7 @@ export class Function extends pulumi.CustomResource {
             resourceInputs["envs"] = state?.envs;
             resourceInputs["exclusiveMode"] = state?.exclusiveMode;
             resourceInputs["functionId"] = state?.functionId;
+            resourceInputs["functionType"] = state?.functionType;
             resourceInputs["initializerSec"] = state?.initializerSec;
             resourceInputs["instanceType"] = state?.instanceType;
             resourceInputs["lastUpdateTime"] = state?.lastUpdateTime;
@@ -338,6 +282,7 @@ export class Function extends pulumi.CustomResource {
             resourceInputs["creationTime"] = undefined /*out*/;
             resourceInputs["dependencyInstallStatus"] = undefined /*out*/;
             resourceInputs["functionId"] = undefined /*out*/;
+            resourceInputs["functionType"] = undefined /*out*/;
             resourceInputs["instanceType"] = undefined /*out*/;
             resourceInputs["lastUpdateTime"] = undefined /*out*/;
             resourceInputs["owner"] = undefined /*out*/;
@@ -405,6 +350,10 @@ export interface FunctionState {
      * Function ID
      */
     functionId?: pulumi.Input<string | undefined>;
+    /**
+     * Function Type
+     */
+    functionType?: pulumi.Input<string | undefined>;
     /**
      * Function initialization timeout configuration
      */

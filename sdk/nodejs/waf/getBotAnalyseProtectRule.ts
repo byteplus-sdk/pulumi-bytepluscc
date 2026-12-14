@@ -122,6 +122,10 @@ export interface GetBotAnalyseProtectRuleResult {
      * Last update time of the rule.
      */
     readonly updateTime: string;
+    /**
+     * WAF instance ID. Used to locate the instance across regions.
+     */
+    readonly wafInstanceId: string;
 }
 /**
  * Data Source schema for Byteplus::WAF::BotAnalyseProtectRule

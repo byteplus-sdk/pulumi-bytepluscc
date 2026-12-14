@@ -1521,6 +1521,14 @@
                     }
                 }
             },
+            "bytepluscc_cloudtrail_trail": {
+                "current": "bytepluscc:cloudtrail/trail:Trail",
+                "fields": {
+                    "event_sources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_config_configuration_recorder": {
                 "current": "bytepluscc:config/configurationRecorder:ConfigurationRecorder",
                 "fields": {
@@ -3494,6 +3502,9 @@
                     "node_info": {
                         "maxItemsOne": false
                     },
+                    "parameters": {
+                        "maxItemsOne": false
+                    },
                     "replication_slots": {
                         "maxItemsOne": false
                     },
@@ -3503,6 +3514,9 @@
                                 "maxItemsOne": false
                             }
                         }
+                    },
+                    "running_parameters": {
+                        "maxItemsOne": false
                     },
                     "tags": {
                         "maxItemsOne": false
@@ -3627,6 +3641,27 @@
                         }
                     },
                     "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_securitycenter_baseline_check_config": {
+                "current": "bytepluscc:securitycenter/baselineCheckConfig:BaselineCheckConfig",
+                "fields": {
+                    "agent_id_list": {
+                        "maxItemsOne": false
+                    },
+                    "baseline_list": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "baseline_id_list": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "leaf_group_ids": {
                         "maxItemsOne": false
                     }
                 }
@@ -4838,9 +4873,6 @@
                                 "maxItemsOne": false
                             }
                         }
-                    },
-                    "retain_resources": {
-                        "maxItemsOne": false
                     },
                     "status": {
                         "fields": {
@@ -7398,6 +7430,22 @@
             },
             "bytepluscc_cloudmonitor_rules": {
                 "current": "bytepluscc:cloudmonitor/getRules:getRules",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_cloudtrail_trail": {
+                "current": "bytepluscc:cloudtrail/getTrail:getTrail",
+                "fields": {
+                    "event_sources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_cloudtrail_trails": {
+                "current": "bytepluscc:cloudtrail/getTrails:getTrails",
                 "fields": {
                     "ids": {
                         "maxItemsOne": false
@@ -10378,6 +10426,9 @@
                     "node_info": {
                         "maxItemsOne": false
                     },
+                    "parameters": {
+                        "maxItemsOne": false
+                    },
                     "replication_slots": {
                         "maxItemsOne": false
                     },
@@ -10387,6 +10438,9 @@
                                 "maxItemsOne": false
                             }
                         }
+                    },
+                    "running_parameters": {
+                        "maxItemsOne": false
                     },
                     "tags": {
                         "maxItemsOne": false
@@ -10612,6 +10666,35 @@
             },
             "bytepluscc_securitycenter_agents": {
                 "current": "bytepluscc:securitycenter/getAgents:getAgents",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_securitycenter_baseline_check_config": {
+                "current": "bytepluscc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig",
+                "fields": {
+                    "agent_id_list": {
+                        "maxItemsOne": false
+                    },
+                    "baseline_list": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "baseline_id_list": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "leaf_group_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_securitycenter_baseline_check_configs": {
+                "current": "bytepluscc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs",
                 "fields": {
                     "ids": {
                         "maxItemsOne": false
@@ -12444,9 +12527,6 @@
                             }
                         }
                     },
-                    "retain_resources": {
-                        "maxItemsOne": false
-                    },
                     "status": {
                         "fields": {
                             "conditions": {
@@ -13464,6 +13544,7 @@
             "bytepluscc_cloudmonitor_event_rule": {},
             "bytepluscc_cloudmonitor_object_group": {},
             "bytepluscc_cloudmonitor_rule": {},
+            "bytepluscc_cloudtrail_trail": {},
             "bytepluscc_config_configuration_recorder": {},
             "bytepluscc_config_group_rule": {},
             "bytepluscc_config_rule": {},
@@ -13599,6 +13680,7 @@
             "bytepluscc_redis_parameter_group": {},
             "bytepluscc_resourceshare_resource_share": {},
             "bytepluscc_securitycenter_agent": {},
+            "bytepluscc_securitycenter_baseline_check_config": {},
             "bytepluscc_storageebs_snapshot": {},
             "bytepluscc_storageebs_snapshot_group": {},
             "bytepluscc_storageebs_snapshot_policy": {},

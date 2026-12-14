@@ -61,8 +61,8 @@ import (
 //						"172.22.xxx.0/22",
 //					},
 //				},
-//				KubernetesConfig: map[string]interface{}{
-//					"controlPlaneConfig": map[string]interface{}{
+//				KubernetesConfig: &vke.ClusterKubernetesConfigArgs{
+//					Control_plane_config: map[string]interface{}{
 //						"kubeApiServerConfig": map[string]interface{}{
 //							"featureGates": map[string]interface{}{
 //								"clusterTrustBundle":           true,
@@ -72,9 +72,9 @@ import (
 //						},
 //					},
 //				},
-//				MaintenanceWindowConfig: map[string]interface{}{
-//					"exemptStartDate": "20261217",
-//					"exemptEndDate":   "20261219",
+//				MaintenanceWindowConfig: &vke.ClusterMaintenanceWindowConfigArgs{
+//					Exempt_start_date: "20261217",
+//					Exempt_end_date:   "20261219",
 //				},
 //				Tags: vke.ClusterTagArray{
 //					&vke.ClusterTagArgs{
@@ -112,12 +112,16 @@ type Cluster struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// IRSA (IAM Role for Service Account) capability parameter configuration
 	IrsaConfig ClusterIrsaConfigOutput `pulumi:"irsaConfig"`
+	// Cluster Kubernetes-related parameter settings
+	KubernetesConfig ClusterKubernetesConfigOutput `pulumi:"kubernetesConfig"`
 	// Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
 	KubernetesVersion pulumi.StringOutput `pulumi:"kubernetesVersion"`
 	// Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
 	KubernetesVersionCreate pulumi.StringOutput `pulumi:"kubernetesVersionCreate"`
 	// Cluster log configuration information.
 	LoggingConfig ClusterLoggingConfigOutput `pulumi:"loggingConfig"`
+	// Cluster maintenance configuration information
+	MaintenanceWindowConfig ClusterMaintenanceWindowConfigOutput `pulumi:"maintenanceWindowConfig"`
 	// Cluster status description.
 	Message pulumi.StringOutput `pulumi:"message"`
 	// Monitoring configuration information.
@@ -190,12 +194,16 @@ type clusterState struct {
 	Description *string `pulumi:"description"`
 	// IRSA (IAM Role for Service Account) capability parameter configuration
 	IrsaConfig *ClusterIrsaConfig `pulumi:"irsaConfig"`
+	// Cluster Kubernetes-related parameter settings
+	KubernetesConfig *ClusterKubernetesConfig `pulumi:"kubernetesConfig"`
 	// Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
 	KubernetesVersion *string `pulumi:"kubernetesVersion"`
 	// Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
 	KubernetesVersionCreate *string `pulumi:"kubernetesVersionCreate"`
 	// Cluster log configuration information.
 	LoggingConfig *ClusterLoggingConfig `pulumi:"loggingConfig"`
+	// Cluster maintenance configuration information
+	MaintenanceWindowConfig *ClusterMaintenanceWindowConfig `pulumi:"maintenanceWindowConfig"`
 	// Cluster status description.
 	Message *string `pulumi:"message"`
 	// Monitoring configuration information.
@@ -236,12 +244,16 @@ type ClusterState struct {
 	Description pulumi.StringPtrInput
 	// IRSA (IAM Role for Service Account) capability parameter configuration
 	IrsaConfig ClusterIrsaConfigPtrInput
+	// Cluster Kubernetes-related parameter settings
+	KubernetesConfig ClusterKubernetesConfigPtrInput
 	// Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
 	KubernetesVersion pulumi.StringPtrInput
 	// Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
 	KubernetesVersionCreate pulumi.StringPtrInput
 	// Cluster log configuration information.
 	LoggingConfig ClusterLoggingConfigPtrInput
+	// Cluster maintenance configuration information
+	MaintenanceWindowConfig ClusterMaintenanceWindowConfigPtrInput
 	// Cluster status description.
 	Message pulumi.StringPtrInput
 	// Monitoring configuration information.
@@ -282,10 +294,14 @@ type clusterArgs struct {
 	Description *string `pulumi:"description"`
 	// IRSA (IAM Role for Service Account) capability parameter configuration
 	IrsaConfig *ClusterIrsaConfig `pulumi:"irsaConfig"`
+	// Cluster Kubernetes-related parameter settings
+	KubernetesConfig *ClusterKubernetesConfig `pulumi:"kubernetesConfig"`
 	// Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
 	KubernetesVersionCreate *string `pulumi:"kubernetesVersionCreate"`
 	// Cluster log configuration information.
 	LoggingConfig *ClusterLoggingConfig `pulumi:"loggingConfig"`
+	// Cluster maintenance configuration information
+	MaintenanceWindowConfig *ClusterMaintenanceWindowConfig `pulumi:"maintenanceWindowConfig"`
 	// Monitoring configuration information.
 	MonitoringConfig *ClusterMonitoringConfig `pulumi:"monitoringConfig"`
 	// Cluster name. Must be unique within the same region. Supports uppercase and lowercase English letters, Chinese characters, numbers, and hyphens (-). Length must be 2–64 characters.
@@ -313,10 +329,14 @@ type ClusterArgs struct {
 	Description pulumi.StringPtrInput
 	// IRSA (IAM Role for Service Account) capability parameter configuration
 	IrsaConfig ClusterIrsaConfigPtrInput
+	// Cluster Kubernetes-related parameter settings
+	KubernetesConfig ClusterKubernetesConfigPtrInput
 	// Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
 	KubernetesVersionCreate pulumi.StringPtrInput
 	// Cluster log configuration information.
 	LoggingConfig ClusterLoggingConfigPtrInput
+	// Cluster maintenance configuration information
+	MaintenanceWindowConfig ClusterMaintenanceWindowConfigPtrInput
 	// Monitoring configuration information.
 	MonitoringConfig ClusterMonitoringConfigPtrInput
 	// Cluster name. Must be unique within the same region. Supports uppercase and lowercase English letters, Chinese characters, numbers, and hyphens (-). Length must be 2–64 characters.
@@ -451,6 +471,11 @@ func (o ClusterOutput) IrsaConfig() ClusterIrsaConfigOutput {
 	return o.ApplyT(func(v *Cluster) ClusterIrsaConfigOutput { return v.IrsaConfig }).(ClusterIrsaConfigOutput)
 }
 
+// Cluster Kubernetes-related parameter settings
+func (o ClusterOutput) KubernetesConfig() ClusterKubernetesConfigOutput {
+	return o.ApplyT(func(v *Cluster) ClusterKubernetesConfigOutput { return v.KubernetesConfig }).(ClusterKubernetesConfigOutput)
+}
+
 // Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
 func (o ClusterOutput) KubernetesVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.KubernetesVersion }).(pulumi.StringOutput)
@@ -464,6 +489,11 @@ func (o ClusterOutput) KubernetesVersionCreate() pulumi.StringOutput {
 // Cluster log configuration information.
 func (o ClusterOutput) LoggingConfig() ClusterLoggingConfigOutput {
 	return o.ApplyT(func(v *Cluster) ClusterLoggingConfigOutput { return v.LoggingConfig }).(ClusterLoggingConfigOutput)
+}
+
+// Cluster maintenance configuration information
+func (o ClusterOutput) MaintenanceWindowConfig() ClusterMaintenanceWindowConfigOutput {
+	return o.ApplyT(func(v *Cluster) ClusterMaintenanceWindowConfigOutput { return v.MaintenanceWindowConfig }).(ClusterMaintenanceWindowConfigOutput)
 }
 
 // Cluster status description.

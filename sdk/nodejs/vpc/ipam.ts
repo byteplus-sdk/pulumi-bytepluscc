@@ -16,20 +16,8 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const example = new bytepluscc.vpc.Ipam("example", {
- *     operatingRegions: ["cn-beijing"],
- *     projectName: "default",
- *     ipamName: "tf-ipam-full",
- *     description: "created by terraform full case",
- *     tags: [
- *         {
- *             key: "case",
- *             value: "tf-c02",
- *         },
- *         {
- *             key: "env",
- *             value: "terraform",
- *         },
- *     ],
+ *     operatingRegions: ["ap-southeast-1"],
+ *     ipamName: "VpcIpamDemo",
  * });
  * ```
  *

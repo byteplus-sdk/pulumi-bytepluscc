@@ -99,6 +99,10 @@ export interface GetInstanceResult {
      */
     readonly nodeSpec: string;
     /**
+     * Configuration Parameter (Kernel Parameter)
+     */
+    readonly parameters: outputs.rdspostgresql.GetInstanceParameter[];
+    /**
      * Project. Default value: default project
      */
     readonly projectName: string;
@@ -110,6 +114,10 @@ export interface GetInstanceResult {
      * Restore backup data to the current instance
      */
     readonly restoreToExistedInstance: outputs.rdspostgresql.GetInstanceRestoreToExistedInstance;
+    /**
+     * Current Instance Parameter Configuration (Kernel Parameter)
+     */
+    readonly runningParameters: outputs.rdspostgresql.GetInstanceRunningParameter[];
     /**
      * Data file space used by the primary node. Unit: Byte
      */

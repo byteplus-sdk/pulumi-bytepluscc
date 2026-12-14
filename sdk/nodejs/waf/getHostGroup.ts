@@ -66,6 +66,10 @@ export interface GetHostGroupResult {
      * Domain group update time.
      */
     readonly updateTime: string;
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     */
+    readonly wafInstanceId: string;
 }
 /**
  * Data Source schema for Byteplus::WAF::HostGroup

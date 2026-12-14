@@ -22,15 +22,19 @@ __all__ = ['IpGroupArgs', 'IpGroup']
 class IpGroupArgs:
     def __init__(__self__, *,
                  ip_lists: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 name: pulumi.Input[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a IpGroup resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_lists: IP Address or Address Range List
         :param pulumi.Input[_builtins.str] name: IP Address Group Name
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across Regions.
         """
         pulumi.set(__self__, "ip_lists", ip_lists)
         pulumi.set(__self__, "name", name)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter(name="ipLists")
@@ -56,6 +60,18 @@ class IpGroupArgs:
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate the instance across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.input_type
 class _IpGroupState:
@@ -65,7 +81,8 @@ class _IpGroupState:
                  ip_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  related_rules: pulumi.Input[Optional[Sequence[pulumi.Input['IpGroupRelatedRuleArgs']]]] = None,
-                 update_time: pulumi.Input[Optional[_builtins.str]] = None):
+                 update_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering IpGroup resources.
 
@@ -76,6 +93,7 @@ class _IpGroupState:
         :param pulumi.Input[Sequence[pulumi.Input['IpGroupRelatedRuleArgs']]] related_rules: Associated Rule
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] update_time: Last Updated
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across Regions.
         """
         if ip_count is not None:
             pulumi.set(__self__, "ip_count", ip_count)
@@ -89,6 +107,8 @@ class _IpGroupState:
             pulumi.set(__self__, "related_rules", related_rules)
         if update_time is not None:
             pulumi.set(__self__, "update_time", update_time)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter(name="ipCount")
@@ -163,6 +183,18 @@ class _IpGroupState:
     def update_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "update_time", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate the instance across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.type_token("bytepluscc:waf/ipGroup:IpGroup")
 class IpGroup(pulumi.CustomResource):
@@ -172,6 +204,7 @@ class IpGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  ip_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         WAF IP Address Group
@@ -193,7 +226,7 @@ class IpGroup(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id"
+        $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id|waf_instance_id"
         ```
 
 
@@ -201,6 +234,7 @@ class IpGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_lists: IP Address or Address Range List
         :param pulumi.Input[_builtins.str] name: IP Address Group Name
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across Regions.
         """
         ...
     @overload
@@ -228,7 +262,7 @@ class IpGroup(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id"
+        $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id|waf_instance_id"
         ```
 
 
@@ -249,6 +283,7 @@ class IpGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  ip_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -264,6 +299,7 @@ class IpGroup(pulumi.CustomResource):
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
+            __props__.__dict__["waf_instance_id"] = waf_instance_id
             __props__.__dict__["ip_count"] = None
             __props__.__dict__["ip_group_id"] = None
             __props__.__dict__["related_rules"] = None
@@ -283,7 +319,8 @@ class IpGroup(pulumi.CustomResource):
             ip_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             related_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['IpGroupRelatedRuleArgs', 'IpGroupRelatedRuleArgsDict']]]]] = None,
-            update_time: pulumi.Input[Optional[_builtins.str]] = None) -> 'IpGroup':
+            update_time: pulumi.Input[Optional[_builtins.str]] = None,
+            waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'IpGroup':
         """
         Get an existing IpGroup resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -298,6 +335,7 @@ class IpGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['IpGroupRelatedRuleArgs', 'IpGroupRelatedRuleArgsDict']]]] related_rules: Associated Rule
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] update_time: Last Updated
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate the instance across Regions.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -309,6 +347,7 @@ class IpGroup(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["related_rules"] = related_rules
         __props__.__dict__["update_time"] = update_time
+        __props__.__dict__["waf_instance_id"] = waf_instance_id
         return IpGroup(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -359,4 +398,12 @@ class IpGroup(pulumi.CustomResource):
         Last Updated
         """
         return pulumi.get(self, "update_time")
+
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        WAF instance ID. Used to locate the instance across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
 

@@ -33,7 +33,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type"
+ * $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example "host|rule_id|statistical_type|waf_instance_id"
  * ```
  */
 export class BotAnalyseProtectRule extends pulumi.CustomResource {
@@ -153,6 +153,10 @@ export class BotAnalyseProtectRule extends pulumi.CustomResource {
      * Last update time of the rule.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
+    /**
+     * WAF instance ID. Used to locate the instance across regions.
+     */
+    declare public readonly wafInstanceId: pulumi.Output<string>;
 
     /**
      * Create a BotAnalyseProtectRule resource with the given unique name, arguments, and options.
@@ -189,6 +193,7 @@ export class BotAnalyseProtectRule extends pulumi.CustomResource {
             resourceInputs["statisticalDuration"] = state?.statisticalDuration;
             resourceInputs["statisticalType"] = state?.statisticalType;
             resourceInputs["updateTime"] = state?.updateTime;
+            resourceInputs["wafInstanceId"] = state?.wafInstanceId;
         } else {
             const args = argsOrState as BotAnalyseProtectRuleArgs | undefined;
             if (args?.actionType === undefined && !opts.urn) {
@@ -235,6 +240,7 @@ export class BotAnalyseProtectRule extends pulumi.CustomResource {
             resourceInputs["singleThreshold"] = args?.singleThreshold;
             resourceInputs["statisticalDuration"] = args?.statisticalDuration;
             resourceInputs["statisticalType"] = args?.statisticalType;
+            resourceInputs["wafInstanceId"] = args?.wafInstanceId;
             resourceInputs["actionAfterVerification"] = undefined /*out*/;
             resourceInputs["passRatio"] = undefined /*out*/;
             resourceInputs["ruleId"] = undefined /*out*/;
@@ -339,6 +345,10 @@ export interface BotAnalyseProtectRuleState {
      * Last update time of the rule.
      */
     updateTime?: pulumi.Input<string | undefined>;
+    /**
+     * WAF instance ID. Used to locate the instance across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -414,4 +424,8 @@ export interface BotAnalyseProtectRuleArgs {
      * Statistical method. "1": access frequency; "2": repeat count; "3": repeat ratio.
      */
     statisticalType: pulumi.Input<string>;
+    /**
+     * WAF instance ID. Used to locate the instance across regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }

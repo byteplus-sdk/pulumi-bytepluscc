@@ -27,7 +27,7 @@ class GetCustomBotResult:
     """
     A collection of values returned by getCustomBot.
     """
-    def __init__(__self__, accurate=None, action=None, advanced=None, bot_id=None, bot_type=None, description=None, enable=None, host=None, id=None, project_name=None, rule_tag=None, update_time=None, verification_exemption_time=None):
+    def __init__(__self__, accurate=None, action=None, advanced=None, bot_id=None, bot_type=None, description=None, enable=None, host=None, id=None, project_name=None, rule_tag=None, update_time=None, verification_exemption_time=None, waf_instance_id=None):
         if accurate and not isinstance(accurate, dict):
             raise TypeError("Expected argument 'accurate' to be a dict")
         pulumi.set(__self__, "accurate", accurate)
@@ -67,6 +67,9 @@ class GetCustomBotResult:
         if verification_exemption_time and not isinstance(verification_exemption_time, int):
             raise TypeError("Expected argument 'verification_exemption_time' to be a int")
         pulumi.set(__self__, "verification_exemption_time", verification_exemption_time)
+        if waf_instance_id and not isinstance(waf_instance_id, str):
+            raise TypeError("Expected argument 'waf_instance_id' to be a str")
+        pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -172,6 +175,14 @@ class GetCustomBotResult:
         """
         return pulumi.get(self, "verification_exemption_time")
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> _builtins.str:
+        """
+        WAF instance ID. Used to identify instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
 
 class AwaitableGetCustomBotResult(GetCustomBotResult):
     # pylint: disable=using-constant-test
@@ -191,7 +202,8 @@ class AwaitableGetCustomBotResult(GetCustomBotResult):
             project_name=self.project_name,
             rule_tag=self.rule_tag,
             update_time=self.update_time,
-            verification_exemption_time=self.verification_exemption_time)
+            verification_exemption_time=self.verification_exemption_time,
+            waf_instance_id=self.waf_instance_id)
 
 
 def get_custom_bot(id: Optional[_builtins.str] = None,
@@ -220,7 +232,8 @@ def get_custom_bot(id: Optional[_builtins.str] = None,
         project_name=pulumi.get(__ret__, 'project_name'),
         rule_tag=pulumi.get(__ret__, 'rule_tag'),
         update_time=pulumi.get(__ret__, 'update_time'),
-        verification_exemption_time=pulumi.get(__ret__, 'verification_exemption_time'))
+        verification_exemption_time=pulumi.get(__ret__, 'verification_exemption_time'),
+        waf_instance_id=pulumi.get(__ret__, 'waf_instance_id'))
 def get_custom_bot_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomBotResult]:
     """
@@ -246,4 +259,5 @@ def get_custom_bot_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         project_name=pulumi.get(__response__, 'project_name'),
         rule_tag=pulumi.get(__response__, 'rule_tag'),
         update_time=pulumi.get(__response__, 'update_time'),
-        verification_exemption_time=pulumi.get(__response__, 'verification_exemption_time')))
+        verification_exemption_time=pulumi.get(__response__, 'verification_exemption_time'),
+        waf_instance_id=pulumi.get(__response__, 'waf_instance_id')))

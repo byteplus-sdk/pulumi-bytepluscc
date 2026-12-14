@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id"
+ * $ pulumi import bytepluscc:waf/ipGroup:IpGroup example "ip_group_id|waf_instance_id"
  * ```
  */
 export class IpGroup extends pulumi.CustomResource {
@@ -83,6 +83,10 @@ export class IpGroup extends pulumi.CustomResource {
      * Last Updated
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
+    /**
+     * WAF instance ID. Used to locate the instance across Regions.
+     */
+    declare public readonly wafInstanceId: pulumi.Output<string>;
 
     /**
      * Create a IpGroup resource with the given unique name, arguments, and options.
@@ -103,6 +107,7 @@ export class IpGroup extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["relatedRules"] = state?.relatedRules;
             resourceInputs["updateTime"] = state?.updateTime;
+            resourceInputs["wafInstanceId"] = state?.wafInstanceId;
         } else {
             const args = argsOrState as IpGroupArgs | undefined;
             if (args?.ipLists === undefined && !opts.urn) {
@@ -113,6 +118,7 @@ export class IpGroup extends pulumi.CustomResource {
             }
             resourceInputs["ipLists"] = args?.ipLists;
             resourceInputs["name"] = args?.name;
+            resourceInputs["wafInstanceId"] = args?.wafInstanceId;
             resourceInputs["ipCount"] = undefined /*out*/;
             resourceInputs["ipGroupId"] = undefined /*out*/;
             resourceInputs["relatedRules"] = undefined /*out*/;
@@ -152,6 +158,10 @@ export interface IpGroupState {
      * Last Updated
      */
     updateTime?: pulumi.Input<string | undefined>;
+    /**
+     * WAF instance ID. Used to locate the instance across Regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -166,4 +176,8 @@ export interface IpGroupArgs {
      * IP Address Group Name
      */
     name: pulumi.Input<string>;
+    /**
+     * WAF instance ID. Used to locate the instance across Regions.
+     */
+    wafInstanceId?: pulumi.Input<string | undefined>;
 }

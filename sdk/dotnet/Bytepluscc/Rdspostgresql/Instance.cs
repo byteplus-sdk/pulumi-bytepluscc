@@ -30,20 +30,20 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
     ///         {
     ///             new Bytepluscc.Rdspostgresql.Inputs.InstanceNodeInfoArgs
     ///             {
-    ///                 Zone_id = "cn-beijing-a",
+    ///                 Zone_id = "ap-southeast-1a",
     ///                 Node_spec = "rds.postgres.1c2g",
     ///                 Node_type = "Primary",
     ///             },
     ///             new Bytepluscc.Rdspostgresql.Inputs.InstanceNodeInfoArgs
     ///             {
-    ///                 Zone_id = "cn-beijing-a",
+    ///                 Zone_id = "ap-southeast-1a",
     ///                 Node_spec = "rds.postgres.1c2g",
     ///                 Node_type = "Secondary",
     ///             },
     ///         },
     ///         StorageType = "LocalSSD",
-    ///         VpcId = "vpc-***",
-    ///         SubnetId = "subnet-***",
+    ///         VpcId = "vpc-example",
+    ///         SubnetId = "subnet-example",
     ///         ChargeDetail = new Bytepluscc.Rdspostgresql.Inputs.InstanceChargeDetailArgs
     ///         {
     ///             Charge_type = "PostPaid",
@@ -161,6 +161,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
         public Output<string> NodeSpec { get; private set; } = null!;
 
         /// <summary>
+        /// Configuration Parameter (Kernel Parameter)
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        [Output("parameters")]
+        public Output<ImmutableArray<Outputs.InstanceParameter>> Parameters { get; private set; } = null!;
+
+        /// <summary>
         /// Project. Default value: default project
         /// </summary>
         [Output("projectName")]
@@ -178,6 +185,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
         /// </summary>
         [Output("restoreToExistedInstance")]
         public Output<Outputs.InstanceRestoreToExistedInstance> RestoreToExistedInstance { get; private set; } = null!;
+
+        /// <summary>
+        /// Current Instance Parameter Configuration (Kernel Parameter)
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        [Output("runningParameters")]
+        public Output<ImmutableArray<Outputs.InstanceRunningParameter>> RunningParameters { get; private set; } = null!;
 
         /// <summary>
         /// Data file space used by the primary node. Unit: Byte
@@ -364,6 +378,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
         {
             get => _nodeInfos ?? (_nodeInfos = new InputList<Inputs.InstanceNodeInfoArgs>());
             set => _nodeInfos = value;
+        }
+
+        [Input("parameters")]
+        private InputList<Inputs.InstanceParameterArgs>? _parameters;
+
+        /// <summary>
+        /// Configuration Parameter (Kernel Parameter)
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        public InputList<Inputs.InstanceParameterArgs> Parameters
+        {
+            get => _parameters ?? (_parameters = new InputList<Inputs.InstanceParameterArgs>());
+            set => _parameters = value;
         }
 
         /// <summary>
@@ -558,6 +585,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
         [Input("nodeSpec")]
         public Input<string>? NodeSpec { get; set; }
 
+        [Input("parameters")]
+        private InputList<Inputs.InstanceParameterGetArgs>? _parameters;
+
+        /// <summary>
+        /// Configuration Parameter (Kernel Parameter)
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        public InputList<Inputs.InstanceParameterGetArgs> Parameters
+        {
+            get => _parameters ?? (_parameters = new InputList<Inputs.InstanceParameterGetArgs>());
+            set => _parameters = value;
+        }
+
         /// <summary>
         /// Project. Default value: default project
         /// </summary>
@@ -582,6 +622,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
         /// </summary>
         [Input("restoreToExistedInstance")]
         public Input<Inputs.InstanceRestoreToExistedInstanceGetArgs>? RestoreToExistedInstance { get; set; }
+
+        [Input("runningParameters")]
+        private InputList<Inputs.InstanceRunningParameterGetArgs>? _runningParameters;
+
+        /// <summary>
+        /// Current Instance Parameter Configuration (Kernel Parameter)
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        public InputList<Inputs.InstanceRunningParameterGetArgs> RunningParameters
+        {
+            get => _runningParameters ?? (_runningParameters = new InputList<Inputs.InstanceRunningParameterGetArgs>());
+            set => _runningParameters = value;
+        }
 
         /// <summary>
         /// Data file space used by the primary node. Unit: Byte

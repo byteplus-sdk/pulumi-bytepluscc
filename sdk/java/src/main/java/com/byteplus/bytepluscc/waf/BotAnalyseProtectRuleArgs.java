@@ -278,6 +278,21 @@ public final class BotAnalyseProtectRuleArgs extends com.pulumi.resources.Resour
         return this.statisticalType;
     }
 
+    /**
+     * WAF instance ID. Used to locate the instance across regions.
+     * 
+     */
+    @Import(name="wafInstanceId")
+    private @Nullable Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate the instance across regions.
+     * 
+     */
+    public Optional<Output<String>> wafInstanceId() {
+        return Optional.ofNullable(this.wafInstanceId);
+    }
+
     private BotAnalyseProtectRuleArgs() {}
 
     private BotAnalyseProtectRuleArgs(BotAnalyseProtectRuleArgs $) {
@@ -298,6 +313,7 @@ public final class BotAnalyseProtectRuleArgs extends com.pulumi.resources.Resour
         this.singleThreshold = $.singleThreshold;
         this.statisticalDuration = $.statisticalDuration;
         this.statisticalType = $.statisticalType;
+        this.wafInstanceId = $.wafInstanceId;
     }
 
     public static Builder builder() {
@@ -686,6 +702,27 @@ public final class BotAnalyseProtectRuleArgs extends com.pulumi.resources.Resour
          */
         public Builder statisticalType(String statisticalType) {
             return statisticalType(Output.of(statisticalType));
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate the instance across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(@Nullable Output<String> wafInstanceId) {
+            $.wafInstanceId = wafInstanceId;
+            return this;
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate the instance across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(String wafInstanceId) {
+            return wafInstanceId(Output.of(wafInstanceId));
         }
 
         public BotAnalyseProtectRuleArgs build() {

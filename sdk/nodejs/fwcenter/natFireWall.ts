@@ -14,12 +14,11 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const example = new bytepluscc.fwcenter.NatFireWall("example", {
- *     natGatewayId: "ngw-xxxxxx",
+ *     natGatewayId: "ngw-example",
  *     natFirewallName: "example",
  *     firewallCidr: "192.168.208.0/28",
  *     bandwidth: 100,
- *     projectName: "default",
- *     cloudFirewallId: "CloudFirewallxxxxxxxx",
+ *     cloudFirewallId: "CloudFirewallExample",
  * });
  * ```
  *

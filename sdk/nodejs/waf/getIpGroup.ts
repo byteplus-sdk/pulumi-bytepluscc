@@ -58,6 +58,10 @@ export interface GetIpGroupResult {
      * Last Updated
      */
     readonly updateTime: string;
+    /**
+     * WAF instance ID. Used to locate the instance across Regions.
+     */
+    readonly wafInstanceId: string;
 }
 /**
  * Data Source schema for Byteplus::WAF::IpGroup

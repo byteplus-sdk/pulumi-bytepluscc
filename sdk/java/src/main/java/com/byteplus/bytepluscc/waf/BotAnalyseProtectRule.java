@@ -69,7 +69,7 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example &#34;host|rule_id|statistical_type&#34;
+ * $ pulumi import bytepluscc:waf/botAnalyseProtectRule:BotAnalyseProtectRule example &#34;host|rule_id|statistical_type|waf_instance_id&#34;
  * ```
  * 
  */
@@ -384,6 +384,20 @@ public class BotAnalyseProtectRule extends com.pulumi.resources.CustomResource {
      */
     public Output<String> updateTime() {
         return this.updateTime;
+    }
+    /**
+     * WAF instance ID. Used to locate the instance across regions.
+     * 
+     */
+    @Export(name="wafInstanceId", refs={String.class}, tree="[0]")
+    private Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate the instance across regions.
+     * 
+     */
+    public Output<String> wafInstanceId() {
+        return this.wafInstanceId;
     }
 
     /**

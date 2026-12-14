@@ -38,6 +38,7 @@ class CcRuleArgs:
                  effect_time: pulumi.Input[Optional[_builtins.int]] = None,
                  exemption_time: pulumi.Input[Optional[_builtins.int]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ws_cdn_byte_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_enable: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_frame_threshold: pulumi.Input[Optional[_builtins.int]] = None,
@@ -63,6 +64,7 @@ class CcRuleArgs:
         :param pulumi.Input[_builtins.int] effect_time: Action duration. Unit: seconds. Range: 1–86400
         :param pulumi.Input[_builtins.int] exemption_time: Exemption time for CAPTCHA or JS challenge. Unit: seconds. Range: 1–3600
         :param pulumi.Input[_builtins.str] project_name: Project name, which is the project associated with the current resource. Only projects with permissions under the current identity can be associated
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         :param pulumi.Input[_builtins.int] ws_cdn_byte_threshold: Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
         :param pulumi.Input[_builtins.int] ws_cdn_enable: Websocket traffic statistics switch. 0: Off (default); 1: On. If enabled, WSCdnByteThreshold/WSCdnFrameThreshold/WSCdnUnit must also be configured
         :param pulumi.Input[_builtins.int] ws_cdn_frame_threshold: Websocket connection frame threshold. Required only when WSCdnEnable=1.
@@ -92,6 +94,8 @@ class CcRuleArgs:
             pulumi.set(__self__, "exemption_time", exemption_time)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
         if ws_cdn_byte_threshold is not None:
             pulumi.set(__self__, "ws_cdn_byte_threshold", ws_cdn_byte_threshold)
         if ws_cdn_enable is not None:
@@ -307,6 +311,18 @@ class CcRuleArgs:
         pulumi.set(self, "project_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="wsCdnByteThreshold")
     def ws_cdn_byte_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -379,6 +395,7 @@ class _CcRuleState:
                  single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  update_time: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ws_cdn_byte_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_enable: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_frame_threshold: pulumi.Input[Optional[_builtins.int]] = None,
@@ -408,6 +425,7 @@ class _CcRuleState:
         :param pulumi.Input[_builtins.int] single_threshold: Threshold for a single statistical object. Range: 1–300000, unit: times.
         :param pulumi.Input[_builtins.str] update_time: Last rule update time.
         :param pulumi.Input[_builtins.str] url: URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         :param pulumi.Input[_builtins.int] ws_cdn_byte_threshold: Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
         :param pulumi.Input[_builtins.int] ws_cdn_enable: Websocket traffic statistics switch. 0: Off (default); 1: On. If enabled, WSCdnByteThreshold/WSCdnFrameThreshold/WSCdnUnit must also be configured
         :param pulumi.Input[_builtins.int] ws_cdn_frame_threshold: Websocket connection frame threshold. Required only when WSCdnEnable=1.
@@ -455,6 +473,8 @@ class _CcRuleState:
             pulumi.set(__self__, "update_time", update_time)
         if url is not None:
             pulumi.set(__self__, "url", url)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
         if ws_cdn_byte_threshold is not None:
             pulumi.set(__self__, "ws_cdn_byte_threshold", ws_cdn_byte_threshold)
         if ws_cdn_enable is not None:
@@ -718,6 +738,18 @@ class _CcRuleState:
         pulumi.set(self, "url", value)
 
     @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="wsCdnByteThreshold")
     def ws_cdn_byte_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -789,6 +821,7 @@ class CcRule(pulumi.CustomResource):
                  rule_priority: pulumi.Input[Optional[_builtins.int]] = None,
                  single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ws_cdn_byte_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_enable: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_frame_threshold: pulumi.Input[Optional[_builtins.int]] = None,
@@ -825,7 +858,7 @@ class CcRule(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id"
+        $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id|waf_instance_id"
         ```
 
 
@@ -849,6 +882,7 @@ class CcRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] rule_priority: Rule priority. Range: 0–9, where 0 is the highest priority
         :param pulumi.Input[_builtins.int] single_threshold: Threshold for a single statistical object. Range: 1–300000, unit: times.
         :param pulumi.Input[_builtins.str] url: URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         :param pulumi.Input[_builtins.int] ws_cdn_byte_threshold: Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
         :param pulumi.Input[_builtins.int] ws_cdn_enable: Websocket traffic statistics switch. 0: Off (default); 1: On. If enabled, WSCdnByteThreshold/WSCdnFrameThreshold/WSCdnUnit must also be configured
         :param pulumi.Input[_builtins.int] ws_cdn_frame_threshold: Websocket connection frame threshold. Required only when WSCdnEnable=1.
@@ -891,7 +925,7 @@ class CcRule(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id"
+        $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id|waf_instance_id"
         ```
 
 
@@ -927,6 +961,7 @@ class CcRule(pulumi.CustomResource):
                  rule_priority: pulumi.Input[Optional[_builtins.int]] = None,
                  single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ws_cdn_byte_threshold: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_enable: pulumi.Input[Optional[_builtins.int]] = None,
                  ws_cdn_frame_threshold: pulumi.Input[Optional[_builtins.int]] = None,
@@ -977,6 +1012,7 @@ class CcRule(pulumi.CustomResource):
             if url is None and not opts.urn:
                 raise TypeError("Missing required property 'url'")
             __props__.__dict__["url"] = url
+            __props__.__dict__["waf_instance_id"] = waf_instance_id
             __props__.__dict__["ws_cdn_byte_threshold"] = ws_cdn_byte_threshold
             __props__.__dict__["ws_cdn_enable"] = ws_cdn_enable
             __props__.__dict__["ws_cdn_frame_threshold"] = ws_cdn_frame_threshold
@@ -1016,6 +1052,7 @@ class CcRule(pulumi.CustomResource):
             single_threshold: pulumi.Input[Optional[_builtins.int]] = None,
             update_time: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None,
+            waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             ws_cdn_byte_threshold: pulumi.Input[Optional[_builtins.int]] = None,
             ws_cdn_enable: pulumi.Input[Optional[_builtins.int]] = None,
             ws_cdn_frame_threshold: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1049,6 +1086,7 @@ class CcRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] single_threshold: Threshold for a single statistical object. Range: 1–300000, unit: times.
         :param pulumi.Input[_builtins.str] update_time: Last rule update time.
         :param pulumi.Input[_builtins.str] url: URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across regions.
         :param pulumi.Input[_builtins.int] ws_cdn_byte_threshold: Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
         :param pulumi.Input[_builtins.int] ws_cdn_enable: Websocket traffic statistics switch. 0: Off (default); 1: On. If enabled, WSCdnByteThreshold/WSCdnFrameThreshold/WSCdnUnit must also be configured
         :param pulumi.Input[_builtins.int] ws_cdn_frame_threshold: Websocket connection frame threshold. Required only when WSCdnEnable=1.
@@ -1079,6 +1117,7 @@ class CcRule(pulumi.CustomResource):
         __props__.__dict__["single_threshold"] = single_threshold
         __props__.__dict__["update_time"] = update_time
         __props__.__dict__["url"] = url
+        __props__.__dict__["waf_instance_id"] = waf_instance_id
         __props__.__dict__["ws_cdn_byte_threshold"] = ws_cdn_byte_threshold
         __props__.__dict__["ws_cdn_enable"] = ws_cdn_enable
         __props__.__dict__["ws_cdn_frame_threshold"] = ws_cdn_frame_threshold
@@ -1253,6 +1292,14 @@ class CcRule(pulumi.CustomResource):
         URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
         """
         return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        WAF instance ID. Used to locate instances across regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
 
     @_builtins.property
     @pulumi.getter(name="wsCdnByteThreshold")

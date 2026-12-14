@@ -30,21 +30,9 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := vpc.NewIpam(ctx, "example", &vpc.IpamArgs{
 //				OperatingRegions: pulumi.StringArray{
-//					pulumi.String("cn-beijing"),
+//					pulumi.String("ap-southeast-1"),
 //				},
-//				ProjectName: pulumi.String("default"),
-//				IpamName:    pulumi.String("tf-ipam-full"),
-//				Description: pulumi.String("created by terraform full case"),
-//				Tags: vpc.IpamTagArray{
-//					&vpc.IpamTagArgs{
-//						Key:   pulumi.String("case"),
-//						Value: pulumi.String("tf-c02"),
-//					},
-//					&vpc.IpamTagArgs{
-//						Key:   pulumi.String("env"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
+//				IpamName: pulumi.String("VpcIpamDemo"),
 //			})
 //			if err != nil {
 //				return err

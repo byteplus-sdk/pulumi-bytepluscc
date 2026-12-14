@@ -27,7 +27,7 @@ class GetIpGroupResult:
     """
     A collection of values returned by getIpGroup.
     """
-    def __init__(__self__, id=None, ip_count=None, ip_group_id=None, ip_lists=None, name=None, related_rules=None, update_time=None):
+    def __init__(__self__, id=None, ip_count=None, ip_group_id=None, ip_lists=None, name=None, related_rules=None, update_time=None, waf_instance_id=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -49,6 +49,9 @@ class GetIpGroupResult:
         if update_time and not isinstance(update_time, str):
             raise TypeError("Expected argument 'update_time' to be a str")
         pulumi.set(__self__, "update_time", update_time)
+        if waf_instance_id and not isinstance(waf_instance_id, str):
+            raise TypeError("Expected argument 'waf_instance_id' to be a str")
+        pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -106,6 +109,14 @@ class GetIpGroupResult:
         """
         return pulumi.get(self, "update_time")
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> _builtins.str:
+        """
+        WAF instance ID. Used to locate the instance across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
 
 class AwaitableGetIpGroupResult(GetIpGroupResult):
     # pylint: disable=using-constant-test
@@ -119,7 +130,8 @@ class AwaitableGetIpGroupResult(GetIpGroupResult):
             ip_lists=self.ip_lists,
             name=self.name,
             related_rules=self.related_rules,
-            update_time=self.update_time)
+            update_time=self.update_time,
+            waf_instance_id=self.waf_instance_id)
 
 
 def get_ip_group(id: Optional[_builtins.str] = None,
@@ -142,7 +154,8 @@ def get_ip_group(id: Optional[_builtins.str] = None,
         ip_lists=pulumi.get(__ret__, 'ip_lists'),
         name=pulumi.get(__ret__, 'name'),
         related_rules=pulumi.get(__ret__, 'related_rules'),
-        update_time=pulumi.get(__ret__, 'update_time'))
+        update_time=pulumi.get(__ret__, 'update_time'),
+        waf_instance_id=pulumi.get(__ret__, 'waf_instance_id'))
 def get_ip_group_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIpGroupResult]:
     """
@@ -162,4 +175,5 @@ def get_ip_group_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         ip_lists=pulumi.get(__response__, 'ip_lists'),
         name=pulumi.get(__response__, 'name'),
         related_rules=pulumi.get(__response__, 'related_rules'),
-        update_time=pulumi.get(__response__, 'update_time')))
+        update_time=pulumi.get(__response__, 'update_time'),
+        waf_instance_id=pulumi.get(__response__, 'waf_instance_id')))

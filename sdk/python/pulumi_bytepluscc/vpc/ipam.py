@@ -413,20 +413,8 @@ class Ipam(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         example = bytepluscc.vpc.Ipam("example",
-            operating_regions=["cn-beijing"],
-            project_name="default",
-            ipam_name="tf-ipam-full",
-            description="created by terraform full case",
-            tags=[
-                {
-                    "key": "case",
-                    "value": "tf-c02",
-                },
-                {
-                    "key": "env",
-                    "value": "terraform",
-                },
-            ])
+            operating_regions=["ap-southeast-1"],
+            ipam_name="VpcIpamDemo")
         ```
 
         ## Import
@@ -461,20 +449,8 @@ class Ipam(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         example = bytepluscc.vpc.Ipam("example",
-            operating_regions=["cn-beijing"],
-            project_name="default",
-            ipam_name="tf-ipam-full",
-            description="created by terraform full case",
-            tags=[
-                {
-                    "key": "case",
-                    "value": "tf-c02",
-                },
-                {
-                    "key": "env",
-                    "value": "terraform",
-                },
-            ])
+            operating_regions=["ap-southeast-1"],
+            ipam_name="VpcIpamDemo")
         ```
 
         ## Import

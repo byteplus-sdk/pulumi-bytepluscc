@@ -69,6 +69,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         public readonly string ProjectName;
         public readonly string RuleTag;
         public readonly int VerificationExemptionTime;
+        public readonly string WafInstanceId;
 
         [OutputConstructor]
         private GetSystemBotResult(
@@ -92,7 +93,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
 
             string ruleTag,
 
-            int verificationExemptionTime)
+            int verificationExemptionTime,
+
+            string wafInstanceId)
         {
             Action = action;
             BotType = botType;
@@ -105,6 +108,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
             ProjectName = projectName;
             RuleTag = ruleTag;
             VerificationExemptionTime = verificationExemptionTime;
+            WafInstanceId = wafInstanceId;
         }
     }
 }

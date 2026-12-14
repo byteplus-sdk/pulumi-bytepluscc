@@ -56,6 +56,8 @@ type LookupCustomBotResult struct {
 	UpdateTime string `pulumi:"updateTime"`
 	// Verification exemption time
 	VerificationExemptionTime int `pulumi:"verificationExemptionTime"`
+	// WAF instance ID. Used to identify instances across regions.
+	WafInstanceId string `pulumi:"wafInstanceId"`
 }
 
 func LookupCustomBotOutput(ctx *pulumi.Context, args LookupCustomBotOutputArgs, opts ...pulumi.InvokeOption) LookupCustomBotResultOutput {
@@ -155,6 +157,11 @@ func (o LookupCustomBotResultOutput) UpdateTime() pulumi.StringOutput {
 // Verification exemption time
 func (o LookupCustomBotResultOutput) VerificationExemptionTime() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupCustomBotResult) int { return v.VerificationExemptionTime }).(pulumi.IntOutput)
+}
+
+// WAF instance ID. Used to identify instances across regions.
+func (o LookupCustomBotResultOutput) WafInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupCustomBotResult) string { return v.WafInstanceId }).(pulumi.StringOutput)
 }
 
 func init() {

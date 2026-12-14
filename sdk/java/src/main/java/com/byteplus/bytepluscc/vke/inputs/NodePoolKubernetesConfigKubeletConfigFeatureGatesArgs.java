@@ -16,6 +16,36 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs extends
     public static final NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs Empty = new NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs();
 
     /**
+     * Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+     * 
+     */
+    @Import(name="clusterTrustBundle")
+    private @Nullable Output<Boolean> clusterTrustBundle;
+
+    /**
+     * @return Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+     * 
+     */
+    public Optional<Output<Boolean>> clusterTrustBundle() {
+        return Optional.ofNullable(this.clusterTrustBundle);
+    }
+
+    /**
+     * Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+     * 
+     */
+    @Import(name="clusterTrustBundleProjection")
+    private @Nullable Output<Boolean> clusterTrustBundleProjection;
+
+    /**
+     * @return Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+     * 
+     */
+    public Optional<Output<Boolean>> clusterTrustBundleProjection() {
+        return Optional.ofNullable(this.clusterTrustBundleProjection);
+    }
+
+    /**
      * Enable Pod vertical scaling. Options: true: enabled. false: disabled.
      * 
      */
@@ -28,6 +58,21 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs extends
      */
     public Optional<Output<Boolean>> inPlacePodVerticalScaling() {
         return Optional.ofNullable(this.inPlacePodVerticalScaling);
+    }
+
+    /**
+     * Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+     * 
+     */
+    @Import(name="podCertificateRequest")
+    private @Nullable Output<Boolean> podCertificateRequest;
+
+    /**
+     * @return Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+     * 
+     */
+    public Optional<Output<Boolean>> podCertificateRequest() {
+        return Optional.ofNullable(this.podCertificateRequest);
     }
 
     /**
@@ -48,7 +93,10 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs extends
     private NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs() {}
 
     private NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs(NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs $) {
+        this.clusterTrustBundle = $.clusterTrustBundle;
+        this.clusterTrustBundleProjection = $.clusterTrustBundleProjection;
         this.inPlacePodVerticalScaling = $.inPlacePodVerticalScaling;
+        this.podCertificateRequest = $.podCertificateRequest;
         this.qoSResourceManager = $.qoSResourceManager;
     }
 
@@ -71,6 +119,48 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs extends
         }
 
         /**
+         * @param clusterTrustBundle Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clusterTrustBundle(@Nullable Output<Boolean> clusterTrustBundle) {
+            $.clusterTrustBundle = clusterTrustBundle;
+            return this;
+        }
+
+        /**
+         * @param clusterTrustBundle Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clusterTrustBundle(Boolean clusterTrustBundle) {
+            return clusterTrustBundle(Output.of(clusterTrustBundle));
+        }
+
+        /**
+         * @param clusterTrustBundleProjection Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clusterTrustBundleProjection(@Nullable Output<Boolean> clusterTrustBundleProjection) {
+            $.clusterTrustBundleProjection = clusterTrustBundleProjection;
+            return this;
+        }
+
+        /**
+         * @param clusterTrustBundleProjection Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clusterTrustBundleProjection(Boolean clusterTrustBundleProjection) {
+            return clusterTrustBundleProjection(Output.of(clusterTrustBundleProjection));
+        }
+
+        /**
          * @param inPlacePodVerticalScaling Enable Pod vertical scaling. Options: true: enabled. false: disabled.
          * 
          * @return builder
@@ -89,6 +179,27 @@ public final class NodePoolKubernetesConfigKubeletConfigFeatureGatesArgs extends
          */
         public Builder inPlacePodVerticalScaling(Boolean inPlacePodVerticalScaling) {
             return inPlacePodVerticalScaling(Output.of(inPlacePodVerticalScaling));
+        }
+
+        /**
+         * @param podCertificateRequest Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder podCertificateRequest(@Nullable Output<Boolean> podCertificateRequest) {
+            $.podCertificateRequest = podCertificateRequest;
+            return this;
+        }
+
+        /**
+         * @param podCertificateRequest Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder podCertificateRequest(Boolean podCertificateRequest) {
+            return podCertificateRequest(Output.of(podCertificateRequest));
         }
 
         /**

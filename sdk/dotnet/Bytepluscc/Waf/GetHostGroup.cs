@@ -100,6 +100,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// Domain group update time.
         /// </summary>
         public readonly string UpdateTime;
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        public readonly string WafInstanceId;
 
         [OutputConstructor]
         private GetHostGroupResult(
@@ -119,7 +123,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
 
             ImmutableArray<Outputs.GetHostGroupRelatedRuleResult> relatedRules,
 
-            string updateTime)
+            string updateTime,
+
+            string wafInstanceId)
         {
             Description = description;
             HostCount = hostCount;
@@ -130,6 +136,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
             ProjectName = projectName;
             RelatedRules = relatedRules;
             UpdateTime = updateTime;
+            WafInstanceId = wafInstanceId;
         }
     }
 }

@@ -31,9 +31,11 @@ __all__ = [
     'InstanceMaintenanceWindow',
     'InstanceMaintenanceWindowDayOfWeekMaintenanceTime',
     'InstanceNodeInfo',
+    'InstanceParameter',
     'InstanceReplicationSlot',
     'InstanceRestoreToExistedInstance',
     'InstanceRestoreToExistedInstanceDatabase',
+    'InstanceRunningParameter',
     'InstanceTag',
     'ParameterTemplateTemplateParam',
     'GetAllowListAssociatedInstanceResult',
@@ -51,9 +53,11 @@ __all__ = [
     'GetInstanceMaintenanceWindowResult',
     'GetInstanceMaintenanceWindowDayOfWeekMaintenanceTimeResult',
     'GetInstanceNodeInfoResult',
+    'GetInstanceParameterResult',
     'GetInstanceReplicationSlotResult',
     'GetInstanceRestoreToExistedInstanceResult',
     'GetInstanceRestoreToExistedInstanceDatabaseResult',
+    'GetInstanceRunningParameterResult',
     'GetInstanceTagResult',
     'GetParameterTemplateTemplateParamResult',
 ]
@@ -1747,6 +1751,37 @@ class InstanceNodeInfo(dict):
 
 
 @pulumi.output_type
+class InstanceParameter(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Parameter Name
+        :param _builtins.str value: Parameter Value (current instance value)
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Parameter Name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Parameter Value (current instance value)
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class InstanceReplicationSlot(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2000,6 +2035,132 @@ class InstanceRestoreToExistedInstanceDatabase(dict):
         Name of the new database after restoration
         """
         return pulumi.get(self, "new_db_name")
+
+
+@pulumi.output_type
+class InstanceRunningParameter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "checkingCode":
+            suggest = "checking_code"
+        elif key == "defaultValue":
+            suggest = "default_value"
+        elif key == "descriptionZh":
+            suggest = "description_zh"
+        elif key == "forceRestart":
+            suggest = "force_restart"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceRunningParameter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceRunningParameter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceRunningParameter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 checking_code: Optional[_builtins.str] = None,
+                 default_value: Optional[_builtins.str] = None,
+                 description: Optional[_builtins.str] = None,
+                 description_zh: Optional[_builtins.str] = None,
+                 force_restart: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str checking_code: Parameter Value Range
+        :param _builtins.str default_value: Default Parameter Value (as provided in the default template for this instance)
+        :param _builtins.str description: Parameter Description (English)
+        :param _builtins.str description_zh: Parameter Description (Chinese)
+        :param _builtins.bool force_restart: Takes effect after restart: `true` or `false`
+        :param _builtins.str name: Parameter Name
+        :param _builtins.str type: Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+        :param _builtins.str value: Parameter Value (current instance value)
+        """
+        if checking_code is not None:
+            pulumi.set(__self__, "checking_code", checking_code)
+        if default_value is not None:
+            pulumi.set(__self__, "default_value", default_value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if description_zh is not None:
+            pulumi.set(__self__, "description_zh", description_zh)
+        if force_restart is not None:
+            pulumi.set(__self__, "force_restart", force_restart)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="checkingCode")
+    def checking_code(self) -> Optional[_builtins.str]:
+        """
+        Parameter Value Range
+        """
+        return pulumi.get(self, "checking_code")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> Optional[_builtins.str]:
+        """
+        Default Parameter Value (as provided in the default template for this instance)
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Parameter Description (English)
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionZh")
+    def description_zh(self) -> Optional[_builtins.str]:
+        """
+        Parameter Description (Chinese)
+        """
+        return pulumi.get(self, "description_zh")
+
+    @_builtins.property
+    @pulumi.getter(name="forceRestart")
+    def force_restart(self) -> Optional[_builtins.bool]:
+        """
+        Takes effect after restart: `true` or `false`
+        """
+        return pulumi.get(self, "force_restart")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Parameter Name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Parameter Value (current instance value)
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -3281,6 +3442,35 @@ class GetInstanceNodeInfoResult(dict):
 
 
 @pulumi.output_type
+class GetInstanceParameterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Parameter Name
+        :param _builtins.str value: Parameter Value (current instance value)
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Parameter Name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Parameter Value (current instance value)
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class GetInstanceReplicationSlotResult(dict):
     def __init__(__self__, *,
                  database: _builtins.str,
@@ -3453,6 +3643,101 @@ class GetInstanceRestoreToExistedInstanceDatabaseResult(dict):
         Name of the new database after restoration
         """
         return pulumi.get(self, "new_db_name")
+
+
+@pulumi.output_type
+class GetInstanceRunningParameterResult(dict):
+    def __init__(__self__, *,
+                 checking_code: _builtins.str,
+                 default_value: _builtins.str,
+                 description: _builtins.str,
+                 description_zh: _builtins.str,
+                 force_restart: _builtins.bool,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str checking_code: Parameter Value Range
+        :param _builtins.str default_value: Default Parameter Value (as provided in the default template for this instance)
+        :param _builtins.str description: Parameter Description (English)
+        :param _builtins.str description_zh: Parameter Description (Chinese)
+        :param _builtins.bool force_restart: Takes effect after restart: `true` or `false`
+        :param _builtins.str name: Parameter Name
+        :param _builtins.str type: Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+        :param _builtins.str value: Parameter Value (current instance value)
+        """
+        pulumi.set(__self__, "checking_code", checking_code)
+        pulumi.set(__self__, "default_value", default_value)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "description_zh", description_zh)
+        pulumi.set(__self__, "force_restart", force_restart)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="checkingCode")
+    def checking_code(self) -> _builtins.str:
+        """
+        Parameter Value Range
+        """
+        return pulumi.get(self, "checking_code")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> _builtins.str:
+        """
+        Default Parameter Value (as provided in the default template for this instance)
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Parameter Description (English)
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionZh")
+    def description_zh(self) -> _builtins.str:
+        """
+        Parameter Description (Chinese)
+        """
+        return pulumi.get(self, "description_zh")
+
+    @_builtins.property
+    @pulumi.getter(name="forceRestart")
+    def force_restart(self) -> _builtins.bool:
+        """
+        Takes effect after restart: `true` or `false`
+        """
+        return pulumi.get(self, "force_restart")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Parameter Name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Parameter Value (current instance value)
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type

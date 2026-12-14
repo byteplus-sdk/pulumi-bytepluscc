@@ -7,7 +7,10 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .agent import *
+from .baseline_check_config import *
 from .get_agent import *
 from .get_agents import *
+from .get_baseline_check_config import *
+from .get_baseline_check_configs import *
 from ._inputs import *
 from . import outputs

@@ -44,12 +44,16 @@ type LookupClusterResult struct {
 	Id string `pulumi:"id"`
 	// IRSA (IAM Role for Service Account) capability parameter configuration
 	IrsaConfig GetClusterIrsaConfig `pulumi:"irsaConfig"`
+	// Cluster Kubernetes-related parameter settings
+	KubernetesConfig GetClusterKubernetesConfig `pulumi:"kubernetesConfig"`
 	// Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
 	KubernetesVersion string `pulumi:"kubernetesVersion"`
 	// Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
 	KubernetesVersionCreate string `pulumi:"kubernetesVersionCreate"`
 	// Cluster log configuration information.
 	LoggingConfig GetClusterLoggingConfig `pulumi:"loggingConfig"`
+	// Cluster maintenance configuration information
+	MaintenanceWindowConfig GetClusterMaintenanceWindowConfig `pulumi:"maintenanceWindowConfig"`
 	// Cluster status description.
 	Message string `pulumi:"message"`
 	// Monitoring configuration information.
@@ -145,6 +149,11 @@ func (o LookupClusterResultOutput) IrsaConfig() GetClusterIrsaConfigOutput {
 	return o.ApplyT(func(v LookupClusterResult) GetClusterIrsaConfig { return v.IrsaConfig }).(GetClusterIrsaConfigOutput)
 }
 
+// Cluster Kubernetes-related parameter settings
+func (o LookupClusterResultOutput) KubernetesConfig() GetClusterKubernetesConfigOutput {
+	return o.ApplyT(func(v LookupClusterResult) GetClusterKubernetesConfig { return v.KubernetesConfig }).(GetClusterKubernetesConfigOutput)
+}
+
 // Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
 func (o LookupClusterResultOutput) KubernetesVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupClusterResult) string { return v.KubernetesVersion }).(pulumi.StringOutput)
@@ -158,6 +167,11 @@ func (o LookupClusterResultOutput) KubernetesVersionCreate() pulumi.StringOutput
 // Cluster log configuration information.
 func (o LookupClusterResultOutput) LoggingConfig() GetClusterLoggingConfigOutput {
 	return o.ApplyT(func(v LookupClusterResult) GetClusterLoggingConfig { return v.LoggingConfig }).(GetClusterLoggingConfigOutput)
+}
+
+// Cluster maintenance configuration information
+func (o LookupClusterResultOutput) MaintenanceWindowConfig() GetClusterMaintenanceWindowConfigOutput {
+	return o.ApplyT(func(v LookupClusterResult) GetClusterMaintenanceWindowConfig { return v.MaintenanceWindowConfig }).(GetClusterMaintenanceWindowConfigOutput)
 }
 
 // Cluster status description.

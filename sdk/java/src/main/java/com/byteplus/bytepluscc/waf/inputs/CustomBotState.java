@@ -197,6 +197,21 @@ public final class CustomBotState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.verificationExemptionTime);
     }
 
+    /**
+     * WAF instance ID. Used to identify instances across regions.
+     * 
+     */
+    @Import(name="wafInstanceId")
+    private @Nullable Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to identify instances across regions.
+     * 
+     */
+    public Optional<Output<String>> wafInstanceId() {
+        return Optional.ofNullable(this.wafInstanceId);
+    }
+
     private CustomBotState() {}
 
     private CustomBotState(CustomBotState $) {
@@ -212,6 +227,7 @@ public final class CustomBotState extends com.pulumi.resources.ResourceArgs {
         this.ruleTag = $.ruleTag;
         this.updateTime = $.updateTime;
         this.verificationExemptionTime = $.verificationExemptionTime;
+        this.wafInstanceId = $.wafInstanceId;
     }
 
     public static Builder builder() {
@@ -482,6 +498,27 @@ public final class CustomBotState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder verificationExemptionTime(Integer verificationExemptionTime) {
             return verificationExemptionTime(Output.of(verificationExemptionTime));
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to identify instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(@Nullable Output<String> wafInstanceId) {
+            $.wafInstanceId = wafInstanceId;
+            return this;
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to identify instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(String wafInstanceId) {
+            return wafInstanceId(Output.of(wafInstanceId));
         }
 
         public CustomBotState build() {

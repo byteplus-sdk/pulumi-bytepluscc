@@ -53,7 +53,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id"
+    /// $ pulumi import bytepluscc:waf/ccRule:CcRule example "host|rule_id|waf_instance_id"
     /// ```
     /// </summary>
     [ByteplusccResourceType("bytepluscc:waf/ccRule:CcRule")]
@@ -185,6 +185,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Output("url")]
         public Output<string> Url { get; private set; } = null!;
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Output("wafInstanceId")]
+        public Output<string> WafInstanceId { get; private set; } = null!;
 
         /// <summary>
         /// Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
@@ -367,6 +373,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         public Input<string> Url { get; set; } = null!;
 
         /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
+
+        /// <summary>
         /// Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
         /// </summary>
         [Input("wsCdnByteThreshold")]
@@ -530,6 +542,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         /// <summary>
         /// Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1

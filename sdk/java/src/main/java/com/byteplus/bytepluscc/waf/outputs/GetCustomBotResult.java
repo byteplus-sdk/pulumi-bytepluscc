@@ -77,6 +77,11 @@ public final class GetCustomBotResult {
      * 
      */
     private Integer verificationExemptionTime;
+    /**
+     * @return WAF instance ID. Used to identify instances across regions.
+     * 
+     */
+    private String wafInstanceId;
 
     private GetCustomBotResult() {}
     /**
@@ -170,6 +175,13 @@ public final class GetCustomBotResult {
     public Integer verificationExemptionTime() {
         return this.verificationExemptionTime;
     }
+    /**
+     * @return WAF instance ID. Used to identify instances across regions.
+     * 
+     */
+    public String wafInstanceId() {
+        return this.wafInstanceId;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -193,6 +205,7 @@ public final class GetCustomBotResult {
         private String ruleTag;
         private String updateTime;
         private Integer verificationExemptionTime;
+        private String wafInstanceId;
         public Builder() {}
         public Builder(GetCustomBotResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -209,6 +222,7 @@ public final class GetCustomBotResult {
     	      this.ruleTag = defaults.ruleTag;
     	      this.updateTime = defaults.updateTime;
     	      this.verificationExemptionTime = defaults.verificationExemptionTime;
+    	      this.wafInstanceId = defaults.wafInstanceId;
         }
 
         @CustomType.Setter
@@ -315,6 +329,14 @@ public final class GetCustomBotResult {
             this.verificationExemptionTime = verificationExemptionTime;
             return this;
         }
+        @CustomType.Setter
+        public Builder wafInstanceId(String wafInstanceId) {
+            if (wafInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetCustomBotResult", "wafInstanceId");
+            }
+            this.wafInstanceId = wafInstanceId;
+            return this;
+        }
         public GetCustomBotResult build() {
             final var _resultValue = new GetCustomBotResult();
             _resultValue.accurate = accurate;
@@ -330,6 +352,7 @@ public final class GetCustomBotResult {
             _resultValue.ruleTag = ruleTag;
             _resultValue.updateTime = updateTime;
             _resultValue.verificationExemptionTime = verificationExemptionTime;
+            _resultValue.wafInstanceId = wafInstanceId;
             return _resultValue;
         }
     }

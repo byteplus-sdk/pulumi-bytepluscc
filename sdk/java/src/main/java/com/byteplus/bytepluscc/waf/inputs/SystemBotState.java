@@ -144,14 +144,14 @@ public final class SystemBotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      * 
      */
     @Import(name="ruleTag")
     private @Nullable Output<String> ruleTag;
 
     /**
-     * @return Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+     * @return The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
      * 
      */
     public Optional<Output<String>> ruleTag() {
@@ -173,6 +173,21 @@ public final class SystemBotState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.verificationExemptionTime);
     }
 
+    /**
+     * WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    @Import(name="wafInstanceId")
+    private @Nullable Output<String> wafInstanceId;
+
+    /**
+     * @return WAF instance ID. Used to locate instances across regions.
+     * 
+     */
+    public Optional<Output<String>> wafInstanceId() {
+        return Optional.ofNullable(this.wafInstanceId);
+    }
+
     private SystemBotState() {}
 
     private SystemBotState(SystemBotState $) {
@@ -186,6 +201,7 @@ public final class SystemBotState extends com.pulumi.resources.ResourceArgs {
         this.projectName = $.projectName;
         this.ruleTag = $.ruleTag;
         this.verificationExemptionTime = $.verificationExemptionTime;
+        this.wafInstanceId = $.wafInstanceId;
     }
 
     public static Builder builder() {
@@ -381,7 +397,7 @@ public final class SystemBotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleTag Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+         * @param ruleTag The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
          * 
          * @return builder
          * 
@@ -392,7 +408,7 @@ public final class SystemBotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleTag Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+         * @param ruleTag The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
          * 
          * @return builder
          * 
@@ -420,6 +436,27 @@ public final class SystemBotState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder verificationExemptionTime(Integer verificationExemptionTime) {
             return verificationExemptionTime(Output.of(verificationExemptionTime));
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(@Nullable Output<String> wafInstanceId) {
+            $.wafInstanceId = wafInstanceId;
+            return this;
+        }
+
+        /**
+         * @param wafInstanceId WAF instance ID. Used to locate instances across regions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder wafInstanceId(String wafInstanceId) {
+            return wafInstanceId(Output.of(wafInstanceId));
         }
 
         public SystemBotState build() {

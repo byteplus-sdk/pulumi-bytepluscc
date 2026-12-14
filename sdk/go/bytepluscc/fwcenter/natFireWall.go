@@ -29,12 +29,11 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := fwcenter.NewNatFireWall(ctx, "example", &fwcenter.NatFireWallArgs{
-//				NatGatewayId:    pulumi.String("ngw-xxxxxx"),
+//				NatGatewayId:    pulumi.String("ngw-example"),
 //				NatFirewallName: pulumi.String("example"),
 //				FirewallCidr:    pulumi.String("192.168.208.0/28"),
 //				Bandwidth:       pulumi.Int(100),
-//				ProjectName:     pulumi.String("default"),
-//				CloudFirewallId: pulumi.String("CloudFirewallxxxxxxxx"),
+//				CloudFirewallId: pulumi.String("CloudFirewallExample"),
 //			})
 //			if err != nil {
 //				return err

@@ -140,6 +140,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
         /// URL path where the rule takes effect.
         /// </summary>
         public readonly string Url;
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across Regions.
+        /// </summary>
+        public readonly string WafInstanceId;
 
         [OutputConstructor]
         private GetCustomPageResult(
@@ -179,7 +183,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
 
             string updateTime,
 
-            string url)
+            string url,
+
+            string wafInstanceId)
         {
             Accurate = accurate;
             Advanced = advanced;
@@ -200,6 +206,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Waf
             RuleTag = ruleTag;
             UpdateTime = updateTime;
             Url = url;
+            WafInstanceId = wafInstanceId;
         }
     }
 }

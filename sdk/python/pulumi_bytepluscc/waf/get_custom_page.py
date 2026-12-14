@@ -27,7 +27,7 @@ class GetCustomPageResult:
     """
     A collection of values returned by getCustomPage.
     """
-    def __init__(__self__, accurate=None, advanced=None, body=None, client_ip=None, code=None, content_type=None, description=None, enable=None, host=None, id=None, name=None, page_mode=None, policy=None, project_name=None, redirect_url=None, rule_id=None, rule_tag=None, update_time=None, url=None):
+    def __init__(__self__, accurate=None, advanced=None, body=None, client_ip=None, code=None, content_type=None, description=None, enable=None, host=None, id=None, name=None, page_mode=None, policy=None, project_name=None, redirect_url=None, rule_id=None, rule_tag=None, update_time=None, url=None, waf_instance_id=None):
         if accurate and not isinstance(accurate, dict):
             raise TypeError("Expected argument 'accurate' to be a dict")
         pulumi.set(__self__, "accurate", accurate)
@@ -85,6 +85,9 @@ class GetCustomPageResult:
         if url and not isinstance(url, str):
             raise TypeError("Expected argument 'url' to be a str")
         pulumi.set(__self__, "url", url)
+        if waf_instance_id and not isinstance(waf_instance_id, str):
+            raise TypeError("Expected argument 'waf_instance_id' to be a str")
+        pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -238,6 +241,14 @@ class GetCustomPageResult:
         """
         return pulumi.get(self, "url")
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> _builtins.str:
+        """
+        WAF instance ID. Used to locate instances across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
 
 class AwaitableGetCustomPageResult(GetCustomPageResult):
     # pylint: disable=using-constant-test
@@ -263,7 +274,8 @@ class AwaitableGetCustomPageResult(GetCustomPageResult):
             rule_id=self.rule_id,
             rule_tag=self.rule_tag,
             update_time=self.update_time,
-            url=self.url)
+            url=self.url,
+            waf_instance_id=self.waf_instance_id)
 
 
 def get_custom_page(id: Optional[_builtins.str] = None,
@@ -298,7 +310,8 @@ def get_custom_page(id: Optional[_builtins.str] = None,
         rule_id=pulumi.get(__ret__, 'rule_id'),
         rule_tag=pulumi.get(__ret__, 'rule_tag'),
         update_time=pulumi.get(__ret__, 'update_time'),
-        url=pulumi.get(__ret__, 'url'))
+        url=pulumi.get(__ret__, 'url'),
+        waf_instance_id=pulumi.get(__ret__, 'waf_instance_id'))
 def get_custom_page_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomPageResult]:
     """
@@ -330,4 +343,5 @@ def get_custom_page_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         rule_id=pulumi.get(__response__, 'rule_id'),
         rule_tag=pulumi.get(__response__, 'rule_tag'),
         update_time=pulumi.get(__response__, 'update_time'),
-        url=pulumi.get(__response__, 'url')))
+        url=pulumi.get(__response__, 'url'),
+        waf_instance_id=pulumi.get(__response__, 'waf_instance_id')))

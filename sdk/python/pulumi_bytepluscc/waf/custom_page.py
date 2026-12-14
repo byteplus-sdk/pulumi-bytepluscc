@@ -35,7 +35,8 @@ class CustomPageArgs:
                  content_type: pulumi.Input[Optional[_builtins.str]] = None,
                  enable: pulumi.Input[Optional[_builtins.int]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 redirect_url: pulumi.Input[Optional[_builtins.str]] = None):
+                 redirect_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a CustomPage resource.
 
@@ -54,6 +55,7 @@ class CustomPageArgs:
         :param pulumi.Input[_builtins.int] enable: Rule switch. 0: Off; 1: On.
         :param pulumi.Input[_builtins.str] project_name: Project name, which is the project associated with the current resource. Only projects with permissions under the current identity can be associated. Default is default.
         :param pulumi.Input[_builtins.str] redirect_url: Redirect target URL. Only effective when PageMode=2.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across Regions.
         """
         pulumi.set(__self__, "client_ip", client_ip)
         pulumi.set(__self__, "description", description)
@@ -78,6 +80,8 @@ class CustomPageArgs:
             pulumi.set(__self__, "project_name", project_name)
         if redirect_url is not None:
             pulumi.set(__self__, "redirect_url", redirect_url)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter(name="clientIp")
@@ -259,6 +263,18 @@ class CustomPageArgs:
     def redirect_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "redirect_url", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.input_type
 class _CustomPageState:
@@ -280,7 +296,8 @@ class _CustomPageState:
                  rule_id: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
                  update_time: pulumi.Input[Optional[_builtins.str]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None):
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering CustomPage resources.
 
@@ -302,6 +319,7 @@ class _CustomPageState:
         :param pulumi.Input[_builtins.str] rule_tag: Rule display ID. The RuleTag prefix for custom interception response rules is always B, consisting of the prefix B and a 12-digit RuleId (zero-padded in the middle if fewer than 12 digits). For example, RuleId=116869 corresponds to RuleTag=B000000116869.
         :param pulumi.Input[_builtins.str] update_time: Last updated time of the rule.
         :param pulumi.Input[_builtins.str] url: URL path where the rule takes effect.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across Regions.
         """
         if accurate is not None:
             pulumi.set(__self__, "accurate", accurate)
@@ -339,6 +357,8 @@ class _CustomPageState:
             pulumi.set(__self__, "update_time", update_time)
         if url is not None:
             pulumi.set(__self__, "url", url)
+        if waf_instance_id is not None:
+            pulumi.set(__self__, "waf_instance_id", waf_instance_id)
 
     @_builtins.property
     @pulumi.getter
@@ -556,6 +576,18 @@ class _CustomPageState:
     def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        WAF instance ID. Used to locate instances across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
+
+    @waf_instance_id.setter
+    def waf_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "waf_instance_id", value)
+
 
 @pulumi.type_token("bytepluscc:waf/customPage:CustomPage")
 class CustomPage(pulumi.CustomResource):
@@ -578,6 +610,7 @@ class CustomPage(pulumi.CustomResource):
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  redirect_url: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         WAF custom block response rule. When block conditions are met, WAF returns a custom response code, page, or redirects to the specified URL according to this rule.
@@ -604,7 +637,7 @@ class CustomPage(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id"
+        $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id|waf_instance_id"
         ```
 
 
@@ -625,6 +658,7 @@ class CustomPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] project_name: Project name, which is the project associated with the current resource. Only projects with permissions under the current identity can be associated. Default is default.
         :param pulumi.Input[_builtins.str] redirect_url: Redirect target URL. Only effective when PageMode=2.
         :param pulumi.Input[_builtins.str] url: URL path where the rule takes effect.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across Regions.
         """
         ...
     @overload
@@ -657,7 +691,7 @@ class CustomPage(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id"
+        $ pulumi import bytepluscc:waf/customPage:CustomPage example "host|rule_id|waf_instance_id"
         ```
 
 
@@ -691,6 +725,7 @@ class CustomPage(pulumi.CustomResource):
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  redirect_url: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
+                 waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -729,6 +764,7 @@ class CustomPage(pulumi.CustomResource):
             if url is None and not opts.urn:
                 raise TypeError("Missing required property 'url'")
             __props__.__dict__["url"] = url
+            __props__.__dict__["waf_instance_id"] = waf_instance_id
             __props__.__dict__["rule_id"] = None
             __props__.__dict__["rule_tag"] = None
             __props__.__dict__["update_time"] = None
@@ -759,7 +795,8 @@ class CustomPage(pulumi.CustomResource):
             rule_id: pulumi.Input[Optional[_builtins.str]] = None,
             rule_tag: pulumi.Input[Optional[_builtins.str]] = None,
             update_time: pulumi.Input[Optional[_builtins.str]] = None,
-            url: pulumi.Input[Optional[_builtins.str]] = None) -> 'CustomPage':
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            waf_instance_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'CustomPage':
         """
         Get an existing CustomPage resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -785,6 +822,7 @@ class CustomPage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] rule_tag: Rule display ID. The RuleTag prefix for custom interception response rules is always B, consisting of the prefix B and a 12-digit RuleId (zero-padded in the middle if fewer than 12 digits). For example, RuleId=116869 corresponds to RuleTag=B000000116869.
         :param pulumi.Input[_builtins.str] update_time: Last updated time of the rule.
         :param pulumi.Input[_builtins.str] url: URL path where the rule takes effect.
+        :param pulumi.Input[_builtins.str] waf_instance_id: WAF instance ID. Used to locate instances across Regions.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -808,6 +846,7 @@ class CustomPage(pulumi.CustomResource):
         __props__.__dict__["rule_tag"] = rule_tag
         __props__.__dict__["update_time"] = update_time
         __props__.__dict__["url"] = url
+        __props__.__dict__["waf_instance_id"] = waf_instance_id
         return CustomPage(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -953,4 +992,12 @@ class CustomPage(pulumi.CustomResource):
         URL path where the rule takes effect.
         """
         return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter(name="wafInstanceId")
+    def waf_instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        WAF instance ID. Used to locate instances across Regions.
+        """
+        return pulumi.get(self, "waf_instance_id")
 
