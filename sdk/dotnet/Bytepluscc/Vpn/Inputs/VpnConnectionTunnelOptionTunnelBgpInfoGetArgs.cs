@@ -14,12 +14,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpn.Inputs
     public sealed class VpnConnectionTunnelOptionTunnelBgpInfoGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-        /// </summary>
-        [Input("enableBgp")]
-        public Input<bool>? EnableBgp { get; set; }
-
-        /// <summary>
         /// The ASN of the VPN gateway.
         /// </summary>
         [Input("localAsn")]

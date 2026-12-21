@@ -4,7 +4,6 @@
 package com.byteplus.bytepluscc.vpn.outputs;
 
 import com.pulumi.core.annotations.CustomType;
-import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -13,11 +12,6 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class VpnConnectionTunnelOptionTunnelBgpInfo {
-    /**
-     * @return Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-     * 
-     */
-    private @Nullable Boolean enableBgp;
     /**
      * @return The ASN of the VPN gateway.
      * 
@@ -50,13 +44,6 @@ public final class VpnConnectionTunnelOptionTunnelBgpInfo {
     private @Nullable String tunnelCidr;
 
     private VpnConnectionTunnelOptionTunnelBgpInfo() {}
-    /**
-     * @return Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-     * 
-     */
-    public Optional<Boolean> enableBgp() {
-        return Optional.ofNullable(this.enableBgp);
-    }
     /**
      * @return The ASN of the VPN gateway.
      * 
@@ -109,7 +96,6 @@ public final class VpnConnectionTunnelOptionTunnelBgpInfo {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Boolean enableBgp;
         private @Nullable Integer localAsn;
         private @Nullable String localBgpIp;
         private @Nullable Integer peerAsn;
@@ -119,7 +105,6 @@ public final class VpnConnectionTunnelOptionTunnelBgpInfo {
         public Builder() {}
         public Builder(VpnConnectionTunnelOptionTunnelBgpInfo defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.enableBgp = defaults.enableBgp;
     	      this.localAsn = defaults.localAsn;
     	      this.localBgpIp = defaults.localBgpIp;
     	      this.peerAsn = defaults.peerAsn;
@@ -128,12 +113,6 @@ public final class VpnConnectionTunnelOptionTunnelBgpInfo {
     	      this.tunnelCidr = defaults.tunnelCidr;
         }
 
-        @CustomType.Setter
-        public Builder enableBgp(@Nullable Boolean enableBgp) {
-
-            this.enableBgp = enableBgp;
-            return this;
-        }
         @CustomType.Setter
         public Builder localAsn(@Nullable Integer localAsn) {
 
@@ -172,7 +151,6 @@ public final class VpnConnectionTunnelOptionTunnelBgpInfo {
         }
         public VpnConnectionTunnelOptionTunnelBgpInfo build() {
             final var _resultValue = new VpnConnectionTunnelOptionTunnelBgpInfo();
-            _resultValue.enableBgp = enableBgp;
             _resultValue.localAsn = localAsn;
             _resultValue.localBgpIp = localBgpIp;
             _resultValue.peerAsn = peerAsn;

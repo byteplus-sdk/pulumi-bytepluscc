@@ -48,12 +48,9 @@ import javax.annotation.Nullable;
  * import com.byteplus.bytepluscc.ecs.Instance;
  * import com.byteplus.bytepluscc.ecs.InstanceArgs;
  * import com.pulumi.bytepluscc.ecs.inputs.InstanceImageArgs;
- * import com.pulumi.bytepluscc.ecs.inputs.InstanceEipAddressArgs;
+ * import com.pulumi.bytepluscc.ecs.inputs.InstanceKeyPairArgs;
  * import com.pulumi.bytepluscc.ecs.inputs.InstancePrimaryNetworkInterfaceArgs;
- * import com.pulumi.bytepluscc.ecs.inputs.InstanceSecondaryNetworkInterfaceArgs;
- * import com.pulumi.bytepluscc.ecs.inputs.InstancePlacementArgs;
  * import com.pulumi.bytepluscc.ecs.inputs.InstanceSystemVolumeArgs;
- * import com.pulumi.bytepluscc.ecs.inputs.InstanceCpuOptionsArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -68,51 +65,22 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var ecsInstanceDemo = new Instance("ecsInstanceDemo", InstanceArgs.builder()
- *             .password("**********")
- *             .instanceChargeType("PostPaid")
  *             .instanceName("EcsInstanceDemo")
- *             .spotStrategy("NoSpot")
- *             .hostname("EcsInstanceDemo")
- *             .description("EcsInstanceDemo Description")
- *             .projectName("default")
  *             .instanceType("ecs.g4i.large")
- *             .deletionProtection(false)
- *             .zoneId("cn-beijing-a")
- *             .deploymentSetId("dps-ydzccfzqjoaa98kxxxxx")
- *             .deploymentSetGroupNumber(1)
+ *             .zoneId("ap-southeast-1a")
  *             .image(InstanceImageArgs.builder()
- *                 .image_id("image-aagd56zrw2jtdroxxxxx")
+ *                 .image_id("image-example")
  *                 .build())
- *             .vpcId("vpc-rrco37ovjq4gv0x58zxxxxx")
- *             .eipAddress(InstanceEipAddressArgs.builder()
- *                 .charge_type("PayByTraffic")
- *                 .bandwidth_mbps(5)
- *                 .isp("BGP")
- *                 .release_with_instance(false)
- *                 .bandwidth_package_id("")
+ *             .keyPair(InstanceKeyPairArgs.builder()
+ *                 .key_pair_name("example-keypair")
  *                 .build())
  *             .primaryNetworkInterface(InstancePrimaryNetworkInterfaceArgs.builder()
- *                 .security_group_ids(Arrays.asList("sg-1v9zvjkmx14w51j8e73xxxxx"))
- *                 .subnet_id("subnet-rrwqhg3qzxfkv0x57gxxxxx")
- *                 .ipv_6_address_count(1)
- *                 .build())
- *             .secondaryNetworkInterfaces(InstanceSecondaryNetworkInterfaceArgs.builder()
- *                 .security_group_ids(Arrays.asList("sg-1v9zvjkmx14w51j8e73xxxxx"))
- *                 .subnet_id("subnet-rrwqhg3qzxfkv0x57gxxxxx")
- *                 .build())
- *             .placement(InstancePlacementArgs.builder()
- *                 .affinity("Default")
- *                 .dedicated_host_cluster_id("")
- *                 .tenancy("Default")
- *                 .dedicated_host_id("")
+ *                 .subnet_id("subnet-example")
+ *                 .security_group_ids(Arrays.asList("sg-example"))
  *                 .build())
  *             .systemVolume(InstanceSystemVolumeArgs.builder()
- *                 .size(50)
- *                 .delete_with_instance(true)
  *                 .volume_type("ESSD_FlexPL")
- *                 .build())
- *             .cpuOptions(InstanceCpuOptionsArgs.builder()
- *                 .topology_type("DiscreteCoreToHTMapping")
+ *                 .size(40)
  *                 .build())
  *             .build());
  * 

@@ -33,10 +33,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs.Outputs
         /// Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &amp;.
         /// </summary>
         public readonly string SubnetId;
-        /// <summary>
-        /// Private network
-        /// </summary>
-        public readonly string VpcId;
 
         [OutputConstructor]
         private GetScheduledInstanceNetworkInterfaceResult(
@@ -46,15 +42,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs.Outputs
 
             ImmutableArray<string> securityGroupIds,
 
-            string subnetId,
-
-            string vpcId)
+            string subnetId)
         {
             PrimaryIpAddress = primaryIpAddress;
             PrivateIpAddresses = privateIpAddresses;
             SecurityGroupIds = securityGroupIds;
             SubnetId = subnetId;
-            VpcId = vpcId;
         }
     }
 }

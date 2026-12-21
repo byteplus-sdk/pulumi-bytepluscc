@@ -39,8 +39,6 @@ import javax.annotation.Nullable;
  * import com.byteplus.bytepluscc.ecs.ScheduledInstanceArgs;
  * import com.pulumi.bytepluscc.ecs.inputs.ScheduledInstanceNetworkInterfaceArgs;
  * import com.pulumi.bytepluscc.ecs.inputs.ScheduledInstanceVolumeArgs;
- * import com.pulumi.bytepluscc.ecs.inputs.ScheduledInstanceEipAddressArgs;
- * import com.pulumi.bytepluscc.ecs.inputs.ScheduledInstanceTagArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -55,63 +53,24 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new ScheduledInstance("example", ScheduledInstanceArgs.builder()
- *             .imageId("image-xxxxxxxxxxxxxxxxxxxx")
- *             .instanceName("ecs-example")
+ *             .scheduledInstanceName("EcsScheduledInstanceDemo")
+ *             .instanceName("scheduled-ecs-example")
  *             .instanceTypeId("ecs.c3a.large")
- *             .scheduledInstanceName("scheduled-example")
  *             .zoneId("ap-southeast-1a")
+ *             .imageId("image-example")
+ *             .keyPairName("example-keypair")
  *             .networkInterfaces(ScheduledInstanceNetworkInterfaceArgs.builder()
- *                 .security_group_ids(Arrays.asList("sg-xxxxxxxxxxxxxxxxxxxx"))
- *                 .subnet_id("subnet-xxxxxxxxxxxxxxxxxxxx")
- *                 .vpc_id("vpc-xxxxxxxxxxxxxxxxxxxx")
- *                 .primary_ip_address("")
- *                 .private_ip_addresses(Arrays.asList())
+ *                 .subnet_id("subnet-example")
+ *                 .security_group_ids(Arrays.asList("sg-example"))
  *                 .build())
  *             .volumes(ScheduledInstanceVolumeArgs.builder()
- *                 .size(20)
  *                 .volume_type("ESSD_PL0")
- *                 .delete_with_instance(false)
- *                 .extra_performance_iops(0)
- *                 .extra_performance_throughput_mb(0)
- *                 .extra_performance_type_id("")
- *                 .snapshot_id("")
+ *                 .size(40)
  *                 .build())
  *             .instanceCount(1)
  *             .minCount(1)
- *             .elasticScheduledInstanceType("Esi")
- *             .startDeliveryAt("2026-12-31T02:00:00+08:00")
- *             .endDeliveryAt("2026-12-31T02:10:00+08:00")
- *             .hostName("cc-test")
- *             .uniqueSuffix(false)
- *             .suffixIndex(1)
- *             .projectName("default")
- *             .description("instance-desc")
- *             .scheduledInstanceDescription("desc")
- *             .keyPairName("example-keypair")
- *             .keepImageCredential(false)
- *             .installRunCommandAgent(false)
- *             .deletionProtection(false)
- *             .securityEnhancementStrategy("Active")
- *             .httpTokens("optional")
- *             .userData("")
- *             .eipAddress(ScheduledInstanceEipAddressArgs.builder()
- *                 .bandwidth_mbps(1)
- *                 .bandwidth_package_id("")
- *                 .charge_type("PayByTraffic")
- *                 .isp("BGP")
- *                 .release_with_instance(false)
- *                 .security_protection_instance_id(0)
- *                 .security_protection_types(Arrays.asList())
- *                 .build())
- *             .tags(            
- *                 ScheduledInstanceTagArgs.builder()
- *                     .key("key1")
- *                     .value("1")
- *                     .build(),
- *                 ScheduledInstanceTagArgs.builder()
- *                     .key("key2")
- *                     .value("2")
- *                     .build())
+ *             .startDeliveryAt("2026-12-21T22:00:00+08:00")
+ *             .endDeliveryAt("2026-12-21T22:10:00+08:00")
  *             .build());
  * 
  *     }
@@ -296,48 +255,48 @@ public class ScheduledInstance extends com.pulumi.resources.CustomResource {
         return this.endDeliveryAt;
     }
     /**
-     * Instance hostname, which is the computer name inside the instance operating system.
+     * Instance hostname, which is the computer name within the instance operating system.
      *     - Linux instances:
-     *       - Letters, numbers, periods (&#34;.&#34;), and hyphens (&#34;-&#34;) are allowed.
+     *       - Letters, numbers, periods (&#34;.&#34;), or hyphens (&#34;-&#34;) are allowed.
      *       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
      *       - Length must be between 2 and 63 characters for Linux systems.
      *     - Windows instances:
-     *       - Letters, numbers, and hyphens (&#34;-&#34;) are allowed, but the name cannot consist of only numbers.
+     *       - Letters, numbers, or hyphens (&#34;-&#34;) are allowed, but the name cannot consist entirely of numbers.
      *       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
      *       - Length must be between 2 and 15 characters for Windows systems.
      * 
      *   **Note:**
-     *     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+     *     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
      *     - Initial hostname generation logic:
      *       - Linux: Extract all characters after the instance ID i-.
      *       - Windows: Extract the last 12 characters after the instance ID i-.
-     *     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+     *     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
      * 
      */
-    @Export(name="hostName", refs={String.class}, tree="[0]")
-    private Output<String> hostName;
+    @Export(name="hostname", refs={String.class}, tree="[0]")
+    private Output<String> hostname;
 
     /**
-     * @return Instance hostname, which is the computer name inside the instance operating system.
+     * @return Instance hostname, which is the computer name within the instance operating system.
      *     - Linux instances:
-     *       - Letters, numbers, periods (&#34;.&#34;), and hyphens (&#34;-&#34;) are allowed.
+     *       - Letters, numbers, periods (&#34;.&#34;), or hyphens (&#34;-&#34;) are allowed.
      *       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
      *       - Length must be between 2 and 63 characters for Linux systems.
      *     - Windows instances:
-     *       - Letters, numbers, and hyphens (&#34;-&#34;) are allowed, but the name cannot consist of only numbers.
+     *       - Letters, numbers, or hyphens (&#34;-&#34;) are allowed, but the name cannot consist entirely of numbers.
      *       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
      *       - Length must be between 2 and 15 characters for Windows systems.
      * 
      *   **Note:**
-     *     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+     *     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
      *     - Initial hostname generation logic:
      *       - Linux: Extract all characters after the instance ID i-.
      *       - Windows: Extract the last 12 characters after the instance ID i-.
-     *     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+     *     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
      * 
      */
-    public Output<String> hostName() {
-        return this.hostName;
+    public Output<String> hostname() {
+        return this.hostname;
     }
     /**
      * When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
@@ -734,16 +693,26 @@ public class ScheduledInstance extends com.pulumi.resources.CustomResource {
         return this.tags;
     }
     /**
-     * Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-     *   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+     * Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+     *     - true: Enable ordered suffix.
+     *     - false (default): Disable ordered suffix.
+     * 
+     *   **Note:**
+     *     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+     *     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
      * 
      */
     @Export(name="uniqueSuffix", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> uniqueSuffix;
 
     /**
-     * @return Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-     *   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+     * @return Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+     *     - true: Enable ordered suffix.
+     *     - false (default): Disable ordered suffix.
+     * 
+     *   **Note:**
+     *     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+     *     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
      * 
      */
     public Output<Boolean> uniqueSuffix() {

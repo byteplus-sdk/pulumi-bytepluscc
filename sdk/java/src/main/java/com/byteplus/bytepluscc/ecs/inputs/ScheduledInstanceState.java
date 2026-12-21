@@ -201,48 +201,48 @@ public final class ScheduledInstanceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Instance hostname, which is the computer name inside the instance operating system.
+     * Instance hostname, which is the computer name within the instance operating system.
      *     - Linux instances:
-     *       - Letters, numbers, periods (&#34;.&#34;), and hyphens (&#34;-&#34;) are allowed.
+     *       - Letters, numbers, periods (&#34;.&#34;), or hyphens (&#34;-&#34;) are allowed.
      *       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
      *       - Length must be between 2 and 63 characters for Linux systems.
      *     - Windows instances:
-     *       - Letters, numbers, and hyphens (&#34;-&#34;) are allowed, but the name cannot consist of only numbers.
+     *       - Letters, numbers, or hyphens (&#34;-&#34;) are allowed, but the name cannot consist entirely of numbers.
      *       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
      *       - Length must be between 2 and 15 characters for Windows systems.
      * 
      *   **Note:**
-     *     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+     *     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
      *     - Initial hostname generation logic:
      *       - Linux: Extract all characters after the instance ID i-.
      *       - Windows: Extract the last 12 characters after the instance ID i-.
-     *     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+     *     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
      * 
      */
-    @Import(name="hostName")
-    private @Nullable Output<String> hostName;
+    @Import(name="hostname")
+    private @Nullable Output<String> hostname;
 
     /**
-     * @return Instance hostname, which is the computer name inside the instance operating system.
+     * @return Instance hostname, which is the computer name within the instance operating system.
      *     - Linux instances:
-     *       - Letters, numbers, periods (&#34;.&#34;), and hyphens (&#34;-&#34;) are allowed.
+     *       - Letters, numbers, periods (&#34;.&#34;), or hyphens (&#34;-&#34;) are allowed.
      *       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
      *       - Length must be between 2 and 63 characters for Linux systems.
      *     - Windows instances:
-     *       - Letters, numbers, and hyphens (&#34;-&#34;) are allowed, but the name cannot consist of only numbers.
+     *       - Letters, numbers, or hyphens (&#34;-&#34;) are allowed, but the name cannot consist entirely of numbers.
      *       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
      *       - Length must be between 2 and 15 characters for Windows systems.
      * 
      *   **Note:**
-     *     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+     *     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
      *     - Initial hostname generation logic:
      *       - Linux: Extract all characters after the instance ID i-.
      *       - Windows: Extract the last 12 characters after the instance ID i-.
-     *     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+     *     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
      * 
      */
-    public Optional<Output<String>> hostName() {
-        return Optional.ofNullable(this.hostName);
+    public Optional<Output<String>> hostname() {
+        return Optional.ofNullable(this.hostname);
     }
 
     /**
@@ -664,16 +664,26 @@ public final class ScheduledInstanceState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-     *   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+     * Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+     *     - true: Enable ordered suffix.
+     *     - false (default): Disable ordered suffix.
+     * 
+     *   **Note:**
+     *     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+     *     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
      * 
      */
     @Import(name="uniqueSuffix")
     private @Nullable Output<Boolean> uniqueSuffix;
 
     /**
-     * @return Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-     *   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+     * @return Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+     *     - true: Enable ordered suffix.
+     *     - false (default): Disable ordered suffix.
+     * 
+     *   **Note:**
+     *     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+     *     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
      * 
      */
     public Optional<Output<Boolean>> uniqueSuffix() {
@@ -755,7 +765,7 @@ public final class ScheduledInstanceState extends com.pulumi.resources.ResourceA
         this.eipAddress = $.eipAddress;
         this.elasticScheduledInstanceType = $.elasticScheduledInstanceType;
         this.endDeliveryAt = $.endDeliveryAt;
-        this.hostName = $.hostName;
+        this.hostname = $.hostname;
         this.hpcClusterId = $.hpcClusterId;
         this.httpTokens = $.httpTokens;
         this.imageId = $.imageId;
@@ -1042,54 +1052,54 @@ public final class ScheduledInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param hostName Instance hostname, which is the computer name inside the instance operating system.
+         * @param hostname Instance hostname, which is the computer name within the instance operating system.
          *     - Linux instances:
-         *       - Letters, numbers, periods (&#34;.&#34;), and hyphens (&#34;-&#34;) are allowed.
+         *       - Letters, numbers, periods (&#34;.&#34;), or hyphens (&#34;-&#34;) are allowed.
          *       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
          *       - Length must be between 2 and 63 characters for Linux systems.
          *     - Windows instances:
-         *       - Letters, numbers, and hyphens (&#34;-&#34;) are allowed, but the name cannot consist of only numbers.
+         *       - Letters, numbers, or hyphens (&#34;-&#34;) are allowed, but the name cannot consist entirely of numbers.
          *       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
          *       - Length must be between 2 and 15 characters for Windows systems.
          * 
          *   **Note:**
-         *     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+         *     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
          *     - Initial hostname generation logic:
          *       - Linux: Extract all characters after the instance ID i-.
          *       - Windows: Extract the last 12 characters after the instance ID i-.
-         *     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+         *     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
          * 
          * @return builder
          * 
          */
-        public Builder hostName(@Nullable Output<String> hostName) {
-            $.hostName = hostName;
+        public Builder hostname(@Nullable Output<String> hostname) {
+            $.hostname = hostname;
             return this;
         }
 
         /**
-         * @param hostName Instance hostname, which is the computer name inside the instance operating system.
+         * @param hostname Instance hostname, which is the computer name within the instance operating system.
          *     - Linux instances:
-         *       - Letters, numbers, periods (&#34;.&#34;), and hyphens (&#34;-&#34;) are allowed.
+         *       - Letters, numbers, periods (&#34;.&#34;), or hyphens (&#34;-&#34;) are allowed.
          *       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
          *       - Length must be between 2 and 63 characters for Linux systems.
          *     - Windows instances:
-         *       - Letters, numbers, and hyphens (&#34;-&#34;) are allowed, but the name cannot consist of only numbers.
+         *       - Letters, numbers, or hyphens (&#34;-&#34;) are allowed, but the name cannot consist entirely of numbers.
          *       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
          *       - Length must be between 2 and 15 characters for Windows systems.
          * 
          *   **Note:**
-         *     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+         *     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
          *     - Initial hostname generation logic:
          *       - Linux: Extract all characters after the instance ID i-.
          *       - Windows: Extract the last 12 characters after the instance ID i-.
-         *     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+         *     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
          * 
          * @return builder
          * 
          */
-        public Builder hostName(String hostName) {
-            return hostName(Output.of(hostName));
+        public Builder hostname(String hostname) {
+            return hostname(Output.of(hostname));
         }
 
         /**
@@ -1677,8 +1687,13 @@ public final class ScheduledInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param uniqueSuffix Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-         *   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+         * @param uniqueSuffix Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+         *     - true: Enable ordered suffix.
+         *     - false (default): Disable ordered suffix.
+         * 
+         *   **Note:**
+         *     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+         *     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
          * 
          * @return builder
          * 
@@ -1689,8 +1704,13 @@ public final class ScheduledInstanceState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param uniqueSuffix Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-         *   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+         * @param uniqueSuffix Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+         *     - true: Enable ordered suffix.
+         *     - false (default): Disable ordered suffix.
+         * 
+         *   **Note:**
+         *     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+         *     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
          * 
          * @return builder
          * 

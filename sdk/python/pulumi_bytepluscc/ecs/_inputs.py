@@ -4959,7 +4959,7 @@ class ScheduledInstanceInstanceConfigArgsDict(TypedDict):
     """
     Public IP information bound to the instance.
     """
-    host_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    hostname: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Instance hostname.
     """
@@ -5012,7 +5012,7 @@ class ScheduledInstanceInstanceConfigArgs:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  eip_address: pulumi.Input[Optional['ScheduledInstanceInstanceConfigEipAddressArgs']] = None,
-                 host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  hpc_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5026,7 +5026,7 @@ class ScheduledInstanceInstanceConfigArgs:
         """
         :param pulumi.Input[_builtins.str] description: Description of the instance.
         :param pulumi.Input['ScheduledInstanceInstanceConfigEipAddressArgs'] eip_address: Public IP information bound to the instance.
-        :param pulumi.Input[_builtins.str] host_name: Instance hostname.
+        :param pulumi.Input[_builtins.str] hostname: Instance hostname.
         :param pulumi.Input[_builtins.str] hpc_cluster_id: High performance computing cluster ID.
         :param pulumi.Input[_builtins.str] image_id: Image ID
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
@@ -5045,8 +5045,8 @@ class ScheduledInstanceInstanceConfigArgs:
             pulumi.set(__self__, "description", description)
         if eip_address is not None:
             pulumi.set(__self__, "eip_address", eip_address)
-        if host_name is not None:
-            pulumi.set(__self__, "host_name", host_name)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
         if hpc_cluster_id is not None:
             pulumi.set(__self__, "hpc_cluster_id", hpc_cluster_id)
         if image_id is not None:
@@ -5093,16 +5093,16 @@ class ScheduledInstanceInstanceConfigArgs:
         pulumi.set(self, "eip_address", value)
 
     @_builtins.property
-    @pulumi.getter(name="hostName")
-    def host_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance hostname.
         """
-        return pulumi.get(self, "host_name")
+        return pulumi.get(self, "hostname")
 
-    @host_name.setter
-    def host_name(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "host_name", value)
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter(name="hpcClusterId")
@@ -5591,10 +5591,6 @@ class ScheduledInstanceNetworkInterfaceArgsDict(TypedDict):
     """
     Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
     """
-    vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Private network
-    """
 
 @pulumi.input_type
 class ScheduledInstanceNetworkInterfaceArgs:
@@ -5602,8 +5598,7 @@ class ScheduledInstanceNetworkInterfaceArgs:
                  primary_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  private_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 subnet_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] primary_ip_address: Specify the primary IP address of the NIC. Currently, only one primary IP address can be specified for either the primary or auxiliary NIC.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple NICs with &.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_addresses: Specify the secondary IP address of the primary network interface. Currently, only the primary network interface supports specifying secondary IPs.   - The first N: Indicates the sequence number of the primary network interface. Only one primary network interface can be bound.   - The second N: Indicates the sequence number of the secondary IP on the primary network interface. The maximum number of assignable secondary IP addresses is the number of private IPs per single network interface for this [instance type] minus one primary private IP.   - Separate multiple secondary IPs with &.
@@ -5612,7 +5607,6 @@ class ScheduledInstanceNetworkInterfaceArgs:
                    - The second N: Indicates the sequence number of the security group associated with the network interface, value range: 1–5.
                    - Use & to separate multiple security group IDs.
         :param pulumi.Input[_builtins.str] subnet_id: Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
-        :param pulumi.Input[_builtins.str] vpc_id: Private network
         """
         if primary_ip_address is not None:
             pulumi.set(__self__, "primary_ip_address", primary_ip_address)
@@ -5622,8 +5616,6 @@ class ScheduledInstanceNetworkInterfaceArgs:
             pulumi.set(__self__, "security_group_ids", security_group_ids)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
-        if vpc_id is not None:
-            pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="primaryIpAddress")
@@ -5675,18 +5667,6 @@ class ScheduledInstanceNetworkInterfaceArgs:
     @subnet_id.setter
     def subnet_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "subnet_id", value)
-
-    @_builtins.property
-    @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Private network
-        """
-        return pulumi.get(self, "vpc_id")
-
-    @vpc_id.setter
-    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "vpc_id", value)
 
 
 class ScheduledInstanceTagArgsDict(TypedDict):

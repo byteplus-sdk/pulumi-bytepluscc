@@ -888,23 +888,14 @@ class ChildCertInstance(pulumi.CustomResource):
         import pulumi
         import pulumi_bytepluscc as bytepluscc
 
-        primary_certificateservice_childcertinstance_case3 = bytepluscc.certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3",
-            tag="dx-cert-2",
-            project_name="default",
-            repeatable=True,
-            no_verify_and_fix_chain=False,
-            import_certificate_info={
-                "certificate_chain": \"\"\"-----BEGIN CERTIFICATE-----
-        MIID0EXAMPLECERTIFICATECONTENT
+        primary_certificateservice_childcertinstance_case3 = bytepluscc.certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3", import_certificate_info={
+            "certificate_chain": \"\"\"-----BEGIN CERTIFICATE-----
+        EXAMPLE_CERTIFICATE_CONTENT
         -----END CERTIFICATE-----\"\"\",
-                "private_key": \"\"\"-----BEGIN RSA PRIVATE KEY-----
-        MIIEoEXAMPLEPRIVATEKEYCONTENT
-        -----END RSA PRIVATE KEY-----\"\"\",
-            },
-            tags=[{
-                "key": "aaa",
-                "value": "111",
-            }])
+            "private_key": \"\"\"-----BEGIN PRIVATE KEY-----
+        EXAMPLE_PRIVATE_KEY_CONTENT
+        -----END PRIVATE KEY-----\"\"\",
+        })
         ```
 
         ## Import
@@ -949,23 +940,14 @@ class ChildCertInstance(pulumi.CustomResource):
         import pulumi
         import pulumi_bytepluscc as bytepluscc
 
-        primary_certificateservice_childcertinstance_case3 = bytepluscc.certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3",
-            tag="dx-cert-2",
-            project_name="default",
-            repeatable=True,
-            no_verify_and_fix_chain=False,
-            import_certificate_info={
-                "certificate_chain": \"\"\"-----BEGIN CERTIFICATE-----
-        MIID0EXAMPLECERTIFICATECONTENT
+        primary_certificateservice_childcertinstance_case3 = bytepluscc.certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3", import_certificate_info={
+            "certificate_chain": \"\"\"-----BEGIN CERTIFICATE-----
+        EXAMPLE_CERTIFICATE_CONTENT
         -----END CERTIFICATE-----\"\"\",
-                "private_key": \"\"\"-----BEGIN RSA PRIVATE KEY-----
-        MIIEoEXAMPLEPRIVATEKEYCONTENT
-        -----END RSA PRIVATE KEY-----\"\"\",
-            },
-            tags=[{
-                "key": "aaa",
-                "value": "111",
-            }])
+            "private_key": \"\"\"-----BEGIN PRIVATE KEY-----
+        EXAMPLE_PRIVATE_KEY_CONTENT
+        -----END PRIVATE KEY-----\"\"\",
+        })
         ```
 
         ## Import

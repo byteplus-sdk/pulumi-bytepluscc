@@ -27,7 +27,7 @@ class GetScheduledInstanceResult:
     """
     A collection of values returned by getScheduledInstance.
     """
-    def __init__(__self__, auto_release_at=None, cpu_max_frequency=None, created_at=None, deletion_protection=None, delivery_count=None, delivery_type=None, description=None, eip_address=None, elastic_scheduled_instance_type=None, end_delivery_at=None, host_name=None, hpc_cluster_id=None, http_tokens=None, id=None, image_id=None, install_run_command_agent=None, instance_config=None, instance_count=None, instance_name=None, instance_type_id=None, invalid_at=None, keep_image_credential=None, key_pair_name=None, min_count=None, network_interfaces=None, password=None, project_name=None, release_count=None, scheduled_instance_description=None, scheduled_instance_id=None, scheduled_instance_name=None, security_enhancement_strategy=None, start_delivery_at=None, status=None, suffix_index=None, tags=None, unique_suffix=None, updated_at=None, user_data=None, volumes=None, zone_id=None):
+    def __init__(__self__, auto_release_at=None, cpu_max_frequency=None, created_at=None, deletion_protection=None, delivery_count=None, delivery_type=None, description=None, eip_address=None, elastic_scheduled_instance_type=None, end_delivery_at=None, hostname=None, hpc_cluster_id=None, http_tokens=None, id=None, image_id=None, install_run_command_agent=None, instance_config=None, instance_count=None, instance_name=None, instance_type_id=None, invalid_at=None, keep_image_credential=None, key_pair_name=None, min_count=None, network_interfaces=None, password=None, project_name=None, release_count=None, scheduled_instance_description=None, scheduled_instance_id=None, scheduled_instance_name=None, security_enhancement_strategy=None, start_delivery_at=None, status=None, suffix_index=None, tags=None, unique_suffix=None, updated_at=None, user_data=None, volumes=None, zone_id=None):
         if auto_release_at and not isinstance(auto_release_at, str):
             raise TypeError("Expected argument 'auto_release_at' to be a str")
         pulumi.set(__self__, "auto_release_at", auto_release_at)
@@ -58,9 +58,9 @@ class GetScheduledInstanceResult:
         if end_delivery_at and not isinstance(end_delivery_at, str):
             raise TypeError("Expected argument 'end_delivery_at' to be a str")
         pulumi.set(__self__, "end_delivery_at", end_delivery_at)
-        if host_name and not isinstance(host_name, str):
-            raise TypeError("Expected argument 'host_name' to be a str")
-        pulumi.set(__self__, "host_name", host_name)
+        if hostname and not isinstance(hostname, str):
+            raise TypeError("Expected argument 'hostname' to be a str")
+        pulumi.set(__self__, "hostname", hostname)
         if hpc_cluster_id and not isinstance(hpc_cluster_id, str):
             raise TypeError("Expected argument 'hpc_cluster_id' to be a str")
         pulumi.set(__self__, "hpc_cluster_id", hpc_cluster_id)
@@ -203,9 +203,9 @@ class GetScheduledInstanceResult:
         return pulumi.get(self, "end_delivery_at")
 
     @_builtins.property
-    @pulumi.getter(name="hostName")
-    def host_name(self) -> _builtins.str:
-        return pulumi.get(self, "host_name")
+    @pulumi.getter
+    def hostname(self) -> _builtins.str:
+        return pulumi.get(self, "hostname")
 
     @_builtins.property
     @pulumi.getter(name="hpcClusterId")
@@ -374,7 +374,7 @@ class AwaitableGetScheduledInstanceResult(GetScheduledInstanceResult):
             eip_address=self.eip_address,
             elastic_scheduled_instance_type=self.elastic_scheduled_instance_type,
             end_delivery_at=self.end_delivery_at,
-            host_name=self.host_name,
+            hostname=self.hostname,
             hpc_cluster_id=self.hpc_cluster_id,
             http_tokens=self.http_tokens,
             id=self.id,
@@ -428,7 +428,7 @@ def get_scheduled_instance(id: Optional[_builtins.str] = None,
         eip_address=pulumi.get(__ret__, 'eip_address'),
         elastic_scheduled_instance_type=pulumi.get(__ret__, 'elastic_scheduled_instance_type'),
         end_delivery_at=pulumi.get(__ret__, 'end_delivery_at'),
-        host_name=pulumi.get(__ret__, 'host_name'),
+        hostname=pulumi.get(__ret__, 'hostname'),
         hpc_cluster_id=pulumi.get(__ret__, 'hpc_cluster_id'),
         http_tokens=pulumi.get(__ret__, 'http_tokens'),
         id=pulumi.get(__ret__, 'id'),
@@ -479,7 +479,7 @@ def get_scheduled_instance_output(id: pulumi.Input[Optional[_builtins.str]] = No
         eip_address=pulumi.get(__response__, 'eip_address'),
         elastic_scheduled_instance_type=pulumi.get(__response__, 'elastic_scheduled_instance_type'),
         end_delivery_at=pulumi.get(__response__, 'end_delivery_at'),
-        host_name=pulumi.get(__response__, 'host_name'),
+        hostname=pulumi.get(__response__, 'hostname'),
         hpc_cluster_id=pulumi.get(__response__, 'hpc_cluster_id'),
         http_tokens=pulumi.get(__response__, 'http_tokens'),
         id=pulumi.get(__response__, 'id'),

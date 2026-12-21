@@ -25,79 +25,35 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
     /// {
     ///     var example = new Bytepluscc.Ecs.ScheduledInstance("example", new()
     ///     {
-    ///         ImageId = "image-xxxxxxxxxxxxxxxxxxxx",
-    ///         InstanceName = "ecs-example",
+    ///         ScheduledInstanceName = "EcsScheduledInstanceDemo",
+    ///         InstanceName = "scheduled-ecs-example",
     ///         InstanceTypeId = "ecs.c3a.large",
-    ///         ScheduledInstanceName = "scheduled-example",
     ///         ZoneId = "ap-southeast-1a",
+    ///         ImageId = "image-example",
+    ///         KeyPairName = "example-keypair",
     ///         NetworkInterfaces = new[]
     ///         {
     ///             new Bytepluscc.Ecs.Inputs.ScheduledInstanceNetworkInterfaceArgs
     ///             {
+    ///                 Subnet_id = "subnet-example",
     ///                 Security_group_ids = new[]
     ///                 {
-    ///                     "sg-xxxxxxxxxxxxxxxxxxxx",
+    ///                     "sg-example",
     ///                 },
-    ///                 Subnet_id = "subnet-xxxxxxxxxxxxxxxxxxxx",
-    ///                 Vpc_id = "vpc-xxxxxxxxxxxxxxxxxxxx",
-    ///                 Primary_ip_address = "",
-    ///                 Private_ip_addresses = new() { },
     ///             },
     ///         },
     ///         Volumes = new[]
     ///         {
     ///             new Bytepluscc.Ecs.Inputs.ScheduledInstanceVolumeArgs
     ///             {
-    ///                 Size = 20,
     ///                 Volume_type = "ESSD_PL0",
-    ///                 Delete_with_instance = false,
-    ///                 Extra_performance_iops = 0,
-    ///                 Extra_performance_throughput_mb = 0,
-    ///                 Extra_performance_type_id = "",
-    ///                 Snapshot_id = "",
+    ///                 Size = 40,
     ///             },
     ///         },
     ///         InstanceCount = 1,
     ///         MinCount = 1,
-    ///         ElasticScheduledInstanceType = "Esi",
-    ///         StartDeliveryAt = "2026-12-31T02:00:00+08:00",
-    ///         EndDeliveryAt = "2026-12-31T02:10:00+08:00",
-    ///         HostName = "cc-test",
-    ///         UniqueSuffix = false,
-    ///         SuffixIndex = 1,
-    ///         ProjectName = "default",
-    ///         Description = "instance-desc",
-    ///         ScheduledInstanceDescription = "desc",
-    ///         KeyPairName = "example-keypair",
-    ///         KeepImageCredential = false,
-    ///         InstallRunCommandAgent = false,
-    ///         DeletionProtection = false,
-    ///         SecurityEnhancementStrategy = "Active",
-    ///         HttpTokens = "optional",
-    ///         UserData = "",
-    ///         EipAddress = new Bytepluscc.Ecs.Inputs.ScheduledInstanceEipAddressArgs
-    ///         {
-    ///             Bandwidth_mbps = 1,
-    ///             Bandwidth_package_id = "",
-    ///             Charge_type = "PayByTraffic",
-    ///             Isp = "BGP",
-    ///             Release_with_instance = false,
-    ///             Security_protection_instance_id = 0,
-    ///             Security_protection_types = new() { },
-    ///         },
-    ///         Tags = new[]
-    ///         {
-    ///             new Bytepluscc.Ecs.Inputs.ScheduledInstanceTagArgs
-    ///             {
-    ///                 Key = "key1",
-    ///                 Value = "1",
-    ///             },
-    ///             new Bytepluscc.Ecs.Inputs.ScheduledInstanceTagArgs
-    ///             {
-    ///                 Key = "key2",
-    ///                 Value = "2",
-    ///             },
-    ///         },
+    ///         StartDeliveryAt = "2026-12-21T22:00:00+08:00",
+    ///         EndDeliveryAt = "2026-12-21T22:10:00+08:00",
     ///     });
     /// 
     /// });
@@ -186,25 +142,25 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
         public Output<string> EndDeliveryAt { get; private set; } = null!;
 
         /// <summary>
-        /// Instance hostname, which is the computer name inside the instance operating system.
+        /// Instance hostname, which is the computer name within the instance operating system.
         ///     - Linux instances:
-        ///       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+        ///       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
         ///       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
         ///       - Length must be between 2 and 63 characters for Linux systems.
         ///     - Windows instances:
-        ///       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+        ///       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
         ///       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
         ///       - Length must be between 2 and 15 characters for Windows systems.
         ///   
         ///   **Note:**
-        ///     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+        ///     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
         ///     - Initial hostname generation logic:
         ///       - Linux: Extract all characters after the instance ID i-.
         ///       - Windows: Extract the last 12 characters after the instance ID i-.
-        ///     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+        ///     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         /// </summary>
-        [Output("hostName")]
-        public Output<string> HostName { get; private set; } = null!;
+        [Output("hostname")]
+        public Output<string> Hostname { get; private set; } = null!;
 
         /// <summary>
         /// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
@@ -380,8 +336,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
         public Output<ImmutableArray<Outputs.ScheduledInstanceTag>> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-        ///   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        /// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+        ///     - true: Enable ordered suffix.
+        ///     - false (default): Disable ordered suffix.
+        ///   
+        ///   **Note:**
+        ///     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+        ///     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         /// </summary>
         [Output("uniqueSuffix")]
         public Output<bool> UniqueSuffix { get; private set; } = null!;
@@ -520,25 +481,25 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
         public Input<string>? EndDeliveryAt { get; set; }
 
         /// <summary>
-        /// Instance hostname, which is the computer name inside the instance operating system.
+        /// Instance hostname, which is the computer name within the instance operating system.
         ///     - Linux instances:
-        ///       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+        ///       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
         ///       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
         ///       - Length must be between 2 and 63 characters for Linux systems.
         ///     - Windows instances:
-        ///       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+        ///       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
         ///       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
         ///       - Length must be between 2 and 15 characters for Windows systems.
         ///   
         ///   **Note:**
-        ///     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+        ///     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
         ///     - Initial hostname generation logic:
         ///       - Linux: Extract all characters after the instance ID i-.
         ///       - Windows: Extract the last 12 characters after the instance ID i-.
-        ///     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+        ///     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         /// </summary>
-        [Input("hostName")]
-        public Input<string>? HostName { get; set; }
+        [Input("hostname")]
+        public Input<string>? Hostname { get; set; }
 
         /// <summary>
         /// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
@@ -696,8 +657,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
         }
 
         /// <summary>
-        /// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-        ///   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        /// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+        ///     - true: Enable ordered suffix.
+        ///     - false (default): Disable ordered suffix.
+        ///   
+        ///   **Note:**
+        ///     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+        ///     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         /// </summary>
         [Input("uniqueSuffix")]
         public Input<bool>? UniqueSuffix { get; set; }
@@ -809,25 +775,25 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
         public Input<string>? EndDeliveryAt { get; set; }
 
         /// <summary>
-        /// Instance hostname, which is the computer name inside the instance operating system.
+        /// Instance hostname, which is the computer name within the instance operating system.
         ///     - Linux instances:
-        ///       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+        ///       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
         ///       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
         ///       - Length must be between 2 and 63 characters for Linux systems.
         ///     - Windows instances:
-        ///       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+        ///       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
         ///       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
         ///       - Length must be between 2 and 15 characters for Windows systems.
         ///   
         ///   **Note:**
-        ///     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+        ///     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
         ///     - Initial hostname generation logic:
         ///       - Linux: Extract all characters after the instance ID i-.
         ///       - Windows: Extract the last 12 characters after the instance ID i-.
-        ///     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+        ///     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         /// </summary>
-        [Input("hostName")]
-        public Input<string>? HostName { get; set; }
+        [Input("hostname")]
+        public Input<string>? Hostname { get; set; }
 
         /// <summary>
         /// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
@@ -1015,8 +981,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
         }
 
         /// <summary>
-        /// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-        ///   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        /// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+        ///     - true: Enable ordered suffix.
+        ///     - false (default): Disable ordered suffix.
+        ///   
+        ///   **Note:**
+        ///     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+        ///     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         /// </summary>
         [Input("uniqueSuffix")]
         public Input<bool>? UniqueSuffix { get; set; }

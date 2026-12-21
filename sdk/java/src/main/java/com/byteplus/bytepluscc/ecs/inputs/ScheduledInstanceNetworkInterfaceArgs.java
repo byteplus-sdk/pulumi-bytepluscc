@@ -82,21 +82,6 @@ public final class ScheduledInstanceNetworkInterfaceArgs extends com.pulumi.reso
         return Optional.ofNullable(this.subnetId);
     }
 
-    /**
-     * Private network
-     * 
-     */
-    @Import(name="vpcId")
-    private @Nullable Output<String> vpcId;
-
-    /**
-     * @return Private network
-     * 
-     */
-    public Optional<Output<String>> vpcId() {
-        return Optional.ofNullable(this.vpcId);
-    }
-
     private ScheduledInstanceNetworkInterfaceArgs() {}
 
     private ScheduledInstanceNetworkInterfaceArgs(ScheduledInstanceNetworkInterfaceArgs $) {
@@ -104,7 +89,6 @@ public final class ScheduledInstanceNetworkInterfaceArgs extends com.pulumi.reso
         this.privateIpAddresses = $.privateIpAddresses;
         this.securityGroupIds = $.securityGroupIds;
         this.subnetId = $.subnetId;
-        this.vpcId = $.vpcId;
     }
 
     public static Builder builder() {
@@ -236,27 +220,6 @@ public final class ScheduledInstanceNetworkInterfaceArgs extends com.pulumi.reso
          */
         public Builder subnetId(String subnetId) {
             return subnetId(Output.of(subnetId));
-        }
-
-        /**
-         * @param vpcId Private network
-         * 
-         * @return builder
-         * 
-         */
-        public Builder vpcId(@Nullable Output<String> vpcId) {
-            $.vpcId = vpcId;
-            return this;
-        }
-
-        /**
-         * @param vpcId Private network
-         * 
-         * @return builder
-         * 
-         */
-        public Builder vpcId(String vpcId) {
-            return vpcId(Output.of(vpcId));
         }
 
         public ScheduledInstanceNetworkInterfaceArgs build() {

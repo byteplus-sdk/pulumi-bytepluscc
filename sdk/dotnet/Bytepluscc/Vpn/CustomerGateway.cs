@@ -25,12 +25,8 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpn
     /// {
     ///     var vpncustomergatewayDemo = new Bytepluscc.Vpn.CustomerGateway("vpncustomergatewayDemo", new()
     ///     {
-    ///         Asn = 64513,
-    ///         CustomerGatewayName = "ccapi-test",
-    ///         Description = "testdesc",
-    ///         IpAddress = "115.***.151.5",
-    ///         IpVersion = "ipv4",
-    ///         ProjectName = "default",
+    ///         CustomerGatewayName = "VpnCustomerGatewayDemo",
+    ///         IpAddress = "192.0.2.10",
     ///     });
     /// 
     /// });

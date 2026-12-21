@@ -7721,7 +7721,7 @@ type ScheduledInstanceInstanceConfig struct {
 	// Public IP information bound to the instance.
 	EipAddress *ScheduledInstanceInstanceConfigEipAddress `pulumi:"eipAddress"`
 	// Instance hostname.
-	HostName *string `pulumi:"hostName"`
+	Hostname *string `pulumi:"hostname"`
 	// High performance computing cluster ID.
 	HpcClusterId *string `pulumi:"hpcClusterId"`
 	// Image ID
@@ -7764,7 +7764,7 @@ type ScheduledInstanceInstanceConfigArgs struct {
 	// Public IP information bound to the instance.
 	EipAddress ScheduledInstanceInstanceConfigEipAddressPtrInput `pulumi:"eipAddress"`
 	// Instance hostname.
-	HostName pulumi.StringPtrInput `pulumi:"hostName"`
+	Hostname pulumi.StringPtrInput `pulumi:"hostname"`
 	// High performance computing cluster ID.
 	HpcClusterId pulumi.StringPtrInput `pulumi:"hpcClusterId"`
 	// Image ID
@@ -7880,8 +7880,8 @@ func (o ScheduledInstanceInstanceConfigOutput) EipAddress() ScheduledInstanceIns
 }
 
 // Instance hostname.
-func (o ScheduledInstanceInstanceConfigOutput) HostName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ScheduledInstanceInstanceConfig) *string { return v.HostName }).(pulumi.StringPtrOutput)
+func (o ScheduledInstanceInstanceConfigOutput) Hostname() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ScheduledInstanceInstanceConfig) *string { return v.Hostname }).(pulumi.StringPtrOutput)
 }
 
 // High performance computing cluster ID.
@@ -7987,12 +7987,12 @@ func (o ScheduledInstanceInstanceConfigPtrOutput) EipAddress() ScheduledInstance
 }
 
 // Instance hostname.
-func (o ScheduledInstanceInstanceConfigPtrOutput) HostName() pulumi.StringPtrOutput {
+func (o ScheduledInstanceInstanceConfigPtrOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScheduledInstanceInstanceConfig) *string {
 		if v == nil {
 			return nil
 		}
-		return v.HostName
+		return v.Hostname
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -8726,8 +8726,6 @@ type ScheduledInstanceNetworkInterface struct {
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
 	SubnetId *string `pulumi:"subnetId"`
-	// Private network
-	VpcId *string `pulumi:"vpcId"`
 }
 
 // ScheduledInstanceNetworkInterfaceInput is an input type that accepts ScheduledInstanceNetworkInterfaceArgs and ScheduledInstanceNetworkInterfaceOutput values.
@@ -8753,8 +8751,6 @@ type ScheduledInstanceNetworkInterfaceArgs struct {
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
 	// Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
 	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
-	// Private network
-	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
 }
 
 func (ScheduledInstanceNetworkInterfaceArgs) ElementType() reflect.Type {
@@ -8829,11 +8825,6 @@ func (o ScheduledInstanceNetworkInterfaceOutput) SecurityGroupIds() pulumi.Strin
 // Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
 func (o ScheduledInstanceNetworkInterfaceOutput) SubnetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScheduledInstanceNetworkInterface) *string { return v.SubnetId }).(pulumi.StringPtrOutput)
-}
-
-// Private network
-func (o ScheduledInstanceNetworkInterfaceOutput) VpcId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ScheduledInstanceNetworkInterface) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
 type ScheduledInstanceNetworkInterfaceArrayOutput struct{ *pulumi.OutputState }
@@ -14363,7 +14354,7 @@ type GetScheduledInstanceInstanceConfig struct {
 	// Public IP information bound to the instance.
 	EipAddress GetScheduledInstanceInstanceConfigEipAddress `pulumi:"eipAddress"`
 	// Instance hostname.
-	HostName string `pulumi:"hostName"`
+	Hostname string `pulumi:"hostname"`
 	// High performance computing cluster ID.
 	HpcClusterId string `pulumi:"hpcClusterId"`
 	// Image ID
@@ -14403,7 +14394,7 @@ type GetScheduledInstanceInstanceConfigArgs struct {
 	// Public IP information bound to the instance.
 	EipAddress GetScheduledInstanceInstanceConfigEipAddressInput `pulumi:"eipAddress"`
 	// Instance hostname.
-	HostName pulumi.StringInput `pulumi:"hostName"`
+	Hostname pulumi.StringInput `pulumi:"hostname"`
 	// High performance computing cluster ID.
 	HpcClusterId pulumi.StringInput `pulumi:"hpcClusterId"`
 	// Image ID
@@ -14465,8 +14456,8 @@ func (o GetScheduledInstanceInstanceConfigOutput) EipAddress() GetScheduledInsta
 }
 
 // Instance hostname.
-func (o GetScheduledInstanceInstanceConfigOutput) HostName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetScheduledInstanceInstanceConfig) string { return v.HostName }).(pulumi.StringOutput)
+func (o GetScheduledInstanceInstanceConfigOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScheduledInstanceInstanceConfig) string { return v.Hostname }).(pulumi.StringOutput)
 }
 
 // High performance computing cluster ID.
@@ -14995,8 +14986,6 @@ type GetScheduledInstanceNetworkInterface struct {
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
 	// Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
 	SubnetId string `pulumi:"subnetId"`
-	// Private network
-	VpcId string `pulumi:"vpcId"`
 }
 
 // GetScheduledInstanceNetworkInterfaceInput is an input type that accepts GetScheduledInstanceNetworkInterfaceArgs and GetScheduledInstanceNetworkInterfaceOutput values.
@@ -15022,8 +15011,6 @@ type GetScheduledInstanceNetworkInterfaceArgs struct {
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
 	// Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
 	SubnetId pulumi.StringInput `pulumi:"subnetId"`
-	// Private network
-	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
 func (GetScheduledInstanceNetworkInterfaceArgs) ElementType() reflect.Type {
@@ -15098,11 +15085,6 @@ func (o GetScheduledInstanceNetworkInterfaceOutput) SecurityGroupIds() pulumi.St
 // Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
 func (o GetScheduledInstanceNetworkInterfaceOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledInstanceNetworkInterface) string { return v.SubnetId }).(pulumi.StringOutput)
-}
-
-// Private network
-func (o GetScheduledInstanceNetworkInterfaceOutput) VpcId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetScheduledInstanceNetworkInterface) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
 type GetScheduledInstanceNetworkInterfaceArrayOutput struct{ *pulumi.OutputState }

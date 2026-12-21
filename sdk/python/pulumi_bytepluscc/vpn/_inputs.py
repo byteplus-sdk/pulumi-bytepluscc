@@ -1305,10 +1305,6 @@ class VpnConnectionTunnelOptionIpsecConfigArgs:
 
 
 class VpnConnectionTunnelOptionTunnelBgpInfoArgsDict(TypedDict):
-    enable_bgp: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-    """
     local_asn: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The ASN of the VPN gateway.
@@ -1337,7 +1333,6 @@ class VpnConnectionTunnelOptionTunnelBgpInfoArgsDict(TypedDict):
 @pulumi.input_type
 class VpnConnectionTunnelOptionTunnelBgpInfoArgs:
     def __init__(__self__, *,
-                 enable_bgp: pulumi.Input[Optional[_builtins.bool]] = None,
                  local_asn: pulumi.Input[Optional[_builtins.int]] = None,
                  local_bgp_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_asn: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1345,7 +1340,6 @@ class VpnConnectionTunnelOptionTunnelBgpInfoArgs:
                  session_status: pulumi.Input[Optional[_builtins.str]] = None,
                  tunnel_cidr: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] enable_bgp: Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
         :param pulumi.Input[_builtins.int] local_asn: The ASN of the VPN gateway.
         :param pulumi.Input[_builtins.str] local_bgp_ip: BGP address. Defaults to the first host address of TunnelOptions.N.BGPConfig.TunnelCidr. This address must be an IP address within the IPsec tunnel CIDR block. If EnableTunnelsBgp is set to true, this parameter must be specified.
         :param pulumi.Input[_builtins.int] peer_asn: ASN of the customer gateway.
@@ -1353,8 +1347,6 @@ class VpnConnectionTunnelOptionTunnelBgpInfoArgs:
         :param pulumi.Input[_builtins.str] session_status: Status of the BGP connection. Up: BGP connection is normal. Down: BGP connection is not working.
         :param pulumi.Input[_builtins.str] tunnel_cidr: The CIDR address range for the local and peer IPs of the BGP session. This range must be within the 169.254.0.0/16 subnet with a subnet mask length of 30. If EnableTunnelsBgp is set to true, this parameter must be provided.
         """
-        if enable_bgp is not None:
-            pulumi.set(__self__, "enable_bgp", enable_bgp)
         if local_asn is not None:
             pulumi.set(__self__, "local_asn", local_asn)
         if local_bgp_ip is not None:
@@ -1367,18 +1359,6 @@ class VpnConnectionTunnelOptionTunnelBgpInfoArgs:
             pulumi.set(__self__, "session_status", session_status)
         if tunnel_cidr is not None:
             pulumi.set(__self__, "tunnel_cidr", tunnel_cidr)
-
-    @_builtins.property
-    @pulumi.getter(name="enableBgp")
-    def enable_bgp(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-        """
-        return pulumi.get(self, "enable_bgp")
-
-    @enable_bgp.setter
-    def enable_bgp(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "enable_bgp", value)
 
     @_builtins.property
     @pulumi.getter(name="localAsn")

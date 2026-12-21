@@ -16,6 +16,8 @@ import com.byteplus.bytepluscc.redis.inputs.GetKeyScanJobArgs;
 import com.byteplus.bytepluscc.redis.inputs.GetKeyScanJobPlainArgs;
 import com.byteplus.bytepluscc.redis.inputs.GetParameterGroupArgs;
 import com.byteplus.bytepluscc.redis.inputs.GetParameterGroupPlainArgs;
+import com.byteplus.bytepluscc.redis.inputs.GetSslArgs;
+import com.byteplus.bytepluscc.redis.inputs.GetSslPlainArgs;
 import com.byteplus.bytepluscc.redis.outputs.GetAccountResult;
 import com.byteplus.bytepluscc.redis.outputs.GetAccountsResult;
 import com.byteplus.bytepluscc.redis.outputs.GetAllowListResult;
@@ -28,6 +30,8 @@ import com.byteplus.bytepluscc.redis.outputs.GetKeyScanJobResult;
 import com.byteplus.bytepluscc.redis.outputs.GetKeyScanJobsResult;
 import com.byteplus.bytepluscc.redis.outputs.GetParameterGroupResult;
 import com.byteplus.bytepluscc.redis.outputs.GetParameterGroupsResult;
+import com.byteplus.bytepluscc.redis.outputs.GetSslResult;
+import com.byteplus.bytepluscc.redis.outputs.GetSslsResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -540,5 +544,89 @@ public final class RedisFunctions {
      */
     public static CompletableFuture<GetParameterGroupsResult> getParameterGroupsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("bytepluscc:redis/getParameterGroups:getParameterGroups", TypeShape.of(GetParameterGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args) {
+        return getSsl(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args) {
+        return getSslPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:redis/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:redis/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:redis/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls() {
+        return getSsls(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain() {
+        return getSslsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args) {
+        return getSsls(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args) {
+        return getSslsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:redis/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:redis/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:redis/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
     }
 }

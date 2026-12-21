@@ -37,7 +37,7 @@ export interface GetScheduledInstanceResult {
     readonly eipAddress: outputs.ecs.GetScheduledInstanceEipAddress;
     readonly elasticScheduledInstanceType: string;
     readonly endDeliveryAt: string;
-    readonly hostName: string;
+    readonly hostname: string;
     readonly hpcClusterId: string;
     readonly httpTokens: string;
     readonly id: string;

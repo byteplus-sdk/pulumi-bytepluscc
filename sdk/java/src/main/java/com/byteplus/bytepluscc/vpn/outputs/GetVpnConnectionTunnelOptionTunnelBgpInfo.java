@@ -5,18 +5,12 @@ package com.byteplus.bytepluscc.vpn.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetVpnConnectionTunnelOptionTunnelBgpInfo {
-    /**
-     * @return Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-     * 
-     */
-    private Boolean enableBgp;
     /**
      * @return The ASN of the VPN gateway.
      * 
@@ -49,13 +43,6 @@ public final class GetVpnConnectionTunnelOptionTunnelBgpInfo {
     private String tunnelCidr;
 
     private GetVpnConnectionTunnelOptionTunnelBgpInfo() {}
-    /**
-     * @return Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-     * 
-     */
-    public Boolean enableBgp() {
-        return this.enableBgp;
-    }
     /**
      * @return The ASN of the VPN gateway.
      * 
@@ -108,7 +95,6 @@ public final class GetVpnConnectionTunnelOptionTunnelBgpInfo {
     }
     @CustomType.Builder
     public static final class Builder {
-        private Boolean enableBgp;
         private Integer localAsn;
         private String localBgpIp;
         private Integer peerAsn;
@@ -118,7 +104,6 @@ public final class GetVpnConnectionTunnelOptionTunnelBgpInfo {
         public Builder() {}
         public Builder(GetVpnConnectionTunnelOptionTunnelBgpInfo defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.enableBgp = defaults.enableBgp;
     	      this.localAsn = defaults.localAsn;
     	      this.localBgpIp = defaults.localBgpIp;
     	      this.peerAsn = defaults.peerAsn;
@@ -127,14 +112,6 @@ public final class GetVpnConnectionTunnelOptionTunnelBgpInfo {
     	      this.tunnelCidr = defaults.tunnelCidr;
         }
 
-        @CustomType.Setter
-        public Builder enableBgp(Boolean enableBgp) {
-            if (enableBgp == null) {
-              throw new MissingRequiredPropertyException("GetVpnConnectionTunnelOptionTunnelBgpInfo", "enableBgp");
-            }
-            this.enableBgp = enableBgp;
-            return this;
-        }
         @CustomType.Setter
         public Builder localAsn(Integer localAsn) {
             if (localAsn == null) {
@@ -185,7 +162,6 @@ public final class GetVpnConnectionTunnelOptionTunnelBgpInfo {
         }
         public GetVpnConnectionTunnelOptionTunnelBgpInfo build() {
             final var _resultValue = new GetVpnConnectionTunnelOptionTunnelBgpInfo();
-            _resultValue.enableBgp = enableBgp;
             _resultValue.localAsn = localAsn;
             _resultValue.localBgpIp = localBgpIp;
             _resultValue.peerAsn = peerAsn;

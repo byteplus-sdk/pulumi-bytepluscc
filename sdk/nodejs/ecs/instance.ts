@@ -16,51 +16,22 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const ecsInstanceDemo = new bytepluscc.ecs.Instance("EcsInstanceDemo", {
- *     password: "**********",
- *     instanceChargeType: "PostPaid",
  *     instanceName: "EcsInstanceDemo",
- *     spotStrategy: "NoSpot",
- *     hostname: "EcsInstanceDemo",
- *     description: "EcsInstanceDemo Description",
- *     projectName: "default",
  *     instanceType: "ecs.g4i.large",
- *     deletionProtection: false,
- *     zoneId: "cn-beijing-a",
- *     deploymentSetId: "dps-ydzccfzqjoaa98kxxxxx",
- *     deploymentSetGroupNumber: 1,
+ *     zoneId: "ap-southeast-1a",
  *     image: {
- *         image_id: "image-aagd56zrw2jtdroxxxxx",
+ *         image_id: "image-example",
  *     },
- *     vpcId: "vpc-rrco37ovjq4gv0x58zxxxxx",
- *     eipAddress: {
- *         charge_type: "PayByTraffic",
- *         bandwidth_mbps: 5,
- *         isp: "BGP",
- *         release_with_instance: false,
- *         bandwidth_package_id: "",
+ *     keyPair: {
+ *         key_pair_name: "example-keypair",
  *     },
  *     primaryNetworkInterface: {
- *         security_group_ids: ["sg-1v9zvjkmx14w51j8e73xxxxx"],
- *         subnet_id: "subnet-rrwqhg3qzxfkv0x57gxxxxx",
- *         ipv_6_address_count: 1,
- *     },
- *     secondaryNetworkInterfaces: [{
- *         security_group_ids: ["sg-1v9zvjkmx14w51j8e73xxxxx"],
- *         subnet_id: "subnet-rrwqhg3qzxfkv0x57gxxxxx",
- *     }],
- *     placement: {
- *         affinity: "Default",
- *         dedicated_host_cluster_id: "",
- *         tenancy: "Default",
- *         dedicated_host_id: "",
+ *         subnet_id: "subnet-example",
+ *         security_group_ids: ["sg-example"],
  *     },
  *     systemVolume: {
- *         size: 50,
- *         delete_with_instance: true,
  *         volume_type: "ESSD_FlexPL",
- *     },
- *     cpuOptions: {
- *         topology_type: "DiscreteCoreToHTMapping",
+ *         size: 40,
  *     },
  * });
  * ```

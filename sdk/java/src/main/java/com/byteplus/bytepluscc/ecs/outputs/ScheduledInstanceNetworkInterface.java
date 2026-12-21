@@ -35,11 +35,6 @@ public final class ScheduledInstanceNetworkInterface {
      * 
      */
     private @Nullable String subnetId;
-    /**
-     * @return Private network
-     * 
-     */
-    private @Nullable String vpcId;
 
     private ScheduledInstanceNetworkInterface() {}
     /**
@@ -73,13 +68,6 @@ public final class ScheduledInstanceNetworkInterface {
     public Optional<String> subnetId() {
         return Optional.ofNullable(this.subnetId);
     }
-    /**
-     * @return Private network
-     * 
-     */
-    public Optional<String> vpcId() {
-        return Optional.ofNullable(this.vpcId);
-    }
 
     public static Builder builder() {
         return new Builder();
@@ -94,7 +82,6 @@ public final class ScheduledInstanceNetworkInterface {
         private @Nullable List<String> privateIpAddresses;
         private @Nullable List<String> securityGroupIds;
         private @Nullable String subnetId;
-        private @Nullable String vpcId;
         public Builder() {}
         public Builder(ScheduledInstanceNetworkInterface defaults) {
     	      Objects.requireNonNull(defaults);
@@ -102,7 +89,6 @@ public final class ScheduledInstanceNetworkInterface {
     	      this.privateIpAddresses = defaults.privateIpAddresses;
     	      this.securityGroupIds = defaults.securityGroupIds;
     	      this.subnetId = defaults.subnetId;
-    	      this.vpcId = defaults.vpcId;
         }
 
         @CustomType.Setter
@@ -135,19 +121,12 @@ public final class ScheduledInstanceNetworkInterface {
             this.subnetId = subnetId;
             return this;
         }
-        @CustomType.Setter
-        public Builder vpcId(@Nullable String vpcId) {
-
-            this.vpcId = vpcId;
-            return this;
-        }
         public ScheduledInstanceNetworkInterface build() {
             final var _resultValue = new ScheduledInstanceNetworkInterface();
             _resultValue.primaryIpAddress = primaryIpAddress;
             _resultValue.privateIpAddresses = privateIpAddresses;
             _resultValue.securityGroupIds = securityGroupIds;
             _resultValue.subnetId = subnetId;
-            _resultValue.vpcId = vpcId;
             return _resultValue;
         }
     }

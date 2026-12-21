@@ -7491,7 +7491,7 @@ export namespace ecs {
         /**
          * Instance hostname.
          */
-        hostName?: pulumi.Input<string | undefined>;
+        hostname?: pulumi.Input<string | undefined>;
         /**
          * High performance computing cluster ID.
          */
@@ -7634,10 +7634,6 @@ export namespace ecs {
          * Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
          */
         subnetId?: pulumi.Input<string | undefined>;
-        /**
-         * Private network
-         */
-        vpcId?: pulumi.Input<string | undefined>;
     }
 
     export interface ScheduledInstanceTag {
@@ -20104,10 +20100,6 @@ export namespace vpn {
     }
 
     export interface VpnConnectionTunnelOptionTunnelBgpInfo {
-        /**
-         * Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-         */
-        enableBgp?: pulumi.Input<boolean | undefined>;
         /**
          * The ASN of the VPN gateway.
          */

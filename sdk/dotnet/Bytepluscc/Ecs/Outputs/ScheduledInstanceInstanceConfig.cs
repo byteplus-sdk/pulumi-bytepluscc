@@ -25,7 +25,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs.Outputs
         /// <summary>
         /// Instance hostname.
         /// </summary>
-        public readonly string? HostName;
+        public readonly string? Hostname;
         /// <summary>
         /// High performance computing cluster ID.
         /// </summary>
@@ -76,7 +76,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs.Outputs
 
             Outputs.ScheduledInstanceInstanceConfigEipAddress? eipAddress,
 
-            string? hostName,
+            string? hostname,
 
             string? hpcClusterId,
 
@@ -100,7 +100,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs.Outputs
         {
             Description = description;
             EipAddress = eipAddress;
-            HostName = hostName;
+            Hostname = hostname;
             HpcClusterId = hpcClusterId;
             ImageId = imageId;
             InstanceName = instanceName;

@@ -36,7 +36,7 @@ class ScheduledInstanceArgs:
                  eip_address: pulumi.Input[Optional['ScheduledInstanceEipAddressArgs']] = None,
                  elastic_scheduled_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  end_delivery_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  hpc_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  http_tokens: pulumi.Input[Optional[_builtins.str]] = None,
                  install_run_command_agent: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -93,22 +93,22 @@ class ScheduledInstanceArgs:
                    - If `ElasticScheduledInstanceType` is `Segmented`:
                      - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
                      - If `DeliveryType` is `Immediate`, this parameter is not required
-        :param pulumi.Input[_builtins.str] host_name: Instance hostname, which is the computer name inside the instance operating system.
+        :param pulumi.Input[_builtins.str] hostname: Instance hostname, which is the computer name within the instance operating system.
                    - Linux instances:
-                     - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+                     - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
                      - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
                      - Length must be between 2 and 63 characters for Linux systems.
                    - Windows instances:
-                     - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+                     - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
                      - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
                      - Length must be between 2 and 15 characters for Windows systems.
                  
                  **Note:**
-                   - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+                   - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
                    - Initial hostname generation logic:
                      - Linux: Extract all characters after the instance ID i-.
                      - Windows: Extract the last 12 characters after the instance ID i-.
-                   - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+                   - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         :param pulumi.Input[_builtins.str] hpc_cluster_id: When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
         :param pulumi.Input[_builtins.str] http_tokens: Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication. 
                  **Note:**   - For details on how to view metadata and supported metadata items, see [View Instance Metadata].   - Enhanced mode is currently in invitation testing. To request access, contact your account manager.
@@ -144,8 +144,13 @@ class ScheduledInstanceArgs:
         :param pulumi.Input[_builtins.int] suffix_index: Starting sequence number for ordered suffix. Value range: 1–999. Default is 1.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduledInstanceTagArgs']]] tags: Flexible reservation order tag information.
                 Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-                 **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+                   - true: Enable ordered suffix.
+                   - false (default): Disable ordered suffix.
+                 
+                 **Note:**
+                   - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+                   - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         :param pulumi.Input[_builtins.str] user_data: Instance custom data. Custom data must be Base64-encoded, and the size before encoding must not exceed 16KB. If not specified, defaults to empty.
         """
         pulumi.set(__self__, "image_id", image_id)
@@ -171,8 +176,8 @@ class ScheduledInstanceArgs:
             pulumi.set(__self__, "elastic_scheduled_instance_type", elastic_scheduled_instance_type)
         if end_delivery_at is not None:
             pulumi.set(__self__, "end_delivery_at", end_delivery_at)
-        if host_name is not None:
-            pulumi.set(__self__, "host_name", host_name)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
         if hpc_cluster_id is not None:
             pulumi.set(__self__, "hpc_cluster_id", hpc_cluster_id)
         if http_tokens is not None:
@@ -409,31 +414,31 @@ class ScheduledInstanceArgs:
         pulumi.set(self, "end_delivery_at", value)
 
     @_builtins.property
-    @pulumi.getter(name="hostName")
-    def host_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance hostname, which is the computer name inside the instance operating system.
+        Instance hostname, which is the computer name within the instance operating system.
             - Linux instances:
-              - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+              - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
               - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
               - Length must be between 2 and 63 characters for Linux systems.
             - Windows instances:
-              - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+              - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
               - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
               - Length must be between 2 and 15 characters for Windows systems.
           
           **Note:**
-            - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+            - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
             - Initial hostname generation logic:
               - Linux: Extract all characters after the instance ID i-.
               - Windows: Extract the last 12 characters after the instance ID i-.
-            - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+            - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         """
-        return pulumi.get(self, "host_name")
+        return pulumi.get(self, "hostname")
 
-    @host_name.setter
-    def host_name(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "host_name", value)
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter(name="hpcClusterId")
@@ -628,8 +633,13 @@ class ScheduledInstanceArgs:
     @pulumi.getter(name="uniqueSuffix")
     def unique_suffix(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-          **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+            - true: Enable ordered suffix.
+            - false (default): Disable ordered suffix.
+          
+          **Note:**
+            - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+            - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         """
         return pulumi.get(self, "unique_suffix")
 
@@ -663,7 +673,7 @@ class _ScheduledInstanceState:
                  eip_address: pulumi.Input[Optional['ScheduledInstanceEipAddressArgs']] = None,
                  elastic_scheduled_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  end_delivery_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  hpc_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  http_tokens: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -719,22 +729,22 @@ class _ScheduledInstanceState:
                    - If `ElasticScheduledInstanceType` is `Segmented`:
                      - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
                      - If `DeliveryType` is `Immediate`, this parameter is not required
-        :param pulumi.Input[_builtins.str] host_name: Instance hostname, which is the computer name inside the instance operating system.
+        :param pulumi.Input[_builtins.str] hostname: Instance hostname, which is the computer name within the instance operating system.
                    - Linux instances:
-                     - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+                     - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
                      - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
                      - Length must be between 2 and 63 characters for Linux systems.
                    - Windows instances:
-                     - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+                     - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
                      - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
                      - Length must be between 2 and 15 characters for Windows systems.
                  
                  **Note:**
-                   - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+                   - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
                    - Initial hostname generation logic:
                      - Linux: Extract all characters after the instance ID i-.
                      - Windows: Extract the last 12 characters after the instance ID i-.
-                   - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+                   - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         :param pulumi.Input[_builtins.str] hpc_cluster_id: When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
         :param pulumi.Input[_builtins.str] http_tokens: Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication. 
                  **Note:**   - For details on how to view metadata and supported metadata items, see [View Instance Metadata].   - Enhanced mode is currently in invitation testing. To request access, contact your account manager.
@@ -788,8 +798,13 @@ class _ScheduledInstanceState:
         :param pulumi.Input[_builtins.int] suffix_index: Starting sequence number for ordered suffix. Value range: 1–999. Default is 1.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduledInstanceTagArgs']]] tags: Flexible reservation order tag information.
                 Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-                 **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+                   - true: Enable ordered suffix.
+                   - false (default): Disable ordered suffix.
+                 
+                 **Note:**
+                   - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+                   - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         :param pulumi.Input[_builtins.str] updated_at: Elastic reservation order update time.
         :param pulumi.Input[_builtins.str] user_data: Instance custom data. Custom data must be Base64-encoded, and the size before encoding must not exceed 16KB. If not specified, defaults to empty.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduledInstanceVolumeArgs']]] volumes: Cloud disk configuration information specified when creating an instance.
@@ -816,8 +831,8 @@ class _ScheduledInstanceState:
             pulumi.set(__self__, "elastic_scheduled_instance_type", elastic_scheduled_instance_type)
         if end_delivery_at is not None:
             pulumi.set(__self__, "end_delivery_at", end_delivery_at)
-        if host_name is not None:
-            pulumi.set(__self__, "host_name", host_name)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
         if hpc_cluster_id is not None:
             pulumi.set(__self__, "hpc_cluster_id", hpc_cluster_id)
         if http_tokens is not None:
@@ -1011,31 +1026,31 @@ class _ScheduledInstanceState:
         pulumi.set(self, "end_delivery_at", value)
 
     @_builtins.property
-    @pulumi.getter(name="hostName")
-    def host_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance hostname, which is the computer name inside the instance operating system.
+        Instance hostname, which is the computer name within the instance operating system.
             - Linux instances:
-              - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+              - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
               - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
               - Length must be between 2 and 63 characters for Linux systems.
             - Windows instances:
-              - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+              - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
               - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
               - Length must be between 2 and 15 characters for Windows systems.
           
           **Note:**
-            - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+            - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
             - Initial hostname generation logic:
               - Linux: Extract all characters after the instance ID i-.
               - Windows: Extract the last 12 characters after the instance ID i-.
-            - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+            - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         """
-        return pulumi.get(self, "host_name")
+        return pulumi.get(self, "hostname")
 
-    @host_name.setter
-    def host_name(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "host_name", value)
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
 
     @_builtins.property
     @pulumi.getter(name="hpcClusterId")
@@ -1358,8 +1373,13 @@ class _ScheduledInstanceState:
     @pulumi.getter(name="uniqueSuffix")
     def unique_suffix(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-          **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+            - true: Enable ordered suffix.
+            - false (default): Disable ordered suffix.
+          
+          **Note:**
+            - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+            - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         """
         return pulumi.get(self, "unique_suffix")
 
@@ -1431,7 +1451,7 @@ class ScheduledInstance(pulumi.CustomResource):
                  eip_address: pulumi.Input[Optional[Union['ScheduledInstanceEipAddressArgs', 'ScheduledInstanceEipAddressArgsDict']]] = None,
                  elastic_scheduled_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  end_delivery_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  hpc_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  http_tokens: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1466,64 +1486,24 @@ class ScheduledInstance(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         example = bytepluscc.ecs.ScheduledInstance("example",
-            image_id="image-xxxxxxxxxxxxxxxxxxxx",
-            instance_name="ecs-example",
+            scheduled_instance_name="EcsScheduledInstanceDemo",
+            instance_name="scheduled-ecs-example",
             instance_type_id="ecs.c3a.large",
-            scheduled_instance_name="scheduled-example",
             zone_id="ap-southeast-1a",
+            image_id="image-example",
+            key_pair_name="example-keypair",
             network_interfaces=[{
-                "security_group_ids": ["sg-xxxxxxxxxxxxxxxxxxxx"],
-                "subnet_id": "subnet-xxxxxxxxxxxxxxxxxxxx",
-                "vpc_id": "vpc-xxxxxxxxxxxxxxxxxxxx",
-                "primary_ip_address": "",
-                "private_ip_addresses": [],
+                "subnet_id": "subnet-example",
+                "security_group_ids": ["sg-example"],
             }],
             volumes=[{
-                "size": 20,
                 "volume_type": "ESSD_PL0",
-                "delete_with_instance": False,
-                "extra_performance_iops": 0,
-                "extra_performance_throughput_mb": 0,
-                "extra_performance_type_id": "",
-                "snapshot_id": "",
+                "size": 40,
             }],
             instance_count=1,
             min_count=1,
-            elastic_scheduled_instance_type="Esi",
-            start_delivery_at="2026-12-31T02:00:00+08:00",
-            end_delivery_at="2026-12-31T02:10:00+08:00",
-            host_name="cc-test",
-            unique_suffix=False,
-            suffix_index=1,
-            project_name="default",
-            description="instance-desc",
-            scheduled_instance_description="desc",
-            key_pair_name="example-keypair",
-            keep_image_credential=False,
-            install_run_command_agent=False,
-            deletion_protection=False,
-            security_enhancement_strategy="Active",
-            http_tokens="optional",
-            user_data="",
-            eip_address={
-                "bandwidth_mbps": 1,
-                "bandwidth_package_id": "",
-                "charge_type": "PayByTraffic",
-                "isp": "BGP",
-                "release_with_instance": False,
-                "security_protection_instance_id": 0,
-                "security_protection_types": [],
-            },
-            tags=[
-                {
-                    "key": "key1",
-                    "value": "1",
-                },
-                {
-                    "key": "key2",
-                    "value": "2",
-                },
-            ])
+            start_delivery_at="2026-12-21T22:00:00+08:00",
+            end_delivery_at="2026-12-21T22:10:00+08:00")
         ```
 
         ## Import
@@ -1556,22 +1536,22 @@ class ScheduledInstance(pulumi.CustomResource):
                    - If `ElasticScheduledInstanceType` is `Segmented`:
                      - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
                      - If `DeliveryType` is `Immediate`, this parameter is not required
-        :param pulumi.Input[_builtins.str] host_name: Instance hostname, which is the computer name inside the instance operating system.
+        :param pulumi.Input[_builtins.str] hostname: Instance hostname, which is the computer name within the instance operating system.
                    - Linux instances:
-                     - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+                     - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
                      - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
                      - Length must be between 2 and 63 characters for Linux systems.
                    - Windows instances:
-                     - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+                     - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
                      - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
                      - Length must be between 2 and 15 characters for Windows systems.
                  
                  **Note:**
-                   - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+                   - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
                    - Initial hostname generation logic:
                      - Linux: Extract all characters after the instance ID i-.
                      - Windows: Extract the last 12 characters after the instance ID i-.
-                   - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+                   - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         :param pulumi.Input[_builtins.str] hpc_cluster_id: When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
         :param pulumi.Input[_builtins.str] http_tokens: Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication. 
                  **Note:**   - For details on how to view metadata and supported metadata items, see [View Instance Metadata].   - Enhanced mode is currently in invitation testing. To request access, contact your account manager.
@@ -1620,8 +1600,13 @@ class ScheduledInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] suffix_index: Starting sequence number for ordered suffix. Value range: 1–999. Default is 1.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduledInstanceTagArgs', 'ScheduledInstanceTagArgsDict']]]] tags: Flexible reservation order tag information.
                 Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-                 **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+                   - true: Enable ordered suffix.
+                   - false (default): Disable ordered suffix.
+                 
+                 **Note:**
+                   - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+                   - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         :param pulumi.Input[_builtins.str] user_data: Instance custom data. Custom data must be Base64-encoded, and the size before encoding must not exceed 16KB. If not specified, defaults to empty.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduledInstanceVolumeArgs', 'ScheduledInstanceVolumeArgsDict']]]] volumes: Cloud disk configuration information specified when creating an instance.
                 Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
@@ -1643,64 +1628,24 @@ class ScheduledInstance(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         example = bytepluscc.ecs.ScheduledInstance("example",
-            image_id="image-xxxxxxxxxxxxxxxxxxxx",
-            instance_name="ecs-example",
+            scheduled_instance_name="EcsScheduledInstanceDemo",
+            instance_name="scheduled-ecs-example",
             instance_type_id="ecs.c3a.large",
-            scheduled_instance_name="scheduled-example",
             zone_id="ap-southeast-1a",
+            image_id="image-example",
+            key_pair_name="example-keypair",
             network_interfaces=[{
-                "security_group_ids": ["sg-xxxxxxxxxxxxxxxxxxxx"],
-                "subnet_id": "subnet-xxxxxxxxxxxxxxxxxxxx",
-                "vpc_id": "vpc-xxxxxxxxxxxxxxxxxxxx",
-                "primary_ip_address": "",
-                "private_ip_addresses": [],
+                "subnet_id": "subnet-example",
+                "security_group_ids": ["sg-example"],
             }],
             volumes=[{
-                "size": 20,
                 "volume_type": "ESSD_PL0",
-                "delete_with_instance": False,
-                "extra_performance_iops": 0,
-                "extra_performance_throughput_mb": 0,
-                "extra_performance_type_id": "",
-                "snapshot_id": "",
+                "size": 40,
             }],
             instance_count=1,
             min_count=1,
-            elastic_scheduled_instance_type="Esi",
-            start_delivery_at="2026-12-31T02:00:00+08:00",
-            end_delivery_at="2026-12-31T02:10:00+08:00",
-            host_name="cc-test",
-            unique_suffix=False,
-            suffix_index=1,
-            project_name="default",
-            description="instance-desc",
-            scheduled_instance_description="desc",
-            key_pair_name="example-keypair",
-            keep_image_credential=False,
-            install_run_command_agent=False,
-            deletion_protection=False,
-            security_enhancement_strategy="Active",
-            http_tokens="optional",
-            user_data="",
-            eip_address={
-                "bandwidth_mbps": 1,
-                "bandwidth_package_id": "",
-                "charge_type": "PayByTraffic",
-                "isp": "BGP",
-                "release_with_instance": False,
-                "security_protection_instance_id": 0,
-                "security_protection_types": [],
-            },
-            tags=[
-                {
-                    "key": "key1",
-                    "value": "1",
-                },
-                {
-                    "key": "key2",
-                    "value": "2",
-                },
-            ])
+            start_delivery_at="2026-12-21T22:00:00+08:00",
+            end_delivery_at="2026-12-21T22:10:00+08:00")
         ```
 
         ## Import
@@ -1733,7 +1678,7 @@ class ScheduledInstance(pulumi.CustomResource):
                  eip_address: pulumi.Input[Optional[Union['ScheduledInstanceEipAddressArgs', 'ScheduledInstanceEipAddressArgsDict']]] = None,
                  elastic_scheduled_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  end_delivery_at: pulumi.Input[Optional[_builtins.str]] = None,
-                 host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  hpc_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  http_tokens: pulumi.Input[Optional[_builtins.str]] = None,
                  image_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1774,7 +1719,7 @@ class ScheduledInstance(pulumi.CustomResource):
             __props__.__dict__["eip_address"] = eip_address
             __props__.__dict__["elastic_scheduled_instance_type"] = elastic_scheduled_instance_type
             __props__.__dict__["end_delivery_at"] = end_delivery_at
-            __props__.__dict__["host_name"] = host_name
+            __props__.__dict__["hostname"] = hostname
             __props__.__dict__["hpc_cluster_id"] = hpc_cluster_id
             __props__.__dict__["http_tokens"] = http_tokens
             if image_id is None and not opts.urn:
@@ -1840,7 +1785,7 @@ class ScheduledInstance(pulumi.CustomResource):
             eip_address: pulumi.Input[Optional[Union['ScheduledInstanceEipAddressArgs', 'ScheduledInstanceEipAddressArgsDict']]] = None,
             elastic_scheduled_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
             end_delivery_at: pulumi.Input[Optional[_builtins.str]] = None,
-            host_name: pulumi.Input[Optional[_builtins.str]] = None,
+            hostname: pulumi.Input[Optional[_builtins.str]] = None,
             hpc_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             http_tokens: pulumi.Input[Optional[_builtins.str]] = None,
             image_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1900,22 +1845,22 @@ class ScheduledInstance(pulumi.CustomResource):
                    - If `ElasticScheduledInstanceType` is `Segmented`:
                      - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
                      - If `DeliveryType` is `Immediate`, this parameter is not required
-        :param pulumi.Input[_builtins.str] host_name: Instance hostname, which is the computer name inside the instance operating system.
+        :param pulumi.Input[_builtins.str] hostname: Instance hostname, which is the computer name within the instance operating system.
                    - Linux instances:
-                     - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+                     - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
                      - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
                      - Length must be between 2 and 63 characters for Linux systems.
                    - Windows instances:
-                     - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+                     - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
                      - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
                      - Length must be between 2 and 15 characters for Windows systems.
                  
                  **Note:**
-                   - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+                   - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
                    - Initial hostname generation logic:
                      - Linux: Extract all characters after the instance ID i-.
                      - Windows: Extract the last 12 characters after the instance ID i-.
-                   - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+                   - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         :param pulumi.Input[_builtins.str] hpc_cluster_id: When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
         :param pulumi.Input[_builtins.str] http_tokens: Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication. 
                  **Note:**   - For details on how to view metadata and supported metadata items, see [View Instance Metadata].   - Enhanced mode is currently in invitation testing. To request access, contact your account manager.
@@ -1969,8 +1914,13 @@ class ScheduledInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] suffix_index: Starting sequence number for ordered suffix. Value range: 1–999. Default is 1.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduledInstanceTagArgs', 'ScheduledInstanceTagArgsDict']]]] tags: Flexible reservation order tag information.
                 Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
-        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-                 **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        :param pulumi.Input[_builtins.bool] unique_suffix: Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+                   - true: Enable ordered suffix.
+                   - false (default): Disable ordered suffix.
+                 
+                 **Note:**
+                   - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+                   - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         :param pulumi.Input[_builtins.str] updated_at: Elastic reservation order update time.
         :param pulumi.Input[_builtins.str] user_data: Instance custom data. Custom data must be Base64-encoded, and the size before encoding must not exceed 16KB. If not specified, defaults to empty.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduledInstanceVolumeArgs', 'ScheduledInstanceVolumeArgsDict']]]] volumes: Cloud disk configuration information specified when creating an instance.
@@ -1991,7 +1941,7 @@ class ScheduledInstance(pulumi.CustomResource):
         __props__.__dict__["eip_address"] = eip_address
         __props__.__dict__["elastic_scheduled_instance_type"] = elastic_scheduled_instance_type
         __props__.__dict__["end_delivery_at"] = end_delivery_at
-        __props__.__dict__["host_name"] = host_name
+        __props__.__dict__["hostname"] = hostname
         __props__.__dict__["hpc_cluster_id"] = hpc_cluster_id
         __props__.__dict__["http_tokens"] = http_tokens
         __props__.__dict__["image_id"] = image_id
@@ -2117,27 +2067,27 @@ class ScheduledInstance(pulumi.CustomResource):
         return pulumi.get(self, "end_delivery_at")
 
     @_builtins.property
-    @pulumi.getter(name="hostName")
-    def host_name(self) -> pulumi.Output[_builtins.str]:
+    @pulumi.getter
+    def hostname(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance hostname, which is the computer name inside the instance operating system.
+        Instance hostname, which is the computer name within the instance operating system.
             - Linux instances:
-              - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+              - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
               - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
               - Length must be between 2 and 63 characters for Linux systems.
             - Windows instances:
-              - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+              - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
               - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
               - Length must be between 2 and 15 characters for Windows systems.
           
           **Note:**
-            - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+            - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
             - Initial hostname generation logic:
               - Linux: Extract all characters after the instance ID i-.
               - Windows: Extract the last 12 characters after the instance ID i-.
-            - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+            - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
         """
-        return pulumi.get(self, "host_name")
+        return pulumi.get(self, "hostname")
 
     @_builtins.property
     @pulumi.getter(name="hpcClusterId")
@@ -2364,8 +2314,13 @@ class ScheduledInstance(pulumi.CustomResource):
     @pulumi.getter(name="uniqueSuffix")
     def unique_suffix(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-          **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+        Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+            - true: Enable ordered suffix.
+            - false (default): Disable ordered suffix.
+          
+          **Note:**
+            - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+            - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
         """
         return pulumi.get(self, "unique_suffix")
 

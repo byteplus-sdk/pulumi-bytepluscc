@@ -38,7 +38,6 @@ import javax.annotation.Nullable;
  * import com.byteplus.bytepluscc.certificateservice.ChildCertInstance;
  * import com.byteplus.bytepluscc.certificateservice.ChildCertInstanceArgs;
  * import com.pulumi.bytepluscc.certificateservice.inputs.ChildCertInstanceImportCertificateInfoArgs;
- * import com.pulumi.bytepluscc.certificateservice.inputs.ChildCertInstanceTagArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -53,23 +52,15 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var primaryCertificateserviceChildcertinstanceCase3 = new ChildCertInstance("primaryCertificateserviceChildcertinstanceCase3", ChildCertInstanceArgs.builder()
- *             .tag("dx-cert-2")
- *             .projectName("default")
- *             .repeatable(true)
- *             .noVerifyAndFixChain(false)
  *             .importCertificateInfo(ChildCertInstanceImportCertificateInfoArgs.builder()
  *                 .certificate_chain("""
  * -----BEGIN CERTIFICATE-----
- * MIID0EXAMPLECERTIFICATECONTENT
+ * EXAMPLE_CERTIFICATE_CONTENT
  * -----END CERTIFICATE-----                """)
  *                 .private_key("""
- * -----BEGIN RSA PRIVATE KEY-----
- * MIIEoEXAMPLEPRIVATEKEYCONTENT
- * -----END RSA PRIVATE KEY-----                """)
- *                 .build())
- *             .tags(ChildCertInstanceTagArgs.builder()
- *                 .key("aaa")
- *                 .value("111")
+ * -----BEGIN PRIVATE KEY-----
+ * EXAMPLE_PRIVATE_KEY_CONTENT
+ * -----END PRIVATE KEY-----                """)
  *                 .build())
  *             .build());
  * 

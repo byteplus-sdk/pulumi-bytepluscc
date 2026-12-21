@@ -39,7 +39,7 @@ type LookupScheduledInstanceResult struct {
 	EipAddress                   GetScheduledInstanceEipAddress         `pulumi:"eipAddress"`
 	ElasticScheduledInstanceType string                                 `pulumi:"elasticScheduledInstanceType"`
 	EndDeliveryAt                string                                 `pulumi:"endDeliveryAt"`
-	HostName                     string                                 `pulumi:"hostName"`
+	Hostname                     string                                 `pulumi:"hostname"`
 	HpcClusterId                 string                                 `pulumi:"hpcClusterId"`
 	HttpTokens                   string                                 `pulumi:"httpTokens"`
 	Id                           string                                 `pulumi:"id"`
@@ -145,8 +145,8 @@ func (o LookupScheduledInstanceResultOutput) EndDeliveryAt() pulumi.StringOutput
 	return o.ApplyT(func(v LookupScheduledInstanceResult) string { return v.EndDeliveryAt }).(pulumi.StringOutput)
 }
 
-func (o LookupScheduledInstanceResultOutput) HostName() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupScheduledInstanceResult) string { return v.HostName }).(pulumi.StringOutput)
+func (o LookupScheduledInstanceResultOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupScheduledInstanceResult) string { return v.Hostname }).(pulumi.StringOutput)
 }
 
 func (o LookupScheduledInstanceResultOutput) HpcClusterId() pulumi.StringOutput {

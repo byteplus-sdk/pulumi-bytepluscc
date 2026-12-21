@@ -3934,8 +3934,6 @@ class ScheduledInstanceInstanceConfig(dict):
         suggest = None
         if key == "eipAddress":
             suggest = "eip_address"
-        elif key == "hostName":
-            suggest = "host_name"
         elif key == "hpcClusterId":
             suggest = "hpc_cluster_id"
         elif key == "imageId":
@@ -3967,7 +3965,7 @@ class ScheduledInstanceInstanceConfig(dict):
     def __init__(__self__, *,
                  description: Optional[_builtins.str] = None,
                  eip_address: Optional['outputs.ScheduledInstanceInstanceConfigEipAddress'] = None,
-                 host_name: Optional[_builtins.str] = None,
+                 hostname: Optional[_builtins.str] = None,
                  hpc_cluster_id: Optional[_builtins.str] = None,
                  image_id: Optional[_builtins.str] = None,
                  instance_name: Optional[_builtins.str] = None,
@@ -3981,7 +3979,7 @@ class ScheduledInstanceInstanceConfig(dict):
         """
         :param _builtins.str description: Description of the instance.
         :param 'ScheduledInstanceInstanceConfigEipAddressArgs' eip_address: Public IP information bound to the instance.
-        :param _builtins.str host_name: Instance hostname.
+        :param _builtins.str hostname: Instance hostname.
         :param _builtins.str hpc_cluster_id: High performance computing cluster ID.
         :param _builtins.str image_id: Image ID
         :param _builtins.str instance_name: Instance name.
@@ -4000,8 +3998,8 @@ class ScheduledInstanceInstanceConfig(dict):
             pulumi.set(__self__, "description", description)
         if eip_address is not None:
             pulumi.set(__self__, "eip_address", eip_address)
-        if host_name is not None:
-            pulumi.set(__self__, "host_name", host_name)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
         if hpc_cluster_id is not None:
             pulumi.set(__self__, "hpc_cluster_id", hpc_cluster_id)
         if image_id is not None:
@@ -4040,12 +4038,12 @@ class ScheduledInstanceInstanceConfig(dict):
         return pulumi.get(self, "eip_address")
 
     @_builtins.property
-    @pulumi.getter(name="hostName")
-    def host_name(self) -> Optional[_builtins.str]:
+    @pulumi.getter
+    def hostname(self) -> Optional[_builtins.str]:
         """
         Instance hostname.
         """
-        return pulumi.get(self, "host_name")
+        return pulumi.get(self, "hostname")
 
     @_builtins.property
     @pulumi.getter(name="hpcClusterId")
@@ -4421,8 +4419,6 @@ class ScheduledInstanceNetworkInterface(dict):
             suggest = "security_group_ids"
         elif key == "subnetId":
             suggest = "subnet_id"
-        elif key == "vpcId":
-            suggest = "vpc_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ScheduledInstanceNetworkInterface. Access the value via the '{suggest}' property getter instead.")
@@ -4439,8 +4435,7 @@ class ScheduledInstanceNetworkInterface(dict):
                  primary_ip_address: Optional[_builtins.str] = None,
                  private_ip_addresses: Optional[Sequence[_builtins.str]] = None,
                  security_group_ids: Optional[Sequence[_builtins.str]] = None,
-                 subnet_id: Optional[_builtins.str] = None,
-                 vpc_id: Optional[_builtins.str] = None):
+                 subnet_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str primary_ip_address: Specify the primary IP address of the NIC. Currently, only one primary IP address can be specified for either the primary or auxiliary NIC.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple NICs with &.
         :param Sequence[_builtins.str] private_ip_addresses: Specify the secondary IP address of the primary network interface. Currently, only the primary network interface supports specifying secondary IPs.   - The first N: Indicates the sequence number of the primary network interface. Only one primary network interface can be bound.   - The second N: Indicates the sequence number of the secondary IP on the primary network interface. The maximum number of assignable secondary IP addresses is the number of private IPs per single network interface for this [instance type] minus one primary private IP.   - Separate multiple secondary IPs with &.
@@ -4449,7 +4444,6 @@ class ScheduledInstanceNetworkInterface(dict):
                    - The second N: Indicates the sequence number of the security group associated with the network interface, value range: 1–5.
                    - Use & to separate multiple security group IDs.
         :param _builtins.str subnet_id: Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
-        :param _builtins.str vpc_id: Private network
         """
         if primary_ip_address is not None:
             pulumi.set(__self__, "primary_ip_address", primary_ip_address)
@@ -4459,8 +4453,6 @@ class ScheduledInstanceNetworkInterface(dict):
             pulumi.set(__self__, "security_group_ids", security_group_ids)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
-        if vpc_id is not None:
-            pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="primaryIpAddress")
@@ -4496,14 +4488,6 @@ class ScheduledInstanceNetworkInterface(dict):
         Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
         """
         return pulumi.get(self, "subnet_id")
-
-    @_builtins.property
-    @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> Optional[_builtins.str]:
-        """
-        Private network
-        """
-        return pulumi.get(self, "vpc_id")
 
 
 @pulumi.output_type
@@ -7481,7 +7465,7 @@ class GetScheduledInstanceInstanceConfigResult(dict):
     def __init__(__self__, *,
                  description: _builtins.str,
                  eip_address: 'outputs.GetScheduledInstanceInstanceConfigEipAddressResult',
-                 host_name: _builtins.str,
+                 hostname: _builtins.str,
                  hpc_cluster_id: _builtins.str,
                  image_id: _builtins.str,
                  instance_name: _builtins.str,
@@ -7495,7 +7479,7 @@ class GetScheduledInstanceInstanceConfigResult(dict):
         """
         :param _builtins.str description: Description of the instance.
         :param 'GetScheduledInstanceInstanceConfigEipAddressArgs' eip_address: Public IP information bound to the instance.
-        :param _builtins.str host_name: Instance hostname.
+        :param _builtins.str hostname: Instance hostname.
         :param _builtins.str hpc_cluster_id: High performance computing cluster ID.
         :param _builtins.str image_id: Image ID
         :param _builtins.str instance_name: Instance name.
@@ -7509,7 +7493,7 @@ class GetScheduledInstanceInstanceConfigResult(dict):
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "eip_address", eip_address)
-        pulumi.set(__self__, "host_name", host_name)
+        pulumi.set(__self__, "hostname", hostname)
         pulumi.set(__self__, "hpc_cluster_id", hpc_cluster_id)
         pulumi.set(__self__, "image_id", image_id)
         pulumi.set(__self__, "instance_name", instance_name)
@@ -7538,12 +7522,12 @@ class GetScheduledInstanceInstanceConfigResult(dict):
         return pulumi.get(self, "eip_address")
 
     @_builtins.property
-    @pulumi.getter(name="hostName")
-    def host_name(self) -> _builtins.str:
+    @pulumi.getter
+    def hostname(self) -> _builtins.str:
         """
         Instance hostname.
         """
-        return pulumi.get(self, "host_name")
+        return pulumi.get(self, "hostname")
 
     @_builtins.property
     @pulumi.getter(name="hpcClusterId")
@@ -7832,8 +7816,7 @@ class GetScheduledInstanceNetworkInterfaceResult(dict):
                  primary_ip_address: _builtins.str,
                  private_ip_addresses: Sequence[_builtins.str],
                  security_group_ids: Sequence[_builtins.str],
-                 subnet_id: _builtins.str,
-                 vpc_id: _builtins.str):
+                 subnet_id: _builtins.str):
         """
         :param _builtins.str primary_ip_address: Specify the primary IP address of the NIC. Currently, only one primary IP address can be specified for either the primary or auxiliary NIC.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple NICs with &.
         :param Sequence[_builtins.str] private_ip_addresses: Specify the secondary IP address of the primary network interface. Currently, only the primary network interface supports specifying secondary IPs.   - The first N: Indicates the sequence number of the primary network interface. Only one primary network interface can be bound.   - The second N: Indicates the sequence number of the secondary IP on the primary network interface. The maximum number of assignable secondary IP addresses is the number of private IPs per single network interface for this [instance type] minus one primary private IP.   - Separate multiple secondary IPs with &.
@@ -7842,13 +7825,11 @@ class GetScheduledInstanceNetworkInterfaceResult(dict):
                    - The second N: Indicates the sequence number of the security group associated with the network interface, value range: 1–5.
                    - Use & to separate multiple security group IDs.
         :param _builtins.str subnet_id: Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
-        :param _builtins.str vpc_id: Private network
         """
         pulumi.set(__self__, "primary_ip_address", primary_ip_address)
         pulumi.set(__self__, "private_ip_addresses", private_ip_addresses)
         pulumi.set(__self__, "security_group_ids", security_group_ids)
         pulumi.set(__self__, "subnet_id", subnet_id)
-        pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="primaryIpAddress")
@@ -7884,14 +7865,6 @@ class GetScheduledInstanceNetworkInterfaceResult(dict):
         Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
         """
         return pulumi.get(self, "subnet_id")
-
-    @_builtins.property
-    @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> _builtins.str:
-        """
-        Private network
-        """
-        return pulumi.get(self, "vpc_id")
 
 
 @pulumi.output_type
