@@ -16,40 +16,11 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const vpnVpnConnectionDemo = new bytepluscc.vpn.VpnConnection("VpnVpnConnectionDemo", {
- *     vpnConnectionName: "terraform-test",
- *     description: "test-rule",
- *     vpnGatewayId: "vgw-3nqn2s36hu1a89xxxxxxx",
- *     projectName: "default",
- *     logEnabled: true,
- *     localSubnets: ["0.0.0.0/2"],
- *     remoteSubnets: ["0.0.0.0/2"],
- *     customerGatewayId: "cgw-vzzoltnuu41s865ykxxxxxx",
- *     negotiateInstantly: false,
- *     ikeConfig: {
- *         psk: "88888888",
- *         version: "ikev1",
- *         mode: "aggressive",
- *         auth_alg: "sha1",
- *         enc_alg: "aes",
- *         dh_group: "group2",
- *         lifetime: 86400,
- *         local_id: "0.0.0.0",
- *         remote_id: "0.0.0.0",
- *     },
- *     ipsecConfig: {
- *         auth_alg: "sha1",
- *         dh_group: "group2",
- *         enc_alg: "aes",
- *         lifetime: 86400,
- *     },
- *     bgpInfo: {
- *         enable_bgp: true,
- *         tunnel_cidr: "169.xxx.30.40/30",
- *         local_bgp_ip: "169.xxx.30.41",
- *     },
- *     attachType: "VpnGateway",
- *     natTraversal: true,
- *     dpdAction: "restart",
+ *     vpnConnectionName: "VpnVpnConnectionDemo",
+ *     vpnGatewayId: "vgw-example",
+ *     customerGatewayId: "cgw-example",
+ *     localSubnets: ["10.0.0.0/24"],
+ *     remoteSubnets: ["10.1.0.0/24"],
  * });
  * ```
  *

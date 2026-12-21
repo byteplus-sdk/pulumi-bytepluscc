@@ -80,6 +80,16 @@ export const getParameterGroups: typeof import("./getParameterGroups").getParame
 export const getParameterGroupsOutput: typeof import("./getParameterGroups").getParameterGroupsOutput = null as any;
 utilities.lazyLoad(exports, ["getParameterGroups","getParameterGroupsOutput"], () => require("./getParameterGroups"));
 
+export { GetSslArgs, GetSslResult, GetSslOutputArgs } from "./getSsl";
+export const getSsl: typeof import("./getSsl").getSsl = null as any;
+export const getSslOutput: typeof import("./getSsl").getSslOutput = null as any;
+utilities.lazyLoad(exports, ["getSsl","getSslOutput"], () => require("./getSsl"));
+
+export { GetSslsResult } from "./getSsls";
+export const getSsls: typeof import("./getSsls").getSsls = null as any;
+export const getSslsOutput: typeof import("./getSsls").getSslsOutput = null as any;
+utilities.lazyLoad(exports, ["getSsls","getSslsOutput"], () => require("./getSsls"));
+
 export { InstanceArgs, InstanceState } from "./instance";
 export type Instance = import("./instance").Instance;
 export const Instance: typeof import("./instance").Instance = null as any;
@@ -94,6 +104,11 @@ export { ParameterGroupArgs, ParameterGroupState } from "./parameterGroup";
 export type ParameterGroup = import("./parameterGroup").ParameterGroup;
 export const ParameterGroup: typeof import("./parameterGroup").ParameterGroup = null as any;
 utilities.lazyLoad(exports, ["ParameterGroup"], () => require("./parameterGroup"));
+
+export { SslArgs, SslState } from "./ssl";
+export type Ssl = import("./ssl").Ssl;
+export const Ssl: typeof import("./ssl").Ssl = null as any;
+utilities.lazyLoad(exports, ["Ssl"], () => require("./ssl"));
 
 
 const _module = {
@@ -112,6 +127,8 @@ const _module = {
                 return new KeyScanJob(name, <any>undefined, { urn })
             case "bytepluscc:redis/parameterGroup:ParameterGroup":
                 return new ParameterGroup(name, <any>undefined, { urn })
+            case "bytepluscc:redis/ssl:Ssl":
+                return new Ssl(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -123,3 +140,4 @@ pulumi.runtime.registerResourceModule("bytepluscc", "redis/endpointPublicAddress
 pulumi.runtime.registerResourceModule("bytepluscc", "redis/instance", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "redis/keyScanJob", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "redis/parameterGroup", _module)
+pulumi.runtime.registerResourceModule("bytepluscc", "redis/ssl", _module)

@@ -16,12 +16,8 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const vpncustomergatewayDemo = new bytepluscc.vpn.CustomerGateway("vpncustomergatewayDemo", {
- *     asn: 64513,
- *     customerGatewayName: "ccapi-test",
- *     description: "testdesc",
- *     ipAddress: "115.***.151.5",
- *     ipVersion: "ipv4",
- *     projectName: "default",
+ *     customerGatewayName: "VpnCustomerGatewayDemo",
+ *     ipAddress: "192.0.2.10",
  * });
  * ```
  *

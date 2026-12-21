@@ -68,7 +68,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
         public readonly Outputs.GetScheduledInstanceEipAddressResult EipAddress;
         public readonly string ElasticScheduledInstanceType;
         public readonly string EndDeliveryAt;
-        public readonly string HostName;
+        public readonly string Hostname;
         public readonly string HpcClusterId;
         public readonly string HttpTokens;
         public readonly string Id;
@@ -122,7 +122,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
 
             string endDeliveryAt,
 
-            string hostName,
+            string hostname,
 
             string hpcClusterId,
 
@@ -194,7 +194,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs
             EipAddress = eipAddress;
             ElasticScheduledInstanceType = elasticScheduledInstanceType;
             EndDeliveryAt = endDeliveryAt;
-            HostName = hostName;
+            Hostname = hostname;
             HpcClusterId = hpcClusterId;
             HttpTokens = httpTokens;
             Id = id;

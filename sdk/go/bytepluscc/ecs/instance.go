@@ -29,57 +29,24 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := ecs.NewInstance(ctx, "EcsInstanceDemo", &ecs.InstanceArgs{
-//				Password:                 pulumi.String("**********"),
-//				InstanceChargeType:       pulumi.String("PostPaid"),
-//				InstanceName:             pulumi.String("EcsInstanceDemo"),
-//				SpotStrategy:             pulumi.String("NoSpot"),
-//				Hostname:                 pulumi.String("EcsInstanceDemo"),
-//				Description:              pulumi.String("EcsInstanceDemo Description"),
-//				ProjectName:              pulumi.String("default"),
-//				InstanceType:             pulumi.String("ecs.g4i.large"),
-//				DeletionProtection:       pulumi.Bool(false),
-//				ZoneId:                   pulumi.String("cn-beijing-a"),
-//				DeploymentSetId:          pulumi.String("dps-ydzccfzqjoaa98kxxxxx"),
-//				DeploymentSetGroupNumber: pulumi.Int(1),
+//				InstanceName: pulumi.String("EcsInstanceDemo"),
+//				InstanceType: pulumi.String("ecs.g4i.large"),
+//				ZoneId:       pulumi.String("ap-southeast-1a"),
 //				Image: &ecs.InstanceImageArgs{
-//					Image_id: "image-aagd56zrw2jtdroxxxxx",
+//					Image_id: "image-example",
 //				},
-//				VpcId: "vpc-rrco37ovjq4gv0x58zxxxxx",
-//				EipAddress: &ecs.InstanceEipAddressArgs{
-//					Charge_type:           "PayByTraffic",
-//					Bandwidth_mbps:        5,
-//					Isp:                   pulumi.String("BGP"),
-//					Release_with_instance: false,
-//					Bandwidth_package_id:  "",
+//				KeyPair: &ecs.InstanceKeyPairArgs{
+//					Key_pair_name: "example-keypair",
 //				},
 //				PrimaryNetworkInterface: &ecs.InstancePrimaryNetworkInterfaceArgs{
+//					Subnet_id: "subnet-example",
 //					Security_group_ids: []string{
-//						"sg-1v9zvjkmx14w51j8e73xxxxx",
+//						"sg-example",
 //					},
-//					Subnet_id:           "subnet-rrwqhg3qzxfkv0x57gxxxxx",
-//					Ipv_6_address_count: 1,
-//				},
-//				SecondaryNetworkInterfaces: ecs.InstanceSecondaryNetworkInterfaceArray{
-//					&ecs.InstanceSecondaryNetworkInterfaceArgs{
-//						Security_group_ids: []string{
-//							"sg-1v9zvjkmx14w51j8e73xxxxx",
-//						},
-//						Subnet_id: "subnet-rrwqhg3qzxfkv0x57gxxxxx",
-//					},
-//				},
-//				Placement: &ecs.InstancePlacementArgs{
-//					Affinity:                  pulumi.String("Default"),
-//					Dedicated_host_cluster_id: "",
-//					Tenancy:                   pulumi.String("Default"),
-//					Dedicated_host_id:         "",
 //				},
 //				SystemVolume: &ecs.InstanceSystemVolumeArgs{
-//					Size:                 pulumi.Int(50),
-//					Delete_with_instance: true,
-//					Volume_type:          "ESSD_FlexPL",
-//				},
-//				CpuOptions: &ecs.InstanceCpuOptionsArgs{
-//					Topology_type: "DiscreteCoreToHTMapping",
+//					Volume_type: "ESSD_FlexPL",
+//					Size:        pulumi.Int(40),
 //				},
 //			})
 //			if err != nil {

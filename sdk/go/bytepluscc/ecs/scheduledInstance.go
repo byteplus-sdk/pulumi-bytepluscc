@@ -29,70 +29,30 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := ecs.NewScheduledInstance(ctx, "example", &ecs.ScheduledInstanceArgs{
-//				ImageId:               pulumi.String("image-xxxxxxxxxxxxxxxxxxxx"),
-//				InstanceName:          pulumi.String("ecs-example"),
+//				ScheduledInstanceName: pulumi.String("EcsScheduledInstanceDemo"),
+//				InstanceName:          pulumi.String("scheduled-ecs-example"),
 //				InstanceTypeId:        pulumi.String("ecs.c3a.large"),
-//				ScheduledInstanceName: pulumi.String("scheduled-example"),
 //				ZoneId:                pulumi.String("ap-southeast-1a"),
+//				ImageId:               pulumi.String("image-example"),
+//				KeyPairName:           pulumi.String("example-keypair"),
 //				NetworkInterfaces: ecs.ScheduledInstanceNetworkInterfaceArray{
 //					&ecs.ScheduledInstanceNetworkInterfaceArgs{
+//						Subnet_id: "subnet-example",
 //						Security_group_ids: []string{
-//							"sg-xxxxxxxxxxxxxxxxxxxx",
+//							"sg-example",
 //						},
-//						Subnet_id:            "subnet-xxxxxxxxxxxxxxxxxxxx",
-//						Vpc_id:               "vpc-xxxxxxxxxxxxxxxxxxxx",
-//						Primary_ip_address:   "",
-//						Private_ip_addresses: []interface{}{},
 //					},
 //				},
 //				Volumes: ecs.ScheduledInstanceVolumeArray{
 //					&ecs.ScheduledInstanceVolumeArgs{
-//						Size:                            pulumi.Int(20),
-//						Volume_type:                     "ESSD_PL0",
-//						Delete_with_instance:            false,
-//						Extra_performance_iops:          0,
-//						Extra_performance_throughput_mb: 0,
-//						Extra_performance_type_id:       "",
-//						Snapshot_id:                     "",
+//						Volume_type: "ESSD_PL0",
+//						Size:        pulumi.Int(40),
 //					},
 //				},
-//				InstanceCount:                pulumi.Int(1),
-//				MinCount:                     pulumi.Int(1),
-//				ElasticScheduledInstanceType: pulumi.String("Esi"),
-//				StartDeliveryAt:              pulumi.String("2026-12-31T02:00:00+08:00"),
-//				EndDeliveryAt:                pulumi.String("2026-12-31T02:10:00+08:00"),
-//				HostName:                     pulumi.String("cc-test"),
-//				UniqueSuffix:                 pulumi.Bool(false),
-//				SuffixIndex:                  pulumi.Int(1),
-//				ProjectName:                  pulumi.String("default"),
-//				Description:                  pulumi.String("instance-desc"),
-//				ScheduledInstanceDescription: pulumi.String("desc"),
-//				KeyPairName:                  pulumi.String("example-keypair"),
-//				KeepImageCredential:          pulumi.Bool(false),
-//				InstallRunCommandAgent:       pulumi.Bool(false),
-//				DeletionProtection:           pulumi.Bool(false),
-//				SecurityEnhancementStrategy:  pulumi.String("Active"),
-//				HttpTokens:                   pulumi.String("optional"),
-//				UserData:                     pulumi.String(""),
-//				EipAddress: &ecs.ScheduledInstanceEipAddressArgs{
-//					Bandwidth_mbps:                  1,
-//					Bandwidth_package_id:            "",
-//					Charge_type:                     "PayByTraffic",
-//					Isp:                             pulumi.String("BGP"),
-//					Release_with_instance:           false,
-//					Security_protection_instance_id: 0,
-//					Security_protection_types:       []interface{}{},
-//				},
-//				Tags: ecs.ScheduledInstanceTagArray{
-//					&ecs.ScheduledInstanceTagArgs{
-//						Key:   pulumi.String("key1"),
-//						Value: pulumi.String("1"),
-//					},
-//					&ecs.ScheduledInstanceTagArgs{
-//						Key:   pulumi.String("key2"),
-//						Value: pulumi.String("2"),
-//					},
-//				},
+//				InstanceCount:   pulumi.Int(1),
+//				MinCount:        pulumi.Int(1),
+//				StartDeliveryAt: pulumi.String("2026-12-21T22:00:00+08:00"),
+//				EndDeliveryAt:   pulumi.String("2026-12-21T22:10:00+08:00"),
 //			})
 //			if err != nil {
 //				return err
@@ -144,23 +104,23 @@ type ScheduledInstance struct {
 	//       - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
 	//       - If `DeliveryType` is `Immediate`, this parameter is not required
 	EndDeliveryAt pulumi.StringOutput `pulumi:"endDeliveryAt"`
-	// Instance hostname, which is the computer name inside the instance operating system.
+	// Instance hostname, which is the computer name within the instance operating system.
 	//     - Linux instances:
-	//       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+	//       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
 	//       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
 	//       - Length must be between 2 and 63 characters for Linux systems.
 	//     - Windows instances:
-	//       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+	//       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
 	//       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
 	//       - Length must be between 2 and 15 characters for Windows systems.
 	//
 	//   **Note:**
-	//     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+	//     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
 	//     - Initial hostname generation logic:
 	//       - Linux: Extract all characters after the instance ID i-.
 	//       - Windows: Extract the last 12 characters after the instance ID i-.
-	//     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
-	HostName pulumi.StringOutput `pulumi:"hostName"`
+	//     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
+	Hostname pulumi.StringOutput `pulumi:"hostname"`
 	// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
 	HpcClusterId pulumi.StringOutput `pulumi:"hpcClusterId"`
 	// Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication.
@@ -238,8 +198,13 @@ type ScheduledInstance struct {
 	// Flexible reservation order tag information.
 	//  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags ScheduledInstanceTagArrayOutput `pulumi:"tags"`
-	// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-	//   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+	// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+	//     - true: Enable ordered suffix.
+	//     - false (default): Disable ordered suffix.
+	//
+	//   **Note:**
+	//     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+	//     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
 	UniqueSuffix pulumi.BoolOutput `pulumi:"uniqueSuffix"`
 	// Elastic reservation order update time.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -336,23 +301,23 @@ type scheduledInstanceState struct {
 	//       - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
 	//       - If `DeliveryType` is `Immediate`, this parameter is not required
 	EndDeliveryAt *string `pulumi:"endDeliveryAt"`
-	// Instance hostname, which is the computer name inside the instance operating system.
+	// Instance hostname, which is the computer name within the instance operating system.
 	//     - Linux instances:
-	//       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+	//       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
 	//       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
 	//       - Length must be between 2 and 63 characters for Linux systems.
 	//     - Windows instances:
-	//       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+	//       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
 	//       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
 	//       - Length must be between 2 and 15 characters for Windows systems.
 	//
 	//   **Note:**
-	//     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+	//     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
 	//     - Initial hostname generation logic:
 	//       - Linux: Extract all characters after the instance ID i-.
 	//       - Windows: Extract the last 12 characters after the instance ID i-.
-	//     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
-	HostName *string `pulumi:"hostName"`
+	//     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
+	Hostname *string `pulumi:"hostname"`
 	// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
 	HpcClusterId *string `pulumi:"hpcClusterId"`
 	// Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication.
@@ -430,8 +395,13 @@ type scheduledInstanceState struct {
 	// Flexible reservation order tag information.
 	//  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags []ScheduledInstanceTag `pulumi:"tags"`
-	// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-	//   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+	// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+	//     - true: Enable ordered suffix.
+	//     - false (default): Disable ordered suffix.
+	//
+	//   **Note:**
+	//     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+	//     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
 	UniqueSuffix *bool `pulumi:"uniqueSuffix"`
 	// Elastic reservation order update time.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -478,23 +448,23 @@ type ScheduledInstanceState struct {
 	//       - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
 	//       - If `DeliveryType` is `Immediate`, this parameter is not required
 	EndDeliveryAt pulumi.StringPtrInput
-	// Instance hostname, which is the computer name inside the instance operating system.
+	// Instance hostname, which is the computer name within the instance operating system.
 	//     - Linux instances:
-	//       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+	//       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
 	//       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
 	//       - Length must be between 2 and 63 characters for Linux systems.
 	//     - Windows instances:
-	//       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+	//       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
 	//       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
 	//       - Length must be between 2 and 15 characters for Windows systems.
 	//
 	//   **Note:**
-	//     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+	//     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
 	//     - Initial hostname generation logic:
 	//       - Linux: Extract all characters after the instance ID i-.
 	//       - Windows: Extract the last 12 characters after the instance ID i-.
-	//     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
-	HostName pulumi.StringPtrInput
+	//     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
+	Hostname pulumi.StringPtrInput
 	// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
 	HpcClusterId pulumi.StringPtrInput
 	// Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication.
@@ -572,8 +542,13 @@ type ScheduledInstanceState struct {
 	// Flexible reservation order tag information.
 	//  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags ScheduledInstanceTagArrayInput
-	// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-	//   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+	// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+	//     - true: Enable ordered suffix.
+	//     - false (default): Disable ordered suffix.
+	//
+	//   **Note:**
+	//     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+	//     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
 	UniqueSuffix pulumi.BoolPtrInput
 	// Elastic reservation order update time.
 	UpdatedAt pulumi.StringPtrInput
@@ -620,23 +595,23 @@ type scheduledInstanceArgs struct {
 	//       - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
 	//       - If `DeliveryType` is `Immediate`, this parameter is not required
 	EndDeliveryAt *string `pulumi:"endDeliveryAt"`
-	// Instance hostname, which is the computer name inside the instance operating system.
+	// Instance hostname, which is the computer name within the instance operating system.
 	//     - Linux instances:
-	//       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+	//       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
 	//       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
 	//       - Length must be between 2 and 63 characters for Linux systems.
 	//     - Windows instances:
-	//       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+	//       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
 	//       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
 	//       - Length must be between 2 and 15 characters for Windows systems.
 	//
 	//   **Note:**
-	//     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+	//     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
 	//     - Initial hostname generation logic:
 	//       - Linux: Extract all characters after the instance ID i-.
 	//       - Windows: Extract the last 12 characters after the instance ID i-.
-	//     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
-	HostName *string `pulumi:"hostName"`
+	//     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
+	Hostname *string `pulumi:"hostname"`
 	// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
 	HpcClusterId *string `pulumi:"hpcClusterId"`
 	// Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication.
@@ -704,8 +679,13 @@ type scheduledInstanceArgs struct {
 	// Flexible reservation order tag information.
 	//  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags []ScheduledInstanceTag `pulumi:"tags"`
-	// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-	//   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+	// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+	//     - true: Enable ordered suffix.
+	//     - false (default): Disable ordered suffix.
+	//
+	//   **Note:**
+	//     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+	//     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
 	UniqueSuffix *bool `pulumi:"uniqueSuffix"`
 	// Instance custom data. Custom data must be Base64-encoded, and the size before encoding must not exceed 16KB. If not specified, defaults to empty.
 	UserData *string `pulumi:"userData"`
@@ -747,23 +727,23 @@ type ScheduledInstanceArgs struct {
 	//       - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
 	//       - If `DeliveryType` is `Immediate`, this parameter is not required
 	EndDeliveryAt pulumi.StringPtrInput
-	// Instance hostname, which is the computer name inside the instance operating system.
+	// Instance hostname, which is the computer name within the instance operating system.
 	//     - Linux instances:
-	//       - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+	//       - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
 	//       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
 	//       - Length must be between 2 and 63 characters for Linux systems.
 	//     - Windows instances:
-	//       - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+	//       - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
 	//       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
 	//       - Length must be between 2 and 15 characters for Windows systems.
 	//
 	//   **Note:**
-	//     - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+	//     - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
 	//     - Initial hostname generation logic:
 	//       - Linux: Extract all characters after the instance ID i-.
 	//       - Windows: Extract the last 12 characters after the instance ID i-.
-	//     - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
-	HostName pulumi.StringPtrInput
+	//     - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
+	Hostname pulumi.StringPtrInput
 	// When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
 	HpcClusterId pulumi.StringPtrInput
 	// Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication.
@@ -831,8 +811,13 @@ type ScheduledInstanceArgs struct {
 	// Flexible reservation order tag information.
 	//  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
 	Tags ScheduledInstanceTagArrayInput
-	// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
-	//   **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+	// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+	//     - true: Enable ordered suffix.
+	//     - false (default): Disable ordered suffix.
+	//
+	//   **Note:**
+	//     - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+	//     - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
 	UniqueSuffix pulumi.BoolPtrInput
 	// Instance custom data. Custom data must be Base64-encoded, and the size before encoding must not exceed 16KB. If not specified, defaults to empty.
 	UserData pulumi.StringPtrInput
@@ -995,11 +980,11 @@ func (o ScheduledInstanceOutput) EndDeliveryAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduledInstance) pulumi.StringOutput { return v.EndDeliveryAt }).(pulumi.StringOutput)
 }
 
-// Instance hostname, which is the computer name inside the instance operating system.
+// Instance hostname, which is the computer name within the instance operating system.
 //
 //   - Linux instances:
 //
-//   - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+//   - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
 //
 //   - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
 //
@@ -1007,7 +992,7 @@ func (o ScheduledInstanceOutput) EndDeliveryAt() pulumi.StringOutput {
 //
 //   - Windows instances:
 //
-//   - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+//   - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
 //
 //   - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
 //
@@ -1015,7 +1000,7 @@ func (o ScheduledInstanceOutput) EndDeliveryAt() pulumi.StringOutput {
 //
 //     **Note:**
 //
-//   - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+//   - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
 //
 //   - Initial hostname generation logic:
 //
@@ -1023,9 +1008,9 @@ func (o ScheduledInstanceOutput) EndDeliveryAt() pulumi.StringOutput {
 //
 //   - Windows: Extract the last 12 characters after the instance ID i-.
 //
-//   - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
-func (o ScheduledInstanceOutput) HostName() pulumi.StringOutput {
-	return o.ApplyT(func(v *ScheduledInstance) pulumi.StringOutput { return v.HostName }).(pulumi.StringOutput)
+//   - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
+func (o ScheduledInstanceOutput) Hostname() pulumi.StringOutput {
+	return o.ApplyT(func(v *ScheduledInstance) pulumi.StringOutput { return v.Hostname }).(pulumi.StringOutput)
 }
 
 // When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
@@ -1194,9 +1179,17 @@ func (o ScheduledInstanceOutput) Tags() ScheduledInstanceTagArrayOutput {
 	return o.ApplyT(func(v *ScheduledInstance) ScheduledInstanceTagArrayOutput { return v.Tags }).(ScheduledInstanceTagArrayOutput)
 }
 
-// Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix.
+// Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
 //
-//	**Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+//   - true: Enable ordered suffix.
+//
+//   - false (default): Disable ordered suffix.
+//
+//     **Note:**
+//
+//   - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+//
+//   - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
 func (o ScheduledInstanceOutput) UniqueSuffix() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ScheduledInstance) pulumi.BoolOutput { return v.UniqueSuffix }).(pulumi.BoolOutput)
 }

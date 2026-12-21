@@ -29,44 +29,15 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := vpn.NewVpnConnection(ctx, "VpnVpnConnectionDemo", &vpn.VpnConnectionArgs{
-//				VpnConnectionName: pulumi.String("terraform-test"),
-//				Description:       pulumi.String("test-rule"),
-//				VpnGatewayId:      pulumi.String("vgw-3nqn2s36hu1a89xxxxxxx"),
-//				ProjectName:       pulumi.String("default"),
-//				LogEnabled:        pulumi.Bool(true),
+//				VpnConnectionName: pulumi.String("VpnVpnConnectionDemo"),
+//				VpnGatewayId:      pulumi.String("vgw-example"),
+//				CustomerGatewayId: pulumi.String("cgw-example"),
 //				LocalSubnets: pulumi.StringArray{
-//					pulumi.String("0.0.0.0/2"),
+//					pulumi.String("10.0.0.0/24"),
 //				},
 //				RemoteSubnets: pulumi.StringArray{
-//					pulumi.String("0.0.0.0/2"),
+//					pulumi.String("10.1.0.0/24"),
 //				},
-//				CustomerGatewayId:  pulumi.String("cgw-vzzoltnuu41s865ykxxxxxx"),
-//				NegotiateInstantly: pulumi.Bool(false),
-//				IkeConfig: &vpn.VpnConnectionIkeConfigArgs{
-//					Psk:       pulumi.String("88888888"),
-//					Version:   pulumi.String("ikev1"),
-//					Mode:      pulumi.String("aggressive"),
-//					Auth_alg:  "sha1",
-//					Enc_alg:   "aes",
-//					Dh_group:  "group2",
-//					Lifetime:  pulumi.Int(86400),
-//					Local_id:  "0.0.0.0",
-//					Remote_id: "0.0.0.0",
-//				},
-//				IpsecConfig: &vpn.VpnConnectionIpsecConfigArgs{
-//					Auth_alg: "sha1",
-//					Dh_group: "group2",
-//					Enc_alg:  "aes",
-//					Lifetime: pulumi.Int(86400),
-//				},
-//				BgpInfo: &vpn.VpnConnectionBgpInfoArgs{
-//					Enable_bgp:   true,
-//					Tunnel_cidr:  "169.xxx.30.40/30",
-//					Local_bgp_ip: "169.xxx.30.41",
-//				},
-//				AttachType:   pulumi.String("VpnGateway"),
-//				NatTraversal: pulumi.Bool(true),
-//				DpdAction:    pulumi.String("restart"),
 //			})
 //			if err != nil {
 //				return err

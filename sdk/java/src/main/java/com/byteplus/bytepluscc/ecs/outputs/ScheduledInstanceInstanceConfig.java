@@ -30,7 +30,7 @@ public final class ScheduledInstanceInstanceConfig {
      * @return Instance hostname.
      * 
      */
-    private @Nullable String hostName;
+    private @Nullable String hostname;
     /**
      * @return High performance computing cluster ID.
      * 
@@ -104,8 +104,8 @@ public final class ScheduledInstanceInstanceConfig {
      * @return Instance hostname.
      * 
      */
-    public Optional<String> hostName() {
-        return Optional.ofNullable(this.hostName);
+    public Optional<String> hostname() {
+        return Optional.ofNullable(this.hostname);
     }
     /**
      * @return High performance computing cluster ID.
@@ -192,7 +192,7 @@ public final class ScheduledInstanceInstanceConfig {
     public static final class Builder {
         private @Nullable String description;
         private @Nullable ScheduledInstanceInstanceConfigEipAddress eipAddress;
-        private @Nullable String hostName;
+        private @Nullable String hostname;
         private @Nullable String hpcClusterId;
         private @Nullable String imageId;
         private @Nullable String instanceName;
@@ -208,7 +208,7 @@ public final class ScheduledInstanceInstanceConfig {
     	      Objects.requireNonNull(defaults);
     	      this.description = defaults.description;
     	      this.eipAddress = defaults.eipAddress;
-    	      this.hostName = defaults.hostName;
+    	      this.hostname = defaults.hostname;
     	      this.hpcClusterId = defaults.hpcClusterId;
     	      this.imageId = defaults.imageId;
     	      this.instanceName = defaults.instanceName;
@@ -234,9 +234,9 @@ public final class ScheduledInstanceInstanceConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder hostName(@Nullable String hostName) {
+        public Builder hostname(@Nullable String hostname) {
 
-            this.hostName = hostName;
+            this.hostname = hostname;
             return this;
         }
         @CustomType.Setter
@@ -312,7 +312,7 @@ public final class ScheduledInstanceInstanceConfig {
             final var _resultValue = new ScheduledInstanceInstanceConfig();
             _resultValue.description = description;
             _resultValue.eipAddress = eipAddress;
-            _resultValue.hostName = hostName;
+            _resultValue.hostname = hostname;
             _resultValue.hpcClusterId = hpcClusterId;
             _resultValue.imageId = imageId;
             _resultValue.instanceName = instanceName;

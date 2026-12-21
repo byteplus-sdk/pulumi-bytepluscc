@@ -3622,6 +3622,9 @@
                     }
                 }
             },
+            "bytepluscc_redis_ssl": {
+                "current": "bytepluscc:redis/ssl:Ssl"
+            },
             "bytepluscc_resourceshare_resource_share": {
                 "current": "bytepluscc:resourceshare/resourceShare:ResourceShare",
                 "fields": {
@@ -10633,6 +10636,17 @@
                     }
                 }
             },
+            "bytepluscc_redis_ssl": {
+                "current": "bytepluscc:redis/getSsl:getSsl"
+            },
+            "bytepluscc_redis_ssls": {
+                "current": "bytepluscc:redis/getSsls:getSsls",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_resourceshare_resource_share": {
                 "current": "bytepluscc:resourceshare/getResourceShare:getResourceShare",
                 "fields": {
@@ -13678,6 +13692,7 @@
             "bytepluscc_redis_instance": {},
             "bytepluscc_redis_key_scan_job": {},
             "bytepluscc_redis_parameter_group": {},
+            "bytepluscc_redis_ssl": {},
             "bytepluscc_resourceshare_resource_share": {},
             "bytepluscc_securitycenter_agent": {},
             "bytepluscc_securitycenter_baseline_check_config": {},

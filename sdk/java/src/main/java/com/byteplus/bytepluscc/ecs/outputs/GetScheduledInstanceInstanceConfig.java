@@ -29,7 +29,7 @@ public final class GetScheduledInstanceInstanceConfig {
      * @return Instance hostname.
      * 
      */
-    private String hostName;
+    private String hostname;
     /**
      * @return High performance computing cluster ID.
      * 
@@ -100,8 +100,8 @@ public final class GetScheduledInstanceInstanceConfig {
      * @return Instance hostname.
      * 
      */
-    public String hostName() {
-        return this.hostName;
+    public String hostname() {
+        return this.hostname;
     }
     /**
      * @return High performance computing cluster ID.
@@ -185,7 +185,7 @@ public final class GetScheduledInstanceInstanceConfig {
     public static final class Builder {
         private String description;
         private GetScheduledInstanceInstanceConfigEipAddress eipAddress;
-        private String hostName;
+        private String hostname;
         private String hpcClusterId;
         private String imageId;
         private String instanceName;
@@ -201,7 +201,7 @@ public final class GetScheduledInstanceInstanceConfig {
     	      Objects.requireNonNull(defaults);
     	      this.description = defaults.description;
     	      this.eipAddress = defaults.eipAddress;
-    	      this.hostName = defaults.hostName;
+    	      this.hostname = defaults.hostname;
     	      this.hpcClusterId = defaults.hpcClusterId;
     	      this.imageId = defaults.imageId;
     	      this.instanceName = defaults.instanceName;
@@ -231,11 +231,11 @@ public final class GetScheduledInstanceInstanceConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder hostName(String hostName) {
-            if (hostName == null) {
-              throw new MissingRequiredPropertyException("GetScheduledInstanceInstanceConfig", "hostName");
+        public Builder hostname(String hostname) {
+            if (hostname == null) {
+              throw new MissingRequiredPropertyException("GetScheduledInstanceInstanceConfig", "hostname");
             }
-            this.hostName = hostName;
+            this.hostname = hostname;
             return this;
         }
         @CustomType.Setter
@@ -331,7 +331,7 @@ public final class GetScheduledInstanceInstanceConfig {
             final var _resultValue = new GetScheduledInstanceInstanceConfig();
             _resultValue.description = description;
             _resultValue.eipAddress = eipAddress;
-            _resultValue.hostName = hostName;
+            _resultValue.hostname = hostname;
             _resultValue.hpcClusterId = hpcClusterId;
             _resultValue.imageId = imageId;
             _resultValue.instanceName = instanceName;

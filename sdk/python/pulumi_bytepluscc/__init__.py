@@ -1702,6 +1702,14 @@ _utilities.register(
  },
  {
   "pkg": "bytepluscc",
+  "mod": "redis/ssl",
+  "fqn": "pulumi_bytepluscc.redis",
+  "classes": {
+   "bytepluscc:redis/ssl:Ssl": "Ssl"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
   "mod": "resourceshare/resourceShare",
   "fqn": "pulumi_bytepluscc.resourceshare",
   "classes": {

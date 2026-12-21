@@ -28,19 +28,9 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := certificateservice.NewChildCertInstance(ctx, "primary_certificateservice_childcertinstance_case_3", &certificateservice.ChildCertInstanceArgs{
-//				Tag:                 pulumi.String("dx-cert-2"),
-//				ProjectName:         pulumi.String("default"),
-//				Repeatable:          pulumi.Bool(true),
-//				NoVerifyAndFixChain: pulumi.Bool(false),
 //				ImportCertificateInfo: &certificateservice.ChildCertInstanceImportCertificateInfoArgs{
-//					Certificate_chain: "-----BEGIN CERTIFICATE-----\nMIID0EXAMPLECERTIFICATECONTENT\n-----END CERTIFICATE-----",
-//					Private_key:       "-----BEGIN RSA PRIVATE KEY-----\nMIIEoEXAMPLEPRIVATEKEYCONTENT\n-----END RSA PRIVATE KEY-----",
-//				},
-//				Tags: certificateservice.ChildCertInstanceTagArray{
-//					&certificateservice.ChildCertInstanceTagArgs{
-//						Key:   pulumi.String("aaa"),
-//						Value: pulumi.String("111"),
-//					},
+//					Certificate_chain: "-----BEGIN CERTIFICATE-----\nEXAMPLE_CERTIFICATE_CONTENT\n-----END CERTIFICATE-----",
+//					Private_key:       "-----BEGIN PRIVATE KEY-----\nEXAMPLE_PRIVATE_KEY_CONTENT\n-----END PRIVATE KEY-----",
 //				},
 //			})
 //			if err != nil {

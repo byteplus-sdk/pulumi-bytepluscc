@@ -28,8 +28,8 @@ namespace Byteplus.Pulumi.Bytepluscc.Ecs.Inputs
         /// <summary>
         /// Instance hostname.
         /// </summary>
-        [Input("hostName")]
-        public Input<string>? HostName { get; set; }
+        [Input("hostname")]
+        public Input<string>? Hostname { get; set; }
 
         /// <summary>
         /// High performance computing cluster ID.

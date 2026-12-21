@@ -25,49 +25,17 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpn
     /// {
     ///     var vpnVpnConnectionDemo = new Bytepluscc.Vpn.VpnConnection("VpnVpnConnectionDemo", new()
     ///     {
-    ///         VpnConnectionName = "terraform-test",
-    ///         Description = "test-rule",
-    ///         VpnGatewayId = "vgw-3nqn2s36hu1a89xxxxxxx",
-    ///         ProjectName = "default",
-    ///         LogEnabled = true,
+    ///         VpnConnectionName = "VpnVpnConnectionDemo",
+    ///         VpnGatewayId = "vgw-example",
+    ///         CustomerGatewayId = "cgw-example",
     ///         LocalSubnets = new[]
     ///         {
-    ///             "0.0.0.0/2",
+    ///             "10.0.0.0/24",
     ///         },
     ///         RemoteSubnets = new[]
     ///         {
-    ///             "0.0.0.0/2",
+    ///             "10.1.0.0/24",
     ///         },
-    ///         CustomerGatewayId = "cgw-vzzoltnuu41s865ykxxxxxx",
-    ///         NegotiateInstantly = false,
-    ///         IkeConfig = new Bytepluscc.Vpn.Inputs.VpnConnectionIkeConfigArgs
-    ///         {
-    ///             Psk = "88888888",
-    ///             Version = "ikev1",
-    ///             Mode = "aggressive",
-    ///             Auth_alg = "sha1",
-    ///             Enc_alg = "aes",
-    ///             Dh_group = "group2",
-    ///             Lifetime = 86400,
-    ///             Local_id = "0.0.0.0",
-    ///             Remote_id = "0.0.0.0",
-    ///         },
-    ///         IpsecConfig = new Bytepluscc.Vpn.Inputs.VpnConnectionIpsecConfigArgs
-    ///         {
-    ///             Auth_alg = "sha1",
-    ///             Dh_group = "group2",
-    ///             Enc_alg = "aes",
-    ///             Lifetime = 86400,
-    ///         },
-    ///         BgpInfo = new Bytepluscc.Vpn.Inputs.VpnConnectionBgpInfoArgs
-    ///         {
-    ///             Enable_bgp = true,
-    ///             Tunnel_cidr = "169.xxx.30.40/30",
-    ///             Local_bgp_ip = "169.xxx.30.41",
-    ///         },
-    ///         AttachType = "VpnGateway",
-    ///         NatTraversal = true,
-    ///         DpdAction = "restart",
     ///     });
     /// 
     /// });

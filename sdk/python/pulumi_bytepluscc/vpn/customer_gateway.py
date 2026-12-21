@@ -383,12 +383,8 @@ class CustomerGateway(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         vpncustomergateway_demo = bytepluscc.vpn.CustomerGateway("vpncustomergatewayDemo",
-            asn=64513,
-            customer_gateway_name="ccapi-test",
-            description="testdesc",
-            ip_address="115.***.151.5",
-            ip_version="ipv4",
-            project_name="default")
+            customer_gateway_name="VpnCustomerGatewayDemo",
+            ip_address="192.0.2.10")
         ```
 
         ## Import
@@ -425,12 +421,8 @@ class CustomerGateway(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         vpncustomergateway_demo = bytepluscc.vpn.CustomerGateway("vpncustomergatewayDemo",
-            asn=64513,
-            customer_gateway_name="ccapi-test",
-            description="testdesc",
-            ip_address="115.***.151.5",
-            ip_version="ipv4",
-            project_name="default")
+            customer_gateway_name="VpnCustomerGatewayDemo",
+            ip_address="192.0.2.10")
         ```
 
         ## Import

@@ -21,8 +21,11 @@ from .get_key_scan_job import *
 from .get_key_scan_jobs import *
 from .get_parameter_group import *
 from .get_parameter_groups import *
+from .get_ssl import *
+from .get_ssls import *
 from .instance import *
 from .key_scan_job import *
 from .parameter_group import *
+from .ssl import *
 from ._inputs import *
 from . import outputs

@@ -5,7 +5,6 @@ package com.byteplus.bytepluscc.vpn.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -16,21 +15,6 @@ import javax.annotation.Nullable;
 public final class VpnConnectionTunnelOptionTunnelBgpInfoArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final VpnConnectionTunnelOptionTunnelBgpInfoArgs Empty = new VpnConnectionTunnelOptionTunnelBgpInfoArgs();
-
-    /**
-     * Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-     * 
-     */
-    @Import(name="enableBgp")
-    private @Nullable Output<Boolean> enableBgp;
-
-    /**
-     * @return Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-     * 
-     */
-    public Optional<Output<Boolean>> enableBgp() {
-        return Optional.ofNullable(this.enableBgp);
-    }
 
     /**
      * The ASN of the VPN gateway.
@@ -125,7 +109,6 @@ public final class VpnConnectionTunnelOptionTunnelBgpInfoArgs extends com.pulumi
     private VpnConnectionTunnelOptionTunnelBgpInfoArgs() {}
 
     private VpnConnectionTunnelOptionTunnelBgpInfoArgs(VpnConnectionTunnelOptionTunnelBgpInfoArgs $) {
-        this.enableBgp = $.enableBgp;
         this.localAsn = $.localAsn;
         this.localBgpIp = $.localBgpIp;
         this.peerAsn = $.peerAsn;
@@ -150,27 +133,6 @@ public final class VpnConnectionTunnelOptionTunnelBgpInfoArgs extends com.pulumi
 
         public Builder(VpnConnectionTunnelOptionTunnelBgpInfoArgs defaults) {
             $ = new VpnConnectionTunnelOptionTunnelBgpInfoArgs(Objects.requireNonNull(defaults));
-        }
-
-        /**
-         * @param enableBgp Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder enableBgp(@Nullable Output<Boolean> enableBgp) {
-            $.enableBgp = enableBgp;
-            return this;
-        }
-
-        /**
-         * @param enableBgp Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder enableBgp(Boolean enableBgp) {
-            return enableBgp(Output.of(enableBgp));
         }
 
         /**

@@ -34,11 +34,6 @@ public final class GetScheduledInstanceNetworkInterface {
      * 
      */
     private String subnetId;
-    /**
-     * @return Private network
-     * 
-     */
-    private String vpcId;
 
     private GetScheduledInstanceNetworkInterface() {}
     /**
@@ -72,13 +67,6 @@ public final class GetScheduledInstanceNetworkInterface {
     public String subnetId() {
         return this.subnetId;
     }
-    /**
-     * @return Private network
-     * 
-     */
-    public String vpcId() {
-        return this.vpcId;
-    }
 
     public static Builder builder() {
         return new Builder();
@@ -93,7 +81,6 @@ public final class GetScheduledInstanceNetworkInterface {
         private List<String> privateIpAddresses;
         private List<String> securityGroupIds;
         private String subnetId;
-        private String vpcId;
         public Builder() {}
         public Builder(GetScheduledInstanceNetworkInterface defaults) {
     	      Objects.requireNonNull(defaults);
@@ -101,7 +88,6 @@ public final class GetScheduledInstanceNetworkInterface {
     	      this.privateIpAddresses = defaults.privateIpAddresses;
     	      this.securityGroupIds = defaults.securityGroupIds;
     	      this.subnetId = defaults.subnetId;
-    	      this.vpcId = defaults.vpcId;
         }
 
         @CustomType.Setter
@@ -142,21 +128,12 @@ public final class GetScheduledInstanceNetworkInterface {
             this.subnetId = subnetId;
             return this;
         }
-        @CustomType.Setter
-        public Builder vpcId(String vpcId) {
-            if (vpcId == null) {
-              throw new MissingRequiredPropertyException("GetScheduledInstanceNetworkInterface", "vpcId");
-            }
-            this.vpcId = vpcId;
-            return this;
-        }
         public GetScheduledInstanceNetworkInterface build() {
             final var _resultValue = new GetScheduledInstanceNetworkInterface();
             _resultValue.primaryIpAddress = primaryIpAddress;
             _resultValue.privateIpAddresses = privateIpAddresses;
             _resultValue.securityGroupIds = securityGroupIds;
             _resultValue.subnetId = subnetId;
-            _resultValue.vpcId = vpcId;
             return _resultValue;
         }
     }

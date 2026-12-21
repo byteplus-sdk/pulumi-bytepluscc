@@ -1984,8 +1984,6 @@ func (o VpnConnectionTunnelOptionIpsecConfigPtrOutput) Lifetime() pulumi.IntPtrO
 }
 
 type VpnConnectionTunnelOptionTunnelBgpInfo struct {
-	// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-	EnableBgp *bool `pulumi:"enableBgp"`
 	// The ASN of the VPN gateway.
 	LocalAsn *int `pulumi:"localAsn"`
 	// BGP address. Defaults to the first host address of TunnelOptions.N.BGPConfig.TunnelCidr. This address must be an IP address within the IPsec tunnel CIDR block. If EnableTunnelsBgp is set to true, this parameter must be specified.
@@ -2012,8 +2010,6 @@ type VpnConnectionTunnelOptionTunnelBgpInfoInput interface {
 }
 
 type VpnConnectionTunnelOptionTunnelBgpInfoArgs struct {
-	// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-	EnableBgp pulumi.BoolPtrInput `pulumi:"enableBgp"`
 	// The ASN of the VPN gateway.
 	LocalAsn pulumi.IntPtrInput `pulumi:"localAsn"`
 	// BGP address. Defaults to the first host address of TunnelOptions.N.BGPConfig.TunnelCidr. This address must be an IP address within the IPsec tunnel CIDR block. If EnableTunnelsBgp is set to true, this parameter must be specified.
@@ -2105,11 +2101,6 @@ func (o VpnConnectionTunnelOptionTunnelBgpInfoOutput) ToVpnConnectionTunnelOptio
 	}).(VpnConnectionTunnelOptionTunnelBgpInfoPtrOutput)
 }
 
-// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-func (o VpnConnectionTunnelOptionTunnelBgpInfoOutput) EnableBgp() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v VpnConnectionTunnelOptionTunnelBgpInfo) *bool { return v.EnableBgp }).(pulumi.BoolPtrOutput)
-}
-
 // The ASN of the VPN gateway.
 func (o VpnConnectionTunnelOptionTunnelBgpInfoOutput) LocalAsn() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v VpnConnectionTunnelOptionTunnelBgpInfo) *int { return v.LocalAsn }).(pulumi.IntPtrOutput)
@@ -2162,16 +2153,6 @@ func (o VpnConnectionTunnelOptionTunnelBgpInfoPtrOutput) Elem() VpnConnectionTun
 		var ret VpnConnectionTunnelOptionTunnelBgpInfo
 		return ret
 	}).(VpnConnectionTunnelOptionTunnelBgpInfoOutput)
-}
-
-// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-func (o VpnConnectionTunnelOptionTunnelBgpInfoPtrOutput) EnableBgp() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *VpnConnectionTunnelOptionTunnelBgpInfo) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.EnableBgp
-	}).(pulumi.BoolPtrOutput)
 }
 
 // The ASN of the VPN gateway.
@@ -3712,8 +3693,6 @@ func (o GetVpnConnectionTunnelOptionIpsecConfigOutput) Lifetime() pulumi.IntOutp
 }
 
 type GetVpnConnectionTunnelOptionTunnelBgpInfo struct {
-	// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-	EnableBgp bool `pulumi:"enableBgp"`
 	// The ASN of the VPN gateway.
 	LocalAsn int `pulumi:"localAsn"`
 	// BGP address. Defaults to the first host address of TunnelOptions.N.BGPConfig.TunnelCidr. This address must be an IP address within the IPsec tunnel CIDR block. If EnableTunnelsBgp is set to true, this parameter must be specified.
@@ -3740,8 +3719,6 @@ type GetVpnConnectionTunnelOptionTunnelBgpInfoInput interface {
 }
 
 type GetVpnConnectionTunnelOptionTunnelBgpInfoArgs struct {
-	// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-	EnableBgp pulumi.BoolInput `pulumi:"enableBgp"`
 	// The ASN of the VPN gateway.
 	LocalAsn pulumi.IntInput `pulumi:"localAsn"`
 	// BGP address. Defaults to the first host address of TunnelOptions.N.BGPConfig.TunnelCidr. This address must be an IP address within the IPsec tunnel CIDR block. If EnableTunnelsBgp is set to true, this parameter must be specified.
@@ -3780,11 +3757,6 @@ func (o GetVpnConnectionTunnelOptionTunnelBgpInfoOutput) ToGetVpnConnectionTunne
 
 func (o GetVpnConnectionTunnelOptionTunnelBgpInfoOutput) ToGetVpnConnectionTunnelOptionTunnelBgpInfoOutputWithContext(ctx context.Context) GetVpnConnectionTunnelOptionTunnelBgpInfoOutput {
 	return o
-}
-
-// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-func (o GetVpnConnectionTunnelOptionTunnelBgpInfoOutput) EnableBgp() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetVpnConnectionTunnelOptionTunnelBgpInfo) bool { return v.EnableBgp }).(pulumi.BoolOutput)
 }
 
 // The ASN of the VPN gateway.

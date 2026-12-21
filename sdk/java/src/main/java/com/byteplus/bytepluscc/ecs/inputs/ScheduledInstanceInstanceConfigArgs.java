@@ -54,15 +54,15 @@ public final class ScheduledInstanceInstanceConfigArgs extends com.pulumi.resour
      * Instance hostname.
      * 
      */
-    @Import(name="hostName")
-    private @Nullable Output<String> hostName;
+    @Import(name="hostname")
+    private @Nullable Output<String> hostname;
 
     /**
      * @return Instance hostname.
      * 
      */
-    public Optional<Output<String>> hostName() {
-        return Optional.ofNullable(this.hostName);
+    public Optional<Output<String>> hostname() {
+        return Optional.ofNullable(this.hostname);
     }
 
     /**
@@ -226,7 +226,7 @@ public final class ScheduledInstanceInstanceConfigArgs extends com.pulumi.resour
     private ScheduledInstanceInstanceConfigArgs(ScheduledInstanceInstanceConfigArgs $) {
         this.description = $.description;
         this.eipAddress = $.eipAddress;
-        this.hostName = $.hostName;
+        this.hostname = $.hostname;
         this.hpcClusterId = $.hpcClusterId;
         this.imageId = $.imageId;
         this.instanceName = $.instanceName;
@@ -300,24 +300,24 @@ public final class ScheduledInstanceInstanceConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param hostName Instance hostname.
+         * @param hostname Instance hostname.
          * 
          * @return builder
          * 
          */
-        public Builder hostName(@Nullable Output<String> hostName) {
-            $.hostName = hostName;
+        public Builder hostname(@Nullable Output<String> hostname) {
+            $.hostname = hostname;
             return this;
         }
 
         /**
-         * @param hostName Instance hostname.
+         * @param hostname Instance hostname.
          * 
          * @return builder
          * 
          */
-        public Builder hostName(String hostName) {
-            return hostName(Output.of(hostName));
+        public Builder hostname(String hostname) {
+            return hostname(Output.of(hostname));
         }
 
         /**

@@ -25,26 +25,14 @@ namespace Byteplus.Pulumi.Bytepluscc.Certificateservice
     /// {
     ///     var primaryCertificateserviceChildcertinstanceCase3 = new Bytepluscc.Certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3", new()
     ///     {
-    ///         Tag = "dx-cert-2",
-    ///         ProjectName = "default",
-    ///         Repeatable = true,
-    ///         NoVerifyAndFixChain = false,
     ///         ImportCertificateInfo = new Bytepluscc.Certificateservice.Inputs.ChildCertInstanceImportCertificateInfoArgs
     ///         {
     ///             Certificate_chain = @"-----BEGIN CERTIFICATE-----
-    /// MIID0EXAMPLECERTIFICATECONTENT
+    /// EXAMPLE_CERTIFICATE_CONTENT
     /// -----END CERTIFICATE-----",
-    ///             Private_key = @"-----BEGIN RSA PRIVATE KEY-----
-    /// MIIEoEXAMPLEPRIVATEKEYCONTENT
-    /// -----END RSA PRIVATE KEY-----",
-    ///         },
-    ///         Tags = new[]
-    ///         {
-    ///             new Bytepluscc.Certificateservice.Inputs.ChildCertInstanceTagArgs
-    ///             {
-    ///                 Key = "aaa",
-    ///                 Value = "111",
-    ///             },
+    ///             Private_key = @"-----BEGIN PRIVATE KEY-----
+    /// EXAMPLE_PRIVATE_KEY_CONTENT
+    /// -----END PRIVATE KEY-----",
     ///         },
     ///     });
     /// 

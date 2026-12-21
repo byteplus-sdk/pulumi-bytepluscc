@@ -15,10 +15,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpn.Outputs
     public sealed class VpnConnectionTunnelOptionTunnelBgpInfo
     {
         /// <summary>
-        /// Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
-        /// </summary>
-        public readonly bool? EnableBgp;
-        /// <summary>
         /// The ASN of the VPN gateway.
         /// </summary>
         public readonly int? LocalAsn;
@@ -45,8 +41,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpn.Outputs
 
         [OutputConstructor]
         private VpnConnectionTunnelOptionTunnelBgpInfo(
-            bool? enableBgp,
-
             int? localAsn,
 
             string? localBgpIp,
@@ -59,7 +53,6 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpn.Outputs
 
             string? tunnelCidr)
         {
-            EnableBgp = enableBgp;
             LocalAsn = localAsn;
             LocalBgpIp = localBgpIp;
             PeerAsn = peerAsn;

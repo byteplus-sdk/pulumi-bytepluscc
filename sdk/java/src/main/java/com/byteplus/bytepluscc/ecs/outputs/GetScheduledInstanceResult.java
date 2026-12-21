@@ -29,7 +29,7 @@ public final class GetScheduledInstanceResult {
     private GetScheduledInstanceEipAddress eipAddress;
     private String elasticScheduledInstanceType;
     private String endDeliveryAt;
-    private String hostName;
+    private String hostname;
     private String hpcClusterId;
     private String httpTokens;
     private String id;
@@ -92,8 +92,8 @@ public final class GetScheduledInstanceResult {
     public String endDeliveryAt() {
         return this.endDeliveryAt;
     }
-    public String hostName() {
-        return this.hostName;
+    public String hostname() {
+        return this.hostname;
     }
     public String hpcClusterId() {
         return this.hpcClusterId;
@@ -205,7 +205,7 @@ public final class GetScheduledInstanceResult {
         private GetScheduledInstanceEipAddress eipAddress;
         private String elasticScheduledInstanceType;
         private String endDeliveryAt;
-        private String hostName;
+        private String hostname;
         private String hpcClusterId;
         private String httpTokens;
         private String id;
@@ -249,7 +249,7 @@ public final class GetScheduledInstanceResult {
     	      this.eipAddress = defaults.eipAddress;
     	      this.elasticScheduledInstanceType = defaults.elasticScheduledInstanceType;
     	      this.endDeliveryAt = defaults.endDeliveryAt;
-    	      this.hostName = defaults.hostName;
+    	      this.hostname = defaults.hostname;
     	      this.hpcClusterId = defaults.hpcClusterId;
     	      this.httpTokens = defaults.httpTokens;
     	      this.id = defaults.id;
@@ -363,11 +363,11 @@ public final class GetScheduledInstanceResult {
             return this;
         }
         @CustomType.Setter
-        public Builder hostName(String hostName) {
-            if (hostName == null) {
-              throw new MissingRequiredPropertyException("GetScheduledInstanceResult", "hostName");
+        public Builder hostname(String hostname) {
+            if (hostname == null) {
+              throw new MissingRequiredPropertyException("GetScheduledInstanceResult", "hostname");
             }
-            this.hostName = hostName;
+            this.hostname = hostname;
             return this;
         }
         @CustomType.Setter
@@ -631,7 +631,7 @@ public final class GetScheduledInstanceResult {
             _resultValue.eipAddress = eipAddress;
             _resultValue.elasticScheduledInstanceType = elasticScheduledInstanceType;
             _resultValue.endDeliveryAt = endDeliveryAt;
-            _resultValue.hostName = hostName;
+            _resultValue.hostname = hostname;
             _resultValue.hpcClusterId = hpcClusterId;
             _resultValue.httpTokens = httpTokens;
             _resultValue.id = id;

@@ -29,12 +29,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := vpn.NewCustomerGateway(ctx, "vpncustomergatewayDemo", &vpn.CustomerGatewayArgs{
-//				Asn:                 pulumi.Int(64513),
-//				CustomerGatewayName: pulumi.String("ccapi-test"),
-//				Description:         pulumi.String("testdesc"),
-//				IpAddress:           pulumi.String("115.***.151.5"),
-//				IpVersion:           pulumi.String("ipv4"),
-//				ProjectName:         pulumi.String("default"),
+//				CustomerGatewayName: pulumi.String("VpnCustomerGatewayDemo"),
+//				IpAddress:           pulumi.String("192.0.2.10"),
 //			})
 //			if err != nil {
 //				return err
