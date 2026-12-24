@@ -2979,6 +2979,3483 @@ func (o GatewayTraceSpecTlsTraceSpecPtrOutput) TraceId() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
+type RouteAdvancedSetting struct {
+	// CORS Settings
+	CorsPolicySetting *RouteAdvancedSettingCorsPolicySetting `pulumi:"corsPolicySetting"`
+	// Edit Request Header. Length limit: 0–5
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	HeaderOperations []RouteAdvancedSettingHeaderOperation `pulumi:"headerOperations"`
+	// Traffic Mirroring. Length limit: 0–1
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	MirrorPolicies []RouteAdvancedSettingMirrorPolicy `pulumi:"mirrorPolicies"`
+	// Retry settings
+	RetryPolicySetting *RouteAdvancedSettingRetryPolicySetting `pulumi:"retryPolicySetting"`
+	// Timeout settings
+	TimeoutSetting *RouteAdvancedSettingTimeoutSetting `pulumi:"timeoutSetting"`
+	// URL rewrite settings
+	UrlRewriteSetting *RouteAdvancedSettingUrlRewriteSetting `pulumi:"urlRewriteSetting"`
+}
+
+// RouteAdvancedSettingInput is an input type that accepts RouteAdvancedSettingArgs and RouteAdvancedSettingOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingInput` via:
+//
+//	RouteAdvancedSettingArgs{...}
+type RouteAdvancedSettingInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingOutput() RouteAdvancedSettingOutput
+	ToRouteAdvancedSettingOutputWithContext(context.Context) RouteAdvancedSettingOutput
+}
+
+type RouteAdvancedSettingArgs struct {
+	// CORS Settings
+	CorsPolicySetting RouteAdvancedSettingCorsPolicySettingPtrInput `pulumi:"corsPolicySetting"`
+	// Edit Request Header. Length limit: 0–5
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	HeaderOperations RouteAdvancedSettingHeaderOperationArrayInput `pulumi:"headerOperations"`
+	// Traffic Mirroring. Length limit: 0–1
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	MirrorPolicies RouteAdvancedSettingMirrorPolicyArrayInput `pulumi:"mirrorPolicies"`
+	// Retry settings
+	RetryPolicySetting RouteAdvancedSettingRetryPolicySettingPtrInput `pulumi:"retryPolicySetting"`
+	// Timeout settings
+	TimeoutSetting RouteAdvancedSettingTimeoutSettingPtrInput `pulumi:"timeoutSetting"`
+	// URL rewrite settings
+	UrlRewriteSetting RouteAdvancedSettingUrlRewriteSettingPtrInput `pulumi:"urlRewriteSetting"`
+}
+
+func (RouteAdvancedSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSetting)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingArgs) ToRouteAdvancedSettingOutput() RouteAdvancedSettingOutput {
+	return i.ToRouteAdvancedSettingOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingArgs) ToRouteAdvancedSettingOutputWithContext(ctx context.Context) RouteAdvancedSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingOutput)
+}
+
+func (i RouteAdvancedSettingArgs) ToRouteAdvancedSettingPtrOutput() RouteAdvancedSettingPtrOutput {
+	return i.ToRouteAdvancedSettingPtrOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingArgs) ToRouteAdvancedSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingOutput).ToRouteAdvancedSettingPtrOutputWithContext(ctx)
+}
+
+// RouteAdvancedSettingPtrInput is an input type that accepts RouteAdvancedSettingArgs, RouteAdvancedSettingPtr and RouteAdvancedSettingPtrOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingPtrInput` via:
+//
+//	        RouteAdvancedSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteAdvancedSettingPtrInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingPtrOutput() RouteAdvancedSettingPtrOutput
+	ToRouteAdvancedSettingPtrOutputWithContext(context.Context) RouteAdvancedSettingPtrOutput
+}
+
+type routeAdvancedSettingPtrType RouteAdvancedSettingArgs
+
+func RouteAdvancedSettingPtr(v *RouteAdvancedSettingArgs) RouteAdvancedSettingPtrInput {
+	return (*routeAdvancedSettingPtrType)(v)
+}
+
+func (*routeAdvancedSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSetting)(nil)).Elem()
+}
+
+func (i *routeAdvancedSettingPtrType) ToRouteAdvancedSettingPtrOutput() RouteAdvancedSettingPtrOutput {
+	return i.ToRouteAdvancedSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *routeAdvancedSettingPtrType) ToRouteAdvancedSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingPtrOutput)
+}
+
+type RouteAdvancedSettingOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingOutput) ToRouteAdvancedSettingOutput() RouteAdvancedSettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingOutput) ToRouteAdvancedSettingOutputWithContext(ctx context.Context) RouteAdvancedSettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingOutput) ToRouteAdvancedSettingPtrOutput() RouteAdvancedSettingPtrOutput {
+	return o.ToRouteAdvancedSettingPtrOutputWithContext(context.Background())
+}
+
+func (o RouteAdvancedSettingOutput) ToRouteAdvancedSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteAdvancedSetting) *RouteAdvancedSetting {
+		return &v
+	}).(RouteAdvancedSettingPtrOutput)
+}
+
+// CORS Settings
+func (o RouteAdvancedSettingOutput) CorsPolicySetting() RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSetting) *RouteAdvancedSettingCorsPolicySetting { return v.CorsPolicySetting }).(RouteAdvancedSettingCorsPolicySettingPtrOutput)
+}
+
+// Edit Request Header. Length limit: 0–5
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteAdvancedSettingOutput) HeaderOperations() RouteAdvancedSettingHeaderOperationArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSetting) []RouteAdvancedSettingHeaderOperation { return v.HeaderOperations }).(RouteAdvancedSettingHeaderOperationArrayOutput)
+}
+
+// Traffic Mirroring. Length limit: 0–1
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteAdvancedSettingOutput) MirrorPolicies() RouteAdvancedSettingMirrorPolicyArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSetting) []RouteAdvancedSettingMirrorPolicy { return v.MirrorPolicies }).(RouteAdvancedSettingMirrorPolicyArrayOutput)
+}
+
+// Retry settings
+func (o RouteAdvancedSettingOutput) RetryPolicySetting() RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSetting) *RouteAdvancedSettingRetryPolicySetting { return v.RetryPolicySetting }).(RouteAdvancedSettingRetryPolicySettingPtrOutput)
+}
+
+// Timeout settings
+func (o RouteAdvancedSettingOutput) TimeoutSetting() RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSetting) *RouteAdvancedSettingTimeoutSetting { return v.TimeoutSetting }).(RouteAdvancedSettingTimeoutSettingPtrOutput)
+}
+
+// URL rewrite settings
+func (o RouteAdvancedSettingOutput) UrlRewriteSetting() RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSetting) *RouteAdvancedSettingUrlRewriteSetting { return v.UrlRewriteSetting }).(RouteAdvancedSettingUrlRewriteSettingPtrOutput)
+}
+
+type RouteAdvancedSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingPtrOutput) ToRouteAdvancedSettingPtrOutput() RouteAdvancedSettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingPtrOutput) ToRouteAdvancedSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingPtrOutput) Elem() RouteAdvancedSettingOutput {
+	return o.ApplyT(func(v *RouteAdvancedSetting) RouteAdvancedSetting {
+		if v != nil {
+			return *v
+		}
+		var ret RouteAdvancedSetting
+		return ret
+	}).(RouteAdvancedSettingOutput)
+}
+
+// CORS Settings
+func (o RouteAdvancedSettingPtrOutput) CorsPolicySetting() RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSetting) *RouteAdvancedSettingCorsPolicySetting {
+		if v == nil {
+			return nil
+		}
+		return v.CorsPolicySetting
+	}).(RouteAdvancedSettingCorsPolicySettingPtrOutput)
+}
+
+// Edit Request Header. Length limit: 0–5
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteAdvancedSettingPtrOutput) HeaderOperations() RouteAdvancedSettingHeaderOperationArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSetting) []RouteAdvancedSettingHeaderOperation {
+		if v == nil {
+			return nil
+		}
+		return v.HeaderOperations
+	}).(RouteAdvancedSettingHeaderOperationArrayOutput)
+}
+
+// Traffic Mirroring. Length limit: 0–1
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteAdvancedSettingPtrOutput) MirrorPolicies() RouteAdvancedSettingMirrorPolicyArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSetting) []RouteAdvancedSettingMirrorPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.MirrorPolicies
+	}).(RouteAdvancedSettingMirrorPolicyArrayOutput)
+}
+
+// Retry settings
+func (o RouteAdvancedSettingPtrOutput) RetryPolicySetting() RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSetting) *RouteAdvancedSettingRetryPolicySetting {
+		if v == nil {
+			return nil
+		}
+		return v.RetryPolicySetting
+	}).(RouteAdvancedSettingRetryPolicySettingPtrOutput)
+}
+
+// Timeout settings
+func (o RouteAdvancedSettingPtrOutput) TimeoutSetting() RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSetting) *RouteAdvancedSettingTimeoutSetting {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSetting
+	}).(RouteAdvancedSettingTimeoutSettingPtrOutput)
+}
+
+// URL rewrite settings
+func (o RouteAdvancedSettingPtrOutput) UrlRewriteSetting() RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSetting) *RouteAdvancedSettingUrlRewriteSetting {
+		if v == nil {
+			return nil
+		}
+		return v.UrlRewriteSetting
+	}).(RouteAdvancedSettingUrlRewriteSettingPtrOutput)
+}
+
+type RouteAdvancedSettingCorsPolicySetting struct {
+	// Send Credentials. Default: false
+	AllowCredentials *bool `pulumi:"allowCredentials"`
+	// Allowed Non-Simple Request Headers
+	AllowHeaders []string `pulumi:"allowHeaders"`
+	// Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+	AllowMethods []string `pulumi:"allowMethods"`
+	// Allowed Origin
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	AllowOrigins []RouteAdvancedSettingCorsPolicySettingAllowOrigin `pulumi:"allowOrigins"`
+	// Enable
+	Enable *bool `pulumi:"enable"`
+	// Non-simple response headers allowed for client access
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+	MaxAge *int `pulumi:"maxAge"`
+}
+
+// RouteAdvancedSettingCorsPolicySettingInput is an input type that accepts RouteAdvancedSettingCorsPolicySettingArgs and RouteAdvancedSettingCorsPolicySettingOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingCorsPolicySettingInput` via:
+//
+//	RouteAdvancedSettingCorsPolicySettingArgs{...}
+type RouteAdvancedSettingCorsPolicySettingInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingCorsPolicySettingOutput() RouteAdvancedSettingCorsPolicySettingOutput
+	ToRouteAdvancedSettingCorsPolicySettingOutputWithContext(context.Context) RouteAdvancedSettingCorsPolicySettingOutput
+}
+
+type RouteAdvancedSettingCorsPolicySettingArgs struct {
+	// Send Credentials. Default: false
+	AllowCredentials pulumi.BoolPtrInput `pulumi:"allowCredentials"`
+	// Allowed Non-Simple Request Headers
+	AllowHeaders pulumi.StringArrayInput `pulumi:"allowHeaders"`
+	// Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+	AllowMethods pulumi.StringArrayInput `pulumi:"allowMethods"`
+	// Allowed Origin
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	AllowOrigins RouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput `pulumi:"allowOrigins"`
+	// Enable
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Non-simple response headers allowed for client access
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+	MaxAge pulumi.IntPtrInput `pulumi:"maxAge"`
+}
+
+func (RouteAdvancedSettingCorsPolicySettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingCorsPolicySetting)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingArgs) ToRouteAdvancedSettingCorsPolicySettingOutput() RouteAdvancedSettingCorsPolicySettingOutput {
+	return i.ToRouteAdvancedSettingCorsPolicySettingOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingArgs) ToRouteAdvancedSettingCorsPolicySettingOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingCorsPolicySettingOutput)
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingArgs) ToRouteAdvancedSettingCorsPolicySettingPtrOutput() RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return i.ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingArgs) ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingCorsPolicySettingOutput).ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(ctx)
+}
+
+// RouteAdvancedSettingCorsPolicySettingPtrInput is an input type that accepts RouteAdvancedSettingCorsPolicySettingArgs, RouteAdvancedSettingCorsPolicySettingPtr and RouteAdvancedSettingCorsPolicySettingPtrOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingCorsPolicySettingPtrInput` via:
+//
+//	        RouteAdvancedSettingCorsPolicySettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteAdvancedSettingCorsPolicySettingPtrInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingCorsPolicySettingPtrOutput() RouteAdvancedSettingCorsPolicySettingPtrOutput
+	ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(context.Context) RouteAdvancedSettingCorsPolicySettingPtrOutput
+}
+
+type routeAdvancedSettingCorsPolicySettingPtrType RouteAdvancedSettingCorsPolicySettingArgs
+
+func RouteAdvancedSettingCorsPolicySettingPtr(v *RouteAdvancedSettingCorsPolicySettingArgs) RouteAdvancedSettingCorsPolicySettingPtrInput {
+	return (*routeAdvancedSettingCorsPolicySettingPtrType)(v)
+}
+
+func (*routeAdvancedSettingCorsPolicySettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingCorsPolicySetting)(nil)).Elem()
+}
+
+func (i *routeAdvancedSettingCorsPolicySettingPtrType) ToRouteAdvancedSettingCorsPolicySettingPtrOutput() RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return i.ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(context.Background())
+}
+
+func (i *routeAdvancedSettingCorsPolicySettingPtrType) ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingCorsPolicySettingPtrOutput)
+}
+
+type RouteAdvancedSettingCorsPolicySettingOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingCorsPolicySettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingCorsPolicySetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingOutput) ToRouteAdvancedSettingCorsPolicySettingOutput() RouteAdvancedSettingCorsPolicySettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingOutput) ToRouteAdvancedSettingCorsPolicySettingOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingOutput) ToRouteAdvancedSettingCorsPolicySettingPtrOutput() RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return o.ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(context.Background())
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingOutput) ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteAdvancedSettingCorsPolicySetting) *RouteAdvancedSettingCorsPolicySetting {
+		return &v
+	}).(RouteAdvancedSettingCorsPolicySettingPtrOutput)
+}
+
+// Send Credentials. Default: false
+func (o RouteAdvancedSettingCorsPolicySettingOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySetting) *bool { return v.AllowCredentials }).(pulumi.BoolPtrOutput)
+}
+
+// Allowed Non-Simple Request Headers
+func (o RouteAdvancedSettingCorsPolicySettingOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySetting) []string { return v.AllowHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+func (o RouteAdvancedSettingCorsPolicySettingOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySetting) []string { return v.AllowMethods }).(pulumi.StringArrayOutput)
+}
+
+// Allowed Origin
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteAdvancedSettingCorsPolicySettingOutput) AllowOrigins() RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySetting) []RouteAdvancedSettingCorsPolicySettingAllowOrigin {
+		return v.AllowOrigins
+	}).(RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingCorsPolicySettingOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySetting) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Non-simple response headers allowed for client access
+func (o RouteAdvancedSettingCorsPolicySettingOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySetting) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+func (o RouteAdvancedSettingCorsPolicySettingOutput) MaxAge() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySetting) *int { return v.MaxAge }).(pulumi.IntPtrOutput)
+}
+
+type RouteAdvancedSettingCorsPolicySettingPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingCorsPolicySettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingCorsPolicySetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) ToRouteAdvancedSettingCorsPolicySettingPtrOutput() RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) ToRouteAdvancedSettingCorsPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) Elem() RouteAdvancedSettingCorsPolicySettingOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) RouteAdvancedSettingCorsPolicySetting {
+		if v != nil {
+			return *v
+		}
+		var ret RouteAdvancedSettingCorsPolicySetting
+		return ret
+	}).(RouteAdvancedSettingCorsPolicySettingOutput)
+}
+
+// Send Credentials. Default: false
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowCredentials
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allowed Non-Simple Request Headers
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowMethods
+	}).(pulumi.StringArrayOutput)
+}
+
+// Allowed Origin
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) AllowOrigins() RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) []RouteAdvancedSettingCorsPolicySettingAllowOrigin {
+		if v == nil {
+			return nil
+		}
+		return v.AllowOrigins
+	}).(RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Non-simple response headers allowed for client access
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ExposeHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+func (o RouteAdvancedSettingCorsPolicySettingPtrOutput) MaxAge() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingCorsPolicySetting) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxAge
+	}).(pulumi.IntPtrOutput)
+}
+
+type RouteAdvancedSettingCorsPolicySettingAllowOrigin struct {
+	// Match Type. Options: exact: exact match; regex: regex match
+	MatchType *string `pulumi:"matchType"`
+	// CORS List
+	Value *string `pulumi:"value"`
+}
+
+// RouteAdvancedSettingCorsPolicySettingAllowOriginInput is an input type that accepts RouteAdvancedSettingCorsPolicySettingAllowOriginArgs and RouteAdvancedSettingCorsPolicySettingAllowOriginOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingCorsPolicySettingAllowOriginInput` via:
+//
+//	RouteAdvancedSettingCorsPolicySettingAllowOriginArgs{...}
+type RouteAdvancedSettingCorsPolicySettingAllowOriginInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingCorsPolicySettingAllowOriginOutput() RouteAdvancedSettingCorsPolicySettingAllowOriginOutput
+	ToRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(context.Context) RouteAdvancedSettingCorsPolicySettingAllowOriginOutput
+}
+
+type RouteAdvancedSettingCorsPolicySettingAllowOriginArgs struct {
+	// Match Type. Options: exact: exact match; regex: regex match
+	MatchType pulumi.StringPtrInput `pulumi:"matchType"`
+	// CORS List
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (RouteAdvancedSettingCorsPolicySettingAllowOriginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingAllowOriginArgs) ToRouteAdvancedSettingCorsPolicySettingAllowOriginOutput() RouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return i.ToRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingAllowOriginArgs) ToRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingCorsPolicySettingAllowOriginOutput)
+}
+
+// RouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput is an input type that accepts RouteAdvancedSettingCorsPolicySettingAllowOriginArray and RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput` via:
+//
+//	RouteAdvancedSettingCorsPolicySettingAllowOriginArray{ RouteAdvancedSettingCorsPolicySettingAllowOriginArgs{...} }
+type RouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput() RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput
+	ToRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(context.Context) RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput
+}
+
+type RouteAdvancedSettingCorsPolicySettingAllowOriginArray []RouteAdvancedSettingCorsPolicySettingAllowOriginInput
+
+func (RouteAdvancedSettingCorsPolicySettingAllowOriginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingAllowOriginArray) ToRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput() RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return i.ToRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingCorsPolicySettingAllowOriginArray) ToRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput)
+}
+
+type RouteAdvancedSettingCorsPolicySettingAllowOriginOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingCorsPolicySettingAllowOriginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingAllowOriginOutput) ToRouteAdvancedSettingCorsPolicySettingAllowOriginOutput() RouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingAllowOriginOutput) ToRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return o
+}
+
+// Match Type. Options: exact: exact match; regex: regex match
+func (o RouteAdvancedSettingCorsPolicySettingAllowOriginOutput) MatchType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySettingAllowOrigin) *string { return v.MatchType }).(pulumi.StringPtrOutput)
+}
+
+// CORS List
+func (o RouteAdvancedSettingCorsPolicySettingAllowOriginOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingCorsPolicySettingAllowOrigin) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) ToRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput() RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) ToRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(ctx context.Context) RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) Index(i pulumi.IntInput) RouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteAdvancedSettingCorsPolicySettingAllowOrigin {
+		return vs[0].([]RouteAdvancedSettingCorsPolicySettingAllowOrigin)[vs[1].(int)]
+	}).(RouteAdvancedSettingCorsPolicySettingAllowOriginOutput)
+}
+
+type RouteAdvancedSettingHeaderOperation struct {
+	// Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+	Key *string `pulumi:"key"`
+	// Operation. Options: set: overwrite; add: append; remove: remove
+	Operation *string `pulumi:"operation"`
+	// Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+	Value *string `pulumi:"value"`
+}
+
+// RouteAdvancedSettingHeaderOperationInput is an input type that accepts RouteAdvancedSettingHeaderOperationArgs and RouteAdvancedSettingHeaderOperationOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingHeaderOperationInput` via:
+//
+//	RouteAdvancedSettingHeaderOperationArgs{...}
+type RouteAdvancedSettingHeaderOperationInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingHeaderOperationOutput() RouteAdvancedSettingHeaderOperationOutput
+	ToRouteAdvancedSettingHeaderOperationOutputWithContext(context.Context) RouteAdvancedSettingHeaderOperationOutput
+}
+
+type RouteAdvancedSettingHeaderOperationArgs struct {
+	// Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Operation. Options: set: overwrite; add: append; remove: remove
+	Operation pulumi.StringPtrInput `pulumi:"operation"`
+	// Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (RouteAdvancedSettingHeaderOperationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingHeaderOperationArgs) ToRouteAdvancedSettingHeaderOperationOutput() RouteAdvancedSettingHeaderOperationOutput {
+	return i.ToRouteAdvancedSettingHeaderOperationOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingHeaderOperationArgs) ToRouteAdvancedSettingHeaderOperationOutputWithContext(ctx context.Context) RouteAdvancedSettingHeaderOperationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingHeaderOperationOutput)
+}
+
+// RouteAdvancedSettingHeaderOperationArrayInput is an input type that accepts RouteAdvancedSettingHeaderOperationArray and RouteAdvancedSettingHeaderOperationArrayOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingHeaderOperationArrayInput` via:
+//
+//	RouteAdvancedSettingHeaderOperationArray{ RouteAdvancedSettingHeaderOperationArgs{...} }
+type RouteAdvancedSettingHeaderOperationArrayInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingHeaderOperationArrayOutput() RouteAdvancedSettingHeaderOperationArrayOutput
+	ToRouteAdvancedSettingHeaderOperationArrayOutputWithContext(context.Context) RouteAdvancedSettingHeaderOperationArrayOutput
+}
+
+type RouteAdvancedSettingHeaderOperationArray []RouteAdvancedSettingHeaderOperationInput
+
+func (RouteAdvancedSettingHeaderOperationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingHeaderOperationArray) ToRouteAdvancedSettingHeaderOperationArrayOutput() RouteAdvancedSettingHeaderOperationArrayOutput {
+	return i.ToRouteAdvancedSettingHeaderOperationArrayOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingHeaderOperationArray) ToRouteAdvancedSettingHeaderOperationArrayOutputWithContext(ctx context.Context) RouteAdvancedSettingHeaderOperationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingHeaderOperationArrayOutput)
+}
+
+type RouteAdvancedSettingHeaderOperationOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingHeaderOperationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingHeaderOperationOutput) ToRouteAdvancedSettingHeaderOperationOutput() RouteAdvancedSettingHeaderOperationOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingHeaderOperationOutput) ToRouteAdvancedSettingHeaderOperationOutputWithContext(ctx context.Context) RouteAdvancedSettingHeaderOperationOutput {
+	return o
+}
+
+// Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+func (o RouteAdvancedSettingHeaderOperationOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingHeaderOperation) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Operation. Options: set: overwrite; add: append; remove: remove
+func (o RouteAdvancedSettingHeaderOperationOutput) Operation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingHeaderOperation) *string { return v.Operation }).(pulumi.StringPtrOutput)
+}
+
+// Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+func (o RouteAdvancedSettingHeaderOperationOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingHeaderOperation) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type RouteAdvancedSettingHeaderOperationArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingHeaderOperationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingHeaderOperationArrayOutput) ToRouteAdvancedSettingHeaderOperationArrayOutput() RouteAdvancedSettingHeaderOperationArrayOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingHeaderOperationArrayOutput) ToRouteAdvancedSettingHeaderOperationArrayOutputWithContext(ctx context.Context) RouteAdvancedSettingHeaderOperationArrayOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingHeaderOperationArrayOutput) Index(i pulumi.IntInput) RouteAdvancedSettingHeaderOperationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteAdvancedSettingHeaderOperation {
+		return vs[0].([]RouteAdvancedSettingHeaderOperation)[vs[1].(int)]
+	}).(RouteAdvancedSettingHeaderOperationOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicy struct {
+	// Ratio
+	Percent *RouteAdvancedSettingMirrorPolicyPercent `pulumi:"percent"`
+	// Upstream。
+	Upstream *RouteAdvancedSettingMirrorPolicyUpstream `pulumi:"upstream"`
+}
+
+// RouteAdvancedSettingMirrorPolicyInput is an input type that accepts RouteAdvancedSettingMirrorPolicyArgs and RouteAdvancedSettingMirrorPolicyOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingMirrorPolicyInput` via:
+//
+//	RouteAdvancedSettingMirrorPolicyArgs{...}
+type RouteAdvancedSettingMirrorPolicyInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingMirrorPolicyOutput() RouteAdvancedSettingMirrorPolicyOutput
+	ToRouteAdvancedSettingMirrorPolicyOutputWithContext(context.Context) RouteAdvancedSettingMirrorPolicyOutput
+}
+
+type RouteAdvancedSettingMirrorPolicyArgs struct {
+	// Ratio
+	Percent RouteAdvancedSettingMirrorPolicyPercentPtrInput `pulumi:"percent"`
+	// Upstream。
+	Upstream RouteAdvancedSettingMirrorPolicyUpstreamPtrInput `pulumi:"upstream"`
+}
+
+func (RouteAdvancedSettingMirrorPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingMirrorPolicyArgs) ToRouteAdvancedSettingMirrorPolicyOutput() RouteAdvancedSettingMirrorPolicyOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingMirrorPolicyArgs) ToRouteAdvancedSettingMirrorPolicyOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyOutput)
+}
+
+// RouteAdvancedSettingMirrorPolicyArrayInput is an input type that accepts RouteAdvancedSettingMirrorPolicyArray and RouteAdvancedSettingMirrorPolicyArrayOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingMirrorPolicyArrayInput` via:
+//
+//	RouteAdvancedSettingMirrorPolicyArray{ RouteAdvancedSettingMirrorPolicyArgs{...} }
+type RouteAdvancedSettingMirrorPolicyArrayInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingMirrorPolicyArrayOutput() RouteAdvancedSettingMirrorPolicyArrayOutput
+	ToRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(context.Context) RouteAdvancedSettingMirrorPolicyArrayOutput
+}
+
+type RouteAdvancedSettingMirrorPolicyArray []RouteAdvancedSettingMirrorPolicyInput
+
+func (RouteAdvancedSettingMirrorPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingMirrorPolicyArray) ToRouteAdvancedSettingMirrorPolicyArrayOutput() RouteAdvancedSettingMirrorPolicyArrayOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingMirrorPolicyArray) ToRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyArrayOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingMirrorPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingMirrorPolicyOutput) ToRouteAdvancedSettingMirrorPolicyOutput() RouteAdvancedSettingMirrorPolicyOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyOutput) ToRouteAdvancedSettingMirrorPolicyOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyOutput {
+	return o
+}
+
+// Ratio
+func (o RouteAdvancedSettingMirrorPolicyOutput) Percent() RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingMirrorPolicy) *RouteAdvancedSettingMirrorPolicyPercent { return v.Percent }).(RouteAdvancedSettingMirrorPolicyPercentPtrOutput)
+}
+
+// Upstream。
+func (o RouteAdvancedSettingMirrorPolicyOutput) Upstream() RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingMirrorPolicy) *RouteAdvancedSettingMirrorPolicyUpstream { return v.Upstream }).(RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingMirrorPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingMirrorPolicyArrayOutput) ToRouteAdvancedSettingMirrorPolicyArrayOutput() RouteAdvancedSettingMirrorPolicyArrayOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyArrayOutput) ToRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyArrayOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyArrayOutput) Index(i pulumi.IntInput) RouteAdvancedSettingMirrorPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteAdvancedSettingMirrorPolicy {
+		return vs[0].([]RouteAdvancedSettingMirrorPolicy)[vs[1].(int)]
+	}).(RouteAdvancedSettingMirrorPolicyOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyPercent struct {
+	// Ratio Value. Allowed range: 0–100
+	Value *float64 `pulumi:"value"`
+}
+
+// RouteAdvancedSettingMirrorPolicyPercentInput is an input type that accepts RouteAdvancedSettingMirrorPolicyPercentArgs and RouteAdvancedSettingMirrorPolicyPercentOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingMirrorPolicyPercentInput` via:
+//
+//	RouteAdvancedSettingMirrorPolicyPercentArgs{...}
+type RouteAdvancedSettingMirrorPolicyPercentInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingMirrorPolicyPercentOutput() RouteAdvancedSettingMirrorPolicyPercentOutput
+	ToRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(context.Context) RouteAdvancedSettingMirrorPolicyPercentOutput
+}
+
+type RouteAdvancedSettingMirrorPolicyPercentArgs struct {
+	// Ratio Value. Allowed range: 0–100
+	Value pulumi.Float64PtrInput `pulumi:"value"`
+}
+
+func (RouteAdvancedSettingMirrorPolicyPercentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyPercent)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingMirrorPolicyPercentArgs) ToRouteAdvancedSettingMirrorPolicyPercentOutput() RouteAdvancedSettingMirrorPolicyPercentOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingMirrorPolicyPercentArgs) ToRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyPercentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyPercentOutput)
+}
+
+func (i RouteAdvancedSettingMirrorPolicyPercentArgs) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutput() RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingMirrorPolicyPercentArgs) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyPercentOutput).ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(ctx)
+}
+
+// RouteAdvancedSettingMirrorPolicyPercentPtrInput is an input type that accepts RouteAdvancedSettingMirrorPolicyPercentArgs, RouteAdvancedSettingMirrorPolicyPercentPtr and RouteAdvancedSettingMirrorPolicyPercentPtrOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingMirrorPolicyPercentPtrInput` via:
+//
+//	        RouteAdvancedSettingMirrorPolicyPercentArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteAdvancedSettingMirrorPolicyPercentPtrInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingMirrorPolicyPercentPtrOutput() RouteAdvancedSettingMirrorPolicyPercentPtrOutput
+	ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(context.Context) RouteAdvancedSettingMirrorPolicyPercentPtrOutput
+}
+
+type routeAdvancedSettingMirrorPolicyPercentPtrType RouteAdvancedSettingMirrorPolicyPercentArgs
+
+func RouteAdvancedSettingMirrorPolicyPercentPtr(v *RouteAdvancedSettingMirrorPolicyPercentArgs) RouteAdvancedSettingMirrorPolicyPercentPtrInput {
+	return (*routeAdvancedSettingMirrorPolicyPercentPtrType)(v)
+}
+
+func (*routeAdvancedSettingMirrorPolicyPercentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingMirrorPolicyPercent)(nil)).Elem()
+}
+
+func (i *routeAdvancedSettingMirrorPolicyPercentPtrType) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutput() RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(context.Background())
+}
+
+func (i *routeAdvancedSettingMirrorPolicyPercentPtrType) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyPercentPtrOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyPercentOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingMirrorPolicyPercentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyPercent)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingMirrorPolicyPercentOutput) ToRouteAdvancedSettingMirrorPolicyPercentOutput() RouteAdvancedSettingMirrorPolicyPercentOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyPercentOutput) ToRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyPercentOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyPercentOutput) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutput() RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return o.ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(context.Background())
+}
+
+func (o RouteAdvancedSettingMirrorPolicyPercentOutput) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteAdvancedSettingMirrorPolicyPercent) *RouteAdvancedSettingMirrorPolicyPercent {
+		return &v
+	}).(RouteAdvancedSettingMirrorPolicyPercentPtrOutput)
+}
+
+// Ratio Value. Allowed range: 0–100
+func (o RouteAdvancedSettingMirrorPolicyPercentOutput) Value() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingMirrorPolicyPercent) *float64 { return v.Value }).(pulumi.Float64PtrOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyPercentPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingMirrorPolicyPercentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingMirrorPolicyPercent)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingMirrorPolicyPercentPtrOutput) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutput() RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyPercentPtrOutput) ToRouteAdvancedSettingMirrorPolicyPercentPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyPercentPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyPercentPtrOutput) Elem() RouteAdvancedSettingMirrorPolicyPercentOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingMirrorPolicyPercent) RouteAdvancedSettingMirrorPolicyPercent {
+		if v != nil {
+			return *v
+		}
+		var ret RouteAdvancedSettingMirrorPolicyPercent
+		return ret
+	}).(RouteAdvancedSettingMirrorPolicyPercentOutput)
+}
+
+// Ratio Value. Allowed range: 0–100
+func (o RouteAdvancedSettingMirrorPolicyPercentPtrOutput) Value() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingMirrorPolicyPercent) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.Float64PtrOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyUpstream struct {
+	// Upstream Type
+	Type *string `pulumi:"type"`
+	// Upstream ID。
+	UpstreamId *string `pulumi:"upstreamId"`
+	// Canary Version
+	Version *string `pulumi:"version"`
+}
+
+// RouteAdvancedSettingMirrorPolicyUpstreamInput is an input type that accepts RouteAdvancedSettingMirrorPolicyUpstreamArgs and RouteAdvancedSettingMirrorPolicyUpstreamOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingMirrorPolicyUpstreamInput` via:
+//
+//	RouteAdvancedSettingMirrorPolicyUpstreamArgs{...}
+type RouteAdvancedSettingMirrorPolicyUpstreamInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingMirrorPolicyUpstreamOutput() RouteAdvancedSettingMirrorPolicyUpstreamOutput
+	ToRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(context.Context) RouteAdvancedSettingMirrorPolicyUpstreamOutput
+}
+
+type RouteAdvancedSettingMirrorPolicyUpstreamArgs struct {
+	// Upstream Type
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Upstream ID。
+	UpstreamId pulumi.StringPtrInput `pulumi:"upstreamId"`
+	// Canary Version
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (RouteAdvancedSettingMirrorPolicyUpstreamArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyUpstream)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingMirrorPolicyUpstreamArgs) ToRouteAdvancedSettingMirrorPolicyUpstreamOutput() RouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingMirrorPolicyUpstreamArgs) ToRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyUpstreamOutput)
+}
+
+func (i RouteAdvancedSettingMirrorPolicyUpstreamArgs) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutput() RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingMirrorPolicyUpstreamArgs) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyUpstreamOutput).ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(ctx)
+}
+
+// RouteAdvancedSettingMirrorPolicyUpstreamPtrInput is an input type that accepts RouteAdvancedSettingMirrorPolicyUpstreamArgs, RouteAdvancedSettingMirrorPolicyUpstreamPtr and RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingMirrorPolicyUpstreamPtrInput` via:
+//
+//	        RouteAdvancedSettingMirrorPolicyUpstreamArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteAdvancedSettingMirrorPolicyUpstreamPtrInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutput() RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput
+	ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(context.Context) RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput
+}
+
+type routeAdvancedSettingMirrorPolicyUpstreamPtrType RouteAdvancedSettingMirrorPolicyUpstreamArgs
+
+func RouteAdvancedSettingMirrorPolicyUpstreamPtr(v *RouteAdvancedSettingMirrorPolicyUpstreamArgs) RouteAdvancedSettingMirrorPolicyUpstreamPtrInput {
+	return (*routeAdvancedSettingMirrorPolicyUpstreamPtrType)(v)
+}
+
+func (*routeAdvancedSettingMirrorPolicyUpstreamPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingMirrorPolicyUpstream)(nil)).Elem()
+}
+
+func (i *routeAdvancedSettingMirrorPolicyUpstreamPtrType) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutput() RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return i.ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(context.Background())
+}
+
+func (i *routeAdvancedSettingMirrorPolicyUpstreamPtrType) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyUpstreamOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingMirrorPolicyUpstreamOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyUpstream)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingMirrorPolicyUpstreamOutput) ToRouteAdvancedSettingMirrorPolicyUpstreamOutput() RouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyUpstreamOutput) ToRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyUpstreamOutput) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutput() RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return o.ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(context.Background())
+}
+
+func (o RouteAdvancedSettingMirrorPolicyUpstreamOutput) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteAdvancedSettingMirrorPolicyUpstream) *RouteAdvancedSettingMirrorPolicyUpstream {
+		return &v
+	}).(RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput)
+}
+
+// Upstream Type
+func (o RouteAdvancedSettingMirrorPolicyUpstreamOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingMirrorPolicyUpstream) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Upstream ID。
+func (o RouteAdvancedSettingMirrorPolicyUpstreamOutput) UpstreamId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingMirrorPolicyUpstream) *string { return v.UpstreamId }).(pulumi.StringPtrOutput)
+}
+
+// Canary Version
+func (o RouteAdvancedSettingMirrorPolicyUpstreamOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingMirrorPolicyUpstream) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingMirrorPolicyUpstream)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutput() RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput) ToRouteAdvancedSettingMirrorPolicyUpstreamPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput) Elem() RouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingMirrorPolicyUpstream) RouteAdvancedSettingMirrorPolicyUpstream {
+		if v != nil {
+			return *v
+		}
+		var ret RouteAdvancedSettingMirrorPolicyUpstream
+		return ret
+	}).(RouteAdvancedSettingMirrorPolicyUpstreamOutput)
+}
+
+// Upstream Type
+func (o RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingMirrorPolicyUpstream) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Upstream ID。
+func (o RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput) UpstreamId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingMirrorPolicyUpstream) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpstreamId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Canary Version
+func (o RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingMirrorPolicyUpstream) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouteAdvancedSettingRetryPolicySetting struct {
+	// Retry Count
+	Attempts *int `pulumi:"attempts"`
+	// Enable
+	Enable *bool `pulumi:"enable"`
+	// Status code
+	HttpCodes []string `pulumi:"httpCodes"`
+	// Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+	RetryOns []string `pulumi:"retryOns"`
+}
+
+// RouteAdvancedSettingRetryPolicySettingInput is an input type that accepts RouteAdvancedSettingRetryPolicySettingArgs and RouteAdvancedSettingRetryPolicySettingOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingRetryPolicySettingInput` via:
+//
+//	RouteAdvancedSettingRetryPolicySettingArgs{...}
+type RouteAdvancedSettingRetryPolicySettingInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingRetryPolicySettingOutput() RouteAdvancedSettingRetryPolicySettingOutput
+	ToRouteAdvancedSettingRetryPolicySettingOutputWithContext(context.Context) RouteAdvancedSettingRetryPolicySettingOutput
+}
+
+type RouteAdvancedSettingRetryPolicySettingArgs struct {
+	// Retry Count
+	Attempts pulumi.IntPtrInput `pulumi:"attempts"`
+	// Enable
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Status code
+	HttpCodes pulumi.StringArrayInput `pulumi:"httpCodes"`
+	// Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+	RetryOns pulumi.StringArrayInput `pulumi:"retryOns"`
+}
+
+func (RouteAdvancedSettingRetryPolicySettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingRetryPolicySetting)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingRetryPolicySettingArgs) ToRouteAdvancedSettingRetryPolicySettingOutput() RouteAdvancedSettingRetryPolicySettingOutput {
+	return i.ToRouteAdvancedSettingRetryPolicySettingOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingRetryPolicySettingArgs) ToRouteAdvancedSettingRetryPolicySettingOutputWithContext(ctx context.Context) RouteAdvancedSettingRetryPolicySettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingRetryPolicySettingOutput)
+}
+
+func (i RouteAdvancedSettingRetryPolicySettingArgs) ToRouteAdvancedSettingRetryPolicySettingPtrOutput() RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return i.ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingRetryPolicySettingArgs) ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingRetryPolicySettingOutput).ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(ctx)
+}
+
+// RouteAdvancedSettingRetryPolicySettingPtrInput is an input type that accepts RouteAdvancedSettingRetryPolicySettingArgs, RouteAdvancedSettingRetryPolicySettingPtr and RouteAdvancedSettingRetryPolicySettingPtrOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingRetryPolicySettingPtrInput` via:
+//
+//	        RouteAdvancedSettingRetryPolicySettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteAdvancedSettingRetryPolicySettingPtrInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingRetryPolicySettingPtrOutput() RouteAdvancedSettingRetryPolicySettingPtrOutput
+	ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(context.Context) RouteAdvancedSettingRetryPolicySettingPtrOutput
+}
+
+type routeAdvancedSettingRetryPolicySettingPtrType RouteAdvancedSettingRetryPolicySettingArgs
+
+func RouteAdvancedSettingRetryPolicySettingPtr(v *RouteAdvancedSettingRetryPolicySettingArgs) RouteAdvancedSettingRetryPolicySettingPtrInput {
+	return (*routeAdvancedSettingRetryPolicySettingPtrType)(v)
+}
+
+func (*routeAdvancedSettingRetryPolicySettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingRetryPolicySetting)(nil)).Elem()
+}
+
+func (i *routeAdvancedSettingRetryPolicySettingPtrType) ToRouteAdvancedSettingRetryPolicySettingPtrOutput() RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return i.ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(context.Background())
+}
+
+func (i *routeAdvancedSettingRetryPolicySettingPtrType) ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingRetryPolicySettingPtrOutput)
+}
+
+type RouteAdvancedSettingRetryPolicySettingOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingRetryPolicySettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingRetryPolicySetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingRetryPolicySettingOutput) ToRouteAdvancedSettingRetryPolicySettingOutput() RouteAdvancedSettingRetryPolicySettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingRetryPolicySettingOutput) ToRouteAdvancedSettingRetryPolicySettingOutputWithContext(ctx context.Context) RouteAdvancedSettingRetryPolicySettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingRetryPolicySettingOutput) ToRouteAdvancedSettingRetryPolicySettingPtrOutput() RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return o.ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(context.Background())
+}
+
+func (o RouteAdvancedSettingRetryPolicySettingOutput) ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteAdvancedSettingRetryPolicySetting) *RouteAdvancedSettingRetryPolicySetting {
+		return &v
+	}).(RouteAdvancedSettingRetryPolicySettingPtrOutput)
+}
+
+// Retry Count
+func (o RouteAdvancedSettingRetryPolicySettingOutput) Attempts() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingRetryPolicySetting) *int { return v.Attempts }).(pulumi.IntPtrOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingRetryPolicySettingOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingRetryPolicySetting) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Status code
+func (o RouteAdvancedSettingRetryPolicySettingOutput) HttpCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingRetryPolicySetting) []string { return v.HttpCodes }).(pulumi.StringArrayOutput)
+}
+
+// Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+func (o RouteAdvancedSettingRetryPolicySettingOutput) RetryOns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingRetryPolicySetting) []string { return v.RetryOns }).(pulumi.StringArrayOutput)
+}
+
+type RouteAdvancedSettingRetryPolicySettingPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingRetryPolicySettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingRetryPolicySetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingRetryPolicySettingPtrOutput) ToRouteAdvancedSettingRetryPolicySettingPtrOutput() RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingRetryPolicySettingPtrOutput) ToRouteAdvancedSettingRetryPolicySettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingRetryPolicySettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingRetryPolicySettingPtrOutput) Elem() RouteAdvancedSettingRetryPolicySettingOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingRetryPolicySetting) RouteAdvancedSettingRetryPolicySetting {
+		if v != nil {
+			return *v
+		}
+		var ret RouteAdvancedSettingRetryPolicySetting
+		return ret
+	}).(RouteAdvancedSettingRetryPolicySettingOutput)
+}
+
+// Retry Count
+func (o RouteAdvancedSettingRetryPolicySettingPtrOutput) Attempts() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingRetryPolicySetting) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Attempts
+	}).(pulumi.IntPtrOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingRetryPolicySettingPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingRetryPolicySetting) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Status code
+func (o RouteAdvancedSettingRetryPolicySettingPtrOutput) HttpCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingRetryPolicySetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.HttpCodes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+func (o RouteAdvancedSettingRetryPolicySettingPtrOutput) RetryOns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingRetryPolicySetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.RetryOns
+	}).(pulumi.StringArrayOutput)
+}
+
+type RouteAdvancedSettingTimeoutSetting struct {
+	// Enable
+	Enable *bool `pulumi:"enable"`
+	// Timeout Duration (seconds)
+	Timeout *int `pulumi:"timeout"`
+}
+
+// RouteAdvancedSettingTimeoutSettingInput is an input type that accepts RouteAdvancedSettingTimeoutSettingArgs and RouteAdvancedSettingTimeoutSettingOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingTimeoutSettingInput` via:
+//
+//	RouteAdvancedSettingTimeoutSettingArgs{...}
+type RouteAdvancedSettingTimeoutSettingInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingTimeoutSettingOutput() RouteAdvancedSettingTimeoutSettingOutput
+	ToRouteAdvancedSettingTimeoutSettingOutputWithContext(context.Context) RouteAdvancedSettingTimeoutSettingOutput
+}
+
+type RouteAdvancedSettingTimeoutSettingArgs struct {
+	// Enable
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Timeout Duration (seconds)
+	Timeout pulumi.IntPtrInput `pulumi:"timeout"`
+}
+
+func (RouteAdvancedSettingTimeoutSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingTimeoutSetting)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingTimeoutSettingArgs) ToRouteAdvancedSettingTimeoutSettingOutput() RouteAdvancedSettingTimeoutSettingOutput {
+	return i.ToRouteAdvancedSettingTimeoutSettingOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingTimeoutSettingArgs) ToRouteAdvancedSettingTimeoutSettingOutputWithContext(ctx context.Context) RouteAdvancedSettingTimeoutSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingTimeoutSettingOutput)
+}
+
+func (i RouteAdvancedSettingTimeoutSettingArgs) ToRouteAdvancedSettingTimeoutSettingPtrOutput() RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return i.ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingTimeoutSettingArgs) ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingTimeoutSettingOutput).ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(ctx)
+}
+
+// RouteAdvancedSettingTimeoutSettingPtrInput is an input type that accepts RouteAdvancedSettingTimeoutSettingArgs, RouteAdvancedSettingTimeoutSettingPtr and RouteAdvancedSettingTimeoutSettingPtrOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingTimeoutSettingPtrInput` via:
+//
+//	        RouteAdvancedSettingTimeoutSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteAdvancedSettingTimeoutSettingPtrInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingTimeoutSettingPtrOutput() RouteAdvancedSettingTimeoutSettingPtrOutput
+	ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(context.Context) RouteAdvancedSettingTimeoutSettingPtrOutput
+}
+
+type routeAdvancedSettingTimeoutSettingPtrType RouteAdvancedSettingTimeoutSettingArgs
+
+func RouteAdvancedSettingTimeoutSettingPtr(v *RouteAdvancedSettingTimeoutSettingArgs) RouteAdvancedSettingTimeoutSettingPtrInput {
+	return (*routeAdvancedSettingTimeoutSettingPtrType)(v)
+}
+
+func (*routeAdvancedSettingTimeoutSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingTimeoutSetting)(nil)).Elem()
+}
+
+func (i *routeAdvancedSettingTimeoutSettingPtrType) ToRouteAdvancedSettingTimeoutSettingPtrOutput() RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return i.ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *routeAdvancedSettingTimeoutSettingPtrType) ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingTimeoutSettingPtrOutput)
+}
+
+type RouteAdvancedSettingTimeoutSettingOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingTimeoutSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingTimeoutSetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingTimeoutSettingOutput) ToRouteAdvancedSettingTimeoutSettingOutput() RouteAdvancedSettingTimeoutSettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingTimeoutSettingOutput) ToRouteAdvancedSettingTimeoutSettingOutputWithContext(ctx context.Context) RouteAdvancedSettingTimeoutSettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingTimeoutSettingOutput) ToRouteAdvancedSettingTimeoutSettingPtrOutput() RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return o.ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(context.Background())
+}
+
+func (o RouteAdvancedSettingTimeoutSettingOutput) ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteAdvancedSettingTimeoutSetting) *RouteAdvancedSettingTimeoutSetting {
+		return &v
+	}).(RouteAdvancedSettingTimeoutSettingPtrOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingTimeoutSettingOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingTimeoutSetting) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Timeout Duration (seconds)
+func (o RouteAdvancedSettingTimeoutSettingOutput) Timeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingTimeoutSetting) *int { return v.Timeout }).(pulumi.IntPtrOutput)
+}
+
+type RouteAdvancedSettingTimeoutSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingTimeoutSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingTimeoutSetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingTimeoutSettingPtrOutput) ToRouteAdvancedSettingTimeoutSettingPtrOutput() RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingTimeoutSettingPtrOutput) ToRouteAdvancedSettingTimeoutSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingTimeoutSettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingTimeoutSettingPtrOutput) Elem() RouteAdvancedSettingTimeoutSettingOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingTimeoutSetting) RouteAdvancedSettingTimeoutSetting {
+		if v != nil {
+			return *v
+		}
+		var ret RouteAdvancedSettingTimeoutSetting
+		return ret
+	}).(RouteAdvancedSettingTimeoutSettingOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingTimeoutSettingPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingTimeoutSetting) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Timeout Duration (seconds)
+func (o RouteAdvancedSettingTimeoutSettingPtrOutput) Timeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingTimeoutSetting) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Timeout
+	}).(pulumi.IntPtrOutput)
+}
+
+type RouteAdvancedSettingUrlRewriteSetting struct {
+	// Enable
+	Enable *bool `pulumi:"enable"`
+	// Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+	UrlRewrite *string `pulumi:"urlRewrite"`
+}
+
+// RouteAdvancedSettingUrlRewriteSettingInput is an input type that accepts RouteAdvancedSettingUrlRewriteSettingArgs and RouteAdvancedSettingUrlRewriteSettingOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingUrlRewriteSettingInput` via:
+//
+//	RouteAdvancedSettingUrlRewriteSettingArgs{...}
+type RouteAdvancedSettingUrlRewriteSettingInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingUrlRewriteSettingOutput() RouteAdvancedSettingUrlRewriteSettingOutput
+	ToRouteAdvancedSettingUrlRewriteSettingOutputWithContext(context.Context) RouteAdvancedSettingUrlRewriteSettingOutput
+}
+
+type RouteAdvancedSettingUrlRewriteSettingArgs struct {
+	// Enable
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+	UrlRewrite pulumi.StringPtrInput `pulumi:"urlRewrite"`
+}
+
+func (RouteAdvancedSettingUrlRewriteSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingUrlRewriteSetting)(nil)).Elem()
+}
+
+func (i RouteAdvancedSettingUrlRewriteSettingArgs) ToRouteAdvancedSettingUrlRewriteSettingOutput() RouteAdvancedSettingUrlRewriteSettingOutput {
+	return i.ToRouteAdvancedSettingUrlRewriteSettingOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingUrlRewriteSettingArgs) ToRouteAdvancedSettingUrlRewriteSettingOutputWithContext(ctx context.Context) RouteAdvancedSettingUrlRewriteSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingUrlRewriteSettingOutput)
+}
+
+func (i RouteAdvancedSettingUrlRewriteSettingArgs) ToRouteAdvancedSettingUrlRewriteSettingPtrOutput() RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return i.ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(context.Background())
+}
+
+func (i RouteAdvancedSettingUrlRewriteSettingArgs) ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingUrlRewriteSettingOutput).ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(ctx)
+}
+
+// RouteAdvancedSettingUrlRewriteSettingPtrInput is an input type that accepts RouteAdvancedSettingUrlRewriteSettingArgs, RouteAdvancedSettingUrlRewriteSettingPtr and RouteAdvancedSettingUrlRewriteSettingPtrOutput values.
+// You can construct a concrete instance of `RouteAdvancedSettingUrlRewriteSettingPtrInput` via:
+//
+//	        RouteAdvancedSettingUrlRewriteSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteAdvancedSettingUrlRewriteSettingPtrInput interface {
+	pulumi.Input
+
+	ToRouteAdvancedSettingUrlRewriteSettingPtrOutput() RouteAdvancedSettingUrlRewriteSettingPtrOutput
+	ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(context.Context) RouteAdvancedSettingUrlRewriteSettingPtrOutput
+}
+
+type routeAdvancedSettingUrlRewriteSettingPtrType RouteAdvancedSettingUrlRewriteSettingArgs
+
+func RouteAdvancedSettingUrlRewriteSettingPtr(v *RouteAdvancedSettingUrlRewriteSettingArgs) RouteAdvancedSettingUrlRewriteSettingPtrInput {
+	return (*routeAdvancedSettingUrlRewriteSettingPtrType)(v)
+}
+
+func (*routeAdvancedSettingUrlRewriteSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingUrlRewriteSetting)(nil)).Elem()
+}
+
+func (i *routeAdvancedSettingUrlRewriteSettingPtrType) ToRouteAdvancedSettingUrlRewriteSettingPtrOutput() RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return i.ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *routeAdvancedSettingUrlRewriteSettingPtrType) ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteAdvancedSettingUrlRewriteSettingPtrOutput)
+}
+
+type RouteAdvancedSettingUrlRewriteSettingOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingUrlRewriteSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteAdvancedSettingUrlRewriteSetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingUrlRewriteSettingOutput) ToRouteAdvancedSettingUrlRewriteSettingOutput() RouteAdvancedSettingUrlRewriteSettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingUrlRewriteSettingOutput) ToRouteAdvancedSettingUrlRewriteSettingOutputWithContext(ctx context.Context) RouteAdvancedSettingUrlRewriteSettingOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingUrlRewriteSettingOutput) ToRouteAdvancedSettingUrlRewriteSettingPtrOutput() RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return o.ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(context.Background())
+}
+
+func (o RouteAdvancedSettingUrlRewriteSettingOutput) ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteAdvancedSettingUrlRewriteSetting) *RouteAdvancedSettingUrlRewriteSetting {
+		return &v
+	}).(RouteAdvancedSettingUrlRewriteSettingPtrOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingUrlRewriteSettingOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingUrlRewriteSetting) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+func (o RouteAdvancedSettingUrlRewriteSettingOutput) UrlRewrite() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteAdvancedSettingUrlRewriteSetting) *string { return v.UrlRewrite }).(pulumi.StringPtrOutput)
+}
+
+type RouteAdvancedSettingUrlRewriteSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteAdvancedSettingUrlRewriteSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteAdvancedSettingUrlRewriteSetting)(nil)).Elem()
+}
+
+func (o RouteAdvancedSettingUrlRewriteSettingPtrOutput) ToRouteAdvancedSettingUrlRewriteSettingPtrOutput() RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingUrlRewriteSettingPtrOutput) ToRouteAdvancedSettingUrlRewriteSettingPtrOutputWithContext(ctx context.Context) RouteAdvancedSettingUrlRewriteSettingPtrOutput {
+	return o
+}
+
+func (o RouteAdvancedSettingUrlRewriteSettingPtrOutput) Elem() RouteAdvancedSettingUrlRewriteSettingOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingUrlRewriteSetting) RouteAdvancedSettingUrlRewriteSetting {
+		if v != nil {
+			return *v
+		}
+		var ret RouteAdvancedSettingUrlRewriteSetting
+		return ret
+	}).(RouteAdvancedSettingUrlRewriteSettingOutput)
+}
+
+// Enable
+func (o RouteAdvancedSettingUrlRewriteSettingPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingUrlRewriteSetting) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+func (o RouteAdvancedSettingUrlRewriteSettingPtrOutput) UrlRewrite() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteAdvancedSettingUrlRewriteSetting) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UrlRewrite
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouteCustomDomain struct {
+	// Custom Domain Name
+	Domain *string `pulumi:"domain"`
+	// Custom Domain Name ID
+	DomainId *string `pulumi:"domainId"`
+}
+
+// RouteCustomDomainInput is an input type that accepts RouteCustomDomainArgs and RouteCustomDomainOutput values.
+// You can construct a concrete instance of `RouteCustomDomainInput` via:
+//
+//	RouteCustomDomainArgs{...}
+type RouteCustomDomainInput interface {
+	pulumi.Input
+
+	ToRouteCustomDomainOutput() RouteCustomDomainOutput
+	ToRouteCustomDomainOutputWithContext(context.Context) RouteCustomDomainOutput
+}
+
+type RouteCustomDomainArgs struct {
+	// Custom Domain Name
+	Domain pulumi.StringPtrInput `pulumi:"domain"`
+	// Custom Domain Name ID
+	DomainId pulumi.StringPtrInput `pulumi:"domainId"`
+}
+
+func (RouteCustomDomainArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteCustomDomain)(nil)).Elem()
+}
+
+func (i RouteCustomDomainArgs) ToRouteCustomDomainOutput() RouteCustomDomainOutput {
+	return i.ToRouteCustomDomainOutputWithContext(context.Background())
+}
+
+func (i RouteCustomDomainArgs) ToRouteCustomDomainOutputWithContext(ctx context.Context) RouteCustomDomainOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteCustomDomainOutput)
+}
+
+// RouteCustomDomainArrayInput is an input type that accepts RouteCustomDomainArray and RouteCustomDomainArrayOutput values.
+// You can construct a concrete instance of `RouteCustomDomainArrayInput` via:
+//
+//	RouteCustomDomainArray{ RouteCustomDomainArgs{...} }
+type RouteCustomDomainArrayInput interface {
+	pulumi.Input
+
+	ToRouteCustomDomainArrayOutput() RouteCustomDomainArrayOutput
+	ToRouteCustomDomainArrayOutputWithContext(context.Context) RouteCustomDomainArrayOutput
+}
+
+type RouteCustomDomainArray []RouteCustomDomainInput
+
+func (RouteCustomDomainArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteCustomDomain)(nil)).Elem()
+}
+
+func (i RouteCustomDomainArray) ToRouteCustomDomainArrayOutput() RouteCustomDomainArrayOutput {
+	return i.ToRouteCustomDomainArrayOutputWithContext(context.Background())
+}
+
+func (i RouteCustomDomainArray) ToRouteCustomDomainArrayOutputWithContext(ctx context.Context) RouteCustomDomainArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteCustomDomainArrayOutput)
+}
+
+type RouteCustomDomainOutput struct{ *pulumi.OutputState }
+
+func (RouteCustomDomainOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteCustomDomain)(nil)).Elem()
+}
+
+func (o RouteCustomDomainOutput) ToRouteCustomDomainOutput() RouteCustomDomainOutput {
+	return o
+}
+
+func (o RouteCustomDomainOutput) ToRouteCustomDomainOutputWithContext(ctx context.Context) RouteCustomDomainOutput {
+	return o
+}
+
+// Custom Domain Name
+func (o RouteCustomDomainOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteCustomDomain) *string { return v.Domain }).(pulumi.StringPtrOutput)
+}
+
+// Custom Domain Name ID
+func (o RouteCustomDomainOutput) DomainId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteCustomDomain) *string { return v.DomainId }).(pulumi.StringPtrOutput)
+}
+
+type RouteCustomDomainArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteCustomDomainArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteCustomDomain)(nil)).Elem()
+}
+
+func (o RouteCustomDomainArrayOutput) ToRouteCustomDomainArrayOutput() RouteCustomDomainArrayOutput {
+	return o
+}
+
+func (o RouteCustomDomainArrayOutput) ToRouteCustomDomainArrayOutputWithContext(ctx context.Context) RouteCustomDomainArrayOutput {
+	return o
+}
+
+func (o RouteCustomDomainArrayOutput) Index(i pulumi.IntInput) RouteCustomDomainOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteCustomDomain {
+		return vs[0].([]RouteCustomDomain)[vs[1].(int)]
+	}).(RouteCustomDomainOutput)
+}
+
+type RouteDomain struct {
+	// Domain Name
+	Domain *string `pulumi:"domain"`
+	// Type. Values: public: public network. private: private network.
+	Type *string `pulumi:"type"`
+}
+
+// RouteDomainInput is an input type that accepts RouteDomainArgs and RouteDomainOutput values.
+// You can construct a concrete instance of `RouteDomainInput` via:
+//
+//	RouteDomainArgs{...}
+type RouteDomainInput interface {
+	pulumi.Input
+
+	ToRouteDomainOutput() RouteDomainOutput
+	ToRouteDomainOutputWithContext(context.Context) RouteDomainOutput
+}
+
+type RouteDomainArgs struct {
+	// Domain Name
+	Domain pulumi.StringPtrInput `pulumi:"domain"`
+	// Type. Values: public: public network. private: private network.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (RouteDomainArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteDomain)(nil)).Elem()
+}
+
+func (i RouteDomainArgs) ToRouteDomainOutput() RouteDomainOutput {
+	return i.ToRouteDomainOutputWithContext(context.Background())
+}
+
+func (i RouteDomainArgs) ToRouteDomainOutputWithContext(ctx context.Context) RouteDomainOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteDomainOutput)
+}
+
+// RouteDomainArrayInput is an input type that accepts RouteDomainArray and RouteDomainArrayOutput values.
+// You can construct a concrete instance of `RouteDomainArrayInput` via:
+//
+//	RouteDomainArray{ RouteDomainArgs{...} }
+type RouteDomainArrayInput interface {
+	pulumi.Input
+
+	ToRouteDomainArrayOutput() RouteDomainArrayOutput
+	ToRouteDomainArrayOutputWithContext(context.Context) RouteDomainArrayOutput
+}
+
+type RouteDomainArray []RouteDomainInput
+
+func (RouteDomainArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteDomain)(nil)).Elem()
+}
+
+func (i RouteDomainArray) ToRouteDomainArrayOutput() RouteDomainArrayOutput {
+	return i.ToRouteDomainArrayOutputWithContext(context.Background())
+}
+
+func (i RouteDomainArray) ToRouteDomainArrayOutputWithContext(ctx context.Context) RouteDomainArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteDomainArrayOutput)
+}
+
+type RouteDomainOutput struct{ *pulumi.OutputState }
+
+func (RouteDomainOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteDomain)(nil)).Elem()
+}
+
+func (o RouteDomainOutput) ToRouteDomainOutput() RouteDomainOutput {
+	return o
+}
+
+func (o RouteDomainOutput) ToRouteDomainOutputWithContext(ctx context.Context) RouteDomainOutput {
+	return o
+}
+
+// Domain Name
+func (o RouteDomainOutput) Domain() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteDomain) *string { return v.Domain }).(pulumi.StringPtrOutput)
+}
+
+// Type. Values: public: public network. private: private network.
+func (o RouteDomainOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteDomain) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type RouteDomainArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteDomainArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteDomain)(nil)).Elem()
+}
+
+func (o RouteDomainArrayOutput) ToRouteDomainArrayOutput() RouteDomainArrayOutput {
+	return o
+}
+
+func (o RouteDomainArrayOutput) ToRouteDomainArrayOutputWithContext(ctx context.Context) RouteDomainArrayOutput {
+	return o
+}
+
+func (o RouteDomainArrayOutput) Index(i pulumi.IntInput) RouteDomainOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteDomain {
+		return vs[0].([]RouteDomain)[vs[1].(int)]
+	}).(RouteDomainOutput)
+}
+
+type RouteFallbackSetting struct {
+	// Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+	Conditions []string `pulumi:"conditions"`
+	// Enable
+	Enable *bool `pulumi:"enable"`
+	// Fallback Upstream List. Maximum: 1
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	FallbackUpstreams []RouteFallbackSettingFallbackUpstream `pulumi:"fallbackUpstreams"`
+}
+
+// RouteFallbackSettingInput is an input type that accepts RouteFallbackSettingArgs and RouteFallbackSettingOutput values.
+// You can construct a concrete instance of `RouteFallbackSettingInput` via:
+//
+//	RouteFallbackSettingArgs{...}
+type RouteFallbackSettingInput interface {
+	pulumi.Input
+
+	ToRouteFallbackSettingOutput() RouteFallbackSettingOutput
+	ToRouteFallbackSettingOutputWithContext(context.Context) RouteFallbackSettingOutput
+}
+
+type RouteFallbackSettingArgs struct {
+	// Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+	Conditions pulumi.StringArrayInput `pulumi:"conditions"`
+	// Enable
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Fallback Upstream List. Maximum: 1
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	FallbackUpstreams RouteFallbackSettingFallbackUpstreamArrayInput `pulumi:"fallbackUpstreams"`
+}
+
+func (RouteFallbackSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteFallbackSetting)(nil)).Elem()
+}
+
+func (i RouteFallbackSettingArgs) ToRouteFallbackSettingOutput() RouteFallbackSettingOutput {
+	return i.ToRouteFallbackSettingOutputWithContext(context.Background())
+}
+
+func (i RouteFallbackSettingArgs) ToRouteFallbackSettingOutputWithContext(ctx context.Context) RouteFallbackSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingOutput)
+}
+
+func (i RouteFallbackSettingArgs) ToRouteFallbackSettingPtrOutput() RouteFallbackSettingPtrOutput {
+	return i.ToRouteFallbackSettingPtrOutputWithContext(context.Background())
+}
+
+func (i RouteFallbackSettingArgs) ToRouteFallbackSettingPtrOutputWithContext(ctx context.Context) RouteFallbackSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingOutput).ToRouteFallbackSettingPtrOutputWithContext(ctx)
+}
+
+// RouteFallbackSettingPtrInput is an input type that accepts RouteFallbackSettingArgs, RouteFallbackSettingPtr and RouteFallbackSettingPtrOutput values.
+// You can construct a concrete instance of `RouteFallbackSettingPtrInput` via:
+//
+//	        RouteFallbackSettingArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteFallbackSettingPtrInput interface {
+	pulumi.Input
+
+	ToRouteFallbackSettingPtrOutput() RouteFallbackSettingPtrOutput
+	ToRouteFallbackSettingPtrOutputWithContext(context.Context) RouteFallbackSettingPtrOutput
+}
+
+type routeFallbackSettingPtrType RouteFallbackSettingArgs
+
+func RouteFallbackSettingPtr(v *RouteFallbackSettingArgs) RouteFallbackSettingPtrInput {
+	return (*routeFallbackSettingPtrType)(v)
+}
+
+func (*routeFallbackSettingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteFallbackSetting)(nil)).Elem()
+}
+
+func (i *routeFallbackSettingPtrType) ToRouteFallbackSettingPtrOutput() RouteFallbackSettingPtrOutput {
+	return i.ToRouteFallbackSettingPtrOutputWithContext(context.Background())
+}
+
+func (i *routeFallbackSettingPtrType) ToRouteFallbackSettingPtrOutputWithContext(ctx context.Context) RouteFallbackSettingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingPtrOutput)
+}
+
+type RouteFallbackSettingOutput struct{ *pulumi.OutputState }
+
+func (RouteFallbackSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteFallbackSetting)(nil)).Elem()
+}
+
+func (o RouteFallbackSettingOutput) ToRouteFallbackSettingOutput() RouteFallbackSettingOutput {
+	return o
+}
+
+func (o RouteFallbackSettingOutput) ToRouteFallbackSettingOutputWithContext(ctx context.Context) RouteFallbackSettingOutput {
+	return o
+}
+
+func (o RouteFallbackSettingOutput) ToRouteFallbackSettingPtrOutput() RouteFallbackSettingPtrOutput {
+	return o.ToRouteFallbackSettingPtrOutputWithContext(context.Background())
+}
+
+func (o RouteFallbackSettingOutput) ToRouteFallbackSettingPtrOutputWithContext(ctx context.Context) RouteFallbackSettingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteFallbackSetting) *RouteFallbackSetting {
+		return &v
+	}).(RouteFallbackSettingPtrOutput)
+}
+
+// Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+func (o RouteFallbackSettingOutput) Conditions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RouteFallbackSetting) []string { return v.Conditions }).(pulumi.StringArrayOutput)
+}
+
+// Enable
+func (o RouteFallbackSettingOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RouteFallbackSetting) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Fallback Upstream List. Maximum: 1
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteFallbackSettingOutput) FallbackUpstreams() RouteFallbackSettingFallbackUpstreamArrayOutput {
+	return o.ApplyT(func(v RouteFallbackSetting) []RouteFallbackSettingFallbackUpstream { return v.FallbackUpstreams }).(RouteFallbackSettingFallbackUpstreamArrayOutput)
+}
+
+type RouteFallbackSettingPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteFallbackSettingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteFallbackSetting)(nil)).Elem()
+}
+
+func (o RouteFallbackSettingPtrOutput) ToRouteFallbackSettingPtrOutput() RouteFallbackSettingPtrOutput {
+	return o
+}
+
+func (o RouteFallbackSettingPtrOutput) ToRouteFallbackSettingPtrOutputWithContext(ctx context.Context) RouteFallbackSettingPtrOutput {
+	return o
+}
+
+func (o RouteFallbackSettingPtrOutput) Elem() RouteFallbackSettingOutput {
+	return o.ApplyT(func(v *RouteFallbackSetting) RouteFallbackSetting {
+		if v != nil {
+			return *v
+		}
+		var ret RouteFallbackSetting
+		return ret
+	}).(RouteFallbackSettingOutput)
+}
+
+// Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+func (o RouteFallbackSettingPtrOutput) Conditions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteFallbackSetting) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Conditions
+	}).(pulumi.StringArrayOutput)
+}
+
+// Enable
+func (o RouteFallbackSettingPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RouteFallbackSetting) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Fallback Upstream List. Maximum: 1
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteFallbackSettingPtrOutput) FallbackUpstreams() RouteFallbackSettingFallbackUpstreamArrayOutput {
+	return o.ApplyT(func(v *RouteFallbackSetting) []RouteFallbackSettingFallbackUpstream {
+		if v == nil {
+			return nil
+		}
+		return v.FallbackUpstreams
+	}).(RouteFallbackSettingFallbackUpstreamArrayOutput)
+}
+
+type RouteFallbackSettingFallbackUpstream struct {
+	// AI model configuration
+	AiProviderSettings *RouteFallbackSettingFallbackUpstreamAiProviderSettings `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId *string `pulumi:"upstreamId"`
+	// Canary Version
+	Version *string `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight *int `pulumi:"weight"`
+}
+
+// RouteFallbackSettingFallbackUpstreamInput is an input type that accepts RouteFallbackSettingFallbackUpstreamArgs and RouteFallbackSettingFallbackUpstreamOutput values.
+// You can construct a concrete instance of `RouteFallbackSettingFallbackUpstreamInput` via:
+//
+//	RouteFallbackSettingFallbackUpstreamArgs{...}
+type RouteFallbackSettingFallbackUpstreamInput interface {
+	pulumi.Input
+
+	ToRouteFallbackSettingFallbackUpstreamOutput() RouteFallbackSettingFallbackUpstreamOutput
+	ToRouteFallbackSettingFallbackUpstreamOutputWithContext(context.Context) RouteFallbackSettingFallbackUpstreamOutput
+}
+
+type RouteFallbackSettingFallbackUpstreamArgs struct {
+	// AI model configuration
+	AiProviderSettings RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrInput `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId pulumi.StringPtrInput `pulumi:"upstreamId"`
+	// Canary Version
+	Version pulumi.StringPtrInput `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight pulumi.IntPtrInput `pulumi:"weight"`
+}
+
+func (RouteFallbackSettingFallbackUpstreamArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (i RouteFallbackSettingFallbackUpstreamArgs) ToRouteFallbackSettingFallbackUpstreamOutput() RouteFallbackSettingFallbackUpstreamOutput {
+	return i.ToRouteFallbackSettingFallbackUpstreamOutputWithContext(context.Background())
+}
+
+func (i RouteFallbackSettingFallbackUpstreamArgs) ToRouteFallbackSettingFallbackUpstreamOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingFallbackUpstreamOutput)
+}
+
+// RouteFallbackSettingFallbackUpstreamArrayInput is an input type that accepts RouteFallbackSettingFallbackUpstreamArray and RouteFallbackSettingFallbackUpstreamArrayOutput values.
+// You can construct a concrete instance of `RouteFallbackSettingFallbackUpstreamArrayInput` via:
+//
+//	RouteFallbackSettingFallbackUpstreamArray{ RouteFallbackSettingFallbackUpstreamArgs{...} }
+type RouteFallbackSettingFallbackUpstreamArrayInput interface {
+	pulumi.Input
+
+	ToRouteFallbackSettingFallbackUpstreamArrayOutput() RouteFallbackSettingFallbackUpstreamArrayOutput
+	ToRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(context.Context) RouteFallbackSettingFallbackUpstreamArrayOutput
+}
+
+type RouteFallbackSettingFallbackUpstreamArray []RouteFallbackSettingFallbackUpstreamInput
+
+func (RouteFallbackSettingFallbackUpstreamArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (i RouteFallbackSettingFallbackUpstreamArray) ToRouteFallbackSettingFallbackUpstreamArrayOutput() RouteFallbackSettingFallbackUpstreamArrayOutput {
+	return i.ToRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(context.Background())
+}
+
+func (i RouteFallbackSettingFallbackUpstreamArray) ToRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingFallbackUpstreamArrayOutput)
+}
+
+type RouteFallbackSettingFallbackUpstreamOutput struct{ *pulumi.OutputState }
+
+func (RouteFallbackSettingFallbackUpstreamOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (o RouteFallbackSettingFallbackUpstreamOutput) ToRouteFallbackSettingFallbackUpstreamOutput() RouteFallbackSettingFallbackUpstreamOutput {
+	return o
+}
+
+func (o RouteFallbackSettingFallbackUpstreamOutput) ToRouteFallbackSettingFallbackUpstreamOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamOutput {
+	return o
+}
+
+// AI model configuration
+func (o RouteFallbackSettingFallbackUpstreamOutput) AiProviderSettings() RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return o.ApplyT(func(v RouteFallbackSettingFallbackUpstream) *RouteFallbackSettingFallbackUpstreamAiProviderSettings {
+		return v.AiProviderSettings
+	}).(RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput)
+}
+
+// Upstream ID。
+func (o RouteFallbackSettingFallbackUpstreamOutput) UpstreamId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteFallbackSettingFallbackUpstream) *string { return v.UpstreamId }).(pulumi.StringPtrOutput)
+}
+
+// Canary Version
+func (o RouteFallbackSettingFallbackUpstreamOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteFallbackSettingFallbackUpstream) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+// Weight. Value range: 1–10000.
+func (o RouteFallbackSettingFallbackUpstreamOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RouteFallbackSettingFallbackUpstream) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type RouteFallbackSettingFallbackUpstreamArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteFallbackSettingFallbackUpstreamArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (o RouteFallbackSettingFallbackUpstreamArrayOutput) ToRouteFallbackSettingFallbackUpstreamArrayOutput() RouteFallbackSettingFallbackUpstreamArrayOutput {
+	return o
+}
+
+func (o RouteFallbackSettingFallbackUpstreamArrayOutput) ToRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamArrayOutput {
+	return o
+}
+
+func (o RouteFallbackSettingFallbackUpstreamArrayOutput) Index(i pulumi.IntInput) RouteFallbackSettingFallbackUpstreamOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteFallbackSettingFallbackUpstream {
+		return vs[0].([]RouteFallbackSettingFallbackUpstream)[vs[1].(int)]
+	}).(RouteFallbackSettingFallbackUpstreamOutput)
+}
+
+type RouteFallbackSettingFallbackUpstreamAiProviderSettings struct {
+	// Target Model
+	Model *string `pulumi:"model"`
+	// Target path
+	TargetPath *string `pulumi:"targetPath"`
+}
+
+// RouteFallbackSettingFallbackUpstreamAiProviderSettingsInput is an input type that accepts RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs and RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput values.
+// You can construct a concrete instance of `RouteFallbackSettingFallbackUpstreamAiProviderSettingsInput` via:
+//
+//	RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs{...}
+type RouteFallbackSettingFallbackUpstreamAiProviderSettingsInput interface {
+	pulumi.Input
+
+	ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput
+	ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput
+}
+
+type RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs struct {
+	// Target Model
+	Model pulumi.StringPtrInput `pulumi:"model"`
+	// Target path
+	TargetPath pulumi.StringPtrInput `pulumi:"targetPath"`
+}
+
+func (RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteFallbackSettingFallbackUpstreamAiProviderSettings)(nil)).Elem()
+}
+
+func (i RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return i.ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(context.Background())
+}
+
+func (i RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput)
+}
+
+func (i RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return i.ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput).ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(ctx)
+}
+
+// RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrInput is an input type that accepts RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs, RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtr and RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput values.
+// You can construct a concrete instance of `RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrInput` via:
+//
+//	        RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrInput interface {
+	pulumi.Input
+
+	ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput
+	ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput
+}
+
+type routeFallbackSettingFallbackUpstreamAiProviderSettingsPtrType RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs
+
+func RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtr(v *RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrInput {
+	return (*routeFallbackSettingFallbackUpstreamAiProviderSettingsPtrType)(v)
+}
+
+func (*routeFallbackSettingFallbackUpstreamAiProviderSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteFallbackSettingFallbackUpstreamAiProviderSettings)(nil)).Elem()
+}
+
+func (i *routeFallbackSettingFallbackUpstreamAiProviderSettingsPtrType) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return i.ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *routeFallbackSettingFallbackUpstreamAiProviderSettingsPtrType) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput)
+}
+
+type RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput struct{ *pulumi.OutputState }
+
+func (RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteFallbackSettingFallbackUpstreamAiProviderSettings)(nil)).Elem()
+}
+
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return o
+}
+
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return o
+}
+
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return o.ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteFallbackSettingFallbackUpstreamAiProviderSettings) *RouteFallbackSettingFallbackUpstreamAiProviderSettings {
+		return &v
+	}).(RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput)
+}
+
+// Target Model
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteFallbackSettingFallbackUpstreamAiProviderSettings) *string { return v.Model }).(pulumi.StringPtrOutput)
+}
+
+// Target path
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) TargetPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteFallbackSettingFallbackUpstreamAiProviderSettings) *string { return v.TargetPath }).(pulumi.StringPtrOutput)
+}
+
+type RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteFallbackSettingFallbackUpstreamAiProviderSettings)(nil)).Elem()
+}
+
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput() RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return o
+}
+
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput) ToRouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput {
+	return o
+}
+
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput) Elem() RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return o.ApplyT(func(v *RouteFallbackSettingFallbackUpstreamAiProviderSettings) RouteFallbackSettingFallbackUpstreamAiProviderSettings {
+		if v != nil {
+			return *v
+		}
+		var ret RouteFallbackSettingFallbackUpstreamAiProviderSettings
+		return ret
+	}).(RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput)
+}
+
+// Target Model
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteFallbackSettingFallbackUpstreamAiProviderSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Model
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target path
+func (o RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput) TargetPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteFallbackSettingFallbackUpstreamAiProviderSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetPath
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouteMatchRule struct {
+	// Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Headers []RouteMatchRuleHeader `pulumi:"headers"`
+	// Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+	Methods []string `pulumi:"methods"`
+	// Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	Path *RouteMatchRulePath `pulumi:"path"`
+	// Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	QueryStrings []RouteMatchRuleQueryString `pulumi:"queryStrings"`
+}
+
+// RouteMatchRuleInput is an input type that accepts RouteMatchRuleArgs and RouteMatchRuleOutput values.
+// You can construct a concrete instance of `RouteMatchRuleInput` via:
+//
+//	RouteMatchRuleArgs{...}
+type RouteMatchRuleInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleOutput() RouteMatchRuleOutput
+	ToRouteMatchRuleOutputWithContext(context.Context) RouteMatchRuleOutput
+}
+
+type RouteMatchRuleArgs struct {
+	// Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Headers RouteMatchRuleHeaderArrayInput `pulumi:"headers"`
+	// Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+	Methods pulumi.StringArrayInput `pulumi:"methods"`
+	// Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	Path RouteMatchRulePathPtrInput `pulumi:"path"`
+	// Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	QueryStrings RouteMatchRuleQueryStringArrayInput `pulumi:"queryStrings"`
+}
+
+func (RouteMatchRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRule)(nil)).Elem()
+}
+
+func (i RouteMatchRuleArgs) ToRouteMatchRuleOutput() RouteMatchRuleOutput {
+	return i.ToRouteMatchRuleOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleArgs) ToRouteMatchRuleOutputWithContext(ctx context.Context) RouteMatchRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleOutput)
+}
+
+func (i RouteMatchRuleArgs) ToRouteMatchRulePtrOutput() RouteMatchRulePtrOutput {
+	return i.ToRouteMatchRulePtrOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleArgs) ToRouteMatchRulePtrOutputWithContext(ctx context.Context) RouteMatchRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleOutput).ToRouteMatchRulePtrOutputWithContext(ctx)
+}
+
+// RouteMatchRulePtrInput is an input type that accepts RouteMatchRuleArgs, RouteMatchRulePtr and RouteMatchRulePtrOutput values.
+// You can construct a concrete instance of `RouteMatchRulePtrInput` via:
+//
+//	        RouteMatchRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteMatchRulePtrInput interface {
+	pulumi.Input
+
+	ToRouteMatchRulePtrOutput() RouteMatchRulePtrOutput
+	ToRouteMatchRulePtrOutputWithContext(context.Context) RouteMatchRulePtrOutput
+}
+
+type routeMatchRulePtrType RouteMatchRuleArgs
+
+func RouteMatchRulePtr(v *RouteMatchRuleArgs) RouteMatchRulePtrInput {
+	return (*routeMatchRulePtrType)(v)
+}
+
+func (*routeMatchRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRule)(nil)).Elem()
+}
+
+func (i *routeMatchRulePtrType) ToRouteMatchRulePtrOutput() RouteMatchRulePtrOutput {
+	return i.ToRouteMatchRulePtrOutputWithContext(context.Background())
+}
+
+func (i *routeMatchRulePtrType) ToRouteMatchRulePtrOutputWithContext(ctx context.Context) RouteMatchRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRulePtrOutput)
+}
+
+type RouteMatchRuleOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRule)(nil)).Elem()
+}
+
+func (o RouteMatchRuleOutput) ToRouteMatchRuleOutput() RouteMatchRuleOutput {
+	return o
+}
+
+func (o RouteMatchRuleOutput) ToRouteMatchRuleOutputWithContext(ctx context.Context) RouteMatchRuleOutput {
+	return o
+}
+
+func (o RouteMatchRuleOutput) ToRouteMatchRulePtrOutput() RouteMatchRulePtrOutput {
+	return o.ToRouteMatchRulePtrOutputWithContext(context.Background())
+}
+
+func (o RouteMatchRuleOutput) ToRouteMatchRulePtrOutputWithContext(ctx context.Context) RouteMatchRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteMatchRule) *RouteMatchRule {
+		return &v
+	}).(RouteMatchRulePtrOutput)
+}
+
+// Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteMatchRuleOutput) Headers() RouteMatchRuleHeaderArrayOutput {
+	return o.ApplyT(func(v RouteMatchRule) []RouteMatchRuleHeader { return v.Headers }).(RouteMatchRuleHeaderArrayOutput)
+}
+
+// Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+func (o RouteMatchRuleOutput) Methods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RouteMatchRule) []string { return v.Methods }).(pulumi.StringArrayOutput)
+}
+
+// Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+func (o RouteMatchRuleOutput) Path() RouteMatchRulePathPtrOutput {
+	return o.ApplyT(func(v RouteMatchRule) *RouteMatchRulePath { return v.Path }).(RouteMatchRulePathPtrOutput)
+}
+
+// Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteMatchRuleOutput) QueryStrings() RouteMatchRuleQueryStringArrayOutput {
+	return o.ApplyT(func(v RouteMatchRule) []RouteMatchRuleQueryString { return v.QueryStrings }).(RouteMatchRuleQueryStringArrayOutput)
+}
+
+type RouteMatchRulePtrOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRule)(nil)).Elem()
+}
+
+func (o RouteMatchRulePtrOutput) ToRouteMatchRulePtrOutput() RouteMatchRulePtrOutput {
+	return o
+}
+
+func (o RouteMatchRulePtrOutput) ToRouteMatchRulePtrOutputWithContext(ctx context.Context) RouteMatchRulePtrOutput {
+	return o
+}
+
+func (o RouteMatchRulePtrOutput) Elem() RouteMatchRuleOutput {
+	return o.ApplyT(func(v *RouteMatchRule) RouteMatchRule {
+		if v != nil {
+			return *v
+		}
+		var ret RouteMatchRule
+		return ret
+	}).(RouteMatchRuleOutput)
+}
+
+// Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteMatchRulePtrOutput) Headers() RouteMatchRuleHeaderArrayOutput {
+	return o.ApplyT(func(v *RouteMatchRule) []RouteMatchRuleHeader {
+		if v == nil {
+			return nil
+		}
+		return v.Headers
+	}).(RouteMatchRuleHeaderArrayOutput)
+}
+
+// Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+func (o RouteMatchRulePtrOutput) Methods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RouteMatchRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Methods
+	}).(pulumi.StringArrayOutput)
+}
+
+// Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+func (o RouteMatchRulePtrOutput) Path() RouteMatchRulePathPtrOutput {
+	return o.ApplyT(func(v *RouteMatchRule) *RouteMatchRulePath {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(RouteMatchRulePathPtrOutput)
+}
+
+// Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o RouteMatchRulePtrOutput) QueryStrings() RouteMatchRuleQueryStringArrayOutput {
+	return o.ApplyT(func(v *RouteMatchRule) []RouteMatchRuleQueryString {
+		if v == nil {
+			return nil
+		}
+		return v.QueryStrings
+	}).(RouteMatchRuleQueryStringArrayOutput)
+}
+
+type RouteMatchRuleHeader struct {
+	// Match Key
+	Key *string `pulumi:"key"`
+	// Match Value
+	Value *RouteMatchRuleHeaderValue `pulumi:"value"`
+}
+
+// RouteMatchRuleHeaderInput is an input type that accepts RouteMatchRuleHeaderArgs and RouteMatchRuleHeaderOutput values.
+// You can construct a concrete instance of `RouteMatchRuleHeaderInput` via:
+//
+//	RouteMatchRuleHeaderArgs{...}
+type RouteMatchRuleHeaderInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleHeaderOutput() RouteMatchRuleHeaderOutput
+	ToRouteMatchRuleHeaderOutputWithContext(context.Context) RouteMatchRuleHeaderOutput
+}
+
+type RouteMatchRuleHeaderArgs struct {
+	// Match Key
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Match Value
+	Value RouteMatchRuleHeaderValuePtrInput `pulumi:"value"`
+}
+
+func (RouteMatchRuleHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (i RouteMatchRuleHeaderArgs) ToRouteMatchRuleHeaderOutput() RouteMatchRuleHeaderOutput {
+	return i.ToRouteMatchRuleHeaderOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleHeaderArgs) ToRouteMatchRuleHeaderOutputWithContext(ctx context.Context) RouteMatchRuleHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleHeaderOutput)
+}
+
+// RouteMatchRuleHeaderArrayInput is an input type that accepts RouteMatchRuleHeaderArray and RouteMatchRuleHeaderArrayOutput values.
+// You can construct a concrete instance of `RouteMatchRuleHeaderArrayInput` via:
+//
+//	RouteMatchRuleHeaderArray{ RouteMatchRuleHeaderArgs{...} }
+type RouteMatchRuleHeaderArrayInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleHeaderArrayOutput() RouteMatchRuleHeaderArrayOutput
+	ToRouteMatchRuleHeaderArrayOutputWithContext(context.Context) RouteMatchRuleHeaderArrayOutput
+}
+
+type RouteMatchRuleHeaderArray []RouteMatchRuleHeaderInput
+
+func (RouteMatchRuleHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (i RouteMatchRuleHeaderArray) ToRouteMatchRuleHeaderArrayOutput() RouteMatchRuleHeaderArrayOutput {
+	return i.ToRouteMatchRuleHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleHeaderArray) ToRouteMatchRuleHeaderArrayOutputWithContext(ctx context.Context) RouteMatchRuleHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleHeaderArrayOutput)
+}
+
+type RouteMatchRuleHeaderOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (o RouteMatchRuleHeaderOutput) ToRouteMatchRuleHeaderOutput() RouteMatchRuleHeaderOutput {
+	return o
+}
+
+func (o RouteMatchRuleHeaderOutput) ToRouteMatchRuleHeaderOutputWithContext(ctx context.Context) RouteMatchRuleHeaderOutput {
+	return o
+}
+
+// Match Key
+func (o RouteMatchRuleHeaderOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleHeader) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Match Value
+func (o RouteMatchRuleHeaderOutput) Value() RouteMatchRuleHeaderValuePtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleHeader) *RouteMatchRuleHeaderValue { return v.Value }).(RouteMatchRuleHeaderValuePtrOutput)
+}
+
+type RouteMatchRuleHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (o RouteMatchRuleHeaderArrayOutput) ToRouteMatchRuleHeaderArrayOutput() RouteMatchRuleHeaderArrayOutput {
+	return o
+}
+
+func (o RouteMatchRuleHeaderArrayOutput) ToRouteMatchRuleHeaderArrayOutputWithContext(ctx context.Context) RouteMatchRuleHeaderArrayOutput {
+	return o
+}
+
+func (o RouteMatchRuleHeaderArrayOutput) Index(i pulumi.IntInput) RouteMatchRuleHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteMatchRuleHeader {
+		return vs[0].([]RouteMatchRuleHeader)[vs[1].(int)]
+	}).(RouteMatchRuleHeaderOutput)
+}
+
+type RouteMatchRuleHeaderValue struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent *string `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType *string `pulumi:"matchType"`
+}
+
+// RouteMatchRuleHeaderValueInput is an input type that accepts RouteMatchRuleHeaderValueArgs and RouteMatchRuleHeaderValueOutput values.
+// You can construct a concrete instance of `RouteMatchRuleHeaderValueInput` via:
+//
+//	RouteMatchRuleHeaderValueArgs{...}
+type RouteMatchRuleHeaderValueInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleHeaderValueOutput() RouteMatchRuleHeaderValueOutput
+	ToRouteMatchRuleHeaderValueOutputWithContext(context.Context) RouteMatchRuleHeaderValueOutput
+}
+
+type RouteMatchRuleHeaderValueArgs struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent pulumi.StringPtrInput `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType pulumi.StringPtrInput `pulumi:"matchType"`
+}
+
+func (RouteMatchRuleHeaderValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleHeaderValue)(nil)).Elem()
+}
+
+func (i RouteMatchRuleHeaderValueArgs) ToRouteMatchRuleHeaderValueOutput() RouteMatchRuleHeaderValueOutput {
+	return i.ToRouteMatchRuleHeaderValueOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleHeaderValueArgs) ToRouteMatchRuleHeaderValueOutputWithContext(ctx context.Context) RouteMatchRuleHeaderValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleHeaderValueOutput)
+}
+
+func (i RouteMatchRuleHeaderValueArgs) ToRouteMatchRuleHeaderValuePtrOutput() RouteMatchRuleHeaderValuePtrOutput {
+	return i.ToRouteMatchRuleHeaderValuePtrOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleHeaderValueArgs) ToRouteMatchRuleHeaderValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleHeaderValuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleHeaderValueOutput).ToRouteMatchRuleHeaderValuePtrOutputWithContext(ctx)
+}
+
+// RouteMatchRuleHeaderValuePtrInput is an input type that accepts RouteMatchRuleHeaderValueArgs, RouteMatchRuleHeaderValuePtr and RouteMatchRuleHeaderValuePtrOutput values.
+// You can construct a concrete instance of `RouteMatchRuleHeaderValuePtrInput` via:
+//
+//	        RouteMatchRuleHeaderValueArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteMatchRuleHeaderValuePtrInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleHeaderValuePtrOutput() RouteMatchRuleHeaderValuePtrOutput
+	ToRouteMatchRuleHeaderValuePtrOutputWithContext(context.Context) RouteMatchRuleHeaderValuePtrOutput
+}
+
+type routeMatchRuleHeaderValuePtrType RouteMatchRuleHeaderValueArgs
+
+func RouteMatchRuleHeaderValuePtr(v *RouteMatchRuleHeaderValueArgs) RouteMatchRuleHeaderValuePtrInput {
+	return (*routeMatchRuleHeaderValuePtrType)(v)
+}
+
+func (*routeMatchRuleHeaderValuePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRuleHeaderValue)(nil)).Elem()
+}
+
+func (i *routeMatchRuleHeaderValuePtrType) ToRouteMatchRuleHeaderValuePtrOutput() RouteMatchRuleHeaderValuePtrOutput {
+	return i.ToRouteMatchRuleHeaderValuePtrOutputWithContext(context.Background())
+}
+
+func (i *routeMatchRuleHeaderValuePtrType) ToRouteMatchRuleHeaderValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleHeaderValuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleHeaderValuePtrOutput)
+}
+
+type RouteMatchRuleHeaderValueOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleHeaderValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleHeaderValue)(nil)).Elem()
+}
+
+func (o RouteMatchRuleHeaderValueOutput) ToRouteMatchRuleHeaderValueOutput() RouteMatchRuleHeaderValueOutput {
+	return o
+}
+
+func (o RouteMatchRuleHeaderValueOutput) ToRouteMatchRuleHeaderValueOutputWithContext(ctx context.Context) RouteMatchRuleHeaderValueOutput {
+	return o
+}
+
+func (o RouteMatchRuleHeaderValueOutput) ToRouteMatchRuleHeaderValuePtrOutput() RouteMatchRuleHeaderValuePtrOutput {
+	return o.ToRouteMatchRuleHeaderValuePtrOutputWithContext(context.Background())
+}
+
+func (o RouteMatchRuleHeaderValueOutput) ToRouteMatchRuleHeaderValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleHeaderValuePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteMatchRuleHeaderValue) *RouteMatchRuleHeaderValue {
+		return &v
+	}).(RouteMatchRuleHeaderValuePtrOutput)
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o RouteMatchRuleHeaderValueOutput) MatchContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleHeaderValue) *string { return v.MatchContent }).(pulumi.StringPtrOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o RouteMatchRuleHeaderValueOutput) MatchType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleHeaderValue) *string { return v.MatchType }).(pulumi.StringPtrOutput)
+}
+
+type RouteMatchRuleHeaderValuePtrOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleHeaderValuePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRuleHeaderValue)(nil)).Elem()
+}
+
+func (o RouteMatchRuleHeaderValuePtrOutput) ToRouteMatchRuleHeaderValuePtrOutput() RouteMatchRuleHeaderValuePtrOutput {
+	return o
+}
+
+func (o RouteMatchRuleHeaderValuePtrOutput) ToRouteMatchRuleHeaderValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleHeaderValuePtrOutput {
+	return o
+}
+
+func (o RouteMatchRuleHeaderValuePtrOutput) Elem() RouteMatchRuleHeaderValueOutput {
+	return o.ApplyT(func(v *RouteMatchRuleHeaderValue) RouteMatchRuleHeaderValue {
+		if v != nil {
+			return *v
+		}
+		var ret RouteMatchRuleHeaderValue
+		return ret
+	}).(RouteMatchRuleHeaderValueOutput)
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o RouteMatchRuleHeaderValuePtrOutput) MatchContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteMatchRuleHeaderValue) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o RouteMatchRuleHeaderValuePtrOutput) MatchType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteMatchRuleHeaderValue) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchType
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouteMatchRulePath struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent *string `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType *string `pulumi:"matchType"`
+}
+
+// RouteMatchRulePathInput is an input type that accepts RouteMatchRulePathArgs and RouteMatchRulePathOutput values.
+// You can construct a concrete instance of `RouteMatchRulePathInput` via:
+//
+//	RouteMatchRulePathArgs{...}
+type RouteMatchRulePathInput interface {
+	pulumi.Input
+
+	ToRouteMatchRulePathOutput() RouteMatchRulePathOutput
+	ToRouteMatchRulePathOutputWithContext(context.Context) RouteMatchRulePathOutput
+}
+
+type RouteMatchRulePathArgs struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent pulumi.StringPtrInput `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType pulumi.StringPtrInput `pulumi:"matchType"`
+}
+
+func (RouteMatchRulePathArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRulePath)(nil)).Elem()
+}
+
+func (i RouteMatchRulePathArgs) ToRouteMatchRulePathOutput() RouteMatchRulePathOutput {
+	return i.ToRouteMatchRulePathOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRulePathArgs) ToRouteMatchRulePathOutputWithContext(ctx context.Context) RouteMatchRulePathOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRulePathOutput)
+}
+
+func (i RouteMatchRulePathArgs) ToRouteMatchRulePathPtrOutput() RouteMatchRulePathPtrOutput {
+	return i.ToRouteMatchRulePathPtrOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRulePathArgs) ToRouteMatchRulePathPtrOutputWithContext(ctx context.Context) RouteMatchRulePathPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRulePathOutput).ToRouteMatchRulePathPtrOutputWithContext(ctx)
+}
+
+// RouteMatchRulePathPtrInput is an input type that accepts RouteMatchRulePathArgs, RouteMatchRulePathPtr and RouteMatchRulePathPtrOutput values.
+// You can construct a concrete instance of `RouteMatchRulePathPtrInput` via:
+//
+//	        RouteMatchRulePathArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteMatchRulePathPtrInput interface {
+	pulumi.Input
+
+	ToRouteMatchRulePathPtrOutput() RouteMatchRulePathPtrOutput
+	ToRouteMatchRulePathPtrOutputWithContext(context.Context) RouteMatchRulePathPtrOutput
+}
+
+type routeMatchRulePathPtrType RouteMatchRulePathArgs
+
+func RouteMatchRulePathPtr(v *RouteMatchRulePathArgs) RouteMatchRulePathPtrInput {
+	return (*routeMatchRulePathPtrType)(v)
+}
+
+func (*routeMatchRulePathPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRulePath)(nil)).Elem()
+}
+
+func (i *routeMatchRulePathPtrType) ToRouteMatchRulePathPtrOutput() RouteMatchRulePathPtrOutput {
+	return i.ToRouteMatchRulePathPtrOutputWithContext(context.Background())
+}
+
+func (i *routeMatchRulePathPtrType) ToRouteMatchRulePathPtrOutputWithContext(ctx context.Context) RouteMatchRulePathPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRulePathPtrOutput)
+}
+
+type RouteMatchRulePathOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRulePathOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRulePath)(nil)).Elem()
+}
+
+func (o RouteMatchRulePathOutput) ToRouteMatchRulePathOutput() RouteMatchRulePathOutput {
+	return o
+}
+
+func (o RouteMatchRulePathOutput) ToRouteMatchRulePathOutputWithContext(ctx context.Context) RouteMatchRulePathOutput {
+	return o
+}
+
+func (o RouteMatchRulePathOutput) ToRouteMatchRulePathPtrOutput() RouteMatchRulePathPtrOutput {
+	return o.ToRouteMatchRulePathPtrOutputWithContext(context.Background())
+}
+
+func (o RouteMatchRulePathOutput) ToRouteMatchRulePathPtrOutputWithContext(ctx context.Context) RouteMatchRulePathPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteMatchRulePath) *RouteMatchRulePath {
+		return &v
+	}).(RouteMatchRulePathPtrOutput)
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o RouteMatchRulePathOutput) MatchContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRulePath) *string { return v.MatchContent }).(pulumi.StringPtrOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o RouteMatchRulePathOutput) MatchType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRulePath) *string { return v.MatchType }).(pulumi.StringPtrOutput)
+}
+
+type RouteMatchRulePathPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRulePathPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRulePath)(nil)).Elem()
+}
+
+func (o RouteMatchRulePathPtrOutput) ToRouteMatchRulePathPtrOutput() RouteMatchRulePathPtrOutput {
+	return o
+}
+
+func (o RouteMatchRulePathPtrOutput) ToRouteMatchRulePathPtrOutputWithContext(ctx context.Context) RouteMatchRulePathPtrOutput {
+	return o
+}
+
+func (o RouteMatchRulePathPtrOutput) Elem() RouteMatchRulePathOutput {
+	return o.ApplyT(func(v *RouteMatchRulePath) RouteMatchRulePath {
+		if v != nil {
+			return *v
+		}
+		var ret RouteMatchRulePath
+		return ret
+	}).(RouteMatchRulePathOutput)
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o RouteMatchRulePathPtrOutput) MatchContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteMatchRulePath) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o RouteMatchRulePathPtrOutput) MatchType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteMatchRulePath) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchType
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouteMatchRuleQueryString struct {
+	// Match Key
+	Key *string `pulumi:"key"`
+	// Match Value
+	Value *RouteMatchRuleQueryStringValue `pulumi:"value"`
+}
+
+// RouteMatchRuleQueryStringInput is an input type that accepts RouteMatchRuleQueryStringArgs and RouteMatchRuleQueryStringOutput values.
+// You can construct a concrete instance of `RouteMatchRuleQueryStringInput` via:
+//
+//	RouteMatchRuleQueryStringArgs{...}
+type RouteMatchRuleQueryStringInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleQueryStringOutput() RouteMatchRuleQueryStringOutput
+	ToRouteMatchRuleQueryStringOutputWithContext(context.Context) RouteMatchRuleQueryStringOutput
+}
+
+type RouteMatchRuleQueryStringArgs struct {
+	// Match Key
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Match Value
+	Value RouteMatchRuleQueryStringValuePtrInput `pulumi:"value"`
+}
+
+func (RouteMatchRuleQueryStringArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (i RouteMatchRuleQueryStringArgs) ToRouteMatchRuleQueryStringOutput() RouteMatchRuleQueryStringOutput {
+	return i.ToRouteMatchRuleQueryStringOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleQueryStringArgs) ToRouteMatchRuleQueryStringOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleQueryStringOutput)
+}
+
+// RouteMatchRuleQueryStringArrayInput is an input type that accepts RouteMatchRuleQueryStringArray and RouteMatchRuleQueryStringArrayOutput values.
+// You can construct a concrete instance of `RouteMatchRuleQueryStringArrayInput` via:
+//
+//	RouteMatchRuleQueryStringArray{ RouteMatchRuleQueryStringArgs{...} }
+type RouteMatchRuleQueryStringArrayInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleQueryStringArrayOutput() RouteMatchRuleQueryStringArrayOutput
+	ToRouteMatchRuleQueryStringArrayOutputWithContext(context.Context) RouteMatchRuleQueryStringArrayOutput
+}
+
+type RouteMatchRuleQueryStringArray []RouteMatchRuleQueryStringInput
+
+func (RouteMatchRuleQueryStringArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (i RouteMatchRuleQueryStringArray) ToRouteMatchRuleQueryStringArrayOutput() RouteMatchRuleQueryStringArrayOutput {
+	return i.ToRouteMatchRuleQueryStringArrayOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleQueryStringArray) ToRouteMatchRuleQueryStringArrayOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleQueryStringArrayOutput)
+}
+
+type RouteMatchRuleQueryStringOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleQueryStringOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (o RouteMatchRuleQueryStringOutput) ToRouteMatchRuleQueryStringOutput() RouteMatchRuleQueryStringOutput {
+	return o
+}
+
+func (o RouteMatchRuleQueryStringOutput) ToRouteMatchRuleQueryStringOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringOutput {
+	return o
+}
+
+// Match Key
+func (o RouteMatchRuleQueryStringOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleQueryString) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Match Value
+func (o RouteMatchRuleQueryStringOutput) Value() RouteMatchRuleQueryStringValuePtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleQueryString) *RouteMatchRuleQueryStringValue { return v.Value }).(RouteMatchRuleQueryStringValuePtrOutput)
+}
+
+type RouteMatchRuleQueryStringArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleQueryStringArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (o RouteMatchRuleQueryStringArrayOutput) ToRouteMatchRuleQueryStringArrayOutput() RouteMatchRuleQueryStringArrayOutput {
+	return o
+}
+
+func (o RouteMatchRuleQueryStringArrayOutput) ToRouteMatchRuleQueryStringArrayOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringArrayOutput {
+	return o
+}
+
+func (o RouteMatchRuleQueryStringArrayOutput) Index(i pulumi.IntInput) RouteMatchRuleQueryStringOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteMatchRuleQueryString {
+		return vs[0].([]RouteMatchRuleQueryString)[vs[1].(int)]
+	}).(RouteMatchRuleQueryStringOutput)
+}
+
+type RouteMatchRuleQueryStringValue struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent *string `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType *string `pulumi:"matchType"`
+}
+
+// RouteMatchRuleQueryStringValueInput is an input type that accepts RouteMatchRuleQueryStringValueArgs and RouteMatchRuleQueryStringValueOutput values.
+// You can construct a concrete instance of `RouteMatchRuleQueryStringValueInput` via:
+//
+//	RouteMatchRuleQueryStringValueArgs{...}
+type RouteMatchRuleQueryStringValueInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleQueryStringValueOutput() RouteMatchRuleQueryStringValueOutput
+	ToRouteMatchRuleQueryStringValueOutputWithContext(context.Context) RouteMatchRuleQueryStringValueOutput
+}
+
+type RouteMatchRuleQueryStringValueArgs struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent pulumi.StringPtrInput `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType pulumi.StringPtrInput `pulumi:"matchType"`
+}
+
+func (RouteMatchRuleQueryStringValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleQueryStringValue)(nil)).Elem()
+}
+
+func (i RouteMatchRuleQueryStringValueArgs) ToRouteMatchRuleQueryStringValueOutput() RouteMatchRuleQueryStringValueOutput {
+	return i.ToRouteMatchRuleQueryStringValueOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleQueryStringValueArgs) ToRouteMatchRuleQueryStringValueOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleQueryStringValueOutput)
+}
+
+func (i RouteMatchRuleQueryStringValueArgs) ToRouteMatchRuleQueryStringValuePtrOutput() RouteMatchRuleQueryStringValuePtrOutput {
+	return i.ToRouteMatchRuleQueryStringValuePtrOutputWithContext(context.Background())
+}
+
+func (i RouteMatchRuleQueryStringValueArgs) ToRouteMatchRuleQueryStringValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringValuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleQueryStringValueOutput).ToRouteMatchRuleQueryStringValuePtrOutputWithContext(ctx)
+}
+
+// RouteMatchRuleQueryStringValuePtrInput is an input type that accepts RouteMatchRuleQueryStringValueArgs, RouteMatchRuleQueryStringValuePtr and RouteMatchRuleQueryStringValuePtrOutput values.
+// You can construct a concrete instance of `RouteMatchRuleQueryStringValuePtrInput` via:
+//
+//	        RouteMatchRuleQueryStringValueArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteMatchRuleQueryStringValuePtrInput interface {
+	pulumi.Input
+
+	ToRouteMatchRuleQueryStringValuePtrOutput() RouteMatchRuleQueryStringValuePtrOutput
+	ToRouteMatchRuleQueryStringValuePtrOutputWithContext(context.Context) RouteMatchRuleQueryStringValuePtrOutput
+}
+
+type routeMatchRuleQueryStringValuePtrType RouteMatchRuleQueryStringValueArgs
+
+func RouteMatchRuleQueryStringValuePtr(v *RouteMatchRuleQueryStringValueArgs) RouteMatchRuleQueryStringValuePtrInput {
+	return (*routeMatchRuleQueryStringValuePtrType)(v)
+}
+
+func (*routeMatchRuleQueryStringValuePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRuleQueryStringValue)(nil)).Elem()
+}
+
+func (i *routeMatchRuleQueryStringValuePtrType) ToRouteMatchRuleQueryStringValuePtrOutput() RouteMatchRuleQueryStringValuePtrOutput {
+	return i.ToRouteMatchRuleQueryStringValuePtrOutputWithContext(context.Background())
+}
+
+func (i *routeMatchRuleQueryStringValuePtrType) ToRouteMatchRuleQueryStringValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringValuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteMatchRuleQueryStringValuePtrOutput)
+}
+
+type RouteMatchRuleQueryStringValueOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleQueryStringValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteMatchRuleQueryStringValue)(nil)).Elem()
+}
+
+func (o RouteMatchRuleQueryStringValueOutput) ToRouteMatchRuleQueryStringValueOutput() RouteMatchRuleQueryStringValueOutput {
+	return o
+}
+
+func (o RouteMatchRuleQueryStringValueOutput) ToRouteMatchRuleQueryStringValueOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringValueOutput {
+	return o
+}
+
+func (o RouteMatchRuleQueryStringValueOutput) ToRouteMatchRuleQueryStringValuePtrOutput() RouteMatchRuleQueryStringValuePtrOutput {
+	return o.ToRouteMatchRuleQueryStringValuePtrOutputWithContext(context.Background())
+}
+
+func (o RouteMatchRuleQueryStringValueOutput) ToRouteMatchRuleQueryStringValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringValuePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteMatchRuleQueryStringValue) *RouteMatchRuleQueryStringValue {
+		return &v
+	}).(RouteMatchRuleQueryStringValuePtrOutput)
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o RouteMatchRuleQueryStringValueOutput) MatchContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleQueryStringValue) *string { return v.MatchContent }).(pulumi.StringPtrOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o RouteMatchRuleQueryStringValueOutput) MatchType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteMatchRuleQueryStringValue) *string { return v.MatchType }).(pulumi.StringPtrOutput)
+}
+
+type RouteMatchRuleQueryStringValuePtrOutput struct{ *pulumi.OutputState }
+
+func (RouteMatchRuleQueryStringValuePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteMatchRuleQueryStringValue)(nil)).Elem()
+}
+
+func (o RouteMatchRuleQueryStringValuePtrOutput) ToRouteMatchRuleQueryStringValuePtrOutput() RouteMatchRuleQueryStringValuePtrOutput {
+	return o
+}
+
+func (o RouteMatchRuleQueryStringValuePtrOutput) ToRouteMatchRuleQueryStringValuePtrOutputWithContext(ctx context.Context) RouteMatchRuleQueryStringValuePtrOutput {
+	return o
+}
+
+func (o RouteMatchRuleQueryStringValuePtrOutput) Elem() RouteMatchRuleQueryStringValueOutput {
+	return o.ApplyT(func(v *RouteMatchRuleQueryStringValue) RouteMatchRuleQueryStringValue {
+		if v != nil {
+			return *v
+		}
+		var ret RouteMatchRuleQueryStringValue
+		return ret
+	}).(RouteMatchRuleQueryStringValueOutput)
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o RouteMatchRuleQueryStringValuePtrOutput) MatchContent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteMatchRuleQueryStringValue) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchContent
+	}).(pulumi.StringPtrOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o RouteMatchRuleQueryStringValuePtrOutput) MatchType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteMatchRuleQueryStringValue) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MatchType
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouteUpstreamList struct {
+	// AI model configuration
+	AiProviderSettings *RouteUpstreamListAiProviderSettings `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId *string `pulumi:"upstreamId"`
+	// Canary Version
+	Version *string `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight *int `pulumi:"weight"`
+}
+
+// RouteUpstreamListInput is an input type that accepts RouteUpstreamListArgs and RouteUpstreamListOutput values.
+// You can construct a concrete instance of `RouteUpstreamListInput` via:
+//
+//	RouteUpstreamListArgs{...}
+type RouteUpstreamListInput interface {
+	pulumi.Input
+
+	ToRouteUpstreamListOutput() RouteUpstreamListOutput
+	ToRouteUpstreamListOutputWithContext(context.Context) RouteUpstreamListOutput
+}
+
+type RouteUpstreamListArgs struct {
+	// AI model configuration
+	AiProviderSettings RouteUpstreamListAiProviderSettingsPtrInput `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId pulumi.StringPtrInput `pulumi:"upstreamId"`
+	// Canary Version
+	Version pulumi.StringPtrInput `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight pulumi.IntPtrInput `pulumi:"weight"`
+}
+
+func (RouteUpstreamListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteUpstreamList)(nil)).Elem()
+}
+
+func (i RouteUpstreamListArgs) ToRouteUpstreamListOutput() RouteUpstreamListOutput {
+	return i.ToRouteUpstreamListOutputWithContext(context.Background())
+}
+
+func (i RouteUpstreamListArgs) ToRouteUpstreamListOutputWithContext(ctx context.Context) RouteUpstreamListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteUpstreamListOutput)
+}
+
+// RouteUpstreamListArrayInput is an input type that accepts RouteUpstreamListArray and RouteUpstreamListArrayOutput values.
+// You can construct a concrete instance of `RouteUpstreamListArrayInput` via:
+//
+//	RouteUpstreamListArray{ RouteUpstreamListArgs{...} }
+type RouteUpstreamListArrayInput interface {
+	pulumi.Input
+
+	ToRouteUpstreamListArrayOutput() RouteUpstreamListArrayOutput
+	ToRouteUpstreamListArrayOutputWithContext(context.Context) RouteUpstreamListArrayOutput
+}
+
+type RouteUpstreamListArray []RouteUpstreamListInput
+
+func (RouteUpstreamListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteUpstreamList)(nil)).Elem()
+}
+
+func (i RouteUpstreamListArray) ToRouteUpstreamListArrayOutput() RouteUpstreamListArrayOutput {
+	return i.ToRouteUpstreamListArrayOutputWithContext(context.Background())
+}
+
+func (i RouteUpstreamListArray) ToRouteUpstreamListArrayOutputWithContext(ctx context.Context) RouteUpstreamListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteUpstreamListArrayOutput)
+}
+
+type RouteUpstreamListOutput struct{ *pulumi.OutputState }
+
+func (RouteUpstreamListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteUpstreamList)(nil)).Elem()
+}
+
+func (o RouteUpstreamListOutput) ToRouteUpstreamListOutput() RouteUpstreamListOutput {
+	return o
+}
+
+func (o RouteUpstreamListOutput) ToRouteUpstreamListOutputWithContext(ctx context.Context) RouteUpstreamListOutput {
+	return o
+}
+
+// AI model configuration
+func (o RouteUpstreamListOutput) AiProviderSettings() RouteUpstreamListAiProviderSettingsPtrOutput {
+	return o.ApplyT(func(v RouteUpstreamList) *RouteUpstreamListAiProviderSettings { return v.AiProviderSettings }).(RouteUpstreamListAiProviderSettingsPtrOutput)
+}
+
+// Upstream ID。
+func (o RouteUpstreamListOutput) UpstreamId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteUpstreamList) *string { return v.UpstreamId }).(pulumi.StringPtrOutput)
+}
+
+// Canary Version
+func (o RouteUpstreamListOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteUpstreamList) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+// Weight. Value range: 1–10000.
+func (o RouteUpstreamListOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RouteUpstreamList) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type RouteUpstreamListArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteUpstreamListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteUpstreamList)(nil)).Elem()
+}
+
+func (o RouteUpstreamListArrayOutput) ToRouteUpstreamListArrayOutput() RouteUpstreamListArrayOutput {
+	return o
+}
+
+func (o RouteUpstreamListArrayOutput) ToRouteUpstreamListArrayOutputWithContext(ctx context.Context) RouteUpstreamListArrayOutput {
+	return o
+}
+
+func (o RouteUpstreamListArrayOutput) Index(i pulumi.IntInput) RouteUpstreamListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteUpstreamList {
+		return vs[0].([]RouteUpstreamList)[vs[1].(int)]
+	}).(RouteUpstreamListOutput)
+}
+
+type RouteUpstreamListAiProviderSettings struct {
+	// Target Model
+	Model *string `pulumi:"model"`
+	// Target path
+	TargetPath *string `pulumi:"targetPath"`
+}
+
+// RouteUpstreamListAiProviderSettingsInput is an input type that accepts RouteUpstreamListAiProviderSettingsArgs and RouteUpstreamListAiProviderSettingsOutput values.
+// You can construct a concrete instance of `RouteUpstreamListAiProviderSettingsInput` via:
+//
+//	RouteUpstreamListAiProviderSettingsArgs{...}
+type RouteUpstreamListAiProviderSettingsInput interface {
+	pulumi.Input
+
+	ToRouteUpstreamListAiProviderSettingsOutput() RouteUpstreamListAiProviderSettingsOutput
+	ToRouteUpstreamListAiProviderSettingsOutputWithContext(context.Context) RouteUpstreamListAiProviderSettingsOutput
+}
+
+type RouteUpstreamListAiProviderSettingsArgs struct {
+	// Target Model
+	Model pulumi.StringPtrInput `pulumi:"model"`
+	// Target path
+	TargetPath pulumi.StringPtrInput `pulumi:"targetPath"`
+}
+
+func (RouteUpstreamListAiProviderSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteUpstreamListAiProviderSettings)(nil)).Elem()
+}
+
+func (i RouteUpstreamListAiProviderSettingsArgs) ToRouteUpstreamListAiProviderSettingsOutput() RouteUpstreamListAiProviderSettingsOutput {
+	return i.ToRouteUpstreamListAiProviderSettingsOutputWithContext(context.Background())
+}
+
+func (i RouteUpstreamListAiProviderSettingsArgs) ToRouteUpstreamListAiProviderSettingsOutputWithContext(ctx context.Context) RouteUpstreamListAiProviderSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteUpstreamListAiProviderSettingsOutput)
+}
+
+func (i RouteUpstreamListAiProviderSettingsArgs) ToRouteUpstreamListAiProviderSettingsPtrOutput() RouteUpstreamListAiProviderSettingsPtrOutput {
+	return i.ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i RouteUpstreamListAiProviderSettingsArgs) ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteUpstreamListAiProviderSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteUpstreamListAiProviderSettingsOutput).ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(ctx)
+}
+
+// RouteUpstreamListAiProviderSettingsPtrInput is an input type that accepts RouteUpstreamListAiProviderSettingsArgs, RouteUpstreamListAiProviderSettingsPtr and RouteUpstreamListAiProviderSettingsPtrOutput values.
+// You can construct a concrete instance of `RouteUpstreamListAiProviderSettingsPtrInput` via:
+//
+//	        RouteUpstreamListAiProviderSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouteUpstreamListAiProviderSettingsPtrInput interface {
+	pulumi.Input
+
+	ToRouteUpstreamListAiProviderSettingsPtrOutput() RouteUpstreamListAiProviderSettingsPtrOutput
+	ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(context.Context) RouteUpstreamListAiProviderSettingsPtrOutput
+}
+
+type routeUpstreamListAiProviderSettingsPtrType RouteUpstreamListAiProviderSettingsArgs
+
+func RouteUpstreamListAiProviderSettingsPtr(v *RouteUpstreamListAiProviderSettingsArgs) RouteUpstreamListAiProviderSettingsPtrInput {
+	return (*routeUpstreamListAiProviderSettingsPtrType)(v)
+}
+
+func (*routeUpstreamListAiProviderSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteUpstreamListAiProviderSettings)(nil)).Elem()
+}
+
+func (i *routeUpstreamListAiProviderSettingsPtrType) ToRouteUpstreamListAiProviderSettingsPtrOutput() RouteUpstreamListAiProviderSettingsPtrOutput {
+	return i.ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *routeUpstreamListAiProviderSettingsPtrType) ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteUpstreamListAiProviderSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteUpstreamListAiProviderSettingsPtrOutput)
+}
+
+type RouteUpstreamListAiProviderSettingsOutput struct{ *pulumi.OutputState }
+
+func (RouteUpstreamListAiProviderSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteUpstreamListAiProviderSettings)(nil)).Elem()
+}
+
+func (o RouteUpstreamListAiProviderSettingsOutput) ToRouteUpstreamListAiProviderSettingsOutput() RouteUpstreamListAiProviderSettingsOutput {
+	return o
+}
+
+func (o RouteUpstreamListAiProviderSettingsOutput) ToRouteUpstreamListAiProviderSettingsOutputWithContext(ctx context.Context) RouteUpstreamListAiProviderSettingsOutput {
+	return o
+}
+
+func (o RouteUpstreamListAiProviderSettingsOutput) ToRouteUpstreamListAiProviderSettingsPtrOutput() RouteUpstreamListAiProviderSettingsPtrOutput {
+	return o.ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o RouteUpstreamListAiProviderSettingsOutput) ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteUpstreamListAiProviderSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouteUpstreamListAiProviderSettings) *RouteUpstreamListAiProviderSettings {
+		return &v
+	}).(RouteUpstreamListAiProviderSettingsPtrOutput)
+}
+
+// Target Model
+func (o RouteUpstreamListAiProviderSettingsOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteUpstreamListAiProviderSettings) *string { return v.Model }).(pulumi.StringPtrOutput)
+}
+
+// Target path
+func (o RouteUpstreamListAiProviderSettingsOutput) TargetPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteUpstreamListAiProviderSettings) *string { return v.TargetPath }).(pulumi.StringPtrOutput)
+}
+
+type RouteUpstreamListAiProviderSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (RouteUpstreamListAiProviderSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouteUpstreamListAiProviderSettings)(nil)).Elem()
+}
+
+func (o RouteUpstreamListAiProviderSettingsPtrOutput) ToRouteUpstreamListAiProviderSettingsPtrOutput() RouteUpstreamListAiProviderSettingsPtrOutput {
+	return o
+}
+
+func (o RouteUpstreamListAiProviderSettingsPtrOutput) ToRouteUpstreamListAiProviderSettingsPtrOutputWithContext(ctx context.Context) RouteUpstreamListAiProviderSettingsPtrOutput {
+	return o
+}
+
+func (o RouteUpstreamListAiProviderSettingsPtrOutput) Elem() RouteUpstreamListAiProviderSettingsOutput {
+	return o.ApplyT(func(v *RouteUpstreamListAiProviderSettings) RouteUpstreamListAiProviderSettings {
+		if v != nil {
+			return *v
+		}
+		var ret RouteUpstreamListAiProviderSettings
+		return ret
+	}).(RouteUpstreamListAiProviderSettingsOutput)
+}
+
+// Target Model
+func (o RouteUpstreamListAiProviderSettingsPtrOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteUpstreamListAiProviderSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Model
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target path
+func (o RouteUpstreamListAiProviderSettingsPtrOutput) TargetPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RouteUpstreamListAiProviderSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetPath
+	}).(pulumi.StringPtrOutput)
+}
+
 type UpstreamBackendTarget struct {
 	// Health Check Status
 	HealthStatus *string `pulumi:"healthStatus"`
@@ -8668,6 +12145,1993 @@ func (o GetGatewayTraceSpecTlsTraceSpecOutput) TraceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewayTraceSpecTlsTraceSpec) string { return v.TraceId }).(pulumi.StringOutput)
 }
 
+type GetRouteAdvancedSetting struct {
+	// CORS Settings
+	CorsPolicySetting GetRouteAdvancedSettingCorsPolicySetting `pulumi:"corsPolicySetting"`
+	// Edit Request Header. Length limit: 0–5
+	HeaderOperations []GetRouteAdvancedSettingHeaderOperation `pulumi:"headerOperations"`
+	// Traffic Mirroring. Length limit: 0–1
+	MirrorPolicies []GetRouteAdvancedSettingMirrorPolicy `pulumi:"mirrorPolicies"`
+	// Retry settings
+	RetryPolicySetting GetRouteAdvancedSettingRetryPolicySetting `pulumi:"retryPolicySetting"`
+	// Timeout settings
+	TimeoutSetting GetRouteAdvancedSettingTimeoutSetting `pulumi:"timeoutSetting"`
+	// URL rewrite settings
+	UrlRewriteSetting GetRouteAdvancedSettingUrlRewriteSetting `pulumi:"urlRewriteSetting"`
+}
+
+// GetRouteAdvancedSettingInput is an input type that accepts GetRouteAdvancedSettingArgs and GetRouteAdvancedSettingOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingInput` via:
+//
+//	GetRouteAdvancedSettingArgs{...}
+type GetRouteAdvancedSettingInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingOutput() GetRouteAdvancedSettingOutput
+	ToGetRouteAdvancedSettingOutputWithContext(context.Context) GetRouteAdvancedSettingOutput
+}
+
+type GetRouteAdvancedSettingArgs struct {
+	// CORS Settings
+	CorsPolicySetting GetRouteAdvancedSettingCorsPolicySettingInput `pulumi:"corsPolicySetting"`
+	// Edit Request Header. Length limit: 0–5
+	HeaderOperations GetRouteAdvancedSettingHeaderOperationArrayInput `pulumi:"headerOperations"`
+	// Traffic Mirroring. Length limit: 0–1
+	MirrorPolicies GetRouteAdvancedSettingMirrorPolicyArrayInput `pulumi:"mirrorPolicies"`
+	// Retry settings
+	RetryPolicySetting GetRouteAdvancedSettingRetryPolicySettingInput `pulumi:"retryPolicySetting"`
+	// Timeout settings
+	TimeoutSetting GetRouteAdvancedSettingTimeoutSettingInput `pulumi:"timeoutSetting"`
+	// URL rewrite settings
+	UrlRewriteSetting GetRouteAdvancedSettingUrlRewriteSettingInput `pulumi:"urlRewriteSetting"`
+}
+
+func (GetRouteAdvancedSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSetting)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingArgs) ToGetRouteAdvancedSettingOutput() GetRouteAdvancedSettingOutput {
+	return i.ToGetRouteAdvancedSettingOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingArgs) ToGetRouteAdvancedSettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingOutput)
+}
+
+type GetRouteAdvancedSettingOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSetting)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingOutput) ToGetRouteAdvancedSettingOutput() GetRouteAdvancedSettingOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingOutput) ToGetRouteAdvancedSettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingOutput {
+	return o
+}
+
+// CORS Settings
+func (o GetRouteAdvancedSettingOutput) CorsPolicySetting() GetRouteAdvancedSettingCorsPolicySettingOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSetting) GetRouteAdvancedSettingCorsPolicySetting { return v.CorsPolicySetting }).(GetRouteAdvancedSettingCorsPolicySettingOutput)
+}
+
+// Edit Request Header. Length limit: 0–5
+func (o GetRouteAdvancedSettingOutput) HeaderOperations() GetRouteAdvancedSettingHeaderOperationArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSetting) []GetRouteAdvancedSettingHeaderOperation { return v.HeaderOperations }).(GetRouteAdvancedSettingHeaderOperationArrayOutput)
+}
+
+// Traffic Mirroring. Length limit: 0–1
+func (o GetRouteAdvancedSettingOutput) MirrorPolicies() GetRouteAdvancedSettingMirrorPolicyArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSetting) []GetRouteAdvancedSettingMirrorPolicy { return v.MirrorPolicies }).(GetRouteAdvancedSettingMirrorPolicyArrayOutput)
+}
+
+// Retry settings
+func (o GetRouteAdvancedSettingOutput) RetryPolicySetting() GetRouteAdvancedSettingRetryPolicySettingOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSetting) GetRouteAdvancedSettingRetryPolicySetting { return v.RetryPolicySetting }).(GetRouteAdvancedSettingRetryPolicySettingOutput)
+}
+
+// Timeout settings
+func (o GetRouteAdvancedSettingOutput) TimeoutSetting() GetRouteAdvancedSettingTimeoutSettingOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSetting) GetRouteAdvancedSettingTimeoutSetting { return v.TimeoutSetting }).(GetRouteAdvancedSettingTimeoutSettingOutput)
+}
+
+// URL rewrite settings
+func (o GetRouteAdvancedSettingOutput) UrlRewriteSetting() GetRouteAdvancedSettingUrlRewriteSettingOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSetting) GetRouteAdvancedSettingUrlRewriteSetting { return v.UrlRewriteSetting }).(GetRouteAdvancedSettingUrlRewriteSettingOutput)
+}
+
+type GetRouteAdvancedSettingCorsPolicySetting struct {
+	// Send Credentials. Default: false
+	AllowCredentials bool `pulumi:"allowCredentials"`
+	// Allowed Non-Simple Request Headers
+	AllowHeaders []string `pulumi:"allowHeaders"`
+	// Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+	AllowMethods []string `pulumi:"allowMethods"`
+	// Allowed Origin
+	AllowOrigins []GetRouteAdvancedSettingCorsPolicySettingAllowOrigin `pulumi:"allowOrigins"`
+	// Enable
+	Enable bool `pulumi:"enable"`
+	// Non-simple response headers allowed for client access
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+	MaxAge int `pulumi:"maxAge"`
+}
+
+// GetRouteAdvancedSettingCorsPolicySettingInput is an input type that accepts GetRouteAdvancedSettingCorsPolicySettingArgs and GetRouteAdvancedSettingCorsPolicySettingOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingCorsPolicySettingInput` via:
+//
+//	GetRouteAdvancedSettingCorsPolicySettingArgs{...}
+type GetRouteAdvancedSettingCorsPolicySettingInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingCorsPolicySettingOutput() GetRouteAdvancedSettingCorsPolicySettingOutput
+	ToGetRouteAdvancedSettingCorsPolicySettingOutputWithContext(context.Context) GetRouteAdvancedSettingCorsPolicySettingOutput
+}
+
+type GetRouteAdvancedSettingCorsPolicySettingArgs struct {
+	// Send Credentials. Default: false
+	AllowCredentials pulumi.BoolInput `pulumi:"allowCredentials"`
+	// Allowed Non-Simple Request Headers
+	AllowHeaders pulumi.StringArrayInput `pulumi:"allowHeaders"`
+	// Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+	AllowMethods pulumi.StringArrayInput `pulumi:"allowMethods"`
+	// Allowed Origin
+	AllowOrigins GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput `pulumi:"allowOrigins"`
+	// Enable
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// Non-simple response headers allowed for client access
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+	MaxAge pulumi.IntInput `pulumi:"maxAge"`
+}
+
+func (GetRouteAdvancedSettingCorsPolicySettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingCorsPolicySetting)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingCorsPolicySettingArgs) ToGetRouteAdvancedSettingCorsPolicySettingOutput() GetRouteAdvancedSettingCorsPolicySettingOutput {
+	return i.ToGetRouteAdvancedSettingCorsPolicySettingOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingCorsPolicySettingArgs) ToGetRouteAdvancedSettingCorsPolicySettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingCorsPolicySettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingCorsPolicySettingOutput)
+}
+
+type GetRouteAdvancedSettingCorsPolicySettingOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingCorsPolicySettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingCorsPolicySetting)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) ToGetRouteAdvancedSettingCorsPolicySettingOutput() GetRouteAdvancedSettingCorsPolicySettingOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) ToGetRouteAdvancedSettingCorsPolicySettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingCorsPolicySettingOutput {
+	return o
+}
+
+// Send Credentials. Default: false
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) AllowCredentials() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySetting) bool { return v.AllowCredentials }).(pulumi.BoolOutput)
+}
+
+// Allowed Non-Simple Request Headers
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySetting) []string { return v.AllowHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySetting) []string { return v.AllowMethods }).(pulumi.StringArrayOutput)
+}
+
+// Allowed Origin
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) AllowOrigins() GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySetting) []GetRouteAdvancedSettingCorsPolicySettingAllowOrigin {
+		return v.AllowOrigins
+	}).(GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput)
+}
+
+// Enable
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySetting) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// Non-simple response headers allowed for client access
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySetting) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+func (o GetRouteAdvancedSettingCorsPolicySettingOutput) MaxAge() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySetting) int { return v.MaxAge }).(pulumi.IntOutput)
+}
+
+type GetRouteAdvancedSettingCorsPolicySettingAllowOrigin struct {
+	// Match Type. Options: exact: exact match; regex: regex match
+	MatchType string `pulumi:"matchType"`
+	// CORS List
+	Value string `pulumi:"value"`
+}
+
+// GetRouteAdvancedSettingCorsPolicySettingAllowOriginInput is an input type that accepts GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs and GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingCorsPolicySettingAllowOriginInput` via:
+//
+//	GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs{...}
+type GetRouteAdvancedSettingCorsPolicySettingAllowOriginInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput() GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput
+	ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(context.Context) GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput
+}
+
+type GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs struct {
+	// Match Type. Options: exact: exact match; regex: regex match
+	MatchType pulumi.StringInput `pulumi:"matchType"`
+	// CORS List
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput() GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return i.ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(ctx context.Context) GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput)
+}
+
+// GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput is an input type that accepts GetRouteAdvancedSettingCorsPolicySettingAllowOriginArray and GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput` via:
+//
+//	GetRouteAdvancedSettingCorsPolicySettingAllowOriginArray{ GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs{...} }
+type GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput() GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput
+	ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(context.Context) GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput
+}
+
+type GetRouteAdvancedSettingCorsPolicySettingAllowOriginArray []GetRouteAdvancedSettingCorsPolicySettingAllowOriginInput
+
+func (GetRouteAdvancedSettingCorsPolicySettingAllowOriginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingCorsPolicySettingAllowOriginArray) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput() GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return i.ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingCorsPolicySettingAllowOriginArray) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(ctx context.Context) GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput)
+}
+
+type GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput() GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginOutputWithContext(ctx context.Context) GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return o
+}
+
+// Match Type. Options: exact: exact match; regex: regex match
+func (o GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput) MatchType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySettingAllowOrigin) string { return v.MatchType }).(pulumi.StringOutput)
+}
+
+// CORS List
+func (o GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingCorsPolicySettingAllowOrigin) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteAdvancedSettingCorsPolicySettingAllowOrigin)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput() GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) ToGetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutputWithContext(ctx context.Context) GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput) Index(i pulumi.IntInput) GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteAdvancedSettingCorsPolicySettingAllowOrigin {
+		return vs[0].([]GetRouteAdvancedSettingCorsPolicySettingAllowOrigin)[vs[1].(int)]
+	}).(GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput)
+}
+
+type GetRouteAdvancedSettingHeaderOperation struct {
+	// Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+	Key string `pulumi:"key"`
+	// Operation. Options: set: overwrite; add: append; remove: remove
+	Operation string `pulumi:"operation"`
+	// Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+	Value string `pulumi:"value"`
+}
+
+// GetRouteAdvancedSettingHeaderOperationInput is an input type that accepts GetRouteAdvancedSettingHeaderOperationArgs and GetRouteAdvancedSettingHeaderOperationOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingHeaderOperationInput` via:
+//
+//	GetRouteAdvancedSettingHeaderOperationArgs{...}
+type GetRouteAdvancedSettingHeaderOperationInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingHeaderOperationOutput() GetRouteAdvancedSettingHeaderOperationOutput
+	ToGetRouteAdvancedSettingHeaderOperationOutputWithContext(context.Context) GetRouteAdvancedSettingHeaderOperationOutput
+}
+
+type GetRouteAdvancedSettingHeaderOperationArgs struct {
+	// Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Operation. Options: set: overwrite; add: append; remove: remove
+	Operation pulumi.StringInput `pulumi:"operation"`
+	// Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetRouteAdvancedSettingHeaderOperationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingHeaderOperationArgs) ToGetRouteAdvancedSettingHeaderOperationOutput() GetRouteAdvancedSettingHeaderOperationOutput {
+	return i.ToGetRouteAdvancedSettingHeaderOperationOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingHeaderOperationArgs) ToGetRouteAdvancedSettingHeaderOperationOutputWithContext(ctx context.Context) GetRouteAdvancedSettingHeaderOperationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingHeaderOperationOutput)
+}
+
+// GetRouteAdvancedSettingHeaderOperationArrayInput is an input type that accepts GetRouteAdvancedSettingHeaderOperationArray and GetRouteAdvancedSettingHeaderOperationArrayOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingHeaderOperationArrayInput` via:
+//
+//	GetRouteAdvancedSettingHeaderOperationArray{ GetRouteAdvancedSettingHeaderOperationArgs{...} }
+type GetRouteAdvancedSettingHeaderOperationArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingHeaderOperationArrayOutput() GetRouteAdvancedSettingHeaderOperationArrayOutput
+	ToGetRouteAdvancedSettingHeaderOperationArrayOutputWithContext(context.Context) GetRouteAdvancedSettingHeaderOperationArrayOutput
+}
+
+type GetRouteAdvancedSettingHeaderOperationArray []GetRouteAdvancedSettingHeaderOperationInput
+
+func (GetRouteAdvancedSettingHeaderOperationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingHeaderOperationArray) ToGetRouteAdvancedSettingHeaderOperationArrayOutput() GetRouteAdvancedSettingHeaderOperationArrayOutput {
+	return i.ToGetRouteAdvancedSettingHeaderOperationArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingHeaderOperationArray) ToGetRouteAdvancedSettingHeaderOperationArrayOutputWithContext(ctx context.Context) GetRouteAdvancedSettingHeaderOperationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingHeaderOperationArrayOutput)
+}
+
+type GetRouteAdvancedSettingHeaderOperationOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingHeaderOperationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingHeaderOperationOutput) ToGetRouteAdvancedSettingHeaderOperationOutput() GetRouteAdvancedSettingHeaderOperationOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingHeaderOperationOutput) ToGetRouteAdvancedSettingHeaderOperationOutputWithContext(ctx context.Context) GetRouteAdvancedSettingHeaderOperationOutput {
+	return o
+}
+
+// Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+func (o GetRouteAdvancedSettingHeaderOperationOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingHeaderOperation) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Operation. Options: set: overwrite; add: append; remove: remove
+func (o GetRouteAdvancedSettingHeaderOperationOutput) Operation() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingHeaderOperation) string { return v.Operation }).(pulumi.StringOutput)
+}
+
+// Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+func (o GetRouteAdvancedSettingHeaderOperationOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingHeaderOperation) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetRouteAdvancedSettingHeaderOperationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingHeaderOperationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteAdvancedSettingHeaderOperation)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingHeaderOperationArrayOutput) ToGetRouteAdvancedSettingHeaderOperationArrayOutput() GetRouteAdvancedSettingHeaderOperationArrayOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingHeaderOperationArrayOutput) ToGetRouteAdvancedSettingHeaderOperationArrayOutputWithContext(ctx context.Context) GetRouteAdvancedSettingHeaderOperationArrayOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingHeaderOperationArrayOutput) Index(i pulumi.IntInput) GetRouteAdvancedSettingHeaderOperationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteAdvancedSettingHeaderOperation {
+		return vs[0].([]GetRouteAdvancedSettingHeaderOperation)[vs[1].(int)]
+	}).(GetRouteAdvancedSettingHeaderOperationOutput)
+}
+
+type GetRouteAdvancedSettingMirrorPolicy struct {
+	// Ratio
+	Percent GetRouteAdvancedSettingMirrorPolicyPercent `pulumi:"percent"`
+	// Upstream。
+	Upstream GetRouteAdvancedSettingMirrorPolicyUpstream `pulumi:"upstream"`
+}
+
+// GetRouteAdvancedSettingMirrorPolicyInput is an input type that accepts GetRouteAdvancedSettingMirrorPolicyArgs and GetRouteAdvancedSettingMirrorPolicyOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingMirrorPolicyInput` via:
+//
+//	GetRouteAdvancedSettingMirrorPolicyArgs{...}
+type GetRouteAdvancedSettingMirrorPolicyInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingMirrorPolicyOutput() GetRouteAdvancedSettingMirrorPolicyOutput
+	ToGetRouteAdvancedSettingMirrorPolicyOutputWithContext(context.Context) GetRouteAdvancedSettingMirrorPolicyOutput
+}
+
+type GetRouteAdvancedSettingMirrorPolicyArgs struct {
+	// Ratio
+	Percent GetRouteAdvancedSettingMirrorPolicyPercentInput `pulumi:"percent"`
+	// Upstream。
+	Upstream GetRouteAdvancedSettingMirrorPolicyUpstreamInput `pulumi:"upstream"`
+}
+
+func (GetRouteAdvancedSettingMirrorPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyArgs) ToGetRouteAdvancedSettingMirrorPolicyOutput() GetRouteAdvancedSettingMirrorPolicyOutput {
+	return i.ToGetRouteAdvancedSettingMirrorPolicyOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyArgs) ToGetRouteAdvancedSettingMirrorPolicyOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingMirrorPolicyOutput)
+}
+
+// GetRouteAdvancedSettingMirrorPolicyArrayInput is an input type that accepts GetRouteAdvancedSettingMirrorPolicyArray and GetRouteAdvancedSettingMirrorPolicyArrayOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingMirrorPolicyArrayInput` via:
+//
+//	GetRouteAdvancedSettingMirrorPolicyArray{ GetRouteAdvancedSettingMirrorPolicyArgs{...} }
+type GetRouteAdvancedSettingMirrorPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingMirrorPolicyArrayOutput() GetRouteAdvancedSettingMirrorPolicyArrayOutput
+	ToGetRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(context.Context) GetRouteAdvancedSettingMirrorPolicyArrayOutput
+}
+
+type GetRouteAdvancedSettingMirrorPolicyArray []GetRouteAdvancedSettingMirrorPolicyInput
+
+func (GetRouteAdvancedSettingMirrorPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyArray) ToGetRouteAdvancedSettingMirrorPolicyArrayOutput() GetRouteAdvancedSettingMirrorPolicyArrayOutput {
+	return i.ToGetRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyArray) ToGetRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingMirrorPolicyArrayOutput)
+}
+
+type GetRouteAdvancedSettingMirrorPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingMirrorPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyOutput) ToGetRouteAdvancedSettingMirrorPolicyOutput() GetRouteAdvancedSettingMirrorPolicyOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyOutput) ToGetRouteAdvancedSettingMirrorPolicyOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyOutput {
+	return o
+}
+
+// Ratio
+func (o GetRouteAdvancedSettingMirrorPolicyOutput) Percent() GetRouteAdvancedSettingMirrorPolicyPercentOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingMirrorPolicy) GetRouteAdvancedSettingMirrorPolicyPercent {
+		return v.Percent
+	}).(GetRouteAdvancedSettingMirrorPolicyPercentOutput)
+}
+
+// Upstream。
+func (o GetRouteAdvancedSettingMirrorPolicyOutput) Upstream() GetRouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingMirrorPolicy) GetRouteAdvancedSettingMirrorPolicyUpstream {
+		return v.Upstream
+	}).(GetRouteAdvancedSettingMirrorPolicyUpstreamOutput)
+}
+
+type GetRouteAdvancedSettingMirrorPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingMirrorPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteAdvancedSettingMirrorPolicy)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyArrayOutput) ToGetRouteAdvancedSettingMirrorPolicyArrayOutput() GetRouteAdvancedSettingMirrorPolicyArrayOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyArrayOutput) ToGetRouteAdvancedSettingMirrorPolicyArrayOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyArrayOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyArrayOutput) Index(i pulumi.IntInput) GetRouteAdvancedSettingMirrorPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteAdvancedSettingMirrorPolicy {
+		return vs[0].([]GetRouteAdvancedSettingMirrorPolicy)[vs[1].(int)]
+	}).(GetRouteAdvancedSettingMirrorPolicyOutput)
+}
+
+type GetRouteAdvancedSettingMirrorPolicyPercent struct {
+	// Ratio Value. Allowed range: 0–100
+	Value float64 `pulumi:"value"`
+}
+
+// GetRouteAdvancedSettingMirrorPolicyPercentInput is an input type that accepts GetRouteAdvancedSettingMirrorPolicyPercentArgs and GetRouteAdvancedSettingMirrorPolicyPercentOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingMirrorPolicyPercentInput` via:
+//
+//	GetRouteAdvancedSettingMirrorPolicyPercentArgs{...}
+type GetRouteAdvancedSettingMirrorPolicyPercentInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingMirrorPolicyPercentOutput() GetRouteAdvancedSettingMirrorPolicyPercentOutput
+	ToGetRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(context.Context) GetRouteAdvancedSettingMirrorPolicyPercentOutput
+}
+
+type GetRouteAdvancedSettingMirrorPolicyPercentArgs struct {
+	// Ratio Value. Allowed range: 0–100
+	Value pulumi.Float64Input `pulumi:"value"`
+}
+
+func (GetRouteAdvancedSettingMirrorPolicyPercentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyPercent)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyPercentArgs) ToGetRouteAdvancedSettingMirrorPolicyPercentOutput() GetRouteAdvancedSettingMirrorPolicyPercentOutput {
+	return i.ToGetRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyPercentArgs) ToGetRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyPercentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingMirrorPolicyPercentOutput)
+}
+
+type GetRouteAdvancedSettingMirrorPolicyPercentOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingMirrorPolicyPercentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyPercent)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyPercentOutput) ToGetRouteAdvancedSettingMirrorPolicyPercentOutput() GetRouteAdvancedSettingMirrorPolicyPercentOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyPercentOutput) ToGetRouteAdvancedSettingMirrorPolicyPercentOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyPercentOutput {
+	return o
+}
+
+// Ratio Value. Allowed range: 0–100
+func (o GetRouteAdvancedSettingMirrorPolicyPercentOutput) Value() pulumi.Float64Output {
+	return o.ApplyT(func(v GetRouteAdvancedSettingMirrorPolicyPercent) float64 { return v.Value }).(pulumi.Float64Output)
+}
+
+type GetRouteAdvancedSettingMirrorPolicyUpstream struct {
+	// Upstream Type
+	Type string `pulumi:"type"`
+	// Upstream ID。
+	UpstreamId string `pulumi:"upstreamId"`
+	// Canary Version
+	Version string `pulumi:"version"`
+}
+
+// GetRouteAdvancedSettingMirrorPolicyUpstreamInput is an input type that accepts GetRouteAdvancedSettingMirrorPolicyUpstreamArgs and GetRouteAdvancedSettingMirrorPolicyUpstreamOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingMirrorPolicyUpstreamInput` via:
+//
+//	GetRouteAdvancedSettingMirrorPolicyUpstreamArgs{...}
+type GetRouteAdvancedSettingMirrorPolicyUpstreamInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingMirrorPolicyUpstreamOutput() GetRouteAdvancedSettingMirrorPolicyUpstreamOutput
+	ToGetRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(context.Context) GetRouteAdvancedSettingMirrorPolicyUpstreamOutput
+}
+
+type GetRouteAdvancedSettingMirrorPolicyUpstreamArgs struct {
+	// Upstream Type
+	Type pulumi.StringInput `pulumi:"type"`
+	// Upstream ID。
+	UpstreamId pulumi.StringInput `pulumi:"upstreamId"`
+	// Canary Version
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (GetRouteAdvancedSettingMirrorPolicyUpstreamArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyUpstream)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyUpstreamArgs) ToGetRouteAdvancedSettingMirrorPolicyUpstreamOutput() GetRouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return i.ToGetRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingMirrorPolicyUpstreamArgs) ToGetRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingMirrorPolicyUpstreamOutput)
+}
+
+type GetRouteAdvancedSettingMirrorPolicyUpstreamOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingMirrorPolicyUpstreamOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyUpstream)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyUpstreamOutput) ToGetRouteAdvancedSettingMirrorPolicyUpstreamOutput() GetRouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingMirrorPolicyUpstreamOutput) ToGetRouteAdvancedSettingMirrorPolicyUpstreamOutputWithContext(ctx context.Context) GetRouteAdvancedSettingMirrorPolicyUpstreamOutput {
+	return o
+}
+
+// Upstream Type
+func (o GetRouteAdvancedSettingMirrorPolicyUpstreamOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingMirrorPolicyUpstream) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Upstream ID。
+func (o GetRouteAdvancedSettingMirrorPolicyUpstreamOutput) UpstreamId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingMirrorPolicyUpstream) string { return v.UpstreamId }).(pulumi.StringOutput)
+}
+
+// Canary Version
+func (o GetRouteAdvancedSettingMirrorPolicyUpstreamOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingMirrorPolicyUpstream) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type GetRouteAdvancedSettingRetryPolicySetting struct {
+	// Retry Count
+	Attempts int `pulumi:"attempts"`
+	// Enable
+	Enable bool `pulumi:"enable"`
+	// Status code
+	HttpCodes []string `pulumi:"httpCodes"`
+	// Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+	RetryOns []string `pulumi:"retryOns"`
+}
+
+// GetRouteAdvancedSettingRetryPolicySettingInput is an input type that accepts GetRouteAdvancedSettingRetryPolicySettingArgs and GetRouteAdvancedSettingRetryPolicySettingOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingRetryPolicySettingInput` via:
+//
+//	GetRouteAdvancedSettingRetryPolicySettingArgs{...}
+type GetRouteAdvancedSettingRetryPolicySettingInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingRetryPolicySettingOutput() GetRouteAdvancedSettingRetryPolicySettingOutput
+	ToGetRouteAdvancedSettingRetryPolicySettingOutputWithContext(context.Context) GetRouteAdvancedSettingRetryPolicySettingOutput
+}
+
+type GetRouteAdvancedSettingRetryPolicySettingArgs struct {
+	// Retry Count
+	Attempts pulumi.IntInput `pulumi:"attempts"`
+	// Enable
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// Status code
+	HttpCodes pulumi.StringArrayInput `pulumi:"httpCodes"`
+	// Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+	RetryOns pulumi.StringArrayInput `pulumi:"retryOns"`
+}
+
+func (GetRouteAdvancedSettingRetryPolicySettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingRetryPolicySetting)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingRetryPolicySettingArgs) ToGetRouteAdvancedSettingRetryPolicySettingOutput() GetRouteAdvancedSettingRetryPolicySettingOutput {
+	return i.ToGetRouteAdvancedSettingRetryPolicySettingOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingRetryPolicySettingArgs) ToGetRouteAdvancedSettingRetryPolicySettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingRetryPolicySettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingRetryPolicySettingOutput)
+}
+
+type GetRouteAdvancedSettingRetryPolicySettingOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingRetryPolicySettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingRetryPolicySetting)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingRetryPolicySettingOutput) ToGetRouteAdvancedSettingRetryPolicySettingOutput() GetRouteAdvancedSettingRetryPolicySettingOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingRetryPolicySettingOutput) ToGetRouteAdvancedSettingRetryPolicySettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingRetryPolicySettingOutput {
+	return o
+}
+
+// Retry Count
+func (o GetRouteAdvancedSettingRetryPolicySettingOutput) Attempts() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingRetryPolicySetting) int { return v.Attempts }).(pulumi.IntOutput)
+}
+
+// Enable
+func (o GetRouteAdvancedSettingRetryPolicySettingOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingRetryPolicySetting) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// Status code
+func (o GetRouteAdvancedSettingRetryPolicySettingOutput) HttpCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingRetryPolicySetting) []string { return v.HttpCodes }).(pulumi.StringArrayOutput)
+}
+
+// Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+func (o GetRouteAdvancedSettingRetryPolicySettingOutput) RetryOns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingRetryPolicySetting) []string { return v.RetryOns }).(pulumi.StringArrayOutput)
+}
+
+type GetRouteAdvancedSettingTimeoutSetting struct {
+	// Enable
+	Enable bool `pulumi:"enable"`
+	// Timeout Duration (seconds)
+	Timeout int `pulumi:"timeout"`
+}
+
+// GetRouteAdvancedSettingTimeoutSettingInput is an input type that accepts GetRouteAdvancedSettingTimeoutSettingArgs and GetRouteAdvancedSettingTimeoutSettingOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingTimeoutSettingInput` via:
+//
+//	GetRouteAdvancedSettingTimeoutSettingArgs{...}
+type GetRouteAdvancedSettingTimeoutSettingInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingTimeoutSettingOutput() GetRouteAdvancedSettingTimeoutSettingOutput
+	ToGetRouteAdvancedSettingTimeoutSettingOutputWithContext(context.Context) GetRouteAdvancedSettingTimeoutSettingOutput
+}
+
+type GetRouteAdvancedSettingTimeoutSettingArgs struct {
+	// Enable
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// Timeout Duration (seconds)
+	Timeout pulumi.IntInput `pulumi:"timeout"`
+}
+
+func (GetRouteAdvancedSettingTimeoutSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingTimeoutSetting)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingTimeoutSettingArgs) ToGetRouteAdvancedSettingTimeoutSettingOutput() GetRouteAdvancedSettingTimeoutSettingOutput {
+	return i.ToGetRouteAdvancedSettingTimeoutSettingOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingTimeoutSettingArgs) ToGetRouteAdvancedSettingTimeoutSettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingTimeoutSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingTimeoutSettingOutput)
+}
+
+type GetRouteAdvancedSettingTimeoutSettingOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingTimeoutSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingTimeoutSetting)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingTimeoutSettingOutput) ToGetRouteAdvancedSettingTimeoutSettingOutput() GetRouteAdvancedSettingTimeoutSettingOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingTimeoutSettingOutput) ToGetRouteAdvancedSettingTimeoutSettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingTimeoutSettingOutput {
+	return o
+}
+
+// Enable
+func (o GetRouteAdvancedSettingTimeoutSettingOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingTimeoutSetting) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// Timeout Duration (seconds)
+func (o GetRouteAdvancedSettingTimeoutSettingOutput) Timeout() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingTimeoutSetting) int { return v.Timeout }).(pulumi.IntOutput)
+}
+
+type GetRouteAdvancedSettingUrlRewriteSetting struct {
+	// Enable
+	Enable bool `pulumi:"enable"`
+	// Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+	UrlRewrite string `pulumi:"urlRewrite"`
+}
+
+// GetRouteAdvancedSettingUrlRewriteSettingInput is an input type that accepts GetRouteAdvancedSettingUrlRewriteSettingArgs and GetRouteAdvancedSettingUrlRewriteSettingOutput values.
+// You can construct a concrete instance of `GetRouteAdvancedSettingUrlRewriteSettingInput` via:
+//
+//	GetRouteAdvancedSettingUrlRewriteSettingArgs{...}
+type GetRouteAdvancedSettingUrlRewriteSettingInput interface {
+	pulumi.Input
+
+	ToGetRouteAdvancedSettingUrlRewriteSettingOutput() GetRouteAdvancedSettingUrlRewriteSettingOutput
+	ToGetRouteAdvancedSettingUrlRewriteSettingOutputWithContext(context.Context) GetRouteAdvancedSettingUrlRewriteSettingOutput
+}
+
+type GetRouteAdvancedSettingUrlRewriteSettingArgs struct {
+	// Enable
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+	UrlRewrite pulumi.StringInput `pulumi:"urlRewrite"`
+}
+
+func (GetRouteAdvancedSettingUrlRewriteSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingUrlRewriteSetting)(nil)).Elem()
+}
+
+func (i GetRouteAdvancedSettingUrlRewriteSettingArgs) ToGetRouteAdvancedSettingUrlRewriteSettingOutput() GetRouteAdvancedSettingUrlRewriteSettingOutput {
+	return i.ToGetRouteAdvancedSettingUrlRewriteSettingOutputWithContext(context.Background())
+}
+
+func (i GetRouteAdvancedSettingUrlRewriteSettingArgs) ToGetRouteAdvancedSettingUrlRewriteSettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingUrlRewriteSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteAdvancedSettingUrlRewriteSettingOutput)
+}
+
+type GetRouteAdvancedSettingUrlRewriteSettingOutput struct{ *pulumi.OutputState }
+
+func (GetRouteAdvancedSettingUrlRewriteSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteAdvancedSettingUrlRewriteSetting)(nil)).Elem()
+}
+
+func (o GetRouteAdvancedSettingUrlRewriteSettingOutput) ToGetRouteAdvancedSettingUrlRewriteSettingOutput() GetRouteAdvancedSettingUrlRewriteSettingOutput {
+	return o
+}
+
+func (o GetRouteAdvancedSettingUrlRewriteSettingOutput) ToGetRouteAdvancedSettingUrlRewriteSettingOutputWithContext(ctx context.Context) GetRouteAdvancedSettingUrlRewriteSettingOutput {
+	return o
+}
+
+// Enable
+func (o GetRouteAdvancedSettingUrlRewriteSettingOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingUrlRewriteSetting) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+func (o GetRouteAdvancedSettingUrlRewriteSettingOutput) UrlRewrite() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteAdvancedSettingUrlRewriteSetting) string { return v.UrlRewrite }).(pulumi.StringOutput)
+}
+
+type GetRouteCustomDomain struct {
+	// Custom Domain Name
+	Domain string `pulumi:"domain"`
+	// Custom Domain Name ID
+	DomainId string `pulumi:"domainId"`
+}
+
+// GetRouteCustomDomainInput is an input type that accepts GetRouteCustomDomainArgs and GetRouteCustomDomainOutput values.
+// You can construct a concrete instance of `GetRouteCustomDomainInput` via:
+//
+//	GetRouteCustomDomainArgs{...}
+type GetRouteCustomDomainInput interface {
+	pulumi.Input
+
+	ToGetRouteCustomDomainOutput() GetRouteCustomDomainOutput
+	ToGetRouteCustomDomainOutputWithContext(context.Context) GetRouteCustomDomainOutput
+}
+
+type GetRouteCustomDomainArgs struct {
+	// Custom Domain Name
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// Custom Domain Name ID
+	DomainId pulumi.StringInput `pulumi:"domainId"`
+}
+
+func (GetRouteCustomDomainArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteCustomDomain)(nil)).Elem()
+}
+
+func (i GetRouteCustomDomainArgs) ToGetRouteCustomDomainOutput() GetRouteCustomDomainOutput {
+	return i.ToGetRouteCustomDomainOutputWithContext(context.Background())
+}
+
+func (i GetRouteCustomDomainArgs) ToGetRouteCustomDomainOutputWithContext(ctx context.Context) GetRouteCustomDomainOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteCustomDomainOutput)
+}
+
+// GetRouteCustomDomainArrayInput is an input type that accepts GetRouteCustomDomainArray and GetRouteCustomDomainArrayOutput values.
+// You can construct a concrete instance of `GetRouteCustomDomainArrayInput` via:
+//
+//	GetRouteCustomDomainArray{ GetRouteCustomDomainArgs{...} }
+type GetRouteCustomDomainArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteCustomDomainArrayOutput() GetRouteCustomDomainArrayOutput
+	ToGetRouteCustomDomainArrayOutputWithContext(context.Context) GetRouteCustomDomainArrayOutput
+}
+
+type GetRouteCustomDomainArray []GetRouteCustomDomainInput
+
+func (GetRouteCustomDomainArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteCustomDomain)(nil)).Elem()
+}
+
+func (i GetRouteCustomDomainArray) ToGetRouteCustomDomainArrayOutput() GetRouteCustomDomainArrayOutput {
+	return i.ToGetRouteCustomDomainArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteCustomDomainArray) ToGetRouteCustomDomainArrayOutputWithContext(ctx context.Context) GetRouteCustomDomainArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteCustomDomainArrayOutput)
+}
+
+type GetRouteCustomDomainOutput struct{ *pulumi.OutputState }
+
+func (GetRouteCustomDomainOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteCustomDomain)(nil)).Elem()
+}
+
+func (o GetRouteCustomDomainOutput) ToGetRouteCustomDomainOutput() GetRouteCustomDomainOutput {
+	return o
+}
+
+func (o GetRouteCustomDomainOutput) ToGetRouteCustomDomainOutputWithContext(ctx context.Context) GetRouteCustomDomainOutput {
+	return o
+}
+
+// Custom Domain Name
+func (o GetRouteCustomDomainOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteCustomDomain) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+// Custom Domain Name ID
+func (o GetRouteCustomDomainOutput) DomainId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteCustomDomain) string { return v.DomainId }).(pulumi.StringOutput)
+}
+
+type GetRouteCustomDomainArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteCustomDomainArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteCustomDomain)(nil)).Elem()
+}
+
+func (o GetRouteCustomDomainArrayOutput) ToGetRouteCustomDomainArrayOutput() GetRouteCustomDomainArrayOutput {
+	return o
+}
+
+func (o GetRouteCustomDomainArrayOutput) ToGetRouteCustomDomainArrayOutputWithContext(ctx context.Context) GetRouteCustomDomainArrayOutput {
+	return o
+}
+
+func (o GetRouteCustomDomainArrayOutput) Index(i pulumi.IntInput) GetRouteCustomDomainOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteCustomDomain {
+		return vs[0].([]GetRouteCustomDomain)[vs[1].(int)]
+	}).(GetRouteCustomDomainOutput)
+}
+
+type GetRouteDomain struct {
+	// Domain Name
+	Domain string `pulumi:"domain"`
+	// Type. Values: public: public network. private: private network.
+	Type string `pulumi:"type"`
+}
+
+// GetRouteDomainInput is an input type that accepts GetRouteDomainArgs and GetRouteDomainOutput values.
+// You can construct a concrete instance of `GetRouteDomainInput` via:
+//
+//	GetRouteDomainArgs{...}
+type GetRouteDomainInput interface {
+	pulumi.Input
+
+	ToGetRouteDomainOutput() GetRouteDomainOutput
+	ToGetRouteDomainOutputWithContext(context.Context) GetRouteDomainOutput
+}
+
+type GetRouteDomainArgs struct {
+	// Domain Name
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// Type. Values: public: public network. private: private network.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetRouteDomainArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteDomain)(nil)).Elem()
+}
+
+func (i GetRouteDomainArgs) ToGetRouteDomainOutput() GetRouteDomainOutput {
+	return i.ToGetRouteDomainOutputWithContext(context.Background())
+}
+
+func (i GetRouteDomainArgs) ToGetRouteDomainOutputWithContext(ctx context.Context) GetRouteDomainOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteDomainOutput)
+}
+
+// GetRouteDomainArrayInput is an input type that accepts GetRouteDomainArray and GetRouteDomainArrayOutput values.
+// You can construct a concrete instance of `GetRouteDomainArrayInput` via:
+//
+//	GetRouteDomainArray{ GetRouteDomainArgs{...} }
+type GetRouteDomainArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteDomainArrayOutput() GetRouteDomainArrayOutput
+	ToGetRouteDomainArrayOutputWithContext(context.Context) GetRouteDomainArrayOutput
+}
+
+type GetRouteDomainArray []GetRouteDomainInput
+
+func (GetRouteDomainArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteDomain)(nil)).Elem()
+}
+
+func (i GetRouteDomainArray) ToGetRouteDomainArrayOutput() GetRouteDomainArrayOutput {
+	return i.ToGetRouteDomainArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteDomainArray) ToGetRouteDomainArrayOutputWithContext(ctx context.Context) GetRouteDomainArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteDomainArrayOutput)
+}
+
+type GetRouteDomainOutput struct{ *pulumi.OutputState }
+
+func (GetRouteDomainOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteDomain)(nil)).Elem()
+}
+
+func (o GetRouteDomainOutput) ToGetRouteDomainOutput() GetRouteDomainOutput {
+	return o
+}
+
+func (o GetRouteDomainOutput) ToGetRouteDomainOutputWithContext(ctx context.Context) GetRouteDomainOutput {
+	return o
+}
+
+// Domain Name
+func (o GetRouteDomainOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteDomain) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+// Type. Values: public: public network. private: private network.
+func (o GetRouteDomainOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteDomain) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetRouteDomainArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteDomainArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteDomain)(nil)).Elem()
+}
+
+func (o GetRouteDomainArrayOutput) ToGetRouteDomainArrayOutput() GetRouteDomainArrayOutput {
+	return o
+}
+
+func (o GetRouteDomainArrayOutput) ToGetRouteDomainArrayOutputWithContext(ctx context.Context) GetRouteDomainArrayOutput {
+	return o
+}
+
+func (o GetRouteDomainArrayOutput) Index(i pulumi.IntInput) GetRouteDomainOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteDomain {
+		return vs[0].([]GetRouteDomain)[vs[1].(int)]
+	}).(GetRouteDomainOutput)
+}
+
+type GetRouteFallbackSetting struct {
+	// Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+	Conditions []string `pulumi:"conditions"`
+	// Enable
+	Enable bool `pulumi:"enable"`
+	// Fallback Upstream List. Maximum: 1
+	FallbackUpstreams []GetRouteFallbackSettingFallbackUpstream `pulumi:"fallbackUpstreams"`
+}
+
+// GetRouteFallbackSettingInput is an input type that accepts GetRouteFallbackSettingArgs and GetRouteFallbackSettingOutput values.
+// You can construct a concrete instance of `GetRouteFallbackSettingInput` via:
+//
+//	GetRouteFallbackSettingArgs{...}
+type GetRouteFallbackSettingInput interface {
+	pulumi.Input
+
+	ToGetRouteFallbackSettingOutput() GetRouteFallbackSettingOutput
+	ToGetRouteFallbackSettingOutputWithContext(context.Context) GetRouteFallbackSettingOutput
+}
+
+type GetRouteFallbackSettingArgs struct {
+	// Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+	Conditions pulumi.StringArrayInput `pulumi:"conditions"`
+	// Enable
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// Fallback Upstream List. Maximum: 1
+	FallbackUpstreams GetRouteFallbackSettingFallbackUpstreamArrayInput `pulumi:"fallbackUpstreams"`
+}
+
+func (GetRouteFallbackSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteFallbackSetting)(nil)).Elem()
+}
+
+func (i GetRouteFallbackSettingArgs) ToGetRouteFallbackSettingOutput() GetRouteFallbackSettingOutput {
+	return i.ToGetRouteFallbackSettingOutputWithContext(context.Background())
+}
+
+func (i GetRouteFallbackSettingArgs) ToGetRouteFallbackSettingOutputWithContext(ctx context.Context) GetRouteFallbackSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteFallbackSettingOutput)
+}
+
+type GetRouteFallbackSettingOutput struct{ *pulumi.OutputState }
+
+func (GetRouteFallbackSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteFallbackSetting)(nil)).Elem()
+}
+
+func (o GetRouteFallbackSettingOutput) ToGetRouteFallbackSettingOutput() GetRouteFallbackSettingOutput {
+	return o
+}
+
+func (o GetRouteFallbackSettingOutput) ToGetRouteFallbackSettingOutputWithContext(ctx context.Context) GetRouteFallbackSettingOutput {
+	return o
+}
+
+// Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+func (o GetRouteFallbackSettingOutput) Conditions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteFallbackSetting) []string { return v.Conditions }).(pulumi.StringArrayOutput)
+}
+
+// Enable
+func (o GetRouteFallbackSettingOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetRouteFallbackSetting) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// Fallback Upstream List. Maximum: 1
+func (o GetRouteFallbackSettingOutput) FallbackUpstreams() GetRouteFallbackSettingFallbackUpstreamArrayOutput {
+	return o.ApplyT(func(v GetRouteFallbackSetting) []GetRouteFallbackSettingFallbackUpstream { return v.FallbackUpstreams }).(GetRouteFallbackSettingFallbackUpstreamArrayOutput)
+}
+
+type GetRouteFallbackSettingFallbackUpstream struct {
+	// AI model configuration
+	AiProviderSettings GetRouteFallbackSettingFallbackUpstreamAiProviderSettings `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId string `pulumi:"upstreamId"`
+	// Canary Version
+	Version string `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight int `pulumi:"weight"`
+}
+
+// GetRouteFallbackSettingFallbackUpstreamInput is an input type that accepts GetRouteFallbackSettingFallbackUpstreamArgs and GetRouteFallbackSettingFallbackUpstreamOutput values.
+// You can construct a concrete instance of `GetRouteFallbackSettingFallbackUpstreamInput` via:
+//
+//	GetRouteFallbackSettingFallbackUpstreamArgs{...}
+type GetRouteFallbackSettingFallbackUpstreamInput interface {
+	pulumi.Input
+
+	ToGetRouteFallbackSettingFallbackUpstreamOutput() GetRouteFallbackSettingFallbackUpstreamOutput
+	ToGetRouteFallbackSettingFallbackUpstreamOutputWithContext(context.Context) GetRouteFallbackSettingFallbackUpstreamOutput
+}
+
+type GetRouteFallbackSettingFallbackUpstreamArgs struct {
+	// AI model configuration
+	AiProviderSettings GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsInput `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId pulumi.StringInput `pulumi:"upstreamId"`
+	// Canary Version
+	Version pulumi.StringInput `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight pulumi.IntInput `pulumi:"weight"`
+}
+
+func (GetRouteFallbackSettingFallbackUpstreamArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (i GetRouteFallbackSettingFallbackUpstreamArgs) ToGetRouteFallbackSettingFallbackUpstreamOutput() GetRouteFallbackSettingFallbackUpstreamOutput {
+	return i.ToGetRouteFallbackSettingFallbackUpstreamOutputWithContext(context.Background())
+}
+
+func (i GetRouteFallbackSettingFallbackUpstreamArgs) ToGetRouteFallbackSettingFallbackUpstreamOutputWithContext(ctx context.Context) GetRouteFallbackSettingFallbackUpstreamOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteFallbackSettingFallbackUpstreamOutput)
+}
+
+// GetRouteFallbackSettingFallbackUpstreamArrayInput is an input type that accepts GetRouteFallbackSettingFallbackUpstreamArray and GetRouteFallbackSettingFallbackUpstreamArrayOutput values.
+// You can construct a concrete instance of `GetRouteFallbackSettingFallbackUpstreamArrayInput` via:
+//
+//	GetRouteFallbackSettingFallbackUpstreamArray{ GetRouteFallbackSettingFallbackUpstreamArgs{...} }
+type GetRouteFallbackSettingFallbackUpstreamArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteFallbackSettingFallbackUpstreamArrayOutput() GetRouteFallbackSettingFallbackUpstreamArrayOutput
+	ToGetRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(context.Context) GetRouteFallbackSettingFallbackUpstreamArrayOutput
+}
+
+type GetRouteFallbackSettingFallbackUpstreamArray []GetRouteFallbackSettingFallbackUpstreamInput
+
+func (GetRouteFallbackSettingFallbackUpstreamArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (i GetRouteFallbackSettingFallbackUpstreamArray) ToGetRouteFallbackSettingFallbackUpstreamArrayOutput() GetRouteFallbackSettingFallbackUpstreamArrayOutput {
+	return i.ToGetRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteFallbackSettingFallbackUpstreamArray) ToGetRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(ctx context.Context) GetRouteFallbackSettingFallbackUpstreamArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteFallbackSettingFallbackUpstreamArrayOutput)
+}
+
+type GetRouteFallbackSettingFallbackUpstreamOutput struct{ *pulumi.OutputState }
+
+func (GetRouteFallbackSettingFallbackUpstreamOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (o GetRouteFallbackSettingFallbackUpstreamOutput) ToGetRouteFallbackSettingFallbackUpstreamOutput() GetRouteFallbackSettingFallbackUpstreamOutput {
+	return o
+}
+
+func (o GetRouteFallbackSettingFallbackUpstreamOutput) ToGetRouteFallbackSettingFallbackUpstreamOutputWithContext(ctx context.Context) GetRouteFallbackSettingFallbackUpstreamOutput {
+	return o
+}
+
+// AI model configuration
+func (o GetRouteFallbackSettingFallbackUpstreamOutput) AiProviderSettings() GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return o.ApplyT(func(v GetRouteFallbackSettingFallbackUpstream) GetRouteFallbackSettingFallbackUpstreamAiProviderSettings {
+		return v.AiProviderSettings
+	}).(GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput)
+}
+
+// Upstream ID。
+func (o GetRouteFallbackSettingFallbackUpstreamOutput) UpstreamId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteFallbackSettingFallbackUpstream) string { return v.UpstreamId }).(pulumi.StringOutput)
+}
+
+// Canary Version
+func (o GetRouteFallbackSettingFallbackUpstreamOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteFallbackSettingFallbackUpstream) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// Weight. Value range: 1–10000.
+func (o GetRouteFallbackSettingFallbackUpstreamOutput) Weight() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRouteFallbackSettingFallbackUpstream) int { return v.Weight }).(pulumi.IntOutput)
+}
+
+type GetRouteFallbackSettingFallbackUpstreamArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteFallbackSettingFallbackUpstreamArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteFallbackSettingFallbackUpstream)(nil)).Elem()
+}
+
+func (o GetRouteFallbackSettingFallbackUpstreamArrayOutput) ToGetRouteFallbackSettingFallbackUpstreamArrayOutput() GetRouteFallbackSettingFallbackUpstreamArrayOutput {
+	return o
+}
+
+func (o GetRouteFallbackSettingFallbackUpstreamArrayOutput) ToGetRouteFallbackSettingFallbackUpstreamArrayOutputWithContext(ctx context.Context) GetRouteFallbackSettingFallbackUpstreamArrayOutput {
+	return o
+}
+
+func (o GetRouteFallbackSettingFallbackUpstreamArrayOutput) Index(i pulumi.IntInput) GetRouteFallbackSettingFallbackUpstreamOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteFallbackSettingFallbackUpstream {
+		return vs[0].([]GetRouteFallbackSettingFallbackUpstream)[vs[1].(int)]
+	}).(GetRouteFallbackSettingFallbackUpstreamOutput)
+}
+
+type GetRouteFallbackSettingFallbackUpstreamAiProviderSettings struct {
+	// Target Model
+	Model string `pulumi:"model"`
+	// Target path
+	TargetPath string `pulumi:"targetPath"`
+}
+
+// GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsInput is an input type that accepts GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs and GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput values.
+// You can construct a concrete instance of `GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsInput` via:
+//
+//	GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs{...}
+type GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsInput interface {
+	pulumi.Input
+
+	ToGetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput() GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput
+	ToGetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(context.Context) GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput
+}
+
+type GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs struct {
+	// Target Model
+	Model pulumi.StringInput `pulumi:"model"`
+	// Target path
+	TargetPath pulumi.StringInput `pulumi:"targetPath"`
+}
+
+func (GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteFallbackSettingFallbackUpstreamAiProviderSettings)(nil)).Elem()
+}
+
+func (i GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ToGetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput() GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return i.ToGetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(context.Background())
+}
+
+func (i GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs) ToGetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(ctx context.Context) GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput)
+}
+
+type GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput struct{ *pulumi.OutputState }
+
+func (GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteFallbackSettingFallbackUpstreamAiProviderSettings)(nil)).Elem()
+}
+
+func (o GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ToGetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput() GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return o
+}
+
+func (o GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) ToGetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutputWithContext(ctx context.Context) GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput {
+	return o
+}
+
+// Target Model
+func (o GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteFallbackSettingFallbackUpstreamAiProviderSettings) string { return v.Model }).(pulumi.StringOutput)
+}
+
+// Target path
+func (o GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput) TargetPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteFallbackSettingFallbackUpstreamAiProviderSettings) string { return v.TargetPath }).(pulumi.StringOutput)
+}
+
+type GetRouteMatchRule struct {
+	// Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+	Headers []GetRouteMatchRuleHeader `pulumi:"headers"`
+	// Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+	Methods []string `pulumi:"methods"`
+	// Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	Path GetRouteMatchRulePath `pulumi:"path"`
+	// Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	QueryStrings []GetRouteMatchRuleQueryString `pulumi:"queryStrings"`
+}
+
+// GetRouteMatchRuleInput is an input type that accepts GetRouteMatchRuleArgs and GetRouteMatchRuleOutput values.
+// You can construct a concrete instance of `GetRouteMatchRuleInput` via:
+//
+//	GetRouteMatchRuleArgs{...}
+type GetRouteMatchRuleInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRuleOutput() GetRouteMatchRuleOutput
+	ToGetRouteMatchRuleOutputWithContext(context.Context) GetRouteMatchRuleOutput
+}
+
+type GetRouteMatchRuleArgs struct {
+	// Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+	Headers GetRouteMatchRuleHeaderArrayInput `pulumi:"headers"`
+	// Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+	Methods pulumi.StringArrayInput `pulumi:"methods"`
+	// Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	Path GetRouteMatchRulePathInput `pulumi:"path"`
+	// Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+	QueryStrings GetRouteMatchRuleQueryStringArrayInput `pulumi:"queryStrings"`
+}
+
+func (GetRouteMatchRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRule)(nil)).Elem()
+}
+
+func (i GetRouteMatchRuleArgs) ToGetRouteMatchRuleOutput() GetRouteMatchRuleOutput {
+	return i.ToGetRouteMatchRuleOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRuleArgs) ToGetRouteMatchRuleOutputWithContext(ctx context.Context) GetRouteMatchRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRuleOutput)
+}
+
+type GetRouteMatchRuleOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRule)(nil)).Elem()
+}
+
+func (o GetRouteMatchRuleOutput) ToGetRouteMatchRuleOutput() GetRouteMatchRuleOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleOutput) ToGetRouteMatchRuleOutputWithContext(ctx context.Context) GetRouteMatchRuleOutput {
+	return o
+}
+
+// Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+func (o GetRouteMatchRuleOutput) Headers() GetRouteMatchRuleHeaderArrayOutput {
+	return o.ApplyT(func(v GetRouteMatchRule) []GetRouteMatchRuleHeader { return v.Headers }).(GetRouteMatchRuleHeaderArrayOutput)
+}
+
+// Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+func (o GetRouteMatchRuleOutput) Methods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRouteMatchRule) []string { return v.Methods }).(pulumi.StringArrayOutput)
+}
+
+// Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+func (o GetRouteMatchRuleOutput) Path() GetRouteMatchRulePathOutput {
+	return o.ApplyT(func(v GetRouteMatchRule) GetRouteMatchRulePath { return v.Path }).(GetRouteMatchRulePathOutput)
+}
+
+// Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+func (o GetRouteMatchRuleOutput) QueryStrings() GetRouteMatchRuleQueryStringArrayOutput {
+	return o.ApplyT(func(v GetRouteMatchRule) []GetRouteMatchRuleQueryString { return v.QueryStrings }).(GetRouteMatchRuleQueryStringArrayOutput)
+}
+
+type GetRouteMatchRuleHeader struct {
+	// Match Key
+	Key string `pulumi:"key"`
+	// Match Value
+	Value GetRouteMatchRuleHeaderValue `pulumi:"value"`
+}
+
+// GetRouteMatchRuleHeaderInput is an input type that accepts GetRouteMatchRuleHeaderArgs and GetRouteMatchRuleHeaderOutput values.
+// You can construct a concrete instance of `GetRouteMatchRuleHeaderInput` via:
+//
+//	GetRouteMatchRuleHeaderArgs{...}
+type GetRouteMatchRuleHeaderInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRuleHeaderOutput() GetRouteMatchRuleHeaderOutput
+	ToGetRouteMatchRuleHeaderOutputWithContext(context.Context) GetRouteMatchRuleHeaderOutput
+}
+
+type GetRouteMatchRuleHeaderArgs struct {
+	// Match Key
+	Key pulumi.StringInput `pulumi:"key"`
+	// Match Value
+	Value GetRouteMatchRuleHeaderValueInput `pulumi:"value"`
+}
+
+func (GetRouteMatchRuleHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (i GetRouteMatchRuleHeaderArgs) ToGetRouteMatchRuleHeaderOutput() GetRouteMatchRuleHeaderOutput {
+	return i.ToGetRouteMatchRuleHeaderOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRuleHeaderArgs) ToGetRouteMatchRuleHeaderOutputWithContext(ctx context.Context) GetRouteMatchRuleHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRuleHeaderOutput)
+}
+
+// GetRouteMatchRuleHeaderArrayInput is an input type that accepts GetRouteMatchRuleHeaderArray and GetRouteMatchRuleHeaderArrayOutput values.
+// You can construct a concrete instance of `GetRouteMatchRuleHeaderArrayInput` via:
+//
+//	GetRouteMatchRuleHeaderArray{ GetRouteMatchRuleHeaderArgs{...} }
+type GetRouteMatchRuleHeaderArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRuleHeaderArrayOutput() GetRouteMatchRuleHeaderArrayOutput
+	ToGetRouteMatchRuleHeaderArrayOutputWithContext(context.Context) GetRouteMatchRuleHeaderArrayOutput
+}
+
+type GetRouteMatchRuleHeaderArray []GetRouteMatchRuleHeaderInput
+
+func (GetRouteMatchRuleHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (i GetRouteMatchRuleHeaderArray) ToGetRouteMatchRuleHeaderArrayOutput() GetRouteMatchRuleHeaderArrayOutput {
+	return i.ToGetRouteMatchRuleHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRuleHeaderArray) ToGetRouteMatchRuleHeaderArrayOutputWithContext(ctx context.Context) GetRouteMatchRuleHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRuleHeaderArrayOutput)
+}
+
+type GetRouteMatchRuleHeaderOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRuleHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (o GetRouteMatchRuleHeaderOutput) ToGetRouteMatchRuleHeaderOutput() GetRouteMatchRuleHeaderOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleHeaderOutput) ToGetRouteMatchRuleHeaderOutputWithContext(ctx context.Context) GetRouteMatchRuleHeaderOutput {
+	return o
+}
+
+// Match Key
+func (o GetRouteMatchRuleHeaderOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleHeader) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Match Value
+func (o GetRouteMatchRuleHeaderOutput) Value() GetRouteMatchRuleHeaderValueOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleHeader) GetRouteMatchRuleHeaderValue { return v.Value }).(GetRouteMatchRuleHeaderValueOutput)
+}
+
+type GetRouteMatchRuleHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRuleHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteMatchRuleHeader)(nil)).Elem()
+}
+
+func (o GetRouteMatchRuleHeaderArrayOutput) ToGetRouteMatchRuleHeaderArrayOutput() GetRouteMatchRuleHeaderArrayOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleHeaderArrayOutput) ToGetRouteMatchRuleHeaderArrayOutputWithContext(ctx context.Context) GetRouteMatchRuleHeaderArrayOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleHeaderArrayOutput) Index(i pulumi.IntInput) GetRouteMatchRuleHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteMatchRuleHeader {
+		return vs[0].([]GetRouteMatchRuleHeader)[vs[1].(int)]
+	}).(GetRouteMatchRuleHeaderOutput)
+}
+
+type GetRouteMatchRuleHeaderValue struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent string `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType string `pulumi:"matchType"`
+}
+
+// GetRouteMatchRuleHeaderValueInput is an input type that accepts GetRouteMatchRuleHeaderValueArgs and GetRouteMatchRuleHeaderValueOutput values.
+// You can construct a concrete instance of `GetRouteMatchRuleHeaderValueInput` via:
+//
+//	GetRouteMatchRuleHeaderValueArgs{...}
+type GetRouteMatchRuleHeaderValueInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRuleHeaderValueOutput() GetRouteMatchRuleHeaderValueOutput
+	ToGetRouteMatchRuleHeaderValueOutputWithContext(context.Context) GetRouteMatchRuleHeaderValueOutput
+}
+
+type GetRouteMatchRuleHeaderValueArgs struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent pulumi.StringInput `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType pulumi.StringInput `pulumi:"matchType"`
+}
+
+func (GetRouteMatchRuleHeaderValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleHeaderValue)(nil)).Elem()
+}
+
+func (i GetRouteMatchRuleHeaderValueArgs) ToGetRouteMatchRuleHeaderValueOutput() GetRouteMatchRuleHeaderValueOutput {
+	return i.ToGetRouteMatchRuleHeaderValueOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRuleHeaderValueArgs) ToGetRouteMatchRuleHeaderValueOutputWithContext(ctx context.Context) GetRouteMatchRuleHeaderValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRuleHeaderValueOutput)
+}
+
+type GetRouteMatchRuleHeaderValueOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRuleHeaderValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleHeaderValue)(nil)).Elem()
+}
+
+func (o GetRouteMatchRuleHeaderValueOutput) ToGetRouteMatchRuleHeaderValueOutput() GetRouteMatchRuleHeaderValueOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleHeaderValueOutput) ToGetRouteMatchRuleHeaderValueOutputWithContext(ctx context.Context) GetRouteMatchRuleHeaderValueOutput {
+	return o
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o GetRouteMatchRuleHeaderValueOutput) MatchContent() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleHeaderValue) string { return v.MatchContent }).(pulumi.StringOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o GetRouteMatchRuleHeaderValueOutput) MatchType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleHeaderValue) string { return v.MatchType }).(pulumi.StringOutput)
+}
+
+type GetRouteMatchRulePath struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent string `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType string `pulumi:"matchType"`
+}
+
+// GetRouteMatchRulePathInput is an input type that accepts GetRouteMatchRulePathArgs and GetRouteMatchRulePathOutput values.
+// You can construct a concrete instance of `GetRouteMatchRulePathInput` via:
+//
+//	GetRouteMatchRulePathArgs{...}
+type GetRouteMatchRulePathInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRulePathOutput() GetRouteMatchRulePathOutput
+	ToGetRouteMatchRulePathOutputWithContext(context.Context) GetRouteMatchRulePathOutput
+}
+
+type GetRouteMatchRulePathArgs struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent pulumi.StringInput `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType pulumi.StringInput `pulumi:"matchType"`
+}
+
+func (GetRouteMatchRulePathArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRulePath)(nil)).Elem()
+}
+
+func (i GetRouteMatchRulePathArgs) ToGetRouteMatchRulePathOutput() GetRouteMatchRulePathOutput {
+	return i.ToGetRouteMatchRulePathOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRulePathArgs) ToGetRouteMatchRulePathOutputWithContext(ctx context.Context) GetRouteMatchRulePathOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRulePathOutput)
+}
+
+type GetRouteMatchRulePathOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRulePathOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRulePath)(nil)).Elem()
+}
+
+func (o GetRouteMatchRulePathOutput) ToGetRouteMatchRulePathOutput() GetRouteMatchRulePathOutput {
+	return o
+}
+
+func (o GetRouteMatchRulePathOutput) ToGetRouteMatchRulePathOutputWithContext(ctx context.Context) GetRouteMatchRulePathOutput {
+	return o
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o GetRouteMatchRulePathOutput) MatchContent() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRulePath) string { return v.MatchContent }).(pulumi.StringOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o GetRouteMatchRulePathOutput) MatchType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRulePath) string { return v.MatchType }).(pulumi.StringOutput)
+}
+
+type GetRouteMatchRuleQueryString struct {
+	// Match Key
+	Key string `pulumi:"key"`
+	// Match Value
+	Value GetRouteMatchRuleQueryStringValue `pulumi:"value"`
+}
+
+// GetRouteMatchRuleQueryStringInput is an input type that accepts GetRouteMatchRuleQueryStringArgs and GetRouteMatchRuleQueryStringOutput values.
+// You can construct a concrete instance of `GetRouteMatchRuleQueryStringInput` via:
+//
+//	GetRouteMatchRuleQueryStringArgs{...}
+type GetRouteMatchRuleQueryStringInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRuleQueryStringOutput() GetRouteMatchRuleQueryStringOutput
+	ToGetRouteMatchRuleQueryStringOutputWithContext(context.Context) GetRouteMatchRuleQueryStringOutput
+}
+
+type GetRouteMatchRuleQueryStringArgs struct {
+	// Match Key
+	Key pulumi.StringInput `pulumi:"key"`
+	// Match Value
+	Value GetRouteMatchRuleQueryStringValueInput `pulumi:"value"`
+}
+
+func (GetRouteMatchRuleQueryStringArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (i GetRouteMatchRuleQueryStringArgs) ToGetRouteMatchRuleQueryStringOutput() GetRouteMatchRuleQueryStringOutput {
+	return i.ToGetRouteMatchRuleQueryStringOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRuleQueryStringArgs) ToGetRouteMatchRuleQueryStringOutputWithContext(ctx context.Context) GetRouteMatchRuleQueryStringOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRuleQueryStringOutput)
+}
+
+// GetRouteMatchRuleQueryStringArrayInput is an input type that accepts GetRouteMatchRuleQueryStringArray and GetRouteMatchRuleQueryStringArrayOutput values.
+// You can construct a concrete instance of `GetRouteMatchRuleQueryStringArrayInput` via:
+//
+//	GetRouteMatchRuleQueryStringArray{ GetRouteMatchRuleQueryStringArgs{...} }
+type GetRouteMatchRuleQueryStringArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRuleQueryStringArrayOutput() GetRouteMatchRuleQueryStringArrayOutput
+	ToGetRouteMatchRuleQueryStringArrayOutputWithContext(context.Context) GetRouteMatchRuleQueryStringArrayOutput
+}
+
+type GetRouteMatchRuleQueryStringArray []GetRouteMatchRuleQueryStringInput
+
+func (GetRouteMatchRuleQueryStringArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (i GetRouteMatchRuleQueryStringArray) ToGetRouteMatchRuleQueryStringArrayOutput() GetRouteMatchRuleQueryStringArrayOutput {
+	return i.ToGetRouteMatchRuleQueryStringArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRuleQueryStringArray) ToGetRouteMatchRuleQueryStringArrayOutputWithContext(ctx context.Context) GetRouteMatchRuleQueryStringArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRuleQueryStringArrayOutput)
+}
+
+type GetRouteMatchRuleQueryStringOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRuleQueryStringOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (o GetRouteMatchRuleQueryStringOutput) ToGetRouteMatchRuleQueryStringOutput() GetRouteMatchRuleQueryStringOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleQueryStringOutput) ToGetRouteMatchRuleQueryStringOutputWithContext(ctx context.Context) GetRouteMatchRuleQueryStringOutput {
+	return o
+}
+
+// Match Key
+func (o GetRouteMatchRuleQueryStringOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleQueryString) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Match Value
+func (o GetRouteMatchRuleQueryStringOutput) Value() GetRouteMatchRuleQueryStringValueOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleQueryString) GetRouteMatchRuleQueryStringValue { return v.Value }).(GetRouteMatchRuleQueryStringValueOutput)
+}
+
+type GetRouteMatchRuleQueryStringArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRuleQueryStringArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteMatchRuleQueryString)(nil)).Elem()
+}
+
+func (o GetRouteMatchRuleQueryStringArrayOutput) ToGetRouteMatchRuleQueryStringArrayOutput() GetRouteMatchRuleQueryStringArrayOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleQueryStringArrayOutput) ToGetRouteMatchRuleQueryStringArrayOutputWithContext(ctx context.Context) GetRouteMatchRuleQueryStringArrayOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleQueryStringArrayOutput) Index(i pulumi.IntInput) GetRouteMatchRuleQueryStringOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteMatchRuleQueryString {
+		return vs[0].([]GetRouteMatchRuleQueryString)[vs[1].(int)]
+	}).(GetRouteMatchRuleQueryStringOutput)
+}
+
+type GetRouteMatchRuleQueryStringValue struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent string `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType string `pulumi:"matchType"`
+}
+
+// GetRouteMatchRuleQueryStringValueInput is an input type that accepts GetRouteMatchRuleQueryStringValueArgs and GetRouteMatchRuleQueryStringValueOutput values.
+// You can construct a concrete instance of `GetRouteMatchRuleQueryStringValueInput` via:
+//
+//	GetRouteMatchRuleQueryStringValueArgs{...}
+type GetRouteMatchRuleQueryStringValueInput interface {
+	pulumi.Input
+
+	ToGetRouteMatchRuleQueryStringValueOutput() GetRouteMatchRuleQueryStringValueOutput
+	ToGetRouteMatchRuleQueryStringValueOutputWithContext(context.Context) GetRouteMatchRuleQueryStringValueOutput
+}
+
+type GetRouteMatchRuleQueryStringValueArgs struct {
+	// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+	MatchContent pulumi.StringInput `pulumi:"matchContent"`
+	// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+	MatchType pulumi.StringInput `pulumi:"matchType"`
+}
+
+func (GetRouteMatchRuleQueryStringValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleQueryStringValue)(nil)).Elem()
+}
+
+func (i GetRouteMatchRuleQueryStringValueArgs) ToGetRouteMatchRuleQueryStringValueOutput() GetRouteMatchRuleQueryStringValueOutput {
+	return i.ToGetRouteMatchRuleQueryStringValueOutputWithContext(context.Background())
+}
+
+func (i GetRouteMatchRuleQueryStringValueArgs) ToGetRouteMatchRuleQueryStringValueOutputWithContext(ctx context.Context) GetRouteMatchRuleQueryStringValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteMatchRuleQueryStringValueOutput)
+}
+
+type GetRouteMatchRuleQueryStringValueOutput struct{ *pulumi.OutputState }
+
+func (GetRouteMatchRuleQueryStringValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteMatchRuleQueryStringValue)(nil)).Elem()
+}
+
+func (o GetRouteMatchRuleQueryStringValueOutput) ToGetRouteMatchRuleQueryStringValueOutput() GetRouteMatchRuleQueryStringValueOutput {
+	return o
+}
+
+func (o GetRouteMatchRuleQueryStringValueOutput) ToGetRouteMatchRuleQueryStringValueOutputWithContext(ctx context.Context) GetRouteMatchRuleQueryStringValueOutput {
+	return o
+}
+
+// Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+func (o GetRouteMatchRuleQueryStringValueOutput) MatchContent() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleQueryStringValue) string { return v.MatchContent }).(pulumi.StringOutput)
+}
+
+// Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+func (o GetRouteMatchRuleQueryStringValueOutput) MatchType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteMatchRuleQueryStringValue) string { return v.MatchType }).(pulumi.StringOutput)
+}
+
+type GetRouteUpstreamList struct {
+	// AI model configuration
+	AiProviderSettings GetRouteUpstreamListAiProviderSettings `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId string `pulumi:"upstreamId"`
+	// Canary Version
+	Version string `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight int `pulumi:"weight"`
+}
+
+// GetRouteUpstreamListInput is an input type that accepts GetRouteUpstreamListArgs and GetRouteUpstreamListOutput values.
+// You can construct a concrete instance of `GetRouteUpstreamListInput` via:
+//
+//	GetRouteUpstreamListArgs{...}
+type GetRouteUpstreamListInput interface {
+	pulumi.Input
+
+	ToGetRouteUpstreamListOutput() GetRouteUpstreamListOutput
+	ToGetRouteUpstreamListOutputWithContext(context.Context) GetRouteUpstreamListOutput
+}
+
+type GetRouteUpstreamListArgs struct {
+	// AI model configuration
+	AiProviderSettings GetRouteUpstreamListAiProviderSettingsInput `pulumi:"aiProviderSettings"`
+	// Upstream ID。
+	UpstreamId pulumi.StringInput `pulumi:"upstreamId"`
+	// Canary Version
+	Version pulumi.StringInput `pulumi:"version"`
+	// Weight. Value range: 1–10000.
+	Weight pulumi.IntInput `pulumi:"weight"`
+}
+
+func (GetRouteUpstreamListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteUpstreamList)(nil)).Elem()
+}
+
+func (i GetRouteUpstreamListArgs) ToGetRouteUpstreamListOutput() GetRouteUpstreamListOutput {
+	return i.ToGetRouteUpstreamListOutputWithContext(context.Background())
+}
+
+func (i GetRouteUpstreamListArgs) ToGetRouteUpstreamListOutputWithContext(ctx context.Context) GetRouteUpstreamListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteUpstreamListOutput)
+}
+
+// GetRouteUpstreamListArrayInput is an input type that accepts GetRouteUpstreamListArray and GetRouteUpstreamListArrayOutput values.
+// You can construct a concrete instance of `GetRouteUpstreamListArrayInput` via:
+//
+//	GetRouteUpstreamListArray{ GetRouteUpstreamListArgs{...} }
+type GetRouteUpstreamListArrayInput interface {
+	pulumi.Input
+
+	ToGetRouteUpstreamListArrayOutput() GetRouteUpstreamListArrayOutput
+	ToGetRouteUpstreamListArrayOutputWithContext(context.Context) GetRouteUpstreamListArrayOutput
+}
+
+type GetRouteUpstreamListArray []GetRouteUpstreamListInput
+
+func (GetRouteUpstreamListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteUpstreamList)(nil)).Elem()
+}
+
+func (i GetRouteUpstreamListArray) ToGetRouteUpstreamListArrayOutput() GetRouteUpstreamListArrayOutput {
+	return i.ToGetRouteUpstreamListArrayOutputWithContext(context.Background())
+}
+
+func (i GetRouteUpstreamListArray) ToGetRouteUpstreamListArrayOutputWithContext(ctx context.Context) GetRouteUpstreamListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteUpstreamListArrayOutput)
+}
+
+type GetRouteUpstreamListOutput struct{ *pulumi.OutputState }
+
+func (GetRouteUpstreamListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteUpstreamList)(nil)).Elem()
+}
+
+func (o GetRouteUpstreamListOutput) ToGetRouteUpstreamListOutput() GetRouteUpstreamListOutput {
+	return o
+}
+
+func (o GetRouteUpstreamListOutput) ToGetRouteUpstreamListOutputWithContext(ctx context.Context) GetRouteUpstreamListOutput {
+	return o
+}
+
+// AI model configuration
+func (o GetRouteUpstreamListOutput) AiProviderSettings() GetRouteUpstreamListAiProviderSettingsOutput {
+	return o.ApplyT(func(v GetRouteUpstreamList) GetRouteUpstreamListAiProviderSettings { return v.AiProviderSettings }).(GetRouteUpstreamListAiProviderSettingsOutput)
+}
+
+// Upstream ID。
+func (o GetRouteUpstreamListOutput) UpstreamId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteUpstreamList) string { return v.UpstreamId }).(pulumi.StringOutput)
+}
+
+// Canary Version
+func (o GetRouteUpstreamListOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteUpstreamList) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// Weight. Value range: 1–10000.
+func (o GetRouteUpstreamListOutput) Weight() pulumi.IntOutput {
+	return o.ApplyT(func(v GetRouteUpstreamList) int { return v.Weight }).(pulumi.IntOutput)
+}
+
+type GetRouteUpstreamListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRouteUpstreamListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRouteUpstreamList)(nil)).Elem()
+}
+
+func (o GetRouteUpstreamListArrayOutput) ToGetRouteUpstreamListArrayOutput() GetRouteUpstreamListArrayOutput {
+	return o
+}
+
+func (o GetRouteUpstreamListArrayOutput) ToGetRouteUpstreamListArrayOutputWithContext(ctx context.Context) GetRouteUpstreamListArrayOutput {
+	return o
+}
+
+func (o GetRouteUpstreamListArrayOutput) Index(i pulumi.IntInput) GetRouteUpstreamListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteUpstreamList {
+		return vs[0].([]GetRouteUpstreamList)[vs[1].(int)]
+	}).(GetRouteUpstreamListOutput)
+}
+
+type GetRouteUpstreamListAiProviderSettings struct {
+	// Target Model
+	Model string `pulumi:"model"`
+	// Target path
+	TargetPath string `pulumi:"targetPath"`
+}
+
+// GetRouteUpstreamListAiProviderSettingsInput is an input type that accepts GetRouteUpstreamListAiProviderSettingsArgs and GetRouteUpstreamListAiProviderSettingsOutput values.
+// You can construct a concrete instance of `GetRouteUpstreamListAiProviderSettingsInput` via:
+//
+//	GetRouteUpstreamListAiProviderSettingsArgs{...}
+type GetRouteUpstreamListAiProviderSettingsInput interface {
+	pulumi.Input
+
+	ToGetRouteUpstreamListAiProviderSettingsOutput() GetRouteUpstreamListAiProviderSettingsOutput
+	ToGetRouteUpstreamListAiProviderSettingsOutputWithContext(context.Context) GetRouteUpstreamListAiProviderSettingsOutput
+}
+
+type GetRouteUpstreamListAiProviderSettingsArgs struct {
+	// Target Model
+	Model pulumi.StringInput `pulumi:"model"`
+	// Target path
+	TargetPath pulumi.StringInput `pulumi:"targetPath"`
+}
+
+func (GetRouteUpstreamListAiProviderSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteUpstreamListAiProviderSettings)(nil)).Elem()
+}
+
+func (i GetRouteUpstreamListAiProviderSettingsArgs) ToGetRouteUpstreamListAiProviderSettingsOutput() GetRouteUpstreamListAiProviderSettingsOutput {
+	return i.ToGetRouteUpstreamListAiProviderSettingsOutputWithContext(context.Background())
+}
+
+func (i GetRouteUpstreamListAiProviderSettingsArgs) ToGetRouteUpstreamListAiProviderSettingsOutputWithContext(ctx context.Context) GetRouteUpstreamListAiProviderSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRouteUpstreamListAiProviderSettingsOutput)
+}
+
+type GetRouteUpstreamListAiProviderSettingsOutput struct{ *pulumi.OutputState }
+
+func (GetRouteUpstreamListAiProviderSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRouteUpstreamListAiProviderSettings)(nil)).Elem()
+}
+
+func (o GetRouteUpstreamListAiProviderSettingsOutput) ToGetRouteUpstreamListAiProviderSettingsOutput() GetRouteUpstreamListAiProviderSettingsOutput {
+	return o
+}
+
+func (o GetRouteUpstreamListAiProviderSettingsOutput) ToGetRouteUpstreamListAiProviderSettingsOutputWithContext(ctx context.Context) GetRouteUpstreamListAiProviderSettingsOutput {
+	return o
+}
+
+// Target Model
+func (o GetRouteUpstreamListAiProviderSettingsOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteUpstreamListAiProviderSettings) string { return v.Model }).(pulumi.StringOutput)
+}
+
+// Target path
+func (o GetRouteUpstreamListAiProviderSettingsOutput) TargetPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRouteUpstreamListAiProviderSettings) string { return v.TargetPath }).(pulumi.StringOutput)
+}
+
 type GetUpstreamBackendTarget struct {
 	// Health Check Status
 	HealthStatus string `pulumi:"healthStatus"`
@@ -10678,6 +16142,52 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTraceSpecApmTraceSpecPtrInput)(nil)).Elem(), GatewayTraceSpecApmTraceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTraceSpecTlsTraceSpecInput)(nil)).Elem(), GatewayTraceSpecTlsTraceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTraceSpecTlsTraceSpecPtrInput)(nil)).Elem(), GatewayTraceSpecTlsTraceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingInput)(nil)).Elem(), RouteAdvancedSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingPtrInput)(nil)).Elem(), RouteAdvancedSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingCorsPolicySettingInput)(nil)).Elem(), RouteAdvancedSettingCorsPolicySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingCorsPolicySettingPtrInput)(nil)).Elem(), RouteAdvancedSettingCorsPolicySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingCorsPolicySettingAllowOriginInput)(nil)).Elem(), RouteAdvancedSettingCorsPolicySettingAllowOriginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput)(nil)).Elem(), RouteAdvancedSettingCorsPolicySettingAllowOriginArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingHeaderOperationInput)(nil)).Elem(), RouteAdvancedSettingHeaderOperationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingHeaderOperationArrayInput)(nil)).Elem(), RouteAdvancedSettingHeaderOperationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyInput)(nil)).Elem(), RouteAdvancedSettingMirrorPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyArrayInput)(nil)).Elem(), RouteAdvancedSettingMirrorPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyPercentInput)(nil)).Elem(), RouteAdvancedSettingMirrorPolicyPercentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyPercentPtrInput)(nil)).Elem(), RouteAdvancedSettingMirrorPolicyPercentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyUpstreamInput)(nil)).Elem(), RouteAdvancedSettingMirrorPolicyUpstreamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingMirrorPolicyUpstreamPtrInput)(nil)).Elem(), RouteAdvancedSettingMirrorPolicyUpstreamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingRetryPolicySettingInput)(nil)).Elem(), RouteAdvancedSettingRetryPolicySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingRetryPolicySettingPtrInput)(nil)).Elem(), RouteAdvancedSettingRetryPolicySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingTimeoutSettingInput)(nil)).Elem(), RouteAdvancedSettingTimeoutSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingTimeoutSettingPtrInput)(nil)).Elem(), RouteAdvancedSettingTimeoutSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingUrlRewriteSettingInput)(nil)).Elem(), RouteAdvancedSettingUrlRewriteSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteAdvancedSettingUrlRewriteSettingPtrInput)(nil)).Elem(), RouteAdvancedSettingUrlRewriteSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteCustomDomainInput)(nil)).Elem(), RouteCustomDomainArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteCustomDomainArrayInput)(nil)).Elem(), RouteCustomDomainArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteDomainInput)(nil)).Elem(), RouteDomainArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteDomainArrayInput)(nil)).Elem(), RouteDomainArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteFallbackSettingInput)(nil)).Elem(), RouteFallbackSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteFallbackSettingPtrInput)(nil)).Elem(), RouteFallbackSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteFallbackSettingFallbackUpstreamInput)(nil)).Elem(), RouteFallbackSettingFallbackUpstreamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteFallbackSettingFallbackUpstreamArrayInput)(nil)).Elem(), RouteFallbackSettingFallbackUpstreamArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteFallbackSettingFallbackUpstreamAiProviderSettingsInput)(nil)).Elem(), RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrInput)(nil)).Elem(), RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleInput)(nil)).Elem(), RouteMatchRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRulePtrInput)(nil)).Elem(), RouteMatchRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleHeaderInput)(nil)).Elem(), RouteMatchRuleHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleHeaderArrayInput)(nil)).Elem(), RouteMatchRuleHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleHeaderValueInput)(nil)).Elem(), RouteMatchRuleHeaderValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleHeaderValuePtrInput)(nil)).Elem(), RouteMatchRuleHeaderValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRulePathInput)(nil)).Elem(), RouteMatchRulePathArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRulePathPtrInput)(nil)).Elem(), RouteMatchRulePathArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleQueryStringInput)(nil)).Elem(), RouteMatchRuleQueryStringArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleQueryStringArrayInput)(nil)).Elem(), RouteMatchRuleQueryStringArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleQueryStringValueInput)(nil)).Elem(), RouteMatchRuleQueryStringValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteMatchRuleQueryStringValuePtrInput)(nil)).Elem(), RouteMatchRuleQueryStringValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteUpstreamListInput)(nil)).Elem(), RouteUpstreamListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteUpstreamListArrayInput)(nil)).Elem(), RouteUpstreamListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteUpstreamListAiProviderSettingsInput)(nil)).Elem(), RouteUpstreamListAiProviderSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteUpstreamListAiProviderSettingsPtrInput)(nil)).Elem(), RouteUpstreamListAiProviderSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UpstreamBackendTargetInput)(nil)).Elem(), UpstreamBackendTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UpstreamBackendTargetArrayInput)(nil)).Elem(), UpstreamBackendTargetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UpstreamCircuitBreakingSettingsInput)(nil)).Elem(), UpstreamCircuitBreakingSettingsArgs{})
@@ -10753,6 +16263,38 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayTraceSpecInput)(nil)).Elem(), GetGatewayTraceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayTraceSpecApmTraceSpecInput)(nil)).Elem(), GetGatewayTraceSpecApmTraceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGatewayTraceSpecTlsTraceSpecInput)(nil)).Elem(), GetGatewayTraceSpecTlsTraceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingInput)(nil)).Elem(), GetRouteAdvancedSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingCorsPolicySettingInput)(nil)).Elem(), GetRouteAdvancedSettingCorsPolicySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingCorsPolicySettingAllowOriginInput)(nil)).Elem(), GetRouteAdvancedSettingCorsPolicySettingAllowOriginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayInput)(nil)).Elem(), GetRouteAdvancedSettingCorsPolicySettingAllowOriginArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingHeaderOperationInput)(nil)).Elem(), GetRouteAdvancedSettingHeaderOperationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingHeaderOperationArrayInput)(nil)).Elem(), GetRouteAdvancedSettingHeaderOperationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyInput)(nil)).Elem(), GetRouteAdvancedSettingMirrorPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyArrayInput)(nil)).Elem(), GetRouteAdvancedSettingMirrorPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyPercentInput)(nil)).Elem(), GetRouteAdvancedSettingMirrorPolicyPercentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingMirrorPolicyUpstreamInput)(nil)).Elem(), GetRouteAdvancedSettingMirrorPolicyUpstreamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingRetryPolicySettingInput)(nil)).Elem(), GetRouteAdvancedSettingRetryPolicySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingTimeoutSettingInput)(nil)).Elem(), GetRouteAdvancedSettingTimeoutSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteAdvancedSettingUrlRewriteSettingInput)(nil)).Elem(), GetRouteAdvancedSettingUrlRewriteSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteCustomDomainInput)(nil)).Elem(), GetRouteCustomDomainArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteCustomDomainArrayInput)(nil)).Elem(), GetRouteCustomDomainArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteDomainInput)(nil)).Elem(), GetRouteDomainArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteDomainArrayInput)(nil)).Elem(), GetRouteDomainArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteFallbackSettingInput)(nil)).Elem(), GetRouteFallbackSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteFallbackSettingFallbackUpstreamInput)(nil)).Elem(), GetRouteFallbackSettingFallbackUpstreamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteFallbackSettingFallbackUpstreamArrayInput)(nil)).Elem(), GetRouteFallbackSettingFallbackUpstreamArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsInput)(nil)).Elem(), GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRuleInput)(nil)).Elem(), GetRouteMatchRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRuleHeaderInput)(nil)).Elem(), GetRouteMatchRuleHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRuleHeaderArrayInput)(nil)).Elem(), GetRouteMatchRuleHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRuleHeaderValueInput)(nil)).Elem(), GetRouteMatchRuleHeaderValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRulePathInput)(nil)).Elem(), GetRouteMatchRulePathArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRuleQueryStringInput)(nil)).Elem(), GetRouteMatchRuleQueryStringArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRuleQueryStringArrayInput)(nil)).Elem(), GetRouteMatchRuleQueryStringArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteMatchRuleQueryStringValueInput)(nil)).Elem(), GetRouteMatchRuleQueryStringValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteUpstreamListInput)(nil)).Elem(), GetRouteUpstreamListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteUpstreamListArrayInput)(nil)).Elem(), GetRouteUpstreamListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteUpstreamListAiProviderSettingsInput)(nil)).Elem(), GetRouteUpstreamListAiProviderSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUpstreamBackendTargetInput)(nil)).Elem(), GetUpstreamBackendTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUpstreamBackendTargetArrayInput)(nil)).Elem(), GetUpstreamBackendTargetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUpstreamCircuitBreakingSettingsInput)(nil)).Elem(), GetUpstreamCircuitBreakingSettingsArgs{})
@@ -10822,6 +16364,52 @@ func init() {
 	pulumi.RegisterOutputType(GatewayTraceSpecApmTraceSpecPtrOutput{})
 	pulumi.RegisterOutputType(GatewayTraceSpecTlsTraceSpecOutput{})
 	pulumi.RegisterOutputType(GatewayTraceSpecTlsTraceSpecPtrOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingPtrOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingCorsPolicySettingOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingCorsPolicySettingPtrOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingCorsPolicySettingAllowOriginOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingHeaderOperationOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingHeaderOperationArrayOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingMirrorPolicyOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingMirrorPolicyArrayOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingMirrorPolicyPercentOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingMirrorPolicyPercentPtrOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingMirrorPolicyUpstreamOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingMirrorPolicyUpstreamPtrOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingRetryPolicySettingOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingRetryPolicySettingPtrOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingTimeoutSettingOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingTimeoutSettingPtrOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingUrlRewriteSettingOutput{})
+	pulumi.RegisterOutputType(RouteAdvancedSettingUrlRewriteSettingPtrOutput{})
+	pulumi.RegisterOutputType(RouteCustomDomainOutput{})
+	pulumi.RegisterOutputType(RouteCustomDomainArrayOutput{})
+	pulumi.RegisterOutputType(RouteDomainOutput{})
+	pulumi.RegisterOutputType(RouteDomainArrayOutput{})
+	pulumi.RegisterOutputType(RouteFallbackSettingOutput{})
+	pulumi.RegisterOutputType(RouteFallbackSettingPtrOutput{})
+	pulumi.RegisterOutputType(RouteFallbackSettingFallbackUpstreamOutput{})
+	pulumi.RegisterOutputType(RouteFallbackSettingFallbackUpstreamArrayOutput{})
+	pulumi.RegisterOutputType(RouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput{})
+	pulumi.RegisterOutputType(RouteFallbackSettingFallbackUpstreamAiProviderSettingsPtrOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleOutput{})
+	pulumi.RegisterOutputType(RouteMatchRulePtrOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleHeaderOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleHeaderArrayOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleHeaderValueOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleHeaderValuePtrOutput{})
+	pulumi.RegisterOutputType(RouteMatchRulePathOutput{})
+	pulumi.RegisterOutputType(RouteMatchRulePathPtrOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleQueryStringOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleQueryStringArrayOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleQueryStringValueOutput{})
+	pulumi.RegisterOutputType(RouteMatchRuleQueryStringValuePtrOutput{})
+	pulumi.RegisterOutputType(RouteUpstreamListOutput{})
+	pulumi.RegisterOutputType(RouteUpstreamListArrayOutput{})
+	pulumi.RegisterOutputType(RouteUpstreamListAiProviderSettingsOutput{})
+	pulumi.RegisterOutputType(RouteUpstreamListAiProviderSettingsPtrOutput{})
 	pulumi.RegisterOutputType(UpstreamBackendTargetOutput{})
 	pulumi.RegisterOutputType(UpstreamBackendTargetArrayOutput{})
 	pulumi.RegisterOutputType(UpstreamCircuitBreakingSettingsOutput{})
@@ -10897,6 +16485,38 @@ func init() {
 	pulumi.RegisterOutputType(GetGatewayTraceSpecOutput{})
 	pulumi.RegisterOutputType(GetGatewayTraceSpecApmTraceSpecOutput{})
 	pulumi.RegisterOutputType(GetGatewayTraceSpecTlsTraceSpecOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingCorsPolicySettingOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingCorsPolicySettingAllowOriginOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingCorsPolicySettingAllowOriginArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingHeaderOperationOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingHeaderOperationArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingMirrorPolicyOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingMirrorPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingMirrorPolicyPercentOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingMirrorPolicyUpstreamOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingRetryPolicySettingOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingTimeoutSettingOutput{})
+	pulumi.RegisterOutputType(GetRouteAdvancedSettingUrlRewriteSettingOutput{})
+	pulumi.RegisterOutputType(GetRouteCustomDomainOutput{})
+	pulumi.RegisterOutputType(GetRouteCustomDomainArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteDomainOutput{})
+	pulumi.RegisterOutputType(GetRouteDomainArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteFallbackSettingOutput{})
+	pulumi.RegisterOutputType(GetRouteFallbackSettingFallbackUpstreamOutput{})
+	pulumi.RegisterOutputType(GetRouteFallbackSettingFallbackUpstreamArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteFallbackSettingFallbackUpstreamAiProviderSettingsOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRuleOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRuleHeaderOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRuleHeaderArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRuleHeaderValueOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRulePathOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRuleQueryStringOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRuleQueryStringArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteMatchRuleQueryStringValueOutput{})
+	pulumi.RegisterOutputType(GetRouteUpstreamListOutput{})
+	pulumi.RegisterOutputType(GetRouteUpstreamListArrayOutput{})
+	pulumi.RegisterOutputType(GetRouteUpstreamListAiProviderSettingsOutput{})
 	pulumi.RegisterOutputType(GetUpstreamBackendTargetOutput{})
 	pulumi.RegisterOutputType(GetUpstreamBackendTargetArrayOutput{})
 	pulumi.RegisterOutputType(GetUpstreamCircuitBreakingSettingsOutput{})

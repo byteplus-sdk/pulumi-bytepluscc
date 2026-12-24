@@ -55,6 +55,52 @@ __all__ = [
     'GatewayTraceSpecApmTraceSpecArgsDict',
     'GatewayTraceSpecTlsTraceSpecArgs',
     'GatewayTraceSpecTlsTraceSpecArgsDict',
+    'RouteAdvancedSettingArgs',
+    'RouteAdvancedSettingArgsDict',
+    'RouteAdvancedSettingCorsPolicySettingArgs',
+    'RouteAdvancedSettingCorsPolicySettingArgsDict',
+    'RouteAdvancedSettingCorsPolicySettingAllowOriginArgs',
+    'RouteAdvancedSettingCorsPolicySettingAllowOriginArgsDict',
+    'RouteAdvancedSettingHeaderOperationArgs',
+    'RouteAdvancedSettingHeaderOperationArgsDict',
+    'RouteAdvancedSettingMirrorPolicyArgs',
+    'RouteAdvancedSettingMirrorPolicyArgsDict',
+    'RouteAdvancedSettingMirrorPolicyPercentArgs',
+    'RouteAdvancedSettingMirrorPolicyPercentArgsDict',
+    'RouteAdvancedSettingMirrorPolicyUpstreamArgs',
+    'RouteAdvancedSettingMirrorPolicyUpstreamArgsDict',
+    'RouteAdvancedSettingRetryPolicySettingArgs',
+    'RouteAdvancedSettingRetryPolicySettingArgsDict',
+    'RouteAdvancedSettingTimeoutSettingArgs',
+    'RouteAdvancedSettingTimeoutSettingArgsDict',
+    'RouteAdvancedSettingUrlRewriteSettingArgs',
+    'RouteAdvancedSettingUrlRewriteSettingArgsDict',
+    'RouteCustomDomainArgs',
+    'RouteCustomDomainArgsDict',
+    'RouteDomainArgs',
+    'RouteDomainArgsDict',
+    'RouteFallbackSettingArgs',
+    'RouteFallbackSettingArgsDict',
+    'RouteFallbackSettingFallbackUpstreamArgs',
+    'RouteFallbackSettingFallbackUpstreamArgsDict',
+    'RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs',
+    'RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgsDict',
+    'RouteMatchRuleArgs',
+    'RouteMatchRuleArgsDict',
+    'RouteMatchRuleHeaderArgs',
+    'RouteMatchRuleHeaderArgsDict',
+    'RouteMatchRuleHeaderValueArgs',
+    'RouteMatchRuleHeaderValueArgsDict',
+    'RouteMatchRulePathArgs',
+    'RouteMatchRulePathArgsDict',
+    'RouteMatchRuleQueryStringArgs',
+    'RouteMatchRuleQueryStringArgsDict',
+    'RouteMatchRuleQueryStringValueArgs',
+    'RouteMatchRuleQueryStringValueArgsDict',
+    'RouteUpstreamListArgs',
+    'RouteUpstreamListArgsDict',
+    'RouteUpstreamListAiProviderSettingsArgs',
+    'RouteUpstreamListAiProviderSettingsArgsDict',
     'UpstreamBackendTargetArgs',
     'UpstreamBackendTargetArgsDict',
     'UpstreamCircuitBreakingSettingsArgs',
@@ -1295,6 +1341,1531 @@ class GatewayTraceSpecTlsTraceSpecArgs:
     @trace_id.setter
     def trace_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "trace_id", value)
+
+
+class RouteAdvancedSettingArgsDict(TypedDict):
+    cors_policy_setting: NotRequired[pulumi.Input[Optional['RouteAdvancedSettingCorsPolicySettingArgsDict']]]
+    """
+    CORS Settings
+    """
+    header_operations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingHeaderOperationArgsDict']]]]]
+    """
+    Edit Request Header. Length limit: 0–5
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+    mirror_policies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingMirrorPolicyArgsDict']]]]]
+    """
+    Traffic Mirroring. Length limit: 0–1
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+    retry_policy_setting: NotRequired[pulumi.Input[Optional['RouteAdvancedSettingRetryPolicySettingArgsDict']]]
+    """
+    Retry settings
+    """
+    timeout_setting: NotRequired[pulumi.Input[Optional['RouteAdvancedSettingTimeoutSettingArgsDict']]]
+    """
+    Timeout settings
+    """
+    url_rewrite_setting: NotRequired[pulumi.Input[Optional['RouteAdvancedSettingUrlRewriteSettingArgsDict']]]
+    """
+    URL rewrite settings
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingArgs:
+    def __init__(__self__, *,
+                 cors_policy_setting: pulumi.Input[Optional['RouteAdvancedSettingCorsPolicySettingArgs']] = None,
+                 header_operations: pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingHeaderOperationArgs']]]] = None,
+                 mirror_policies: pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingMirrorPolicyArgs']]]] = None,
+                 retry_policy_setting: pulumi.Input[Optional['RouteAdvancedSettingRetryPolicySettingArgs']] = None,
+                 timeout_setting: pulumi.Input[Optional['RouteAdvancedSettingTimeoutSettingArgs']] = None,
+                 url_rewrite_setting: pulumi.Input[Optional['RouteAdvancedSettingUrlRewriteSettingArgs']] = None):
+        """
+        :param pulumi.Input['RouteAdvancedSettingCorsPolicySettingArgs'] cors_policy_setting: CORS Settings
+        :param pulumi.Input[Sequence[pulumi.Input['RouteAdvancedSettingHeaderOperationArgs']]] header_operations: Edit Request Header. Length limit: 0–5
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[Sequence[pulumi.Input['RouteAdvancedSettingMirrorPolicyArgs']]] mirror_policies: Traffic Mirroring. Length limit: 0–1
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input['RouteAdvancedSettingRetryPolicySettingArgs'] retry_policy_setting: Retry settings
+        :param pulumi.Input['RouteAdvancedSettingTimeoutSettingArgs'] timeout_setting: Timeout settings
+        :param pulumi.Input['RouteAdvancedSettingUrlRewriteSettingArgs'] url_rewrite_setting: URL rewrite settings
+        """
+        if cors_policy_setting is not None:
+            pulumi.set(__self__, "cors_policy_setting", cors_policy_setting)
+        if header_operations is not None:
+            pulumi.set(__self__, "header_operations", header_operations)
+        if mirror_policies is not None:
+            pulumi.set(__self__, "mirror_policies", mirror_policies)
+        if retry_policy_setting is not None:
+            pulumi.set(__self__, "retry_policy_setting", retry_policy_setting)
+        if timeout_setting is not None:
+            pulumi.set(__self__, "timeout_setting", timeout_setting)
+        if url_rewrite_setting is not None:
+            pulumi.set(__self__, "url_rewrite_setting", url_rewrite_setting)
+
+    @_builtins.property
+    @pulumi.getter(name="corsPolicySetting")
+    def cors_policy_setting(self) -> pulumi.Input[Optional['RouteAdvancedSettingCorsPolicySettingArgs']]:
+        """
+        CORS Settings
+        """
+        return pulumi.get(self, "cors_policy_setting")
+
+    @cors_policy_setting.setter
+    def cors_policy_setting(self, value: pulumi.Input[Optional['RouteAdvancedSettingCorsPolicySettingArgs']]):
+        pulumi.set(self, "cors_policy_setting", value)
+
+    @_builtins.property
+    @pulumi.getter(name="headerOperations")
+    def header_operations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingHeaderOperationArgs']]]]:
+        """
+        Edit Request Header. Length limit: 0–5
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "header_operations")
+
+    @header_operations.setter
+    def header_operations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingHeaderOperationArgs']]]]):
+        pulumi.set(self, "header_operations", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mirrorPolicies")
+    def mirror_policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingMirrorPolicyArgs']]]]:
+        """
+        Traffic Mirroring. Length limit: 0–1
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "mirror_policies")
+
+    @mirror_policies.setter
+    def mirror_policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingMirrorPolicyArgs']]]]):
+        pulumi.set(self, "mirror_policies", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retryPolicySetting")
+    def retry_policy_setting(self) -> pulumi.Input[Optional['RouteAdvancedSettingRetryPolicySettingArgs']]:
+        """
+        Retry settings
+        """
+        return pulumi.get(self, "retry_policy_setting")
+
+    @retry_policy_setting.setter
+    def retry_policy_setting(self, value: pulumi.Input[Optional['RouteAdvancedSettingRetryPolicySettingArgs']]):
+        pulumi.set(self, "retry_policy_setting", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timeoutSetting")
+    def timeout_setting(self) -> pulumi.Input[Optional['RouteAdvancedSettingTimeoutSettingArgs']]:
+        """
+        Timeout settings
+        """
+        return pulumi.get(self, "timeout_setting")
+
+    @timeout_setting.setter
+    def timeout_setting(self, value: pulumi.Input[Optional['RouteAdvancedSettingTimeoutSettingArgs']]):
+        pulumi.set(self, "timeout_setting", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urlRewriteSetting")
+    def url_rewrite_setting(self) -> pulumi.Input[Optional['RouteAdvancedSettingUrlRewriteSettingArgs']]:
+        """
+        URL rewrite settings
+        """
+        return pulumi.get(self, "url_rewrite_setting")
+
+    @url_rewrite_setting.setter
+    def url_rewrite_setting(self, value: pulumi.Input[Optional['RouteAdvancedSettingUrlRewriteSettingArgs']]):
+        pulumi.set(self, "url_rewrite_setting", value)
+
+
+class RouteAdvancedSettingCorsPolicySettingArgsDict(TypedDict):
+    allow_credentials: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Send Credentials. Default: false
+    """
+    allow_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Allowed Non-Simple Request Headers
+    """
+    allow_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+    """
+    allow_origins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingCorsPolicySettingAllowOriginArgsDict']]]]]
+    """
+    Allowed Origin
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable
+    """
+    expose_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Non-simple response headers allowed for client access
+    """
+    max_age: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingCorsPolicySettingArgs:
+    def __init__(__self__, *,
+                 allow_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_origins: pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingCorsPolicySettingAllowOriginArgs']]]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 expose_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_age: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] allow_credentials: Send Credentials. Default: false
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_headers: Allowed Non-Simple Request Headers
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_methods: Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+        :param pulumi.Input[Sequence[pulumi.Input['RouteAdvancedSettingCorsPolicySettingAllowOriginArgs']]] allow_origins: Allowed Origin
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[_builtins.bool] enable: Enable
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] expose_headers: Non-simple response headers allowed for client access
+        :param pulumi.Input[_builtins.int] max_age: Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+        """
+        if allow_credentials is not None:
+            pulumi.set(__self__, "allow_credentials", allow_credentials)
+        if allow_headers is not None:
+            pulumi.set(__self__, "allow_headers", allow_headers)
+        if allow_methods is not None:
+            pulumi.set(__self__, "allow_methods", allow_methods)
+        if allow_origins is not None:
+            pulumi.set(__self__, "allow_origins", allow_origins)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if expose_headers is not None:
+            pulumi.set(__self__, "expose_headers", expose_headers)
+        if max_age is not None:
+            pulumi.set(__self__, "max_age", max_age)
+
+    @_builtins.property
+    @pulumi.getter(name="allowCredentials")
+    def allow_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Send Credentials. Default: false
+        """
+        return pulumi.get(self, "allow_credentials")
+
+    @allow_credentials.setter
+    def allow_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_credentials", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowHeaders")
+    def allow_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Allowed Non-Simple Request Headers
+        """
+        return pulumi.get(self, "allow_headers")
+
+    @allow_headers.setter
+    def allow_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allow_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowMethods")
+    def allow_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+        """
+        return pulumi.get(self, "allow_methods")
+
+    @allow_methods.setter
+    def allow_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allow_methods", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowOrigins")
+    def allow_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingCorsPolicySettingAllowOriginArgs']]]]:
+        """
+        Allowed Origin
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "allow_origins")
+
+    @allow_origins.setter
+    def allow_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RouteAdvancedSettingCorsPolicySettingAllowOriginArgs']]]]):
+        pulumi.set(self, "allow_origins", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exposeHeaders")
+    def expose_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Non-simple response headers allowed for client access
+        """
+        return pulumi.get(self, "expose_headers")
+
+    @expose_headers.setter
+    def expose_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "expose_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAge")
+    def max_age(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+        """
+        return pulumi.get(self, "max_age")
+
+    @max_age.setter
+    def max_age(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_age", value)
+
+
+class RouteAdvancedSettingCorsPolicySettingAllowOriginArgsDict(TypedDict):
+    match_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match Type. Options: exact: exact match; regex: regex match
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CORS List
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingCorsPolicySettingAllowOriginArgs:
+    def __init__(__self__, *,
+                 match_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] match_type: Match Type. Options: exact: exact match; regex: regex match
+        :param pulumi.Input[_builtins.str] value: CORS List
+        """
+        if match_type is not None:
+            pulumi.set(__self__, "match_type", match_type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchType")
+    def match_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match Type. Options: exact: exact match; regex: regex match
+        """
+        return pulumi.get(self, "match_type")
+
+    @match_type.setter
+    def match_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CORS List
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class RouteAdvancedSettingHeaderOperationArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+    """
+    operation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Operation. Options: set: overwrite; add: append; remove: remove
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingHeaderOperationArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 operation: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+        :param pulumi.Input[_builtins.str] operation: Operation. Options: set: overwrite; add: append; remove: remove
+        :param pulumi.Input[_builtins.str] value: Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if operation is not None:
+            pulumi.set(__self__, "operation", operation)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def operation(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Operation. Options: set: overwrite; add: append; remove: remove
+        """
+        return pulumi.get(self, "operation")
+
+    @operation.setter
+    def operation(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "operation", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class RouteAdvancedSettingMirrorPolicyArgsDict(TypedDict):
+    percent: NotRequired[pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyPercentArgsDict']]]
+    """
+    Ratio
+    """
+    upstream: NotRequired[pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyUpstreamArgsDict']]]
+    """
+    Upstream。
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingMirrorPolicyArgs:
+    def __init__(__self__, *,
+                 percent: pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyPercentArgs']] = None,
+                 upstream: pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyUpstreamArgs']] = None):
+        """
+        :param pulumi.Input['RouteAdvancedSettingMirrorPolicyPercentArgs'] percent: Ratio
+        :param pulumi.Input['RouteAdvancedSettingMirrorPolicyUpstreamArgs'] upstream: Upstream。
+        """
+        if percent is not None:
+            pulumi.set(__self__, "percent", percent)
+        if upstream is not None:
+            pulumi.set(__self__, "upstream", upstream)
+
+    @_builtins.property
+    @pulumi.getter
+    def percent(self) -> pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyPercentArgs']]:
+        """
+        Ratio
+        """
+        return pulumi.get(self, "percent")
+
+    @percent.setter
+    def percent(self, value: pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyPercentArgs']]):
+        pulumi.set(self, "percent", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def upstream(self) -> pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyUpstreamArgs']]:
+        """
+        Upstream。
+        """
+        return pulumi.get(self, "upstream")
+
+    @upstream.setter
+    def upstream(self, value: pulumi.Input[Optional['RouteAdvancedSettingMirrorPolicyUpstreamArgs']]):
+        pulumi.set(self, "upstream", value)
+
+
+class RouteAdvancedSettingMirrorPolicyPercentArgsDict(TypedDict):
+    value: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Ratio Value. Allowed range: 0–100
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingMirrorPolicyPercentArgs:
+    def __init__(__self__, *,
+                 value: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.float] value: Ratio Value. Allowed range: 0–100
+        """
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Ratio Value. Allowed range: 0–100
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "value", value)
+
+
+class RouteAdvancedSettingMirrorPolicyUpstreamArgsDict(TypedDict):
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Upstream Type
+    """
+    upstream_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Upstream ID。
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Canary Version
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingMirrorPolicyUpstreamArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Upstream Type
+        :param pulumi.Input[_builtins.str] upstream_id: Upstream ID。
+        :param pulumi.Input[_builtins.str] version: Canary Version
+        """
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if upstream_id is not None:
+            pulumi.set(__self__, "upstream_id", upstream_id)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Upstream Type
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="upstreamId")
+    def upstream_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Upstream ID。
+        """
+        return pulumi.get(self, "upstream_id")
+
+    @upstream_id.setter
+    def upstream_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "upstream_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Canary Version
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+
+class RouteAdvancedSettingRetryPolicySettingArgsDict(TypedDict):
+    attempts: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Retry Count
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable
+    """
+    http_codes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Status code
+    """
+    retry_ons: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingRetryPolicySettingArgs:
+    def __init__(__self__, *,
+                 attempts: pulumi.Input[Optional[_builtins.int]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 http_codes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 retry_ons: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.int] attempts: Retry Count
+        :param pulumi.Input[_builtins.bool] enable: Enable
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] http_codes: Status code
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retry_ons: Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+        """
+        if attempts is not None:
+            pulumi.set(__self__, "attempts", attempts)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if http_codes is not None:
+            pulumi.set(__self__, "http_codes", http_codes)
+        if retry_ons is not None:
+            pulumi.set(__self__, "retry_ons", retry_ons)
+
+    @_builtins.property
+    @pulumi.getter
+    def attempts(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Retry Count
+        """
+        return pulumi.get(self, "attempts")
+
+    @attempts.setter
+    def attempts(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "attempts", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="httpCodes")
+    def http_codes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Status code
+        """
+        return pulumi.get(self, "http_codes")
+
+    @http_codes.setter
+    def http_codes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "http_codes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retryOns")
+    def retry_ons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+        """
+        return pulumi.get(self, "retry_ons")
+
+    @retry_ons.setter
+    def retry_ons(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "retry_ons", value)
+
+
+class RouteAdvancedSettingTimeoutSettingArgsDict(TypedDict):
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable
+    """
+    timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Timeout Duration (seconds)
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingTimeoutSettingArgs:
+    def __init__(__self__, *,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 timeout: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable: Enable
+        :param pulumi.Input[_builtins.int] timeout: Timeout Duration (seconds)
+        """
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if timeout is not None:
+            pulumi.set(__self__, "timeout", timeout)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Timeout Duration (seconds)
+        """
+        return pulumi.get(self, "timeout")
+
+    @timeout.setter
+    def timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "timeout", value)
+
+
+class RouteAdvancedSettingUrlRewriteSettingArgsDict(TypedDict):
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable
+    """
+    url_rewrite: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+    """
+
+@pulumi.input_type
+class RouteAdvancedSettingUrlRewriteSettingArgs:
+    def __init__(__self__, *,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 url_rewrite: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable: Enable
+        :param pulumi.Input[_builtins.str] url_rewrite: Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+        """
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if url_rewrite is not None:
+            pulumi.set(__self__, "url_rewrite", url_rewrite)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urlRewrite")
+    def url_rewrite(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+        """
+        return pulumi.get(self, "url_rewrite")
+
+    @url_rewrite.setter
+    def url_rewrite(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url_rewrite", value)
+
+
+class RouteCustomDomainArgsDict(TypedDict):
+    domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom Domain Name
+    """
+    domain_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom Domain Name ID
+    """
+
+@pulumi.input_type
+class RouteCustomDomainArgs:
+    def __init__(__self__, *,
+                 domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] domain: Custom Domain Name
+        :param pulumi.Input[_builtins.str] domain_id: Custom Domain Name ID
+        """
+        if domain is not None:
+            pulumi.set(__self__, "domain", domain)
+        if domain_id is not None:
+            pulumi.set(__self__, "domain_id", domain_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom Domain Name
+        """
+        return pulumi.get(self, "domain")
+
+    @domain.setter
+    def domain(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="domainId")
+    def domain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom Domain Name ID
+        """
+        return pulumi.get(self, "domain_id")
+
+    @domain_id.setter
+    def domain_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain_id", value)
+
+
+class RouteDomainArgsDict(TypedDict):
+    domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Domain Name
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type. Values: public: public network. private: private network.
+    """
+
+@pulumi.input_type
+class RouteDomainArgs:
+    def __init__(__self__, *,
+                 domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] domain: Domain Name
+        :param pulumi.Input[_builtins.str] type: Type. Values: public: public network. private: private network.
+        """
+        if domain is not None:
+            pulumi.set(__self__, "domain", domain)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Domain Name
+        """
+        return pulumi.get(self, "domain")
+
+    @domain.setter
+    def domain(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type. Values: public: public network. private: private network.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class RouteFallbackSettingArgsDict(TypedDict):
+    conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable
+    """
+    fallback_upstreams: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RouteFallbackSettingFallbackUpstreamArgsDict']]]]]
+    """
+    Fallback Upstream List. Maximum: 1
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+
+@pulumi.input_type
+class RouteFallbackSettingArgs:
+    def __init__(__self__, *,
+                 conditions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 fallback_upstreams: pulumi.Input[Optional[Sequence[pulumi.Input['RouteFallbackSettingFallbackUpstreamArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] conditions: Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+        :param pulumi.Input[_builtins.bool] enable: Enable
+        :param pulumi.Input[Sequence[pulumi.Input['RouteFallbackSettingFallbackUpstreamArgs']]] fallback_upstreams: Fallback Upstream List. Maximum: 1
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if fallback_upstreams is not None:
+            pulumi.set(__self__, "fallback_upstreams", fallback_upstreams)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+        """
+        return pulumi.get(self, "conditions")
+
+    @conditions.setter
+    def conditions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "conditions", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fallbackUpstreams")
+    def fallback_upstreams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RouteFallbackSettingFallbackUpstreamArgs']]]]:
+        """
+        Fallback Upstream List. Maximum: 1
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "fallback_upstreams")
+
+    @fallback_upstreams.setter
+    def fallback_upstreams(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RouteFallbackSettingFallbackUpstreamArgs']]]]):
+        pulumi.set(self, "fallback_upstreams", value)
+
+
+class RouteFallbackSettingFallbackUpstreamArgsDict(TypedDict):
+    ai_provider_settings: NotRequired[pulumi.Input[Optional['RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgsDict']]]
+    """
+    AI model configuration
+    """
+    upstream_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Upstream ID。
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Canary Version
+    """
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Weight. Value range: 1–10000.
+    """
+
+@pulumi.input_type
+class RouteFallbackSettingFallbackUpstreamArgs:
+    def __init__(__self__, *,
+                 ai_provider_settings: pulumi.Input[Optional['RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs']] = None,
+                 upstream_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input['RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs'] ai_provider_settings: AI model configuration
+        :param pulumi.Input[_builtins.str] upstream_id: Upstream ID。
+        :param pulumi.Input[_builtins.str] version: Canary Version
+        :param pulumi.Input[_builtins.int] weight: Weight. Value range: 1–10000.
+        """
+        if ai_provider_settings is not None:
+            pulumi.set(__self__, "ai_provider_settings", ai_provider_settings)
+        if upstream_id is not None:
+            pulumi.set(__self__, "upstream_id", upstream_id)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="aiProviderSettings")
+    def ai_provider_settings(self) -> pulumi.Input[Optional['RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs']]:
+        """
+        AI model configuration
+        """
+        return pulumi.get(self, "ai_provider_settings")
+
+    @ai_provider_settings.setter
+    def ai_provider_settings(self, value: pulumi.Input[Optional['RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs']]):
+        pulumi.set(self, "ai_provider_settings", value)
+
+    @_builtins.property
+    @pulumi.getter(name="upstreamId")
+    def upstream_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Upstream ID。
+        """
+        return pulumi.get(self, "upstream_id")
+
+    @upstream_id.setter
+    def upstream_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "upstream_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Canary Version
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Weight. Value range: 1–10000.
+        """
+        return pulumi.get(self, "weight")
+
+    @weight.setter
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "weight", value)
+
+
+class RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgsDict(TypedDict):
+    model: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Target Model
+    """
+    target_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Target path
+    """
+
+@pulumi.input_type
+class RouteFallbackSettingFallbackUpstreamAiProviderSettingsArgs:
+    def __init__(__self__, *,
+                 model: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] model: Target Model
+        :param pulumi.Input[_builtins.str] target_path: Target path
+        """
+        if model is not None:
+            pulumi.set(__self__, "model", model)
+        if target_path is not None:
+            pulumi.set(__self__, "target_path", target_path)
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target Model
+        """
+        return pulumi.get(self, "model")
+
+    @model.setter
+    def model(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "model", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetPath")
+    def target_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target path
+        """
+        return pulumi.get(self, "target_path")
+
+    @target_path.setter
+    def target_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_path", value)
+
+
+class RouteMatchRuleArgsDict(TypedDict):
+    headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleHeaderArgsDict']]]]]
+    """
+    Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+    methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+    """
+    path: NotRequired[pulumi.Input[Optional['RouteMatchRulePathArgsDict']]]
+    """
+    Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+    """
+    query_strings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleQueryStringArgsDict']]]]]
+    """
+    Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+
+@pulumi.input_type
+class RouteMatchRuleArgs:
+    def __init__(__self__, *,
+                 headers: pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleHeaderArgs']]]] = None,
+                 methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 path: pulumi.Input[Optional['RouteMatchRulePathArgs']] = None,
+                 query_strings: pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleQueryStringArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['RouteMatchRuleHeaderArgs']]] headers: Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] methods: Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+        :param pulumi.Input['RouteMatchRulePathArgs'] path: Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+        :param pulumi.Input[Sequence[pulumi.Input['RouteMatchRuleQueryStringArgs']]] query_strings: Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        if headers is not None:
+            pulumi.set(__self__, "headers", headers)
+        if methods is not None:
+            pulumi.set(__self__, "methods", methods)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if query_strings is not None:
+            pulumi.set(__self__, "query_strings", query_strings)
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleHeaderArgs']]]]:
+        """
+        Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "headers")
+
+    @headers.setter
+    def headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleHeaderArgs']]]]):
+        pulumi.set(self, "headers", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+        """
+        return pulumi.get(self, "methods")
+
+    @methods.setter
+    def methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "methods", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional['RouteMatchRulePathArgs']]:
+        """
+        Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional['RouteMatchRulePathArgs']]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="queryStrings")
+    def query_strings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleQueryStringArgs']]]]:
+        """
+        Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "query_strings")
+
+    @query_strings.setter
+    def query_strings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RouteMatchRuleQueryStringArgs']]]]):
+        pulumi.set(self, "query_strings", value)
+
+
+class RouteMatchRuleHeaderArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match Key
+    """
+    value: NotRequired[pulumi.Input[Optional['RouteMatchRuleHeaderValueArgsDict']]]
+    """
+    Match Value
+    """
+
+@pulumi.input_type
+class RouteMatchRuleHeaderArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional['RouteMatchRuleHeaderValueArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Match Key
+        :param pulumi.Input['RouteMatchRuleHeaderValueArgs'] value: Match Value
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match Key
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional['RouteMatchRuleHeaderValueArgs']]:
+        """
+        Match Value
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional['RouteMatchRuleHeaderValueArgs']]):
+        pulumi.set(self, "value", value)
+
+
+class RouteMatchRuleHeaderValueArgsDict(TypedDict):
+    match_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+    """
+    match_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+    """
+
+@pulumi.input_type
+class RouteMatchRuleHeaderValueArgs:
+    def __init__(__self__, *,
+                 match_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] match_content: Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+        :param pulumi.Input[_builtins.str] match_type: Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+        """
+        if match_content is not None:
+            pulumi.set(__self__, "match_content", match_content)
+        if match_type is not None:
+            pulumi.set(__self__, "match_type", match_type)
+
+    @_builtins.property
+    @pulumi.getter(name="matchContent")
+    def match_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+        """
+        return pulumi.get(self, "match_content")
+
+    @match_content.setter
+    def match_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchType")
+    def match_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+        """
+        return pulumi.get(self, "match_type")
+
+    @match_type.setter
+    def match_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_type", value)
+
+
+class RouteMatchRulePathArgsDict(TypedDict):
+    match_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+    """
+    match_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+    """
+
+@pulumi.input_type
+class RouteMatchRulePathArgs:
+    def __init__(__self__, *,
+                 match_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] match_content: Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+        :param pulumi.Input[_builtins.str] match_type: Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+        """
+        if match_content is not None:
+            pulumi.set(__self__, "match_content", match_content)
+        if match_type is not None:
+            pulumi.set(__self__, "match_type", match_type)
+
+    @_builtins.property
+    @pulumi.getter(name="matchContent")
+    def match_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+        """
+        return pulumi.get(self, "match_content")
+
+    @match_content.setter
+    def match_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchType")
+    def match_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+        """
+        return pulumi.get(self, "match_type")
+
+    @match_type.setter
+    def match_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_type", value)
+
+
+class RouteMatchRuleQueryStringArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match Key
+    """
+    value: NotRequired[pulumi.Input[Optional['RouteMatchRuleQueryStringValueArgsDict']]]
+    """
+    Match Value
+    """
+
+@pulumi.input_type
+class RouteMatchRuleQueryStringArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional['RouteMatchRuleQueryStringValueArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Match Key
+        :param pulumi.Input['RouteMatchRuleQueryStringValueArgs'] value: Match Value
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match Key
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional['RouteMatchRuleQueryStringValueArgs']]:
+        """
+        Match Value
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional['RouteMatchRuleQueryStringValueArgs']]):
+        pulumi.set(self, "value", value)
+
+
+class RouteMatchRuleQueryStringValueArgsDict(TypedDict):
+    match_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+    """
+    match_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+    """
+
+@pulumi.input_type
+class RouteMatchRuleQueryStringValueArgs:
+    def __init__(__self__, *,
+                 match_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] match_content: Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+        :param pulumi.Input[_builtins.str] match_type: Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+        """
+        if match_content is not None:
+            pulumi.set(__self__, "match_content", match_content)
+        if match_type is not None:
+            pulumi.set(__self__, "match_type", match_type)
+
+    @_builtins.property
+    @pulumi.getter(name="matchContent")
+    def match_content(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+        """
+        return pulumi.get(self, "match_content")
+
+    @match_content.setter
+    def match_content(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="matchType")
+    def match_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+        """
+        return pulumi.get(self, "match_type")
+
+    @match_type.setter
+    def match_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "match_type", value)
+
+
+class RouteUpstreamListArgsDict(TypedDict):
+    ai_provider_settings: NotRequired[pulumi.Input[Optional['RouteUpstreamListAiProviderSettingsArgsDict']]]
+    """
+    AI model configuration
+    """
+    upstream_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Upstream ID。
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Canary Version
+    """
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Weight. Value range: 1–10000.
+    """
+
+@pulumi.input_type
+class RouteUpstreamListArgs:
+    def __init__(__self__, *,
+                 ai_provider_settings: pulumi.Input[Optional['RouteUpstreamListAiProviderSettingsArgs']] = None,
+                 upstream_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input['RouteUpstreamListAiProviderSettingsArgs'] ai_provider_settings: AI model configuration
+        :param pulumi.Input[_builtins.str] upstream_id: Upstream ID。
+        :param pulumi.Input[_builtins.str] version: Canary Version
+        :param pulumi.Input[_builtins.int] weight: Weight. Value range: 1–10000.
+        """
+        if ai_provider_settings is not None:
+            pulumi.set(__self__, "ai_provider_settings", ai_provider_settings)
+        if upstream_id is not None:
+            pulumi.set(__self__, "upstream_id", upstream_id)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="aiProviderSettings")
+    def ai_provider_settings(self) -> pulumi.Input[Optional['RouteUpstreamListAiProviderSettingsArgs']]:
+        """
+        AI model configuration
+        """
+        return pulumi.get(self, "ai_provider_settings")
+
+    @ai_provider_settings.setter
+    def ai_provider_settings(self, value: pulumi.Input[Optional['RouteUpstreamListAiProviderSettingsArgs']]):
+        pulumi.set(self, "ai_provider_settings", value)
+
+    @_builtins.property
+    @pulumi.getter(name="upstreamId")
+    def upstream_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Upstream ID。
+        """
+        return pulumi.get(self, "upstream_id")
+
+    @upstream_id.setter
+    def upstream_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "upstream_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Canary Version
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Weight. Value range: 1–10000.
+        """
+        return pulumi.get(self, "weight")
+
+    @weight.setter
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "weight", value)
+
+
+class RouteUpstreamListAiProviderSettingsArgsDict(TypedDict):
+    model: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Target Model
+    """
+    target_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Target path
+    """
+
+@pulumi.input_type
+class RouteUpstreamListAiProviderSettingsArgs:
+    def __init__(__self__, *,
+                 model: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] model: Target Model
+        :param pulumi.Input[_builtins.str] target_path: Target path
+        """
+        if model is not None:
+            pulumi.set(__self__, "model", model)
+        if target_path is not None:
+            pulumi.set(__self__, "target_path", target_path)
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target Model
+        """
+        return pulumi.get(self, "model")
+
+    @model.setter
+    def model(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "model", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetPath")
+    def target_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target path
+        """
+        return pulumi.get(self, "target_path")
+
+    @target_path.setter
+    def target_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_path", value)
 
 
 class UpstreamBackendTargetArgsDict(TypedDict):

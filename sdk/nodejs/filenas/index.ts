@@ -25,6 +25,16 @@ export const getMountPoints: typeof import("./getMountPoints").getMountPoints = 
 export const getMountPointsOutput: typeof import("./getMountPoints").getMountPointsOutput = null as any;
 utilities.lazyLoad(exports, ["getMountPoints","getMountPointsOutput"], () => require("./getMountPoints"));
 
+export { GetPermissionGroupArgs, GetPermissionGroupResult, GetPermissionGroupOutputArgs } from "./getPermissionGroup";
+export const getPermissionGroup: typeof import("./getPermissionGroup").getPermissionGroup = null as any;
+export const getPermissionGroupOutput: typeof import("./getPermissionGroup").getPermissionGroupOutput = null as any;
+utilities.lazyLoad(exports, ["getPermissionGroup","getPermissionGroupOutput"], () => require("./getPermissionGroup"));
+
+export { GetPermissionGroupsResult } from "./getPermissionGroups";
+export const getPermissionGroups: typeof import("./getPermissionGroups").getPermissionGroups = null as any;
+export const getPermissionGroupsOutput: typeof import("./getPermissionGroups").getPermissionGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getPermissionGroups","getPermissionGroupsOutput"], () => require("./getPermissionGroups"));
+
 export { GetSnapshotArgs, GetSnapshotResult, GetSnapshotOutputArgs } from "./getSnapshot";
 export const getSnapshot: typeof import("./getSnapshot").getSnapshot = null as any;
 export const getSnapshotOutput: typeof import("./getSnapshot").getSnapshotOutput = null as any;
@@ -45,6 +55,11 @@ export type MountPoint = import("./mountPoint").MountPoint;
 export const MountPoint: typeof import("./mountPoint").MountPoint = null as any;
 utilities.lazyLoad(exports, ["MountPoint"], () => require("./mountPoint"));
 
+export { PermissionGroupArgs, PermissionGroupState } from "./permissionGroup";
+export type PermissionGroup = import("./permissionGroup").PermissionGroup;
+export const PermissionGroup: typeof import("./permissionGroup").PermissionGroup = null as any;
+utilities.lazyLoad(exports, ["PermissionGroup"], () => require("./permissionGroup"));
+
 export { SnapshotArgs, SnapshotState } from "./snapshot";
 export type Snapshot = import("./snapshot").Snapshot;
 export const Snapshot: typeof import("./snapshot").Snapshot = null as any;
@@ -59,6 +74,8 @@ const _module = {
                 return new Instance(name, <any>undefined, { urn })
             case "bytepluscc:filenas/mountPoint:MountPoint":
                 return new MountPoint(name, <any>undefined, { urn })
+            case "bytepluscc:filenas/permissionGroup:PermissionGroup":
+                return new PermissionGroup(name, <any>undefined, { urn })
             case "bytepluscc:filenas/snapshot:Snapshot":
                 return new Snapshot(name, <any>undefined, { urn })
             default:
@@ -68,4 +85,5 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("bytepluscc", "filenas/instance", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "filenas/mountPoint", _module)
+pulumi.runtime.registerResourceModule("bytepluscc", "filenas/permissionGroup", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "filenas/snapshot", _module)

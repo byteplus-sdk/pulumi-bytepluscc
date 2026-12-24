@@ -28,6 +28,7 @@ __all__ = [
     'VpcFireWallAclRuleDestPortListV1',
     'VpcFireWallAclRuleDestinationCidrListV1',
     'VpcFireWallAclRuleSourceCidrListV1',
+    'VpcFireWallTag',
     'GetAddressBookAddressDetailListResult',
     'GetAddressBookTagResult',
     'GetControlPolicyDestPortListV1Result',
@@ -41,6 +42,7 @@ __all__ = [
     'GetVpcFireWallAclRuleDestPortListV1Result',
     'GetVpcFireWallAclRuleDestinationCidrListV1Result',
     'GetVpcFireWallAclRuleSourceCidrListV1Result',
+    'GetVpcFireWallTagResult',
 ]
 
 @pulumi.output_type
@@ -584,6 +586,37 @@ class VpcFireWallAclRuleSourceCidrListV1(dict):
 
 
 @pulumi.output_type
+class VpcFireWallTag(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: Tag key, length limit: 1–128 characters.
+        :param _builtins.str value: Tag value, length limit: 0–256 characters.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Tag key, length limit: 1–128 characters.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Tag value, length limit: 0–256 characters.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class GetAddressBookAddressDetailListResult(dict):
     def __init__(__self__, *,
                  address: _builtins.str,
@@ -1079,5 +1112,34 @@ class GetVpcFireWallAclRuleSourceCidrListV1Result(dict):
         Address type. ip: IPv4; ipv6: IPv6; domain: domain name; port: port.
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetVpcFireWallTagResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Tag key, length limit: 1–128 characters.
+        :param _builtins.str value: Tag value, length limit: 0–256 characters.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Tag key, length limit: 1–128 characters.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Tag value, length limit: 0–256 characters.
+        """
+        return pulumi.get(self, "value")
 
 

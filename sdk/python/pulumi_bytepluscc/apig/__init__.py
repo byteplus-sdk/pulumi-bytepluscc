@@ -15,10 +15,13 @@ from .get_gateway import *
 from .get_gateway_service import *
 from .get_gateway_services import *
 from .get_gateways import *
+from .get_route import *
+from .get_routes import *
 from .get_upstream import *
 from .get_upstream_source import *
 from .get_upstream_sources import *
 from .get_upstreams import *
+from .route import *
 from .upstream import *
 from .upstream_source import *
 from ._inputs import *

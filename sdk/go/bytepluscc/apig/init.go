@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Gateway{}
 	case "bytepluscc:apig/gatewayService:GatewayService":
 		r = &GatewayService{}
+	case "bytepluscc:apig/route:Route":
+		r = &Route{}
 	case "bytepluscc:apig/upstream:Upstream":
 		r = &Upstream{}
 	case "bytepluscc:apig/upstreamSource:UpstreamSource":
@@ -57,6 +59,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"bytepluscc",
 		"apig/gatewayService",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"bytepluscc",
+		"apig/route",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

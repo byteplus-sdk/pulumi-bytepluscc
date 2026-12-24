@@ -262,6 +262,14 @@ _utilities.register(
  },
  {
   "pkg": "bytepluscc",
+  "mod": "apig/route",
+  "fqn": "pulumi_bytepluscc.apig",
+  "classes": {
+   "bytepluscc:apig/route:Route": "Route"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
   "mod": "apig/upstream",
   "fqn": "pulumi_bytepluscc.apig",
   "classes": {
@@ -934,6 +942,14 @@ _utilities.register(
  },
  {
   "pkg": "bytepluscc",
+  "mod": "filenas/permissionGroup",
+  "fqn": "pulumi_bytepluscc.filenas",
+  "classes": {
+   "bytepluscc:filenas/permissionGroup:PermissionGroup": "PermissionGroup"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
   "mod": "filenas/snapshot",
   "fqn": "pulumi_bytepluscc.filenas",
   "classes": {
@@ -978,6 +994,14 @@ _utilities.register(
   "fqn": "pulumi_bytepluscc.fwcenter",
   "classes": {
    "bytepluscc:fwcenter/natFireWallControlPolicy:NatFireWallControlPolicy": "NatFireWallControlPolicy"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
+  "mod": "fwcenter/vpcFireWall",
+  "fqn": "pulumi_bytepluscc.fwcenter",
+  "classes": {
+   "bytepluscc:fwcenter/vpcFireWall:VpcFireWall": "VpcFireWall"
   }
  },
  {

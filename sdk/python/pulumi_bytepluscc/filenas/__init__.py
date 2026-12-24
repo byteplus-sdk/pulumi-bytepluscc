@@ -10,10 +10,13 @@ from .get_instance import *
 from .get_instances import *
 from .get_mount_point import *
 from .get_mount_points import *
+from .get_permission_group import *
+from .get_permission_groups import *
 from .get_snapshot import *
 from .get_snapshots import *
 from .instance import *
 from .mount_point import *
+from .permission_group import *
 from .snapshot import *
 from ._inputs import *
 from . import outputs

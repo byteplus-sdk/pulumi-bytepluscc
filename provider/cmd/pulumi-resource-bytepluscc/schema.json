@@ -3043,6 +3043,623 @@
                 }
             }
         },
+        "bytepluscc:apig/RouteAdvancedSetting:RouteAdvancedSetting": {
+            "properties": {
+                "corsPolicySetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingCorsPolicySetting:RouteAdvancedSettingCorsPolicySetting",
+                    "description": "CORS Settings\n"
+                },
+                "headerOperations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingHeaderOperation:RouteAdvancedSettingHeaderOperation"
+                    },
+                    "description": "Edit Request Header. Length limit: 0–5\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "mirrorPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingMirrorPolicy:RouteAdvancedSettingMirrorPolicy"
+                    },
+                    "description": "Traffic Mirroring. Length limit: 0–1\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "retryPolicySetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingRetryPolicySetting:RouteAdvancedSettingRetryPolicySetting",
+                    "description": "Retry settings\n"
+                },
+                "timeoutSetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingTimeoutSetting:RouteAdvancedSettingTimeoutSetting",
+                    "description": "Timeout settings\n"
+                },
+                "urlRewriteSetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingUrlRewriteSetting:RouteAdvancedSettingUrlRewriteSetting",
+                    "description": "URL rewrite settings\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "corsPolicySetting",
+                        "headerOperations",
+                        "mirrorPolicies",
+                        "retryPolicySetting",
+                        "timeoutSetting",
+                        "urlRewriteSetting"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingCorsPolicySetting:RouteAdvancedSettingCorsPolicySetting": {
+            "properties": {
+                "allowCredentials": {
+                    "type": "boolean",
+                    "description": "Send Credentials. Default: false\n"
+                },
+                "allowHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed Non-Simple Request Headers\n"
+                },
+                "allowMethods": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.\n"
+                },
+                "allowOrigins": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingCorsPolicySettingAllowOrigin:RouteAdvancedSettingCorsPolicySettingAllowOrigin"
+                    },
+                    "description": "Allowed Origin\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "exposeHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Non-simple response headers allowed for client access\n"
+                },
+                "maxAge": {
+                    "type": "integer",
+                    "description": "Cache duration. Valid cache duration for preflight request results. Unit: seconds.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "allowCredentials",
+                        "allowHeaders",
+                        "allowMethods",
+                        "allowOrigins",
+                        "enable",
+                        "exposeHeaders",
+                        "maxAge"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingCorsPolicySettingAllowOrigin:RouteAdvancedSettingCorsPolicySettingAllowOrigin": {
+            "properties": {
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: exact: exact match; regex: regex match\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "CORS List\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "matchType",
+                        "value"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingHeaderOperation:RouteAdvancedSettingHeaderOperation": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.\n"
+                },
+                "operation": {
+                    "type": "string",
+                    "description": "Operation. Options: set: overwrite; add: append; remove: remove\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "key",
+                        "operation",
+                        "value"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingMirrorPolicy:RouteAdvancedSettingMirrorPolicy": {
+            "properties": {
+                "percent": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingMirrorPolicyPercent:RouteAdvancedSettingMirrorPolicyPercent",
+                    "description": "Ratio\n"
+                },
+                "upstream": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSettingMirrorPolicyUpstream:RouteAdvancedSettingMirrorPolicyUpstream",
+                    "description": "Upstream。\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "percent",
+                        "upstream"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingMirrorPolicyPercent:RouteAdvancedSettingMirrorPolicyPercent": {
+            "properties": {
+                "value": {
+                    "type": "number",
+                    "description": "Ratio Value. Allowed range: 0–100\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "value"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingMirrorPolicyUpstream:RouteAdvancedSettingMirrorPolicyUpstream": {
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "description": "Upstream Type\n"
+                },
+                "upstreamId": {
+                    "type": "string",
+                    "description": "Upstream ID。\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Canary Version\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "type",
+                        "upstreamId",
+                        "version"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingRetryPolicySetting:RouteAdvancedSettingRetryPolicySetting": {
+            "properties": {
+                "attempts": {
+                    "type": "integer",
+                    "description": "Retry Count\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "httpCodes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Status code\n"
+                },
+                "retryOns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "attempts",
+                        "enable",
+                        "httpCodes",
+                        "retryOns"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingTimeoutSetting:RouteAdvancedSettingTimeoutSetting": {
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "timeout": {
+                    "type": "integer",
+                    "description": "Timeout Duration (seconds)\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enable",
+                        "timeout"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteAdvancedSettingUrlRewriteSetting:RouteAdvancedSettingUrlRewriteSetting": {
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "urlRewrite": {
+                    "type": "string",
+                    "description": "Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enable",
+                        "urlRewrite"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteCustomDomain:RouteCustomDomain": {
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "Custom Domain Name\n"
+                },
+                "domainId": {
+                    "type": "string",
+                    "description": "Custom Domain Name ID\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "domain",
+                        "domainId"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteDomain:RouteDomain": {
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "Domain Name\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Type. Values: public: public network. private: private network.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "domain",
+                        "type"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteFallbackSetting:RouteFallbackSetting": {
+            "properties": {
+                "conditions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "fallbackUpstreams": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteFallbackSettingFallbackUpstream:RouteFallbackSettingFallbackUpstream"
+                    },
+                    "description": "Fallback Upstream List. Maximum: 1\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "conditions",
+                        "enable",
+                        "fallbackUpstreams"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteFallbackSettingFallbackUpstream:RouteFallbackSettingFallbackUpstream": {
+            "properties": {
+                "aiProviderSettings": {
+                    "$ref": "#/types/bytepluscc:apig/RouteFallbackSettingFallbackUpstreamAiProviderSettings:RouteFallbackSettingFallbackUpstreamAiProviderSettings",
+                    "description": "AI model configuration\n"
+                },
+                "upstreamId": {
+                    "type": "string",
+                    "description": "Upstream ID。\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Canary Version\n"
+                },
+                "weight": {
+                    "type": "integer",
+                    "description": "Weight. Value range: 1–10000.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "aiProviderSettings",
+                        "upstreamId",
+                        "version",
+                        "weight"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteFallbackSettingFallbackUpstreamAiProviderSettings:RouteFallbackSettingFallbackUpstreamAiProviderSettings": {
+            "properties": {
+                "model": {
+                    "type": "string",
+                    "description": "Target Model\n"
+                },
+                "targetPath": {
+                    "type": "string",
+                    "description": "Target path\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "model",
+                        "targetPath"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteMatchRule:RouteMatchRule": {
+            "properties": {
+                "headers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteMatchRuleHeader:RouteMatchRuleHeader"
+                    },
+                    "description": "Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "methods": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH\n"
+                },
+                "path": {
+                    "$ref": "#/types/bytepluscc:apig/RouteMatchRulePath:RouteMatchRulePath",
+                    "description": "Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces\n"
+                },
+                "queryStrings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteMatchRuleQueryString:RouteMatchRuleQueryString"
+                    },
+                    "description": "Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "headers",
+                        "methods",
+                        "path",
+                        "queryStrings"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteMatchRuleHeader:RouteMatchRuleHeader": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Match Key\n"
+                },
+                "value": {
+                    "$ref": "#/types/bytepluscc:apig/RouteMatchRuleHeaderValue:RouteMatchRuleHeaderValue",
+                    "description": "Match Value\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "key",
+                        "value"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteMatchRuleHeaderValue:RouteMatchRuleHeaderValue": {
+            "properties": {
+                "matchContent": {
+                    "type": "string",
+                    "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.\n"
+                },
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "matchContent",
+                        "matchType"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteMatchRulePath:RouteMatchRulePath": {
+            "properties": {
+                "matchContent": {
+                    "type": "string",
+                    "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.\n"
+                },
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "matchContent",
+                        "matchType"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteMatchRuleQueryString:RouteMatchRuleQueryString": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Match Key\n"
+                },
+                "value": {
+                    "$ref": "#/types/bytepluscc:apig/RouteMatchRuleQueryStringValue:RouteMatchRuleQueryStringValue",
+                    "description": "Match Value\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "key",
+                        "value"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteMatchRuleQueryStringValue:RouteMatchRuleQueryStringValue": {
+            "properties": {
+                "matchContent": {
+                    "type": "string",
+                    "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.\n"
+                },
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "matchContent",
+                        "matchType"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteUpstreamList:RouteUpstreamList": {
+            "properties": {
+                "aiProviderSettings": {
+                    "$ref": "#/types/bytepluscc:apig/RouteUpstreamListAiProviderSettings:RouteUpstreamListAiProviderSettings",
+                    "description": "AI model configuration\n"
+                },
+                "upstreamId": {
+                    "type": "string",
+                    "description": "Upstream ID。\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Canary Version\n"
+                },
+                "weight": {
+                    "type": "integer",
+                    "description": "Weight. Value range: 1–10000.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "aiProviderSettings",
+                        "upstreamId",
+                        "version",
+                        "weight"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:apig/RouteUpstreamListAiProviderSettings:RouteUpstreamListAiProviderSettings": {
+            "properties": {
+                "model": {
+                    "type": "string",
+                    "description": "Target Model\n"
+                },
+                "targetPath": {
+                    "type": "string",
+                    "description": "Target path\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "model",
+                        "targetPath"
+                    ]
+                }
+            }
+        },
         "bytepluscc:apig/UpstreamBackendTarget:UpstreamBackendTarget": {
             "properties": {
                 "healthStatus": {
@@ -4215,6 +4832,646 @@
                 "iamUserSk",
                 "projectId",
                 "traceId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSetting:getRouteAdvancedSetting": {
+            "properties": {
+                "corsPolicySetting": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingCorsPolicySetting:getRouteAdvancedSettingCorsPolicySetting",
+                    "description": "CORS Settings\n"
+                },
+                "headerOperations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingHeaderOperation:getRouteAdvancedSettingHeaderOperation"
+                    },
+                    "description": "Edit Request Header. Length limit: 0–5\n"
+                },
+                "mirrorPolicies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingMirrorPolicy:getRouteAdvancedSettingMirrorPolicy"
+                    },
+                    "description": "Traffic Mirroring. Length limit: 0–1\n"
+                },
+                "retryPolicySetting": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingRetryPolicySetting:getRouteAdvancedSettingRetryPolicySetting",
+                    "description": "Retry settings\n"
+                },
+                "timeoutSetting": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingTimeoutSetting:getRouteAdvancedSettingTimeoutSetting",
+                    "description": "Timeout settings\n"
+                },
+                "urlRewriteSetting": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingUrlRewriteSetting:getRouteAdvancedSettingUrlRewriteSetting",
+                    "description": "URL rewrite settings\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "corsPolicySetting",
+                "headerOperations",
+                "mirrorPolicies",
+                "retryPolicySetting",
+                "timeoutSetting",
+                "urlRewriteSetting"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingCorsPolicySetting:getRouteAdvancedSettingCorsPolicySetting": {
+            "properties": {
+                "allowCredentials": {
+                    "type": "boolean",
+                    "description": "Send Credentials. Default: false\n"
+                },
+                "allowHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed Non-Simple Request Headers\n"
+                },
+                "allowMethods": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.\n"
+                },
+                "allowOrigins": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingCorsPolicySettingAllowOrigin:getRouteAdvancedSettingCorsPolicySettingAllowOrigin"
+                    },
+                    "description": "Allowed Origin\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "exposeHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Non-simple response headers allowed for client access\n"
+                },
+                "maxAge": {
+                    "type": "integer",
+                    "description": "Cache duration. Valid cache duration for preflight request results. Unit: seconds.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "allowCredentials",
+                "allowHeaders",
+                "allowMethods",
+                "allowOrigins",
+                "enable",
+                "exposeHeaders",
+                "maxAge"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingCorsPolicySettingAllowOrigin:getRouteAdvancedSettingCorsPolicySettingAllowOrigin": {
+            "properties": {
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: exact: exact match; regex: regex match\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "CORS List\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "matchType",
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingHeaderOperation:getRouteAdvancedSettingHeaderOperation": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.\n"
+                },
+                "operation": {
+                    "type": "string",
+                    "description": "Operation. Options: set: overwrite; add: append; remove: remove\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "operation",
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingMirrorPolicy:getRouteAdvancedSettingMirrorPolicy": {
+            "properties": {
+                "percent": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingMirrorPolicyPercent:getRouteAdvancedSettingMirrorPolicyPercent",
+                    "description": "Ratio\n"
+                },
+                "upstream": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSettingMirrorPolicyUpstream:getRouteAdvancedSettingMirrorPolicyUpstream",
+                    "description": "Upstream。\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "percent",
+                "upstream"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingMirrorPolicyPercent:getRouteAdvancedSettingMirrorPolicyPercent": {
+            "properties": {
+                "value": {
+                    "type": "number",
+                    "description": "Ratio Value. Allowed range: 0–100\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingMirrorPolicyUpstream:getRouteAdvancedSettingMirrorPolicyUpstream": {
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "description": "Upstream Type\n"
+                },
+                "upstreamId": {
+                    "type": "string",
+                    "description": "Upstream ID。\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Canary Version\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "type",
+                "upstreamId",
+                "version"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingRetryPolicySetting:getRouteAdvancedSettingRetryPolicySetting": {
+            "properties": {
+                "attempts": {
+                    "type": "integer",
+                    "description": "Retry Count\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "httpCodes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Status code\n"
+                },
+                "retryOns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "attempts",
+                "enable",
+                "httpCodes",
+                "retryOns"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingTimeoutSetting:getRouteAdvancedSettingTimeoutSetting": {
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "timeout": {
+                    "type": "integer",
+                    "description": "Timeout Duration (seconds)\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enable",
+                "timeout"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteAdvancedSettingUrlRewriteSetting:getRouteAdvancedSettingUrlRewriteSetting": {
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "urlRewrite": {
+                    "type": "string",
+                    "description": "Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enable",
+                "urlRewrite"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteCustomDomain:getRouteCustomDomain": {
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "Custom Domain Name\n"
+                },
+                "domainId": {
+                    "type": "string",
+                    "description": "Custom Domain Name ID\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "domain",
+                "domainId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteDomain:getRouteDomain": {
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "Domain Name\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Type. Values: public: public network. private: private network.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "domain",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteFallbackSetting:getRouteFallbackSetting": {
+            "properties": {
+                "conditions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "fallbackUpstreams": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteFallbackSettingFallbackUpstream:getRouteFallbackSettingFallbackUpstream"
+                    },
+                    "description": "Fallback Upstream List. Maximum: 1\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "conditions",
+                "enable",
+                "fallbackUpstreams"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteFallbackSettingFallbackUpstream:getRouteFallbackSettingFallbackUpstream": {
+            "properties": {
+                "aiProviderSettings": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteFallbackSettingFallbackUpstreamAiProviderSettings:getRouteFallbackSettingFallbackUpstreamAiProviderSettings",
+                    "description": "AI model configuration\n"
+                },
+                "upstreamId": {
+                    "type": "string",
+                    "description": "Upstream ID。\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Canary Version\n"
+                },
+                "weight": {
+                    "type": "integer",
+                    "description": "Weight. Value range: 1–10000.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "aiProviderSettings",
+                "upstreamId",
+                "version",
+                "weight"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteFallbackSettingFallbackUpstreamAiProviderSettings:getRouteFallbackSettingFallbackUpstreamAiProviderSettings": {
+            "properties": {
+                "model": {
+                    "type": "string",
+                    "description": "Target Model\n"
+                },
+                "targetPath": {
+                    "type": "string",
+                    "description": "Target path\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "model",
+                "targetPath"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteMatchRule:getRouteMatchRule": {
+            "properties": {
+                "headers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteMatchRuleHeader:getRouteMatchRuleHeader"
+                    },
+                    "description": "Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.\n"
+                },
+                "methods": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH\n"
+                },
+                "path": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteMatchRulePath:getRouteMatchRulePath",
+                    "description": "Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces\n"
+                },
+                "queryStrings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteMatchRuleQueryString:getRouteMatchRuleQueryString"
+                    },
+                    "description": "Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "headers",
+                "methods",
+                "path",
+                "queryStrings"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteMatchRuleHeader:getRouteMatchRuleHeader": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Match Key\n"
+                },
+                "value": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteMatchRuleHeaderValue:getRouteMatchRuleHeaderValue",
+                    "description": "Match Value\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteMatchRuleHeaderValue:getRouteMatchRuleHeaderValue": {
+            "properties": {
+                "matchContent": {
+                    "type": "string",
+                    "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.\n"
+                },
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "matchContent",
+                "matchType"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteMatchRulePath:getRouteMatchRulePath": {
+            "properties": {
+                "matchContent": {
+                    "type": "string",
+                    "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.\n"
+                },
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "matchContent",
+                "matchType"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteMatchRuleQueryString:getRouteMatchRuleQueryString": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Match Key\n"
+                },
+                "value": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteMatchRuleQueryStringValue:getRouteMatchRuleQueryStringValue",
+                    "description": "Match Value\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteMatchRuleQueryStringValue:getRouteMatchRuleQueryStringValue": {
+            "properties": {
+                "matchContent": {
+                    "type": "string",
+                    "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.\n"
+                },
+                "matchType": {
+                    "type": "string",
+                    "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "matchContent",
+                "matchType"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteUpstreamList:getRouteUpstreamList": {
+            "properties": {
+                "aiProviderSettings": {
+                    "$ref": "#/types/bytepluscc:apig/getRouteUpstreamListAiProviderSettings:getRouteUpstreamListAiProviderSettings",
+                    "description": "AI model configuration\n"
+                },
+                "upstreamId": {
+                    "type": "string",
+                    "description": "Upstream ID。\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Canary Version\n"
+                },
+                "weight": {
+                    "type": "integer",
+                    "description": "Weight. Value range: 1–10000.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "aiProviderSettings",
+                "upstreamId",
+                "version",
+                "weight"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:apig/getRouteUpstreamListAiProviderSettings:getRouteUpstreamListAiProviderSettings": {
+            "properties": {
+                "model": {
+                    "type": "string",
+                    "description": "Target Model\n"
+                },
+                "targetPath": {
+                    "type": "string",
+                    "description": "Target path\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "model",
+                "targetPath"
             ],
             "language": {
                 "nodejs": {
@@ -30757,6 +32014,28 @@
                 }
             }
         },
+        "bytepluscc:filenas/PermissionGroupPermissionRule:PermissionGroupPermissionRule": {
+            "properties": {
+                "cidrIp": {
+                    "type": "string",
+                    "description": "Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.\n"
+                },
+                "rwMode": {
+                    "type": "string",
+                    "description": "Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.\n"
+                },
+                "userMode": {
+                    "type": "string",
+                    "description": "User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "cidrIp",
+                "rwMode",
+                "userMode"
+            ]
+        },
         "bytepluscc:filenas/getInstanceCachePerformance:getInstanceCachePerformance": {
             "properties": {
                 "cacheBandwidth": {
@@ -30920,6 +32199,33 @@
                 "fileSystemId",
                 "mountPointId",
                 "mountPointName"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:filenas/getPermissionGroupPermissionRule:getPermissionGroupPermissionRule": {
+            "properties": {
+                "cidrIp": {
+                    "type": "string",
+                    "description": "Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.\n"
+                },
+                "rwMode": {
+                    "type": "string",
+                    "description": "Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.\n"
+                },
+                "userMode": {
+                    "type": "string",
+                    "description": "User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "cidrIp",
+                "rwMode",
+                "userMode"
             ],
             "language": {
                 "nodejs": {
@@ -31246,6 +32552,27 @@
                         "address",
                         "description",
                         "type"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:fwcenter/VpcFireWallTag:VpcFireWallTag": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Tag key, length limit: 1–128 characters.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Tag value, length limit: 0–256 characters.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "key",
+                        "value"
                     ]
                 }
             }
@@ -31584,6 +32911,28 @@
                 "address",
                 "description",
                 "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:fwcenter/getVpcFireWallTag:getVpcFireWallTag": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Tag key, length limit: 1–128 characters.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Tag value, length limit: 0–256 characters.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "value"
             ],
             "language": {
                 "nodejs": {
@@ -74055,6 +75404,218 @@
                 "type": "object"
             }
         },
+        "bytepluscc:apig/route:Route": {
+            "description": "By creating routes, you can distribute requests that meet the rules to multiple target upstreams based on the configured traffic weights, supporting scenarios such as multi-version application management\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst example = new bytepluscc.apig.Route(\"Example\", {\n    name: \"test-route\",\n    serviceId: \"skp4ktn2tm7suxxxxxx\",\n    enable: true,\n    priority: 30,\n    matchRule: {\n        method: [\n            \"GET\",\n            \"POST\",\n        ],\n        path: {\n            matchContent: \"/test-path\",\n            matchType: \"Prefix\",\n        },\n        header: [\n            {\n                key: \"X-App\",\n                value: {\n                    matchContent: \"demo\",\n                    matchType: \"Exact\",\n                },\n            },\n            {\n                key: \"X-Region\",\n                value: {\n                    matchContent: \"cn-\",\n                    matchType: \"Prefix\",\n                },\n            },\n        ],\n        query_string: [\n            {\n                key: \"env\",\n                value: {\n                    matchContent: \"gray\",\n                    matchType: \"Exact\",\n                },\n            },\n            {\n                key: \"uid\",\n                value: {\n                    matchContent: \"^[0-9]+$\",\n                    matchType: \"Regex\",\n                },\n            },\n        ],\n    },\n    upstreamLists: [{\n        upstream_id: \"udclp2olrm1axxxxxxx\",\n        version: \"v1\",\n        weight: 100,\n    }],\n    advancedSetting: {\n        timeout_setting: {\n            enable: true,\n            timeout: 20,\n        },\n        retry_policy_setting: {\n            attempts: 3,\n            enable: true,\n            httpCodes: [\n                \"502\",\n                \"503\",\n            ],\n            retryOn: [\n                \"5xx\",\n                \"reset\",\n            ],\n        },\n        url_rewrite_setting: {\n            enable: true,\n            urlRewrite: \"/adv-rewrite\",\n        },\n        header_operations: [\n            {\n                key: \"X-Extra\",\n                operation: \"add\",\n                value: \"v1\",\n            },\n            {\n                key: \"X-Trace-Source\",\n                operation: \"set\",\n                value: \"apig\",\n            },\n        ],\n        cors_policy_setting: {\n            allowCredentials: true,\n            allowHeaders: [\"X-Auth-Token\"],\n            allowMethods: [\n                \"GET\",\n                \"POST\",\n            ],\n            allowOrigins: [\n                {\n                    matchType: \"exact\",\n                    value: \"https://a.example.com\",\n                },\n                {\n                    matchType: \"regex\",\n                    value: \".*\\\\.example\\\\.org\",\n                },\n            ],\n            enable: true,\n            exposeHeaders: [\"X-Request-Id\"],\n            maxAge: 120,\n        },\n        mirror_policies: [{\n            percent: {\n                value: 15,\n            },\n            upstream: {\n                type: \"Domain\",\n                upstreamId: \"udclp2olrm1xxxxxx\",\n                version: \"v1\",\n            },\n        }],\n    },\n    fallbackSetting: {\n        conditions: [\"5xx\"],\n        enable: true,\n        fallback_upstreams: [{\n            upstreamId: \"udclp2olrm1akxxxxxx\",\n            version: \"v1\",\n            weight: 50,\n        }],\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nexample = bytepluscc.apig.Route(\"Example\",\n    name=\"test-route\",\n    service_id=\"skp4ktn2tm7suxxxxxx\",\n    enable=True,\n    priority=30,\n    match_rule={\n        \"method\": [\n            \"GET\",\n            \"POST\",\n        ],\n        \"path\": {\n            \"match_content\": \"/test-path\",\n            \"match_type\": \"Prefix\",\n        },\n        \"header\": [\n            {\n                \"key\": \"X-App\",\n                \"value\": {\n                    \"matchContent\": \"demo\",\n                    \"matchType\": \"Exact\",\n                },\n            },\n            {\n                \"key\": \"X-Region\",\n                \"value\": {\n                    \"matchContent\": \"cn-\",\n                    \"matchType\": \"Prefix\",\n                },\n            },\n        ],\n        \"query_string\": [\n            {\n                \"key\": \"env\",\n                \"value\": {\n                    \"matchContent\": \"gray\",\n                    \"matchType\": \"Exact\",\n                },\n            },\n            {\n                \"key\": \"uid\",\n                \"value\": {\n                    \"matchContent\": \"^[0-9]+$\",\n                    \"matchType\": \"Regex\",\n                },\n            },\n        ],\n    },\n    upstream_lists=[{\n        \"upstream_id\": \"udclp2olrm1axxxxxxx\",\n        \"version\": \"v1\",\n        \"weight\": 100,\n    }],\n    advanced_setting={\n        \"timeout_setting\": {\n            \"enable\": True,\n            \"timeout\": 20,\n        },\n        \"retry_policy_setting\": {\n            \"attempts\": 3,\n            \"enable\": True,\n            \"httpCodes\": [\n                \"502\",\n                \"503\",\n            ],\n            \"retryOn\": [\n                \"5xx\",\n                \"reset\",\n            ],\n        },\n        \"url_rewrite_setting\": {\n            \"enable\": True,\n            \"urlRewrite\": \"/adv-rewrite\",\n        },\n        \"header_operations\": [\n            {\n                \"key\": \"X-Extra\",\n                \"operation\": \"add\",\n                \"value\": \"v1\",\n            },\n            {\n                \"key\": \"X-Trace-Source\",\n                \"operation\": \"set\",\n                \"value\": \"apig\",\n            },\n        ],\n        \"cors_policy_setting\": {\n            \"allowCredentials\": True,\n            \"allowHeaders\": [\"X-Auth-Token\"],\n            \"allowMethods\": [\n                \"GET\",\n                \"POST\",\n            ],\n            \"allowOrigins\": [\n                {\n                    \"matchType\": \"exact\",\n                    \"value\": \"https://a.example.com\",\n                },\n                {\n                    \"matchType\": \"regex\",\n                    \"value\": \".*\\\\.example\\\\.org\",\n                },\n            ],\n            \"enable\": True,\n            \"exposeHeaders\": [\"X-Request-Id\"],\n            \"maxAge\": 120,\n        },\n        \"mirror_policies\": [{\n            \"percent\": {\n                \"value\": 15,\n            },\n            \"upstream\": {\n                \"type\": \"Domain\",\n                \"upstreamId\": \"udclp2olrm1xxxxxx\",\n                \"version\": \"v1\",\n            },\n        }],\n    },\n    fallback_setting={\n        \"conditions\": [\"5xx\"],\n        \"enable\": True,\n        \"fallback_upstreams\": [{\n            \"upstreamId\": \"udclp2olrm1akxxxxxx\",\n            \"version\": \"v1\",\n            \"weight\": 50,\n        }],\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Bytepluscc.Apig.Route(\"Example\", new()\n    {\n        Name = \"test-route\",\n        ServiceId = \"skp4ktn2tm7suxxxxxx\",\n        Enable = true,\n        Priority = 30,\n        MatchRule = new Bytepluscc.Apig.Inputs.RouteMatchRuleArgs\n        {\n            Method = new[]\n            {\n                \"GET\",\n                \"POST\",\n            },\n            Path = new Bytepluscc.Apig.Inputs.RouteMatchRulePathArgs\n            {\n                MatchContent = \"/test-path\",\n                MatchType = \"Prefix\",\n            },\n            Header = new[]\n            {\n                \n                {\n                    { \"key\", \"X-App\" },\n                    { \"value\", \n                    {\n                        { \"matchContent\", \"demo\" },\n                        { \"matchType\", \"Exact\" },\n                    } },\n                },\n                \n                {\n                    { \"key\", \"X-Region\" },\n                    { \"value\", \n                    {\n                        { \"matchContent\", \"cn-\" },\n                        { \"matchType\", \"Prefix\" },\n                    } },\n                },\n            },\n            Query_string = new[]\n            {\n                \n                {\n                    { \"key\", \"env\" },\n                    { \"value\", \n                    {\n                        { \"matchContent\", \"gray\" },\n                        { \"matchType\", \"Exact\" },\n                    } },\n                },\n                \n                {\n                    { \"key\", \"uid\" },\n                    { \"value\", \n                    {\n                        { \"matchContent\", \"^[0-9]+$\" },\n                        { \"matchType\", \"Regex\" },\n                    } },\n                },\n            },\n        },\n        UpstreamLists = new[]\n        {\n            new Bytepluscc.Apig.Inputs.RouteUpstreamListArgs\n            {\n                Upstream_id = \"udclp2olrm1axxxxxxx\",\n                Version = \"v1\",\n                Weight = 100,\n            },\n        },\n        AdvancedSetting = new Bytepluscc.Apig.Inputs.RouteAdvancedSettingArgs\n        {\n            Timeout_setting = \n            {\n                { \"enable\", true },\n                { \"timeout\", 20 },\n            },\n            Retry_policy_setting = \n            {\n                { \"attempts\", 3 },\n                { \"enable\", true },\n                { \"httpCodes\", new[]\n                {\n                    \"502\",\n                    \"503\",\n                } },\n                { \"retryOn\", new[]\n                {\n                    \"5xx\",\n                    \"reset\",\n                } },\n            },\n            Url_rewrite_setting = \n            {\n                { \"enable\", true },\n                { \"urlRewrite\", \"/adv-rewrite\" },\n            },\n            Header_operations = new[]\n            {\n                \n                {\n                    { \"key\", \"X-Extra\" },\n                    { \"operation\", \"add\" },\n                    { \"value\", \"v1\" },\n                },\n                \n                {\n                    { \"key\", \"X-Trace-Source\" },\n                    { \"operation\", \"set\" },\n                    { \"value\", \"apig\" },\n                },\n            },\n            Cors_policy_setting = \n            {\n                { \"allowCredentials\", true },\n                { \"allowHeaders\", new[]\n                {\n                    \"X-Auth-Token\",\n                } },\n                { \"allowMethods\", new[]\n                {\n                    \"GET\",\n                    \"POST\",\n                } },\n                { \"allowOrigins\", new[]\n                {\n                    \n                    {\n                        { \"matchType\", \"exact\" },\n                        { \"value\", \"https://a.example.com\" },\n                    },\n                    \n                    {\n                        { \"matchType\", \"regex\" },\n                        { \"value\", \".*\\\\.example\\\\.org\" },\n                    },\n                } },\n                { \"enable\", true },\n                { \"exposeHeaders\", new[]\n                {\n                    \"X-Request-Id\",\n                } },\n                { \"maxAge\", 120 },\n            },\n            Mirror_policies = new[]\n            {\n                \n                {\n                    { \"percent\", \n                    {\n                        { \"value\", 15 },\n                    } },\n                    { \"upstream\", \n                    {\n                        { \"type\", \"Domain\" },\n                        { \"upstreamId\", \"udclp2olrm1xxxxxx\" },\n                        { \"version\", \"v1\" },\n                    } },\n                },\n            },\n        },\n        FallbackSetting = new Bytepluscc.Apig.Inputs.RouteFallbackSettingArgs\n        {\n            Conditions = new[]\n            {\n                \"5xx\",\n            },\n            Enable = true,\n            Fallback_upstreams = new[]\n            {\n                \n                {\n                    { \"upstreamId\", \"udclp2olrm1akxxxxxx\" },\n                    { \"version\", \"v1\" },\n                    { \"weight\", 50 },\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/apig\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := apig.NewRoute(ctx, \"Example\", \u0026apig.RouteArgs{\n\t\t\tName:      pulumi.String(\"test-route\"),\n\t\t\tServiceId: pulumi.String(\"skp4ktn2tm7suxxxxxx\"),\n\t\t\tEnable:    pulumi.Bool(true),\n\t\t\tPriority:  pulumi.Int(30),\n\t\t\tMatchRule: \u0026apig.RouteMatchRuleArgs{\n\t\t\t\tMethod: []string{\n\t\t\t\t\t\"GET\",\n\t\t\t\t\t\"POST\",\n\t\t\t\t},\n\t\t\t\tPath: \u0026apig.RouteMatchRulePathArgs{\n\t\t\t\t\tMatchContent: pulumi.String(\"/test-path\"),\n\t\t\t\t\tMatchType:    pulumi.String(\"Prefix\"),\n\t\t\t\t},\n\t\t\t\tHeader: []map[string]interface{}{\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"key\": \"X-App\",\n\t\t\t\t\t\t\"value\": map[string]interface{}{\n\t\t\t\t\t\t\t\"matchContent\": \"demo\",\n\t\t\t\t\t\t\t\"matchType\":    \"Exact\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"key\": \"X-Region\",\n\t\t\t\t\t\t\"value\": map[string]interface{}{\n\t\t\t\t\t\t\t\"matchContent\": \"cn-\",\n\t\t\t\t\t\t\t\"matchType\":    \"Prefix\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tQuery_string: []map[string]interface{}{\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"key\": \"env\",\n\t\t\t\t\t\t\"value\": map[string]interface{}{\n\t\t\t\t\t\t\t\"matchContent\": \"gray\",\n\t\t\t\t\t\t\t\"matchType\":    \"Exact\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"key\": \"uid\",\n\t\t\t\t\t\t\"value\": map[string]interface{}{\n\t\t\t\t\t\t\t\"matchContent\": \"^[0-9]+$\",\n\t\t\t\t\t\t\t\"matchType\":    \"Regex\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tUpstreamLists: apig.RouteUpstreamListArray{\n\t\t\t\t\u0026apig.RouteUpstreamListArgs{\n\t\t\t\t\tUpstream_id: \"udclp2olrm1axxxxxxx\",\n\t\t\t\t\tVersion:     pulumi.String(\"v1\"),\n\t\t\t\t\tWeight:      pulumi.Int(100),\n\t\t\t\t},\n\t\t\t},\n\t\t\tAdvancedSetting: \u0026apig.RouteAdvancedSettingArgs{\n\t\t\t\tTimeout_setting: map[string]interface{}{\n\t\t\t\t\t\"enable\":  true,\n\t\t\t\t\t\"timeout\": 20,\n\t\t\t\t},\n\t\t\t\tRetry_policy_setting: map[string]interface{}{\n\t\t\t\t\t\"attempts\": 3,\n\t\t\t\t\t\"enable\":   true,\n\t\t\t\t\t\"httpCodes\": []string{\n\t\t\t\t\t\t\"502\",\n\t\t\t\t\t\t\"503\",\n\t\t\t\t\t},\n\t\t\t\t\t\"retryOn\": []string{\n\t\t\t\t\t\t\"5xx\",\n\t\t\t\t\t\t\"reset\",\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tUrl_rewrite_setting: map[string]interface{}{\n\t\t\t\t\t\"enable\":     true,\n\t\t\t\t\t\"urlRewrite\": \"/adv-rewrite\",\n\t\t\t\t},\n\t\t\t\tHeader_operations: []map[string]interface{}{\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"key\":       \"X-Extra\",\n\t\t\t\t\t\t\"operation\": \"add\",\n\t\t\t\t\t\t\"value\":     \"v1\",\n\t\t\t\t\t},\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"key\":       \"X-Trace-Source\",\n\t\t\t\t\t\t\"operation\": \"set\",\n\t\t\t\t\t\t\"value\":     \"apig\",\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tCors_policy_setting: map[string]interface{}{\n\t\t\t\t\t\"allowCredentials\": true,\n\t\t\t\t\t\"allowHeaders\": []string{\n\t\t\t\t\t\t\"X-Auth-Token\",\n\t\t\t\t\t},\n\t\t\t\t\t\"allowMethods\": []string{\n\t\t\t\t\t\t\"GET\",\n\t\t\t\t\t\t\"POST\",\n\t\t\t\t\t},\n\t\t\t\t\t\"allowOrigins\": []map[string]interface{}{\n\t\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\t\"matchType\": \"exact\",\n\t\t\t\t\t\t\t\"value\":     \"https://a.example.com\",\n\t\t\t\t\t\t},\n\t\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\t\"matchType\": \"regex\",\n\t\t\t\t\t\t\t\"value\":     \".*\\\\.example\\\\.org\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t\t\"enable\": true,\n\t\t\t\t\t\"exposeHeaders\": []string{\n\t\t\t\t\t\t\"X-Request-Id\",\n\t\t\t\t\t},\n\t\t\t\t\t\"maxAge\": 120,\n\t\t\t\t},\n\t\t\t\tMirror_policies: []map[string]interface{}{\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"percent\": map[string]interface{}{\n\t\t\t\t\t\t\t\"value\": 15,\n\t\t\t\t\t\t},\n\t\t\t\t\t\t\"upstream\": map[string]interface{}{\n\t\t\t\t\t\t\t\"type\":       \"Domain\",\n\t\t\t\t\t\t\t\"upstreamId\": \"udclp2olrm1xxxxxx\",\n\t\t\t\t\t\t\t\"version\":    \"v1\",\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tFallbackSetting: \u0026apig.RouteFallbackSettingArgs{\n\t\t\t\tConditions: pulumi.StringArray{\n\t\t\t\t\tpulumi.String(\"5xx\"),\n\t\t\t\t},\n\t\t\t\tEnable: pulumi.Bool(true),\n\t\t\t\tFallback_upstreams: []map[string]interface{}{\n\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\"upstreamId\": \"udclp2olrm1akxxxxxx\",\n\t\t\t\t\t\t\"version\":    \"v1\",\n\t\t\t\t\t\t\"weight\":     50,\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_apig_route\" \"Example\" {\n  name       = \"test-route\"\n  service_id = \"skp4ktn2tm7suxxxxxx\"\n  enable     = true\n  priority   = 30\n  match_rule = {\n    method = [\"GET\", \"POST\"]\n    path = {\n      match_content = \"/test-path\"\n      match_type    = \"Prefix\"\n    }\n    header = [{\n      \"key\" = \"X-App\"\n      \"value\" = {\n        \"matchContent\" = \"demo\"\n        \"matchType\"    = \"Exact\"\n      }\n      }, {\n      \"key\" = \"X-Region\"\n      \"value\" = {\n        \"matchContent\" = \"cn-\"\n        \"matchType\"    = \"Prefix\"\n      }\n    }]\n    query_string = [{\n      \"key\" = \"env\"\n      \"value\" = {\n        \"matchContent\" = \"gray\"\n        \"matchType\"    = \"Exact\"\n      }\n      }, {\n      \"key\" = \"uid\"\n      \"value\" = {\n        \"matchContent\" = \"^[0-9]+$\"\n        \"matchType\"    = \"Regex\"\n      }\n    }]\n  }\n  upstream_lists {\n    upstream_id = \"udclp2olrm1axxxxxxx\"\n    version     = \"v1\"\n    weight      = 100\n  }\n  advanced_setting = {\n    timeout_setting = {\n      \"enable\"  = true\n      \"timeout\" = 20\n    }\n    retry_policy_setting = {\n      \"attempts\"  = 3\n      \"enable\"    = true\n      \"httpCodes\" = [\"502\", \"503\"]\n      \"retryOn\"   = [\"5xx\", \"reset\"]\n    }\n    url_rewrite_setting = {\n      \"enable\"     = true\n      \"urlRewrite\" = \"/adv-rewrite\"\n    }\n    header_operations = [{\n      \"key\"       = \"X-Extra\"\n      \"operation\" = \"add\"\n      \"value\"     = \"v1\"\n      }, {\n      \"key\"       = \"X-Trace-Source\"\n      \"operation\" = \"set\"\n      \"value\"     = \"apig\"\n    }]\n    cors_policy_setting = {\n      \"allowCredentials\" = true\n      \"allowHeaders\"     = [\"X-Auth-Token\"]\n      \"allowMethods\"     = [\"GET\", \"POST\"]\n      \"allowOrigins\" = [{\n        \"matchType\" = \"exact\"\n        \"value\"     = \"https://a.example.com\"\n        }, {\n        \"matchType\" = \"regex\"\n        \"value\"     = \".*\\\\.example\\\\.org\"\n      }]\n      \"enable\"        = true\n      \"exposeHeaders\" = [\"X-Request-Id\"]\n      \"maxAge\"        = 120\n    }\n    mirror_policies = [{\n      \"percent\" = {\n        \"value\" = 15\n      }\n      \"upstream\" = {\n        \"type\"       = \"Domain\"\n        \"upstreamId\" = \"udclp2olrm1xxxxxx\"\n        \"version\"    = \"v1\"\n      }\n    }]\n  }\n  fallback_setting = {\n    conditions = [\"5xx\"]\n    enable     = true\n    fallback_upstreams = [{\n      \"upstreamId\" = \"udclp2olrm1akxxxxxx\"\n      \"version\"    = \"v1\"\n      \"weight\"     = 50\n    }]\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.apig.Route;\nimport com.byteplus.bytepluscc.apig.RouteArgs;\nimport com.pulumi.bytepluscc.apig.inputs.RouteMatchRuleArgs;\nimport com.pulumi.bytepluscc.apig.inputs.RouteMatchRulePathArgs;\nimport com.pulumi.bytepluscc.apig.inputs.RouteUpstreamListArgs;\nimport com.pulumi.bytepluscc.apig.inputs.RouteAdvancedSettingArgs;\nimport com.pulumi.bytepluscc.apig.inputs.RouteFallbackSettingArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Route(\"example\", RouteArgs.builder()\n            .name(\"test-route\")\n            .serviceId(\"skp4ktn2tm7suxxxxxx\")\n            .enable(true)\n            .priority(30)\n            .matchRule(RouteMatchRuleArgs.builder()\n                .method(Arrays.asList(                \n                    \"GET\",\n                    \"POST\"))\n                .path(RouteMatchRulePathArgs.builder()\n                    .matchContent(\"/test-path\")\n                    .matchType(\"Prefix\")\n                    .build())\n                .header(Arrays.asList(                \n                    Map.ofEntries(\n                        Map.entry(\"key\", \"X-App\"),\n                        Map.entry(\"value\", Map.ofEntries(\n                            Map.entry(\"matchContent\", \"demo\"),\n                            Map.entry(\"matchType\", \"Exact\")\n                        ))\n                    ),\n                    Map.ofEntries(\n                        Map.entry(\"key\", \"X-Region\"),\n                        Map.entry(\"value\", Map.ofEntries(\n                            Map.entry(\"matchContent\", \"cn-\"),\n                            Map.entry(\"matchType\", \"Prefix\")\n                        ))\n                    )))\n                .query_string(Arrays.asList(                \n                    Map.ofEntries(\n                        Map.entry(\"key\", \"env\"),\n                        Map.entry(\"value\", Map.ofEntries(\n                            Map.entry(\"matchContent\", \"gray\"),\n                            Map.entry(\"matchType\", \"Exact\")\n                        ))\n                    ),\n                    Map.ofEntries(\n                        Map.entry(\"key\", \"uid\"),\n                        Map.entry(\"value\", Map.ofEntries(\n                            Map.entry(\"matchContent\", \"^[0-9]+$\"),\n                            Map.entry(\"matchType\", \"Regex\")\n                        ))\n                    )))\n                .build())\n            .upstreamLists(RouteUpstreamListArgs.builder()\n                .upstream_id(\"udclp2olrm1axxxxxxx\")\n                .version(\"v1\")\n                .weight(100)\n                .build())\n            .advancedSetting(RouteAdvancedSettingArgs.builder()\n                .timeout_setting(Map.ofEntries(\n                    Map.entry(\"enable\", true),\n                    Map.entry(\"timeout\", 20)\n                ))\n                .retry_policy_setting(Map.ofEntries(\n                    Map.entry(\"attempts\", 3),\n                    Map.entry(\"enable\", true),\n                    Map.entry(\"httpCodes\", Arrays.asList(                    \n                        \"502\",\n                        \"503\")),\n                    Map.entry(\"retryOn\", Arrays.asList(                    \n                        \"5xx\",\n                        \"reset\"))\n                ))\n                .url_rewrite_setting(Map.ofEntries(\n                    Map.entry(\"enable\", true),\n                    Map.entry(\"urlRewrite\", \"/adv-rewrite\")\n                ))\n                .header_operations(Arrays.asList(                \n                    Map.ofEntries(\n                        Map.entry(\"key\", \"X-Extra\"),\n                        Map.entry(\"operation\", \"add\"),\n                        Map.entry(\"value\", \"v1\")\n                    ),\n                    Map.ofEntries(\n                        Map.entry(\"key\", \"X-Trace-Source\"),\n                        Map.entry(\"operation\", \"set\"),\n                        Map.entry(\"value\", \"apig\")\n                    )))\n                .cors_policy_setting(Map.ofEntries(\n                    Map.entry(\"allowCredentials\", true),\n                    Map.entry(\"allowHeaders\", Arrays.asList(\"X-Auth-Token\")),\n                    Map.entry(\"allowMethods\", Arrays.asList(                    \n                        \"GET\",\n                        \"POST\")),\n                    Map.entry(\"allowOrigins\", Arrays.asList(                    \n                        Map.ofEntries(\n                            Map.entry(\"matchType\", \"exact\"),\n                            Map.entry(\"value\", \"https://a.example.com\")\n                        ),\n                        Map.ofEntries(\n                            Map.entry(\"matchType\", \"regex\"),\n                            Map.entry(\"value\", \".*\\\\.example\\\\.org\")\n                        ))),\n                    Map.entry(\"enable\", true),\n                    Map.entry(\"exposeHeaders\", Arrays.asList(\"X-Request-Id\")),\n                    Map.entry(\"maxAge\", 120)\n                ))\n                .mirror_policies(Arrays.asList(Map.ofEntries(\n                    Map.entry(\"percent\", Map.of(\"value\", 15)),\n                    Map.entry(\"upstream\", Map.ofEntries(\n                        Map.entry(\"type\", \"Domain\"),\n                        Map.entry(\"upstreamId\", \"udclp2olrm1xxxxxx\"),\n                        Map.entry(\"version\", \"v1\")\n                    ))\n                )))\n                .build())\n            .fallbackSetting(RouteFallbackSettingArgs.builder()\n                .conditions(\"5xx\")\n                .enable(true)\n                .fallback_upstreams(Arrays.asList(Map.ofEntries(\n                    Map.entry(\"upstreamId\", \"udclp2olrm1akxxxxxx\"),\n                    Map.entry(\"version\", \"v1\"),\n                    Map.entry(\"weight\", 50)\n                )))\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: bytepluscc:apig:Route\n    name: Example\n    properties:\n      name: test-route\n      serviceId: skp4ktn2tm7suxxxxxx\n      enable: true\n      priority: 30\n      matchRule:\n        method:\n          - GET\n          - POST\n        path:\n          matchContent: /test-path\n          matchType: Prefix\n        header:\n          - key: X-App\n            value:\n              matchContent: demo\n              matchType: Exact\n          - key: X-Region\n            value:\n              matchContent: cn-\n              matchType: Prefix\n        query_string:\n          - key: env\n            value:\n              matchContent: gray\n              matchType: Exact\n          - key: uid\n            value:\n              matchContent: ^[0-9]+$\n              matchType: Regex\n      upstreamLists:\n        - upstream_id: udclp2olrm1axxxxxxx\n          version: v1\n          weight: 100\n      advancedSetting:\n        timeout_setting:\n          enable: true\n          timeout: 20\n        retry_policy_setting:\n          attempts: 3\n          enable: true\n          httpCodes:\n            - '502'\n            - '503'\n          retryOn:\n            - 5xx\n            - reset\n        url_rewrite_setting:\n          enable: true\n          urlRewrite: /adv-rewrite\n        header_operations:\n          - key: X-Extra\n            operation: add\n            value: v1\n          - key: X-Trace-Source\n            operation: set\n            value: apig\n        cors_policy_setting:\n          allowCredentials: true\n          allowHeaders:\n            - X-Auth-Token\n          allowMethods:\n            - GET\n            - POST\n          allowOrigins:\n            - matchType: exact\n              value: https://a.example.com\n            - matchType: regex\n              value: .*\\.example\\.org\n          enable: true\n          exposeHeaders:\n            - X-Request-Id\n          maxAge: 120\n        mirror_policies:\n          - percent:\n              value: 15\n            upstream:\n              type: Domain\n              upstreamId: udclp2olrm1xxxxxx\n              version: v1\n      fallbackSetting:\n        conditions:\n          - 5xx\n        enable: true\n        fallback_upstreams:\n          - upstreamId: udclp2olrm1akxxxxxx\n            version: v1\n            weight: 50\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:apig/route:Route example \"route_id\"\n```\n\n",
+            "properties": {
+                "advancedSetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSetting:RouteAdvancedSetting",
+                    "description": "Advanced Settings\n"
+                },
+                "createdTime": {
+                    "type": "string",
+                    "description": "Creation Time\n"
+                },
+                "customDomains": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteCustomDomain:RouteCustomDomain"
+                    },
+                    "description": "Custom Domain Name\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "domains": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteDomain:RouteDomain"
+                    },
+                    "description": "Default domain name\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "fallbackSetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteFallbackSetting:RouteFallbackSetting",
+                    "description": "Fallback configuration\n"
+                },
+                "matchRule": {
+                    "$ref": "#/types/bytepluscc:apig/RouteMatchRule:RouteMatchRule",
+                    "description": "Match Rule\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Route name\n"
+                },
+                "priority": {
+                    "type": "integer",
+                    "description": "Priority\n"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Unavailable Reason\n"
+                },
+                "routeId": {
+                    "type": "string",
+                    "description": "Route ID\n"
+                },
+                "serviceId": {
+                    "type": "string",
+                    "description": "Service ID\n"
+                },
+                "serviceName": {
+                    "type": "string",
+                    "description": "Service name\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Route Status\n"
+                },
+                "updatedTime": {
+                    "type": "string",
+                    "description": "Update time\n"
+                },
+                "upstreamLists": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteUpstreamList:RouteUpstreamList"
+                    },
+                    "description": "Upstream Traffic Distribution\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "required": [
+                "advancedSetting",
+                "createdTime",
+                "customDomains",
+                "domains",
+                "enable",
+                "fallbackSetting",
+                "matchRule",
+                "name",
+                "priority",
+                "reason",
+                "routeId",
+                "serviceId",
+                "serviceName",
+                "status",
+                "updatedTime",
+                "upstreamLists"
+            ],
+            "inputProperties": {
+                "advancedSetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteAdvancedSetting:RouteAdvancedSetting",
+                    "description": "Advanced Settings\n"
+                },
+                "enable": {
+                    "type": "boolean",
+                    "description": "Enable\n"
+                },
+                "fallbackSetting": {
+                    "$ref": "#/types/bytepluscc:apig/RouteFallbackSetting:RouteFallbackSetting",
+                    "description": "Fallback configuration\n"
+                },
+                "matchRule": {
+                    "$ref": "#/types/bytepluscc:apig/RouteMatchRule:RouteMatchRule",
+                    "description": "Match Rule\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Route name\n"
+                },
+                "priority": {
+                    "type": "integer",
+                    "description": "Priority\n"
+                },
+                "serviceId": {
+                    "type": "string",
+                    "description": "Service ID\n"
+                },
+                "upstreamLists": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:apig/RouteUpstreamList:RouteUpstreamList"
+                    },
+                    "description": "Upstream Traffic Distribution\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Route resources.\n",
+                "properties": {
+                    "advancedSetting": {
+                        "$ref": "#/types/bytepluscc:apig/RouteAdvancedSetting:RouteAdvancedSetting",
+                        "description": "Advanced Settings\n"
+                    },
+                    "createdTime": {
+                        "type": "string",
+                        "description": "Creation Time\n"
+                    },
+                    "customDomains": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:apig/RouteCustomDomain:RouteCustomDomain"
+                        },
+                        "description": "Custom Domain Name\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    },
+                    "domains": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:apig/RouteDomain:RouteDomain"
+                        },
+                        "description": "Default domain name\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    },
+                    "enable": {
+                        "type": "boolean",
+                        "description": "Enable\n"
+                    },
+                    "fallbackSetting": {
+                        "$ref": "#/types/bytepluscc:apig/RouteFallbackSetting:RouteFallbackSetting",
+                        "description": "Fallback configuration\n"
+                    },
+                    "matchRule": {
+                        "$ref": "#/types/bytepluscc:apig/RouteMatchRule:RouteMatchRule",
+                        "description": "Match Rule\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Route name\n"
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "description": "Priority\n"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "description": "Unavailable Reason\n"
+                    },
+                    "routeId": {
+                        "type": "string",
+                        "description": "Route ID\n"
+                    },
+                    "serviceId": {
+                        "type": "string",
+                        "description": "Service ID\n"
+                    },
+                    "serviceName": {
+                        "type": "string",
+                        "description": "Service name\n"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Route Status\n"
+                    },
+                    "updatedTime": {
+                        "type": "string",
+                        "description": "Update time\n"
+                    },
+                    "upstreamLists": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:apig/RouteUpstreamList:RouteUpstreamList"
+                        },
+                        "description": "Upstream Traffic Distribution\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bytepluscc:apig/upstream:Upstream": {
             "description": "Upstream is an abstraction of the backend for API gateway instances. You can group backend applications with the same functionality into an upstream, which decouples routing from backend applications and provides flexible support for scenarios such as canary releases and multi-version management. This article introduces the concept and purpose of upstream\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst aPIGUpstreamAIProviderDemo = new bytepluscc.apig.Upstream(\"APIGUpstreamAIProviderDemo\", {\n    circuitBreakingSettings: {\n        base_ejection_time: 30,\n        consecutive_errors: 5,\n        enable: true,\n        interval: 10,\n        max_ejection_percent: 20,\n        min_health_percent: 60,\n    },\n    comments: \"this is a test\",\n    connectionPoolSettings: {\n        enable: true,\n        http_1_max_pending_requests: 1000,\n        idle_timeout: 1000,\n        max_connections: 1000,\n    },\n    gatewayId: \"gd6hagxxxxxkh7is70\",\n    loadBalancerSettings: {\n        lb_policy: \"SimpleLB\",\n        simple_lb: \"LEAST_CONN\",\n        warmup_duration: 5,\n    },\n    name: \"test-7\",\n    protocol: \"HTTP\",\n    tlsSettings: {\n        sni: \"\",\n        tls_mode: \"DISABLE\",\n    },\n    sourceType: \"Domain\",\n    upstreamSpec: {\n        domain: {\n            domainList: [{\n                domain: \"www.test7.com\",\n                port: 5566,\n            }],\n        },\n    },\n    versionDetails: [{\n        labels: [{\n            key: \"k1\",\n            value: \"v1\",\n        }],\n        name: \"v1\",\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\na_pig_upstream_ai_provider_demo = bytepluscc.apig.Upstream(\"APIGUpstreamAIProviderDemo\",\n    circuit_breaking_settings={\n        \"base_ejection_time\": 30,\n        \"consecutive_errors\": 5,\n        \"enable\": True,\n        \"interval\": 10,\n        \"max_ejection_percent\": 20,\n        \"min_health_percent\": 60,\n    },\n    comments=\"this is a test\",\n    connection_pool_settings={\n        \"enable\": True,\n        \"http_1_max_pending_requests\": 1000,\n        \"idle_timeout\": 1000,\n        \"max_connections\": 1000,\n    },\n    gateway_id=\"gd6hagxxxxxkh7is70\",\n    load_balancer_settings={\n        \"lb_policy\": \"SimpleLB\",\n        \"simple_lb\": \"LEAST_CONN\",\n        \"warmup_duration\": 5,\n    },\n    name=\"test-7\",\n    protocol=\"HTTP\",\n    tls_settings={\n        \"sni\": \"\",\n        \"tls_mode\": \"DISABLE\",\n    },\n    source_type=\"Domain\",\n    upstream_spec={\n        \"domain\": {\n            \"domain_list\": [{\n                \"domain\": \"www.test7.com\",\n                \"port\": 5566,\n            }],\n        },\n    },\n    version_details=[{\n        \"labels\": [{\n            \"key\": \"k1\",\n            \"value\": \"v1\",\n        }],\n        \"name\": \"v1\",\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var aPIGUpstreamAIProviderDemo = new Bytepluscc.Apig.Upstream(\"APIGUpstreamAIProviderDemo\", new()\n    {\n        CircuitBreakingSettings = new Bytepluscc.Apig.Inputs.UpstreamCircuitBreakingSettingsArgs\n        {\n            Base_ejection_time = 30,\n            Consecutive_errors = 5,\n            Enable = true,\n            Interval = 10,\n            Max_ejection_percent = 20,\n            Min_health_percent = 60,\n        },\n        Comments = \"this is a test\",\n        ConnectionPoolSettings = new Bytepluscc.Apig.Inputs.UpstreamConnectionPoolSettingsArgs\n        {\n            Enable = true,\n            Http_1_max_pending_requests = 1000,\n            Idle_timeout = 1000,\n            Max_connections = 1000,\n        },\n        GatewayId = \"gd6hagxxxxxkh7is70\",\n        LoadBalancerSettings = new Bytepluscc.Apig.Inputs.UpstreamLoadBalancerSettingsArgs\n        {\n            Lb_policy = \"SimpleLB\",\n            Simple_lb = \"LEAST_CONN\",\n            Warmup_duration = 5,\n        },\n        Name = \"test-7\",\n        Protocol = \"HTTP\",\n        TlsSettings = new Bytepluscc.Apig.Inputs.UpstreamTlsSettingsArgs\n        {\n            Sni = \"\",\n            Tls_mode = \"DISABLE\",\n        },\n        SourceType = \"Domain\",\n        UpstreamSpec = new Bytepluscc.Apig.Inputs.UpstreamUpstreamSpecArgs\n        {\n            Domain = new Bytepluscc.Apig.Inputs.UpstreamUpstreamSpecDomainArgs\n            {\n                DomainList = new[]\n                {\n                    \n                    {\n                        { \"domain\", \"www.test7.com\" },\n                        { \"port\", 5566 },\n                    },\n                },\n            },\n        },\n        VersionDetails = new[]\n        {\n            new Bytepluscc.Apig.Inputs.UpstreamVersionDetailArgs\n            {\n                Labels = new[]\n                {\n                    new Bytepluscc.Apig.Inputs.UpstreamVersionDetailLabelArgs\n                    {\n                        Key = \"k1\",\n                        Value = \"v1\",\n                    },\n                },\n                Name = \"v1\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/apig\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := apig.NewUpstream(ctx, \"APIGUpstreamAIProviderDemo\", \u0026apig.UpstreamArgs{\n\t\t\tCircuitBreakingSettings: \u0026apig.UpstreamCircuitBreakingSettingsArgs{\n\t\t\t\tBase_ejection_time:   30,\n\t\t\t\tConsecutive_errors:   5,\n\t\t\t\tEnable:               pulumi.Bool(true),\n\t\t\t\tInterval:             pulumi.Int(10),\n\t\t\t\tMax_ejection_percent: 20,\n\t\t\t\tMin_health_percent:   60,\n\t\t\t},\n\t\t\tComments: pulumi.String(\"this is a test\"),\n\t\t\tConnectionPoolSettings: \u0026apig.UpstreamConnectionPoolSettingsArgs{\n\t\t\t\tEnable:                      pulumi.Bool(true),\n\t\t\t\tHttp_1_max_pending_requests: 1000,\n\t\t\t\tIdle_timeout:                1000,\n\t\t\t\tMax_connections:             1000,\n\t\t\t},\n\t\t\tGatewayId: pulumi.String(\"gd6hagxxxxxkh7is70\"),\n\t\t\tLoadBalancerSettings: \u0026apig.UpstreamLoadBalancerSettingsArgs{\n\t\t\t\tLb_policy:       \"SimpleLB\",\n\t\t\t\tSimple_lb:       \"LEAST_CONN\",\n\t\t\t\tWarmup_duration: 5,\n\t\t\t},\n\t\t\tName:     pulumi.String(\"test-7\"),\n\t\t\tProtocol: pulumi.String(\"HTTP\"),\n\t\t\tTlsSettings: \u0026apig.UpstreamTlsSettingsArgs{\n\t\t\t\tSni:      pulumi.String(\"\"),\n\t\t\t\tTls_mode: \"DISABLE\",\n\t\t\t},\n\t\t\tSourceType: pulumi.String(\"Domain\"),\n\t\t\tUpstreamSpec: \u0026apig.UpstreamUpstreamSpecArgs{\n\t\t\t\tDomain: \u0026apig.UpstreamUpstreamSpecDomainArgs{\n\t\t\t\t\tDomainList: []map[string]interface{}{\n\t\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\t\"domain\": \"www.test7.com\",\n\t\t\t\t\t\t\t\"port\":   5566,\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t\tVersionDetails: apig.UpstreamVersionDetailArray{\n\t\t\t\t\u0026apig.UpstreamVersionDetailArgs{\n\t\t\t\t\tLabels: apig.UpstreamVersionDetailLabelArray{\n\t\t\t\t\t\t\u0026apig.UpstreamVersionDetailLabelArgs{\n\t\t\t\t\t\t\tKey:   pulumi.String(\"k1\"),\n\t\t\t\t\t\t\tValue: pulumi.String(\"v1\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t\tName: pulumi.String(\"v1\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_apig_upstream\" \"APIGUpstreamAIProviderDemo\" {\n  circuit_breaking_settings = {\n    base_ejection_time   = 30\n    consecutive_errors   = 5\n    enable               = true\n    interval             = 10\n    max_ejection_percent = 20\n    min_health_percent   = 60\n  }\n  comments = \"this is a test\"\n  connection_pool_settings = {\n    enable                      = true\n    http_1_max_pending_requests = 1000\n    idle_timeout                = 1000\n    max_connections             = 1000\n  }\n  gateway_id = \"gd6hagxxxxxkh7is70\"\n  load_balancer_settings = {\n    lb_policy       = \"SimpleLB\"\n    simple_lb       = \"LEAST_CONN\"\n    warmup_duration = 5\n  }\n  name     = \"test-7\"\n  protocol = \"HTTP\"\n  tls_settings = {\n    sni      = \"\"\n    tls_mode = \"DISABLE\"\n  }\n  source_type = \"Domain\"\n  upstream_spec = {\n    domain = {\n      domain_list = [{\n        \"domain\" = \"www.test7.com\"\n        \"port\"   = 5566\n      }]\n    }\n  }\n  version_details {\n    labels {\n      key   = \"k1\"\n      value = \"v1\"\n    }\n    name = \"v1\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.apig.Upstream;\nimport com.byteplus.bytepluscc.apig.UpstreamArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamCircuitBreakingSettingsArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamConnectionPoolSettingsArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamLoadBalancerSettingsArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamTlsSettingsArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamUpstreamSpecArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamUpstreamSpecDomainArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamVersionDetailArgs;\nimport com.pulumi.bytepluscc.apig.inputs.UpstreamVersionDetailLabelArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var aPIGUpstreamAIProviderDemo = new Upstream(\"aPIGUpstreamAIProviderDemo\", UpstreamArgs.builder()\n            .circuitBreakingSettings(UpstreamCircuitBreakingSettingsArgs.builder()\n                .base_ejection_time(30)\n                .consecutive_errors(5)\n                .enable(true)\n                .interval(10)\n                .max_ejection_percent(20)\n                .min_health_percent(60)\n                .build())\n            .comments(\"this is a test\")\n            .connectionPoolSettings(UpstreamConnectionPoolSettingsArgs.builder()\n                .enable(true)\n                .http_1_max_pending_requests(1000)\n                .idle_timeout(1000)\n                .max_connections(1000)\n                .build())\n            .gatewayId(\"gd6hagxxxxxkh7is70\")\n            .loadBalancerSettings(UpstreamLoadBalancerSettingsArgs.builder()\n                .lb_policy(\"SimpleLB\")\n                .simple_lb(\"LEAST_CONN\")\n                .warmup_duration(5)\n                .build())\n            .name(\"test-7\")\n            .protocol(\"HTTP\")\n            .tlsSettings(UpstreamTlsSettingsArgs.builder()\n                .sni(\"\")\n                .tls_mode(\"DISABLE\")\n                .build())\n            .sourceType(\"Domain\")\n            .upstreamSpec(UpstreamUpstreamSpecArgs.builder()\n                .domain(UpstreamUpstreamSpecDomainArgs.builder()\n                    .domainList(Arrays.asList(Map.ofEntries(\n                        Map.entry(\"domain\", \"www.test7.com\"),\n                        Map.entry(\"port\", 5566)\n                    )))\n                    .build())\n                .build())\n            .versionDetails(UpstreamVersionDetailArgs.builder()\n                .labels(UpstreamVersionDetailLabelArgs.builder()\n                    .key(\"k1\")\n                    .value(\"v1\")\n                    .build())\n                .name(\"v1\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  aPIGUpstreamAIProviderDemo:\n    type: bytepluscc:apig:Upstream\n    name: APIGUpstreamAIProviderDemo\n    properties:\n      circuitBreakingSettings:\n        base_ejection_time: 30\n        consecutive_errors: 5\n        enable: true\n        interval: 10\n        max_ejection_percent: 20\n        min_health_percent: 60\n      comments: this is a test\n      connectionPoolSettings:\n        enable: true\n        http_1_max_pending_requests: 1000\n        idle_timeout: 1000\n        max_connections: 1000\n      gatewayId: gd6hagxxxxxkh7is70\n      loadBalancerSettings:\n        lb_policy: SimpleLB\n        simple_lb: LEAST_CONN\n        warmup_duration: 5\n      name: test-7\n      protocol: HTTP\n      tlsSettings:\n        sni: \"\"\n        tls_mode: DISABLE\n      sourceType: Domain\n      upstreamSpec:\n        domain:\n          domainList:\n            - domain: www.test7.com\n              port: 5566\n      versionDetails:\n        - labels:\n            - key: k1\n              value: v1\n          name: v1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:apig/upstream:Upstream example \"upstream_id\"\n```\n\n",
             "properties": {
@@ -92974,6 +94535,96 @@
                 "type": "object"
             }
         },
+        "bytepluscc:filenas/permissionGroup:PermissionGroup": {
+            "description": "FileNAS permission groups and all their access rules. Supports creating, querying, updating, deleting, and paginated listing of permission groups by type.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst example = new bytepluscc.filenas.PermissionGroup(\"Example\", {\n    fileSystemType: \"Extreme\",\n    permissionGroupName: \"test-permission-group\",\n    description: \"完整权限组初始描述\",\n    permissionRules: [\n        {\n            cidr_ip: \"192.0.2.0/28\",\n            rw_mode: \"RW\",\n            user_mode: \"No_root_squash\",\n        },\n        {\n            cidr_ip: \"198.51.100.0/28\",\n            rw_mode: \"RO\",\n            user_mode: \"Root_squash\",\n        },\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nexample = bytepluscc.filenas.PermissionGroup(\"Example\",\n    file_system_type=\"Extreme\",\n    permission_group_name=\"test-permission-group\",\n    description=\"完整权限组初始描述\",\n    permission_rules=[\n        {\n            \"cidr_ip\": \"192.0.2.0/28\",\n            \"rw_mode\": \"RW\",\n            \"user_mode\": \"No_root_squash\",\n        },\n        {\n            \"cidr_ip\": \"198.51.100.0/28\",\n            \"rw_mode\": \"RO\",\n            \"user_mode\": \"Root_squash\",\n        },\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Bytepluscc.Filenas.PermissionGroup(\"Example\", new()\n    {\n        FileSystemType = \"Extreme\",\n        PermissionGroupName = \"test-permission-group\",\n        Description = \"完整权限组初始描述\",\n        PermissionRules = new[]\n        {\n            new Bytepluscc.Filenas.Inputs.PermissionGroupPermissionRuleArgs\n            {\n                Cidr_ip = \"192.0.2.0/28\",\n                Rw_mode = \"RW\",\n                User_mode = \"No_root_squash\",\n            },\n            new Bytepluscc.Filenas.Inputs.PermissionGroupPermissionRuleArgs\n            {\n                Cidr_ip = \"198.51.100.0/28\",\n                Rw_mode = \"RO\",\n                User_mode = \"Root_squash\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/filenas\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filenas.NewPermissionGroup(ctx, \"Example\", \u0026filenas.PermissionGroupArgs{\n\t\t\tFileSystemType:      pulumi.String(\"Extreme\"),\n\t\t\tPermissionGroupName: pulumi.String(\"test-permission-group\"),\n\t\t\tDescription:         pulumi.String(\"完整权限组初始描述\"),\n\t\t\tPermissionRules: filenas.PermissionGroupPermissionRuleArray{\n\t\t\t\t\u0026filenas.PermissionGroupPermissionRuleArgs{\n\t\t\t\t\tCidr_ip:   \"192.0.2.0/28\",\n\t\t\t\t\tRw_mode:   \"RW\",\n\t\t\t\t\tUser_mode: \"No_root_squash\",\n\t\t\t\t},\n\t\t\t\t\u0026filenas.PermissionGroupPermissionRuleArgs{\n\t\t\t\t\tCidr_ip:   \"198.51.100.0/28\",\n\t\t\t\t\tRw_mode:   \"RO\",\n\t\t\t\t\tUser_mode: \"Root_squash\",\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_filenas_permissiongroup\" \"Example\" {\n  file_system_type      = \"Extreme\"\n  permission_group_name = \"test-permission-group\"\n  description           = \"完整权限组初始描述\"\n  permission_rules {\n    cidr_ip   = \"192.0.2.0/28\"\n    rw_mode   = \"RW\"\n    user_mode = \"No_root_squash\"\n  }\n  permission_rules {\n    cidr_ip   = \"198.51.100.0/28\"\n    rw_mode   = \"RO\"\n    user_mode = \"Root_squash\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.filenas.PermissionGroup;\nimport com.byteplus.bytepluscc.filenas.PermissionGroupArgs;\nimport com.pulumi.bytepluscc.filenas.inputs.PermissionGroupPermissionRuleArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new PermissionGroup(\"example\", PermissionGroupArgs.builder()\n            .fileSystemType(\"Extreme\")\n            .permissionGroupName(\"test-permission-group\")\n            .description(\"完整权限组初始描述\")\n            .permissionRules(            \n                PermissionGroupPermissionRuleArgs.builder()\n                    .cidr_ip(\"192.0.2.0/28\")\n                    .rw_mode(\"RW\")\n                    .user_mode(\"No_root_squash\")\n                    .build(),\n                PermissionGroupPermissionRuleArgs.builder()\n                    .cidr_ip(\"198.51.100.0/28\")\n                    .rw_mode(\"RO\")\n                    .user_mode(\"Root_squash\")\n                    .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: bytepluscc:filenas:PermissionGroup\n    name: Example\n    properties:\n      fileSystemType: Extreme\n      permissionGroupName: test-permission-group\n      description: 完整权限组初始描述\n      permissionRules:\n        - cidr_ip: 192.0.2.0/28\n          rw_mode: RW\n          user_mode: No_root_squash\n        - cidr_ip: 198.51.100.0/28\n          rw_mode: RO\n          user_mode: Root_squash\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:filenas/permissionGroup:PermissionGroup example \"permission_group_id|file_system_type\"\n```\n\n",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Description of the permission group, 0–120 characters in length. Optional.\n"
+                },
+                "fileSystemType": {
+                    "type": "string",
+                    "description": "File system type associated with the permission group. Extreme indicates NAS Extreme, Capacity indicates NAS Capacity, and Cache indicates NAS Cache.\n"
+                },
+                "permissionGroupId": {
+                    "type": "string",
+                    "description": "Permission group ID, assigned by the system when the group is created. Identifies the permission group together with FileSystemType.\n"
+                },
+                "permissionGroupName": {
+                    "type": "string",
+                    "description": "Permission group name, 1–128 characters in length. Can only contain Chinese characters, letters, numbers, underscores (_), and hyphens (-), and cannot start with a number or hyphen.\n"
+                },
+                "permissionRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:filenas/PermissionGroupPermissionRule:PermissionGroupPermissionRule"
+                    },
+                    "description": "Complete list of access rules for the permission group. Must include at least one rule, and rules cannot be duplicated. Each rule specifies the authorized address, access permission, and user mapping mode.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "required": [
+                "description",
+                "fileSystemType",
+                "permissionGroupId",
+                "permissionGroupName",
+                "permissionRules"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Description of the permission group, 0–120 characters in length. Optional.\n"
+                },
+                "fileSystemType": {
+                    "type": "string",
+                    "description": "File system type associated with the permission group. Extreme indicates NAS Extreme, Capacity indicates NAS Capacity, and Cache indicates NAS Cache.\n"
+                },
+                "permissionGroupName": {
+                    "type": "string",
+                    "description": "Permission group name, 1–128 characters in length. Can only contain Chinese characters, letters, numbers, underscores (_), and hyphens (-), and cannot start with a number or hyphen.\n"
+                },
+                "permissionRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:filenas/PermissionGroupPermissionRule:PermissionGroupPermissionRule"
+                    },
+                    "description": "Complete list of access rules for the permission group. Must include at least one rule, and rules cannot be duplicated. Each rule specifies the authorized address, access permission, and user mapping mode.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "requiredInputs": [
+                "fileSystemType",
+                "permissionGroupName",
+                "permissionRules"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering PermissionGroup resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Description of the permission group, 0–120 characters in length. Optional.\n"
+                    },
+                    "fileSystemType": {
+                        "type": "string",
+                        "description": "File system type associated with the permission group. Extreme indicates NAS Extreme, Capacity indicates NAS Capacity, and Cache indicates NAS Cache.\n"
+                    },
+                    "permissionGroupId": {
+                        "type": "string",
+                        "description": "Permission group ID, assigned by the system when the group is created. Identifies the permission group together with FileSystemType.\n"
+                    },
+                    "permissionGroupName": {
+                        "type": "string",
+                        "description": "Permission group name, 1–128 characters in length. Can only contain Chinese characters, letters, numbers, underscores (_), and hyphens (-), and cannot start with a number or hyphen.\n"
+                    },
+                    "permissionRules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:filenas/PermissionGroupPermissionRule:PermissionGroupPermissionRule"
+                        },
+                        "description": "Complete list of access rules for the permission group. Must include at least one rule, and rules cannot be duplicated. Each rule specifies the authorized address, access permission, and user mapping mode.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bytepluscc:filenas/snapshot:Snapshot": {
             "description": "A snapshot is a backup method. Each snapshot is a backup of file storage at a specific point in time. If data is lost or a failure occurs, you can use snapshots to restore file storage and recover lost data\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst fileNASSnapshotDemo = new bytepluscc.filenas.Snapshot(\"FileNASSnapshotDemo\", {\n    fileSystemId: \"enas-apse1a059****\",\n    snapshotName: \"FileNASSnapshotDemo\",\n    description: \"FileNASSnapshotDemo description\",\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nfile_nas_snapshot_demo = bytepluscc.filenas.Snapshot(\"FileNASSnapshotDemo\",\n    file_system_id=\"enas-apse1a059****\",\n    snapshot_name=\"FileNASSnapshotDemo\",\n    description=\"FileNASSnapshotDemo description\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var fileNASSnapshotDemo = new Bytepluscc.Filenas.Snapshot(\"FileNASSnapshotDemo\", new()\n    {\n        FileSystemId = \"enas-apse1a059****\",\n        SnapshotName = \"FileNASSnapshotDemo\",\n        Description = \"FileNASSnapshotDemo description\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/filenas\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := filenas.NewSnapshot(ctx, \"FileNASSnapshotDemo\", \u0026filenas.SnapshotArgs{\n\t\t\tFileSystemId: pulumi.String(\"enas-apse1a059****\"),\n\t\t\tSnapshotName: pulumi.String(\"FileNASSnapshotDemo\"),\n\t\t\tDescription:  pulumi.String(\"FileNASSnapshotDemo description\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_filenas_snapshot\" \"FileNASSnapshotDemo\" {\n  file_system_id = \"enas-apse1a059****\"\n  snapshot_name  = \"FileNASSnapshotDemo\"\n  description    = \"FileNASSnapshotDemo description\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.filenas.Snapshot;\nimport com.byteplus.bytepluscc.filenas.SnapshotArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var fileNASSnapshotDemo = new Snapshot(\"fileNASSnapshotDemo\", SnapshotArgs.builder()\n            .fileSystemId(\"enas-apse1a059****\")\n            .snapshotName(\"FileNASSnapshotDemo\")\n            .description(\"FileNASSnapshotDemo description\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  fileNASSnapshotDemo:\n    type: bytepluscc:filenas:Snapshot\n    name: FileNASSnapshotDemo\n    properties:\n      fileSystemId: enas-apse1a059****\n      snapshotName: FileNASSnapshotDemo\n      description: FileNASSnapshotDemo description\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:filenas/snapshot:Snapshot example \"snapshot_id\"\n```\n\n",
             "properties": {
@@ -94736,6 +96387,372 @@
                     "useCount": {
                         "type": "integer",
                         "description": "Number of policies occupied by this policy.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bytepluscc:fwcenter/vpcFireWall:VpcFireWall": {
+            "description": "VPC edge firewall instance. Provides security protection and access control for east-west traffic passing through the transit router.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst example = new bytepluscc.fwcenter.VpcFireWall(\"Example\", {\n    vpcFirewallName: \"test-vpc-firewall\",\n    transitRouterId: \"tr-2kjia09nfllhc6n1xxxxxx\",\n    routeMode: \"manual\",\n    bandwidth: 100,\n    firewallVpcCidr: \"172.20.0.0/16\",\n    firewallSubnetCidr: \"172.20.1.0/24\",\n    trAttachmentMasterCidr: \"172.20.2.0/24\",\n    trAttachmentSlaveCidr: \"172.20.3.0/24\",\n    projectName: \"default\",\n    tags: [\n        {\n            key: \"key1\",\n            value: \"value1\",\n        },\n        {\n            key: \"key2\",\n            value: \"value2\",\n        },\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nexample = bytepluscc.fwcenter.VpcFireWall(\"Example\",\n    vpc_firewall_name=\"test-vpc-firewall\",\n    transit_router_id=\"tr-2kjia09nfllhc6n1xxxxxx\",\n    route_mode=\"manual\",\n    bandwidth=100,\n    firewall_vpc_cidr=\"172.20.0.0/16\",\n    firewall_subnet_cidr=\"172.20.1.0/24\",\n    tr_attachment_master_cidr=\"172.20.2.0/24\",\n    tr_attachment_slave_cidr=\"172.20.3.0/24\",\n    project_name=\"default\",\n    tags=[\n        {\n            \"key\": \"key1\",\n            \"value\": \"value1\",\n        },\n        {\n            \"key\": \"key2\",\n            \"value\": \"value2\",\n        },\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Bytepluscc.Fwcenter.VpcFireWall(\"Example\", new()\n    {\n        VpcFirewallName = \"test-vpc-firewall\",\n        TransitRouterId = \"tr-2kjia09nfllhc6n1xxxxxx\",\n        RouteMode = \"manual\",\n        Bandwidth = 100,\n        FirewallVpcCidr = \"172.20.0.0/16\",\n        FirewallSubnetCidr = \"172.20.1.0/24\",\n        TrAttachmentMasterCidr = \"172.20.2.0/24\",\n        TrAttachmentSlaveCidr = \"172.20.3.0/24\",\n        ProjectName = \"default\",\n        Tags = new[]\n        {\n            new Bytepluscc.Fwcenter.Inputs.VpcFireWallTagArgs\n            {\n                Key = \"key1\",\n                Value = \"value1\",\n            },\n            new Bytepluscc.Fwcenter.Inputs.VpcFireWallTagArgs\n            {\n                Key = \"key2\",\n                Value = \"value2\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/fwcenter\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := fwcenter.NewVpcFireWall(ctx, \"Example\", \u0026fwcenter.VpcFireWallArgs{\n\t\t\tVpcFirewallName:        pulumi.String(\"test-vpc-firewall\"),\n\t\t\tTransitRouterId:        pulumi.String(\"tr-2kjia09nfllhc6n1xxxxxx\"),\n\t\t\tRouteMode:              pulumi.String(\"manual\"),\n\t\t\tBandwidth:              pulumi.Int(100),\n\t\t\tFirewallVpcCidr:        pulumi.String(\"172.20.0.0/16\"),\n\t\t\tFirewallSubnetCidr:     pulumi.String(\"172.20.1.0/24\"),\n\t\t\tTrAttachmentMasterCidr: pulumi.String(\"172.20.2.0/24\"),\n\t\t\tTrAttachmentSlaveCidr:  pulumi.String(\"172.20.3.0/24\"),\n\t\t\tProjectName:            pulumi.String(\"default\"),\n\t\t\tTags: fwcenter.VpcFireWallTagArray{\n\t\t\t\t\u0026fwcenter.VpcFireWallTagArgs{\n\t\t\t\t\tKey:   pulumi.String(\"key1\"),\n\t\t\t\t\tValue: pulumi.String(\"value1\"),\n\t\t\t\t},\n\t\t\t\t\u0026fwcenter.VpcFireWallTagArgs{\n\t\t\t\t\tKey:   pulumi.String(\"key2\"),\n\t\t\t\t\tValue: pulumi.String(\"value2\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_fwcenter_vpcfirewall\" \"Example\" {\n  vpc_firewall_name         = \"test-vpc-firewall\"\n  transit_router_id         = \"tr-2kjia09nfllhc6n1xxxxxx\"\n  route_mode                = \"manual\"\n  bandwidth                 = 100\n  firewall_vpc_cidr         = \"172.20.0.0/16\"\n  firewall_subnet_cidr      = \"172.20.1.0/24\"\n  tr_attachment_master_cidr = \"172.20.2.0/24\"\n  tr_attachment_slave_cidr  = \"172.20.3.0/24\"\n  project_name              = \"default\"\n  tags {\n    key   = \"key1\"\n    value = \"value1\"\n  }\n  tags {\n    key   = \"key2\"\n    value = \"value2\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.fwcenter.VpcFireWall;\nimport com.byteplus.bytepluscc.fwcenter.VpcFireWallArgs;\nimport com.pulumi.bytepluscc.fwcenter.inputs.VpcFireWallTagArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new VpcFireWall(\"example\", VpcFireWallArgs.builder()\n            .vpcFirewallName(\"test-vpc-firewall\")\n            .transitRouterId(\"tr-2kjia09nfllhc6n1xxxxxx\")\n            .routeMode(\"manual\")\n            .bandwidth(100)\n            .firewallVpcCidr(\"172.20.0.0/16\")\n            .firewallSubnetCidr(\"172.20.1.0/24\")\n            .trAttachmentMasterCidr(\"172.20.2.0/24\")\n            .trAttachmentSlaveCidr(\"172.20.3.0/24\")\n            .projectName(\"default\")\n            .tags(            \n                VpcFireWallTagArgs.builder()\n                    .key(\"key1\")\n                    .value(\"value1\")\n                    .build(),\n                VpcFireWallTagArgs.builder()\n                    .key(\"key2\")\n                    .value(\"value2\")\n                    .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: bytepluscc:fwcenter:VpcFireWall\n    name: Example\n    properties:\n      vpcFirewallName: test-vpc-firewall\n      transitRouterId: tr-2kjia09nfllhc6n1xxxxxx\n      routeMode: manual\n      bandwidth: 100\n      firewallVpcCidr: 172.20.0.0/16\n      firewallSubnetCidr: 172.20.1.0/24\n      trAttachmentMasterCidr: 172.20.2.0/24\n      trAttachmentSlaveCidr: 172.20.3.0/24\n      projectName: default\n      tags:\n        - key: key1\n          value: value1\n        - key: key2\n          value: value2\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:fwcenter/vpcFireWall:VpcFireWall example \"vpc_firewall_id\"\n```\n\n",
+            "properties": {
+                "accountId": {
+                    "type": "string",
+                    "description": "Account ID of the VPC edge firewall instance.\n"
+                },
+                "bandwidth": {
+                    "type": "integer",
+                    "description": "Authorized bandwidth of the VPC edge firewall instance, unit: Mbps, range: 100–20000.\n"
+                },
+                "bypassStatus": {
+                    "type": "string",
+                    "description": "Bypass status of the VPC edge firewall. Example value: false.\n"
+                },
+                "cloudFirewallId": {
+                    "type": "string",
+                    "description": "Cloud firewall instance ID.\n"
+                },
+                "enableIpv6": {
+                    "type": "boolean",
+                    "description": "Whether IPv6 is enabled for the VPC edge firewall. true: enabled; false: not enabled.\n"
+                },
+                "errMessage": {
+                    "type": "string",
+                    "description": "Error information of the VPC edge firewall instance.\n"
+                },
+                "firewallStatus": {
+                    "type": "string",
+                    "description": "Status of the VPC edge firewall instance. creating: creating; deleting: deleting; opened: created; closed: not created; error: error; updating: upgrading.\n"
+                },
+                "firewallSubnetCidr": {
+                    "type": "string",
+                    "description": "Subnet 1 CIDR block of the VPC, used for management and data interfaces. CIDR format.\n"
+                },
+                "firewallVpcCidr": {
+                    "type": "string",
+                    "description": "VPC CIDR block of the VPC edge firewall. CIDR format.\n"
+                },
+                "instanceType": {
+                    "type": "integer",
+                    "description": "Instance type. 1: Standard instance; 2: High availability instance; 3: GWLB instance; 4: Hybrid instance.\n"
+                },
+                "memberAccountId": {
+                    "type": "string",
+                    "description": "Member account ID.\n"
+                },
+                "memberAccountName": {
+                    "type": "string",
+                    "description": "Member account name.\n"
+                },
+                "peakTrafficWithin7Day": {
+                    "type": "integer",
+                    "description": "Peak traffic in the past 7 days, unit: bps.\n"
+                },
+                "projectName": {
+                    "type": "string",
+                    "description": "Project name. Default value: default.\n"
+                },
+                "projectNameForTr": {
+                    "type": "string",
+                    "description": "Project name of the associated transit router.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Region of the VPC edge firewall instance.\n"
+                },
+                "routeMode": {
+                    "type": "string",
+                    "description": "Routing mode. manual: manual mode; auto: automatic mode.\n"
+                },
+                "routePolicyStatus": {
+                    "type": "string",
+                    "description": "Traffic diversion status of the VPC edge firewall. opened: enabled; closed: disabled; pending: configuring.\n"
+                },
+                "scheduleEndTime": {
+                    "type": "integer",
+                    "description": "End time of the scheduled upgrade plan, Unix timestamp.\n"
+                },
+                "scheduleStartTime": {
+                    "type": "integer",
+                    "description": "Start time of the scheduled upgrade plan, Unix timestamp.\n"
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:fwcenter/VpcFireWallTag:VpcFireWallTag"
+                    },
+                    "description": "Tag list. Specify only during creation; cannot be modified after creation.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "trAttachmentMasterCidr": {
+                    "type": "string",
+                    "description": "Subnet 2 CIDR block of the VPC, used for binding the transit router. CIDR format.\n"
+                },
+                "trAttachmentSlaveCidr": {
+                    "type": "string",
+                    "description": "Subnet 3 CIDR block of the VPC, used for binding the transit router. CIDR format.\n"
+                },
+                "transitRouterDescription": {
+                    "type": "string",
+                    "description": "Description of the associated transit router.\n"
+                },
+                "transitRouterId": {
+                    "type": "string",
+                    "description": "Transit router instance ID. Cannot be modified after creation.\n"
+                },
+                "transitRouterName": {
+                    "type": "string",
+                    "description": "Instance name of the associated transit router.\n"
+                },
+                "upgradeProgress": {
+                    "type": "number",
+                    "description": "Upgrade progress. Example value: 0.5.\n"
+                },
+                "upgradeStatus": {
+                    "type": "string",
+                    "description": "Upgrade status. FAILED: upgrade failed; RUNNING: running; UPDATING: upgrading; PENDING: waiting for scheduled upgrade.\n"
+                },
+                "upgradeVersionCode": {
+                    "type": "string",
+                    "description": "Version number to be upgraded.\n"
+                },
+                "versionCode": {
+                    "type": "string",
+                    "description": "Current version number.\n"
+                },
+                "vpcFirewallId": {
+                    "type": "string",
+                    "description": "VPC edge firewall instance ID.\n"
+                },
+                "vpcFirewallName": {
+                    "type": "string",
+                    "description": "VPC edge firewall instance name.\n"
+                }
+            },
+            "required": [
+                "accountId",
+                "bandwidth",
+                "bypassStatus",
+                "cloudFirewallId",
+                "enableIpv6",
+                "errMessage",
+                "firewallStatus",
+                "firewallSubnetCidr",
+                "firewallVpcCidr",
+                "instanceType",
+                "memberAccountId",
+                "memberAccountName",
+                "peakTrafficWithin7Day",
+                "projectName",
+                "projectNameForTr",
+                "region",
+                "routeMode",
+                "routePolicyStatus",
+                "scheduleEndTime",
+                "scheduleStartTime",
+                "tags",
+                "trAttachmentMasterCidr",
+                "trAttachmentSlaveCidr",
+                "transitRouterDescription",
+                "transitRouterId",
+                "transitRouterName",
+                "upgradeProgress",
+                "upgradeStatus",
+                "upgradeVersionCode",
+                "versionCode",
+                "vpcFirewallId",
+                "vpcFirewallName"
+            ],
+            "inputProperties": {
+                "bandwidth": {
+                    "type": "integer",
+                    "description": "Authorized bandwidth of the VPC edge firewall instance, unit: Mbps, range: 100–20000.\n"
+                },
+                "cloudFirewallId": {
+                    "type": "string",
+                    "description": "Cloud firewall instance ID.\n"
+                },
+                "firewallSubnetCidr": {
+                    "type": "string",
+                    "description": "Subnet 1 CIDR block of the VPC, used for management and data interfaces. CIDR format.\n"
+                },
+                "firewallVpcCidr": {
+                    "type": "string",
+                    "description": "VPC CIDR block of the VPC edge firewall. CIDR format.\n"
+                },
+                "projectName": {
+                    "type": "string",
+                    "description": "Project name. Default value: default.\n"
+                },
+                "routeMode": {
+                    "type": "string",
+                    "description": "Routing mode. manual: manual mode; auto: automatic mode.\n"
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:fwcenter/VpcFireWallTag:VpcFireWallTag"
+                    },
+                    "description": "Tag list. Specify only during creation; cannot be modified after creation.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "trAttachmentMasterCidr": {
+                    "type": "string",
+                    "description": "Subnet 2 CIDR block of the VPC, used for binding the transit router. CIDR format.\n"
+                },
+                "trAttachmentSlaveCidr": {
+                    "type": "string",
+                    "description": "Subnet 3 CIDR block of the VPC, used for binding the transit router. CIDR format.\n"
+                },
+                "transitRouterId": {
+                    "type": "string",
+                    "description": "Transit router instance ID. Cannot be modified after creation.\n"
+                },
+                "vpcFirewallName": {
+                    "type": "string",
+                    "description": "VPC edge firewall instance name.\n"
+                }
+            },
+            "requiredInputs": [
+                "bandwidth",
+                "firewallSubnetCidr",
+                "firewallVpcCidr",
+                "routeMode",
+                "trAttachmentMasterCidr",
+                "trAttachmentSlaveCidr",
+                "transitRouterId",
+                "vpcFirewallName"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering VpcFireWall resources.\n",
+                "properties": {
+                    "accountId": {
+                        "type": "string",
+                        "description": "Account ID of the VPC edge firewall instance.\n"
+                    },
+                    "bandwidth": {
+                        "type": "integer",
+                        "description": "Authorized bandwidth of the VPC edge firewall instance, unit: Mbps, range: 100–20000.\n"
+                    },
+                    "bypassStatus": {
+                        "type": "string",
+                        "description": "Bypass status of the VPC edge firewall. Example value: false.\n"
+                    },
+                    "cloudFirewallId": {
+                        "type": "string",
+                        "description": "Cloud firewall instance ID.\n"
+                    },
+                    "enableIpv6": {
+                        "type": "boolean",
+                        "description": "Whether IPv6 is enabled for the VPC edge firewall. true: enabled; false: not enabled.\n"
+                    },
+                    "errMessage": {
+                        "type": "string",
+                        "description": "Error information of the VPC edge firewall instance.\n"
+                    },
+                    "firewallStatus": {
+                        "type": "string",
+                        "description": "Status of the VPC edge firewall instance. creating: creating; deleting: deleting; opened: created; closed: not created; error: error; updating: upgrading.\n"
+                    },
+                    "firewallSubnetCidr": {
+                        "type": "string",
+                        "description": "Subnet 1 CIDR block of the VPC, used for management and data interfaces. CIDR format.\n"
+                    },
+                    "firewallVpcCidr": {
+                        "type": "string",
+                        "description": "VPC CIDR block of the VPC edge firewall. CIDR format.\n"
+                    },
+                    "instanceType": {
+                        "type": "integer",
+                        "description": "Instance type. 1: Standard instance; 2: High availability instance; 3: GWLB instance; 4: Hybrid instance.\n"
+                    },
+                    "memberAccountId": {
+                        "type": "string",
+                        "description": "Member account ID.\n"
+                    },
+                    "memberAccountName": {
+                        "type": "string",
+                        "description": "Member account name.\n"
+                    },
+                    "peakTrafficWithin7Day": {
+                        "type": "integer",
+                        "description": "Peak traffic in the past 7 days, unit: bps.\n"
+                    },
+                    "projectName": {
+                        "type": "string",
+                        "description": "Project name. Default value: default.\n"
+                    },
+                    "projectNameForTr": {
+                        "type": "string",
+                        "description": "Project name of the associated transit router.\n"
+                    },
+                    "region": {
+                        "type": "string",
+                        "description": "Region of the VPC edge firewall instance.\n"
+                    },
+                    "routeMode": {
+                        "type": "string",
+                        "description": "Routing mode. manual: manual mode; auto: automatic mode.\n"
+                    },
+                    "routePolicyStatus": {
+                        "type": "string",
+                        "description": "Traffic diversion status of the VPC edge firewall. opened: enabled; closed: disabled; pending: configuring.\n"
+                    },
+                    "scheduleEndTime": {
+                        "type": "integer",
+                        "description": "End time of the scheduled upgrade plan, Unix timestamp.\n"
+                    },
+                    "scheduleStartTime": {
+                        "type": "integer",
+                        "description": "Start time of the scheduled upgrade plan, Unix timestamp.\n"
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:fwcenter/VpcFireWallTag:VpcFireWallTag"
+                        },
+                        "description": "Tag list. Specify only during creation; cannot be modified after creation.\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    },
+                    "trAttachmentMasterCidr": {
+                        "type": "string",
+                        "description": "Subnet 2 CIDR block of the VPC, used for binding the transit router. CIDR format.\n"
+                    },
+                    "trAttachmentSlaveCidr": {
+                        "type": "string",
+                        "description": "Subnet 3 CIDR block of the VPC, used for binding the transit router. CIDR format.\n"
+                    },
+                    "transitRouterDescription": {
+                        "type": "string",
+                        "description": "Description of the associated transit router.\n"
+                    },
+                    "transitRouterId": {
+                        "type": "string",
+                        "description": "Transit router instance ID. Cannot be modified after creation.\n"
+                    },
+                    "transitRouterName": {
+                        "type": "string",
+                        "description": "Instance name of the associated transit router.\n"
+                    },
+                    "upgradeProgress": {
+                        "type": "number",
+                        "description": "Upgrade progress. Example value: 0.5.\n"
+                    },
+                    "upgradeStatus": {
+                        "type": "string",
+                        "description": "Upgrade status. FAILED: upgrade failed; RUNNING: running; UPDATING: upgrading; PENDING: waiting for scheduled upgrade.\n"
+                    },
+                    "upgradeVersionCode": {
+                        "type": "string",
+                        "description": "Version number to be upgraded.\n"
+                    },
+                    "versionCode": {
+                        "type": "string",
+                        "description": "Current version number.\n"
+                    },
+                    "vpcFirewallId": {
+                        "type": "string",
+                        "description": "VPC edge firewall instance ID.\n"
+                    },
+                    "vpcFirewallName": {
+                        "type": "string",
+                        "description": "VPC edge firewall instance name.\n"
                     }
                 },
                 "type": "object"
@@ -139011,6 +141028,148 @@
                 "type": "object"
             }
         },
+        "bytepluscc:apig/getRoute:getRoute": {
+            "description": "Data Source schema for Byteplus::APIG::Route\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getRoute.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Uniquely identifies the resource.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getRoute.\n",
+                "properties": {
+                    "advancedSetting": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteAdvancedSetting:getRouteAdvancedSetting",
+                        "description": "Advanced Settings\n"
+                    },
+                    "createdTime": {
+                        "description": "Creation Time\n",
+                        "type": "string"
+                    },
+                    "customDomains": {
+                        "description": "Custom Domain Name\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:apig/getRouteCustomDomain:getRouteCustomDomain"
+                        },
+                        "type": "array"
+                    },
+                    "domains": {
+                        "description": "Default domain name\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:apig/getRouteDomain:getRouteDomain"
+                        },
+                        "type": "array"
+                    },
+                    "enable": {
+                        "description": "Enable\n",
+                        "type": "boolean"
+                    },
+                    "fallbackSetting": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteFallbackSetting:getRouteFallbackSetting",
+                        "description": "Fallback configuration\n"
+                    },
+                    "id": {
+                        "description": "Uniquely identifies the resource.\n",
+                        "type": "string"
+                    },
+                    "matchRule": {
+                        "$ref": "#/types/bytepluscc:apig/getRouteMatchRule:getRouteMatchRule",
+                        "description": "Match Rule\n"
+                    },
+                    "name": {
+                        "description": "Route name\n",
+                        "type": "string"
+                    },
+                    "priority": {
+                        "description": "Priority\n",
+                        "type": "integer"
+                    },
+                    "reason": {
+                        "description": "Unavailable Reason\n",
+                        "type": "string"
+                    },
+                    "routeId": {
+                        "description": "Route ID\n",
+                        "type": "string"
+                    },
+                    "serviceId": {
+                        "description": "Service ID\n",
+                        "type": "string"
+                    },
+                    "serviceName": {
+                        "description": "Service name\n",
+                        "type": "string"
+                    },
+                    "status": {
+                        "description": "Route Status\n",
+                        "type": "string"
+                    },
+                    "updatedTime": {
+                        "description": "Update time\n",
+                        "type": "string"
+                    },
+                    "upstreamLists": {
+                        "description": "Upstream Traffic Distribution\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:apig/getRouteUpstreamList:getRouteUpstreamList"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "advancedSetting",
+                    "createdTime",
+                    "customDomains",
+                    "domains",
+                    "enable",
+                    "fallbackSetting",
+                    "id",
+                    "matchRule",
+                    "name",
+                    "priority",
+                    "reason",
+                    "routeId",
+                    "serviceId",
+                    "serviceName",
+                    "status",
+                    "updatedTime",
+                    "upstreamLists"
+                ],
+                "type": "object"
+            }
+        },
+        "bytepluscc:apig/getRoutes:getRoutes": {
+            "description": "Plural Data Source schema for Byteplus::APIG::Route\n",
+            "outputs": {
+                "description": "A collection of values returned by getRoutes.\n",
+                "properties": {
+                    "id": {
+                        "description": "Uniquely identifies the data source.\n",
+                        "type": "string"
+                    },
+                    "ids": {
+                        "description": "Set of Resource Identifiers.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "id",
+                    "ids"
+                ],
+                "type": "object"
+            }
+        },
         "bytepluscc:apig/getUpstream:getUpstream": {
             "description": "Data Source schema for Byteplus::APIG::Upstream\n",
             "inputs": {
@@ -150761,6 +152920,87 @@
                 "type": "object"
             }
         },
+        "bytepluscc:filenas/getPermissionGroup:getPermissionGroup": {
+            "description": "Data Source schema for Byteplus::FileNAS::PermissionGroup\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getPermissionGroup.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Uniquely identifies the resource.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getPermissionGroup.\n",
+                "properties": {
+                    "description": {
+                        "description": "Description of the permission group, 0–120 characters in length. Optional.\n",
+                        "type": "string"
+                    },
+                    "fileSystemType": {
+                        "description": "File system type associated with the permission group. Extreme indicates NAS Extreme, Capacity indicates NAS Capacity, and Cache indicates NAS Cache.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "Uniquely identifies the resource.\n",
+                        "type": "string"
+                    },
+                    "permissionGroupId": {
+                        "description": "Permission group ID, assigned by the system when the group is created. Identifies the permission group together with FileSystemType.\n",
+                        "type": "string"
+                    },
+                    "permissionGroupName": {
+                        "description": "Permission group name, 1–128 characters in length. Can only contain Chinese characters, letters, numbers, underscores (_), and hyphens (-), and cannot start with a number or hyphen.\n",
+                        "type": "string"
+                    },
+                    "permissionRules": {
+                        "description": "Complete list of access rules for the permission group. Must include at least one rule, and rules cannot be duplicated. Each rule specifies the authorized address, access permission, and user mapping mode.\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:filenas/getPermissionGroupPermissionRule:getPermissionGroupPermissionRule"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "description",
+                    "fileSystemType",
+                    "id",
+                    "permissionGroupId",
+                    "permissionGroupName",
+                    "permissionRules"
+                ],
+                "type": "object"
+            }
+        },
+        "bytepluscc:filenas/getPermissionGroups:getPermissionGroups": {
+            "description": "Plural Data Source schema for Byteplus::FileNAS::PermissionGroup\n",
+            "outputs": {
+                "description": "A collection of values returned by getPermissionGroups.\n",
+                "properties": {
+                    "id": {
+                        "description": "Uniquely identifies the data source.\n",
+                        "type": "string"
+                    },
+                    "ids": {
+                        "description": "Set of Resource Identifiers.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "id",
+                    "ids"
+                ],
+                "type": "object"
+            }
+        },
         "bytepluscc:filenas/getSnapshot:getSnapshot": {
             "description": "Data Source schema for Byteplus::FileNAS::Snapshot\n",
             "inputs": {
@@ -151826,6 +154066,198 @@
                 "type": "object"
             }
         },
+        "bytepluscc:fwcenter/getVpcFireWall:getVpcFireWall": {
+            "description": "Data Source schema for Byteplus::FWCenter::VpcFirewall\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getVpcFireWall.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Uniquely identifies the resource.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getVpcFireWall.\n",
+                "properties": {
+                    "accountId": {
+                        "description": "Account ID of the VPC edge firewall instance.\n",
+                        "type": "string"
+                    },
+                    "bandwidth": {
+                        "description": "Authorized bandwidth of the VPC edge firewall instance, unit: Mbps, range: 100–20000.\n",
+                        "type": "integer"
+                    },
+                    "bypassStatus": {
+                        "description": "Bypass status of the VPC edge firewall. Example value: false.\n",
+                        "type": "string"
+                    },
+                    "cloudFirewallId": {
+                        "description": "Cloud firewall instance ID.\n",
+                        "type": "string"
+                    },
+                    "enableIpv6": {
+                        "description": "Whether IPv6 is enabled for the VPC edge firewall. true: enabled; false: not enabled.\n",
+                        "type": "boolean"
+                    },
+                    "errMessage": {
+                        "description": "Error information of the VPC edge firewall instance.\n",
+                        "type": "string"
+                    },
+                    "firewallStatus": {
+                        "description": "Status of the VPC edge firewall instance. creating: creating; deleting: deleting; opened: created; closed: not created; error: error; updating: upgrading.\n",
+                        "type": "string"
+                    },
+                    "firewallSubnetCidr": {
+                        "description": "Subnet 1 CIDR block of the VPC, used for management and data interfaces. CIDR format.\n",
+                        "type": "string"
+                    },
+                    "firewallVpcCidr": {
+                        "description": "VPC CIDR block of the VPC edge firewall. CIDR format.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "Uniquely identifies the resource.\n",
+                        "type": "string"
+                    },
+                    "instanceType": {
+                        "description": "Instance type. 1: Standard instance; 2: High availability instance; 3: GWLB instance; 4: Hybrid instance.\n",
+                        "type": "integer"
+                    },
+                    "memberAccountId": {
+                        "description": "Member account ID.\n",
+                        "type": "string"
+                    },
+                    "memberAccountName": {
+                        "description": "Member account name.\n",
+                        "type": "string"
+                    },
+                    "peakTrafficWithin7Day": {
+                        "description": "Peak traffic in the past 7 days, unit: bps.\n",
+                        "type": "integer"
+                    },
+                    "projectName": {
+                        "description": "Project name. Default value: default.\n",
+                        "type": "string"
+                    },
+                    "projectNameForTr": {
+                        "description": "Project name of the associated transit router.\n",
+                        "type": "string"
+                    },
+                    "region": {
+                        "description": "Region of the VPC edge firewall instance.\n",
+                        "type": "string"
+                    },
+                    "routeMode": {
+                        "description": "Routing mode. manual: manual mode; auto: automatic mode.\n",
+                        "type": "string"
+                    },
+                    "routePolicyStatus": {
+                        "description": "Traffic diversion status of the VPC edge firewall. opened: enabled; closed: disabled; pending: configuring.\n",
+                        "type": "string"
+                    },
+                    "scheduleEndTime": {
+                        "description": "End time of the scheduled upgrade plan, Unix timestamp.\n",
+                        "type": "integer"
+                    },
+                    "scheduleStartTime": {
+                        "description": "Start time of the scheduled upgrade plan, Unix timestamp.\n",
+                        "type": "integer"
+                    },
+                    "tags": {
+                        "description": "Tag list. Specify only during creation; cannot be modified after creation.\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:fwcenter/getVpcFireWallTag:getVpcFireWallTag"
+                        },
+                        "type": "array"
+                    },
+                    "trAttachmentMasterCidr": {
+                        "description": "Subnet 2 CIDR block of the VPC, used for binding the transit router. CIDR format.\n",
+                        "type": "string"
+                    },
+                    "trAttachmentSlaveCidr": {
+                        "description": "Subnet 3 CIDR block of the VPC, used for binding the transit router. CIDR format.\n",
+                        "type": "string"
+                    },
+                    "transitRouterDescription": {
+                        "description": "Description of the associated transit router.\n",
+                        "type": "string"
+                    },
+                    "transitRouterId": {
+                        "description": "Transit router instance ID. Cannot be modified after creation.\n",
+                        "type": "string"
+                    },
+                    "transitRouterName": {
+                        "description": "Instance name of the associated transit router.\n",
+                        "type": "string"
+                    },
+                    "upgradeProgress": {
+                        "description": "Upgrade progress. Example value: 0.5.\n",
+                        "type": "number"
+                    },
+                    "upgradeStatus": {
+                        "description": "Upgrade status. FAILED: upgrade failed; RUNNING: running; UPDATING: upgrading; PENDING: waiting for scheduled upgrade.\n",
+                        "type": "string"
+                    },
+                    "upgradeVersionCode": {
+                        "description": "Version number to be upgraded.\n",
+                        "type": "string"
+                    },
+                    "versionCode": {
+                        "description": "Current version number.\n",
+                        "type": "string"
+                    },
+                    "vpcFirewallId": {
+                        "description": "VPC edge firewall instance ID.\n",
+                        "type": "string"
+                    },
+                    "vpcFirewallName": {
+                        "description": "VPC edge firewall instance name.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "accountId",
+                    "bandwidth",
+                    "bypassStatus",
+                    "cloudFirewallId",
+                    "enableIpv6",
+                    "errMessage",
+                    "firewallStatus",
+                    "firewallSubnetCidr",
+                    "firewallVpcCidr",
+                    "id",
+                    "instanceType",
+                    "memberAccountId",
+                    "memberAccountName",
+                    "peakTrafficWithin7Day",
+                    "projectName",
+                    "projectNameForTr",
+                    "region",
+                    "routeMode",
+                    "routePolicyStatus",
+                    "scheduleEndTime",
+                    "scheduleStartTime",
+                    "tags",
+                    "trAttachmentMasterCidr",
+                    "trAttachmentSlaveCidr",
+                    "transitRouterDescription",
+                    "transitRouterId",
+                    "transitRouterName",
+                    "upgradeProgress",
+                    "upgradeStatus",
+                    "upgradeVersionCode",
+                    "versionCode",
+                    "vpcFirewallId",
+                    "vpcFirewallName"
+                ],
+                "type": "object"
+            }
+        },
         "bytepluscc:fwcenter/getVpcFireWallAclRule:getVpcFireWallAclRule": {
             "description": "Data Source schema for Byteplus::FWCenter::VpcFirewallAclRule\n",
             "inputs": {
@@ -152073,6 +154505,30 @@
             "description": "Plural Data Source schema for Byteplus::FWCenter::VpcFirewallAclRule\n",
             "outputs": {
                 "description": "A collection of values returned by getVpcFireWallAclRules.\n",
+                "properties": {
+                    "id": {
+                        "description": "Uniquely identifies the data source.\n",
+                        "type": "string"
+                    },
+                    "ids": {
+                        "description": "Set of Resource Identifiers.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "id",
+                    "ids"
+                ],
+                "type": "object"
+            }
+        },
+        "bytepluscc:fwcenter/getVpcFireWalls:getVpcFireWalls": {
+            "description": "Plural Data Source schema for Byteplus::FWCenter::VpcFirewall\n",
+            "outputs": {
+                "description": "A collection of values returned by getVpcFireWalls.\n",
                 "properties": {
                     "id": {
                         "description": "Uniquely identifies the data source.\n",

@@ -215,6 +215,79 @@
                     }
                 }
             },
+            "bytepluscc_apig_route": {
+                "current": "bytepluscc:apig/route:Route",
+                "fields": {
+                    "advanced_setting": {
+                        "fields": {
+                            "cors_policy_setting": {
+                                "fields": {
+                                    "allow_headers": {
+                                        "maxItemsOne": false
+                                    },
+                                    "allow_methods": {
+                                        "maxItemsOne": false
+                                    },
+                                    "allow_origins": {
+                                        "maxItemsOne": false
+                                    },
+                                    "expose_headers": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "header_operations": {
+                                "maxItemsOne": false
+                            },
+                            "mirror_policies": {
+                                "maxItemsOne": false
+                            },
+                            "retry_policy_setting": {
+                                "fields": {
+                                    "http_codes": {
+                                        "maxItemsOne": false
+                                    },
+                                    "retry_on": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "custom_domains": {
+                        "maxItemsOne": false
+                    },
+                    "domains": {
+                        "maxItemsOne": false
+                    },
+                    "fallback_setting": {
+                        "fields": {
+                            "conditions": {
+                                "maxItemsOne": false
+                            },
+                            "fallback_upstreams": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "match_rule": {
+                        "fields": {
+                            "header": {
+                                "maxItemsOne": false
+                            },
+                            "method": {
+                                "maxItemsOne": false
+                            },
+                            "query_string": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "upstream_list": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_apig_upstream": {
                 "current": "bytepluscc:apig/upstream:Upstream",
                 "fields": {
@@ -2304,6 +2377,14 @@
                     }
                 }
             },
+            "bytepluscc_filenas_permission_group": {
+                "current": "bytepluscc:filenas/permissionGroup:PermissionGroup",
+                "fields": {
+                    "permission_rules": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_filenas_snapshot": {
                 "current": "bytepluscc:filenas/snapshot:Snapshot"
             },
@@ -2398,6 +2479,14 @@
                         "maxItemsOne": false
                     },
                     "source_cidr_list_v1": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_fwcenter_vpc_fire_wall": {
+                "current": "bytepluscc:fwcenter/vpcFireWall:VpcFireWall",
+                "fields": {
+                    "tags": {
                         "maxItemsOne": false
                     }
                 }
@@ -5765,6 +5854,87 @@
                     }
                 }
             },
+            "bytepluscc_apig_route": {
+                "current": "bytepluscc:apig/getRoute:getRoute",
+                "fields": {
+                    "advanced_setting": {
+                        "fields": {
+                            "cors_policy_setting": {
+                                "fields": {
+                                    "allow_headers": {
+                                        "maxItemsOne": false
+                                    },
+                                    "allow_methods": {
+                                        "maxItemsOne": false
+                                    },
+                                    "allow_origins": {
+                                        "maxItemsOne": false
+                                    },
+                                    "expose_headers": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "header_operations": {
+                                "maxItemsOne": false
+                            },
+                            "mirror_policies": {
+                                "maxItemsOne": false
+                            },
+                            "retry_policy_setting": {
+                                "fields": {
+                                    "http_codes": {
+                                        "maxItemsOne": false
+                                    },
+                                    "retry_on": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "custom_domains": {
+                        "maxItemsOne": false
+                    },
+                    "domains": {
+                        "maxItemsOne": false
+                    },
+                    "fallback_setting": {
+                        "fields": {
+                            "conditions": {
+                                "maxItemsOne": false
+                            },
+                            "fallback_upstreams": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "match_rule": {
+                        "fields": {
+                            "header": {
+                                "maxItemsOne": false
+                            },
+                            "method": {
+                                "maxItemsOne": false
+                            },
+                            "query_string": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "upstream_list": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_apig_routes": {
+                "current": "bytepluscc:apig/getRoutes:getRoutes",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_apig_upstream": {
                 "current": "bytepluscc:apig/getUpstream:getUpstream",
                 "fields": {
@@ -8529,6 +8699,22 @@
                     }
                 }
             },
+            "bytepluscc_filenas_permission_group": {
+                "current": "bytepluscc:filenas/getPermissionGroup:getPermissionGroup",
+                "fields": {
+                    "permission_rules": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_filenas_permission_groups": {
+                "current": "bytepluscc:filenas/getPermissionGroups:getPermissionGroups",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_filenas_snapshot": {
                 "current": "bytepluscc:filenas/getSnapshot:getSnapshot"
             },
@@ -8675,6 +8861,14 @@
                     }
                 }
             },
+            "bytepluscc_fwcenter_vpc_fire_wall": {
+                "current": "bytepluscc:fwcenter/getVpcFireWall:getVpcFireWall",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_fwcenter_vpc_fire_wall_acl_rule": {
                 "current": "bytepluscc:fwcenter/getVpcFireWallAclRule:getVpcFireWallAclRule",
                 "fields": {
@@ -8706,6 +8900,14 @@
             },
             "bytepluscc_fwcenter_vpc_fire_wall_acl_rules": {
                 "current": "bytepluscc:fwcenter/getVpcFireWallAclRules:getVpcFireWallAclRules",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_fwcenter_vpc_fire_walls": {
+                "current": "bytepluscc:fwcenter/getVpcFireWalls:getVpcFireWalls",
                 "fields": {
                     "ids": {
                         "maxItemsOne": false
@@ -13512,6 +13714,7 @@
             "bytepluscc_apig_custom_domain": {},
             "bytepluscc_apig_gateway": {},
             "bytepluscc_apig_gateway_service": {},
+            "bytepluscc_apig_route": {},
             "bytepluscc_apig_upstream": {},
             "bytepluscc_apig_upstream_source": {},
             "bytepluscc_ark_endpoint": {},
@@ -13596,12 +13799,14 @@
             "bytepluscc_escloud_ip_allow_list": {},
             "bytepluscc_filenas_instance": {},
             "bytepluscc_filenas_mount_point": {},
+            "bytepluscc_filenas_permission_group": {},
             "bytepluscc_filenas_snapshot": {},
             "bytepluscc_fwcenter_address_book": {},
             "bytepluscc_fwcenter_control_policy": {},
             "bytepluscc_fwcenter_dns_control_policy": {},
             "bytepluscc_fwcenter_nat_fire_wall": {},
             "bytepluscc_fwcenter_nat_fire_wall_control_policy": {},
+            "bytepluscc_fwcenter_vpc_fire_wall": {},
             "bytepluscc_fwcenter_vpc_fire_wall_acl_rule": {},
             "bytepluscc_gtm_gtm": {},
             "bytepluscc_gtm_policy": {},

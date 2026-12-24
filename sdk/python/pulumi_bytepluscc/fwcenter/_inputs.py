@@ -41,6 +41,8 @@ __all__ = [
     'VpcFireWallAclRuleDestinationCidrListV1ArgsDict',
     'VpcFireWallAclRuleSourceCidrListV1Args',
     'VpcFireWallAclRuleSourceCidrListV1ArgsDict',
+    'VpcFireWallTagArgs',
+    'VpcFireWallTagArgsDict',
 ]
 
 class AddressBookAddressDetailListArgsDict(TypedDict):
@@ -878,5 +880,54 @@ class VpcFireWallAclRuleSourceCidrListV1Args:
     @type.setter
     def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
+
+
+class VpcFireWallTagArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key, length limit: 1–128 characters.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value, length limit: 0–256 characters.
+    """
+
+@pulumi.input_type
+class VpcFireWallTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Tag key, length limit: 1–128 characters.
+        :param pulumi.Input[_builtins.str] value: Tag value, length limit: 0–256 characters.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key, length limit: 1–128 characters.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value, length limit: 0–256 characters.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
 
 

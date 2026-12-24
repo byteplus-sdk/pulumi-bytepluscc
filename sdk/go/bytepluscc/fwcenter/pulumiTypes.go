@@ -1481,6 +1481,112 @@ func (o VpcFireWallAclRuleSourceCidrListV1ArrayOutput) Index(i pulumi.IntInput) 
 	}).(VpcFireWallAclRuleSourceCidrListV1Output)
 }
 
+type VpcFireWallTag struct {
+	// Tag key, length limit: 1–128 characters.
+	Key *string `pulumi:"key"`
+	// Tag value, length limit: 0–256 characters.
+	Value *string `pulumi:"value"`
+}
+
+// VpcFireWallTagInput is an input type that accepts VpcFireWallTagArgs and VpcFireWallTagOutput values.
+// You can construct a concrete instance of `VpcFireWallTagInput` via:
+//
+//	VpcFireWallTagArgs{...}
+type VpcFireWallTagInput interface {
+	pulumi.Input
+
+	ToVpcFireWallTagOutput() VpcFireWallTagOutput
+	ToVpcFireWallTagOutputWithContext(context.Context) VpcFireWallTagOutput
+}
+
+type VpcFireWallTagArgs struct {
+	// Tag key, length limit: 1–128 characters.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Tag value, length limit: 0–256 characters.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (VpcFireWallTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcFireWallTag)(nil)).Elem()
+}
+
+func (i VpcFireWallTagArgs) ToVpcFireWallTagOutput() VpcFireWallTagOutput {
+	return i.ToVpcFireWallTagOutputWithContext(context.Background())
+}
+
+func (i VpcFireWallTagArgs) ToVpcFireWallTagOutputWithContext(ctx context.Context) VpcFireWallTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcFireWallTagOutput)
+}
+
+// VpcFireWallTagArrayInput is an input type that accepts VpcFireWallTagArray and VpcFireWallTagArrayOutput values.
+// You can construct a concrete instance of `VpcFireWallTagArrayInput` via:
+//
+//	VpcFireWallTagArray{ VpcFireWallTagArgs{...} }
+type VpcFireWallTagArrayInput interface {
+	pulumi.Input
+
+	ToVpcFireWallTagArrayOutput() VpcFireWallTagArrayOutput
+	ToVpcFireWallTagArrayOutputWithContext(context.Context) VpcFireWallTagArrayOutput
+}
+
+type VpcFireWallTagArray []VpcFireWallTagInput
+
+func (VpcFireWallTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VpcFireWallTag)(nil)).Elem()
+}
+
+func (i VpcFireWallTagArray) ToVpcFireWallTagArrayOutput() VpcFireWallTagArrayOutput {
+	return i.ToVpcFireWallTagArrayOutputWithContext(context.Background())
+}
+
+func (i VpcFireWallTagArray) ToVpcFireWallTagArrayOutputWithContext(ctx context.Context) VpcFireWallTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcFireWallTagArrayOutput)
+}
+
+type VpcFireWallTagOutput struct{ *pulumi.OutputState }
+
+func (VpcFireWallTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcFireWallTag)(nil)).Elem()
+}
+
+func (o VpcFireWallTagOutput) ToVpcFireWallTagOutput() VpcFireWallTagOutput {
+	return o
+}
+
+func (o VpcFireWallTagOutput) ToVpcFireWallTagOutputWithContext(ctx context.Context) VpcFireWallTagOutput {
+	return o
+}
+
+// Tag key, length limit: 1–128 characters.
+func (o VpcFireWallTagOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcFireWallTag) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Tag value, length limit: 0–256 characters.
+func (o VpcFireWallTagOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcFireWallTag) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type VpcFireWallTagArrayOutput struct{ *pulumi.OutputState }
+
+func (VpcFireWallTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VpcFireWallTag)(nil)).Elem()
+}
+
+func (o VpcFireWallTagArrayOutput) ToVpcFireWallTagArrayOutput() VpcFireWallTagArrayOutput {
+	return o
+}
+
+func (o VpcFireWallTagArrayOutput) ToVpcFireWallTagArrayOutputWithContext(ctx context.Context) VpcFireWallTagArrayOutput {
+	return o
+}
+
+func (o VpcFireWallTagArrayOutput) Index(i pulumi.IntInput) VpcFireWallTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VpcFireWallTag {
+		return vs[0].([]VpcFireWallTag)[vs[1].(int)]
+	}).(VpcFireWallTagOutput)
+}
+
 type GetAddressBookAddressDetailList struct {
 	// Detailed information about the address in the address book. The specific content depends on the address book type. If GroupType is ip, enter an IPv4 address or CIDRv4; if ipv6, enter an IPv6 address or CIDRv6; if port, enter port information (a single port such as 22 or a port range such as 100/200); if domain, enter domain information.
 	Address string `pulumi:"address"`
@@ -2958,6 +3064,112 @@ func (o GetVpcFireWallAclRuleSourceCidrListV1ArrayOutput) Index(i pulumi.IntInpu
 	}).(GetVpcFireWallAclRuleSourceCidrListV1Output)
 }
 
+type GetVpcFireWallTag struct {
+	// Tag key, length limit: 1–128 characters.
+	Key string `pulumi:"key"`
+	// Tag value, length limit: 0–256 characters.
+	Value string `pulumi:"value"`
+}
+
+// GetVpcFireWallTagInput is an input type that accepts GetVpcFireWallTagArgs and GetVpcFireWallTagOutput values.
+// You can construct a concrete instance of `GetVpcFireWallTagInput` via:
+//
+//	GetVpcFireWallTagArgs{...}
+type GetVpcFireWallTagInput interface {
+	pulumi.Input
+
+	ToGetVpcFireWallTagOutput() GetVpcFireWallTagOutput
+	ToGetVpcFireWallTagOutputWithContext(context.Context) GetVpcFireWallTagOutput
+}
+
+type GetVpcFireWallTagArgs struct {
+	// Tag key, length limit: 1–128 characters.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Tag value, length limit: 0–256 characters.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetVpcFireWallTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcFireWallTag)(nil)).Elem()
+}
+
+func (i GetVpcFireWallTagArgs) ToGetVpcFireWallTagOutput() GetVpcFireWallTagOutput {
+	return i.ToGetVpcFireWallTagOutputWithContext(context.Background())
+}
+
+func (i GetVpcFireWallTagArgs) ToGetVpcFireWallTagOutputWithContext(ctx context.Context) GetVpcFireWallTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcFireWallTagOutput)
+}
+
+// GetVpcFireWallTagArrayInput is an input type that accepts GetVpcFireWallTagArray and GetVpcFireWallTagArrayOutput values.
+// You can construct a concrete instance of `GetVpcFireWallTagArrayInput` via:
+//
+//	GetVpcFireWallTagArray{ GetVpcFireWallTagArgs{...} }
+type GetVpcFireWallTagArrayInput interface {
+	pulumi.Input
+
+	ToGetVpcFireWallTagArrayOutput() GetVpcFireWallTagArrayOutput
+	ToGetVpcFireWallTagArrayOutputWithContext(context.Context) GetVpcFireWallTagArrayOutput
+}
+
+type GetVpcFireWallTagArray []GetVpcFireWallTagInput
+
+func (GetVpcFireWallTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcFireWallTag)(nil)).Elem()
+}
+
+func (i GetVpcFireWallTagArray) ToGetVpcFireWallTagArrayOutput() GetVpcFireWallTagArrayOutput {
+	return i.ToGetVpcFireWallTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetVpcFireWallTagArray) ToGetVpcFireWallTagArrayOutputWithContext(ctx context.Context) GetVpcFireWallTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcFireWallTagArrayOutput)
+}
+
+type GetVpcFireWallTagOutput struct{ *pulumi.OutputState }
+
+func (GetVpcFireWallTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcFireWallTag)(nil)).Elem()
+}
+
+func (o GetVpcFireWallTagOutput) ToGetVpcFireWallTagOutput() GetVpcFireWallTagOutput {
+	return o
+}
+
+func (o GetVpcFireWallTagOutput) ToGetVpcFireWallTagOutputWithContext(ctx context.Context) GetVpcFireWallTagOutput {
+	return o
+}
+
+// Tag key, length limit: 1–128 characters.
+func (o GetVpcFireWallTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcFireWallTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Tag value, length limit: 0–256 characters.
+func (o GetVpcFireWallTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVpcFireWallTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetVpcFireWallTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVpcFireWallTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVpcFireWallTag)(nil)).Elem()
+}
+
+func (o GetVpcFireWallTagArrayOutput) ToGetVpcFireWallTagArrayOutput() GetVpcFireWallTagArrayOutput {
+	return o
+}
+
+func (o GetVpcFireWallTagArrayOutput) ToGetVpcFireWallTagArrayOutputWithContext(ctx context.Context) GetVpcFireWallTagArrayOutput {
+	return o
+}
+
+func (o GetVpcFireWallTagArrayOutput) Index(i pulumi.IntInput) GetVpcFireWallTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVpcFireWallTag {
+		return vs[0].([]GetVpcFireWallTag)[vs[1].(int)]
+	}).(GetVpcFireWallTagOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AddressBookAddressDetailListInput)(nil)).Elem(), AddressBookAddressDetailListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AddressBookAddressDetailListArrayInput)(nil)).Elem(), AddressBookAddressDetailListArray{})
@@ -2985,6 +3197,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcFireWallAclRuleDestinationCidrListV1ArrayInput)(nil)).Elem(), VpcFireWallAclRuleDestinationCidrListV1Array{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcFireWallAclRuleSourceCidrListV1Input)(nil)).Elem(), VpcFireWallAclRuleSourceCidrListV1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcFireWallAclRuleSourceCidrListV1ArrayInput)(nil)).Elem(), VpcFireWallAclRuleSourceCidrListV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcFireWallTagInput)(nil)).Elem(), VpcFireWallTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcFireWallTagArrayInput)(nil)).Elem(), VpcFireWallTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAddressBookAddressDetailListInput)(nil)).Elem(), GetAddressBookAddressDetailListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAddressBookAddressDetailListArrayInput)(nil)).Elem(), GetAddressBookAddressDetailListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAddressBookTagInput)(nil)).Elem(), GetAddressBookTagArgs{})
@@ -3011,6 +3225,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFireWallAclRuleDestinationCidrListV1ArrayInput)(nil)).Elem(), GetVpcFireWallAclRuleDestinationCidrListV1Array{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFireWallAclRuleSourceCidrListV1Input)(nil)).Elem(), GetVpcFireWallAclRuleSourceCidrListV1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFireWallAclRuleSourceCidrListV1ArrayInput)(nil)).Elem(), GetVpcFireWallAclRuleSourceCidrListV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFireWallTagInput)(nil)).Elem(), GetVpcFireWallTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcFireWallTagArrayInput)(nil)).Elem(), GetVpcFireWallTagArray{})
 	pulumi.RegisterOutputType(AddressBookAddressDetailListOutput{})
 	pulumi.RegisterOutputType(AddressBookAddressDetailListArrayOutput{})
 	pulumi.RegisterOutputType(AddressBookTagOutput{})
@@ -3037,6 +3253,8 @@ func init() {
 	pulumi.RegisterOutputType(VpcFireWallAclRuleDestinationCidrListV1ArrayOutput{})
 	pulumi.RegisterOutputType(VpcFireWallAclRuleSourceCidrListV1Output{})
 	pulumi.RegisterOutputType(VpcFireWallAclRuleSourceCidrListV1ArrayOutput{})
+	pulumi.RegisterOutputType(VpcFireWallTagOutput{})
+	pulumi.RegisterOutputType(VpcFireWallTagArrayOutput{})
 	pulumi.RegisterOutputType(GetAddressBookAddressDetailListOutput{})
 	pulumi.RegisterOutputType(GetAddressBookAddressDetailListArrayOutput{})
 	pulumi.RegisterOutputType(GetAddressBookTagOutput{})
@@ -3063,4 +3281,6 @@ func init() {
 	pulumi.RegisterOutputType(GetVpcFireWallAclRuleDestinationCidrListV1ArrayOutput{})
 	pulumi.RegisterOutputType(GetVpcFireWallAclRuleSourceCidrListV1Output{})
 	pulumi.RegisterOutputType(GetVpcFireWallAclRuleSourceCidrListV1ArrayOutput{})
+	pulumi.RegisterOutputType(GetVpcFireWallTagOutput{})
+	pulumi.RegisterOutputType(GetVpcFireWallTagArrayOutput{})
 }

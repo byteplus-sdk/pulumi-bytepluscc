@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Instance{}
 	case "bytepluscc:filenas/mountPoint:MountPoint":
 		r = &MountPoint{}
+	case "bytepluscc:filenas/permissionGroup:PermissionGroup":
+		r = &PermissionGroup{}
 	case "bytepluscc:filenas/snapshot:Snapshot":
 		r = &Snapshot{}
 	default:
@@ -48,6 +50,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"bytepluscc",
 		"filenas/mountPoint",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"bytepluscc",
+		"filenas/permissionGroup",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

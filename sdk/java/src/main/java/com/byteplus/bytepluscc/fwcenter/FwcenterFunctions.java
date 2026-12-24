@@ -16,6 +16,8 @@ import com.byteplus.bytepluscc.fwcenter.inputs.GetNatFireWallControlPolicyPlainA
 import com.byteplus.bytepluscc.fwcenter.inputs.GetNatFireWallPlainArgs;
 import com.byteplus.bytepluscc.fwcenter.inputs.GetVpcFireWallAclRuleArgs;
 import com.byteplus.bytepluscc.fwcenter.inputs.GetVpcFireWallAclRulePlainArgs;
+import com.byteplus.bytepluscc.fwcenter.inputs.GetVpcFireWallArgs;
+import com.byteplus.bytepluscc.fwcenter.inputs.GetVpcFireWallPlainArgs;
 import com.byteplus.bytepluscc.fwcenter.outputs.GetAddressBookResult;
 import com.byteplus.bytepluscc.fwcenter.outputs.GetAddressBooksResult;
 import com.byteplus.bytepluscc.fwcenter.outputs.GetControlPoliciesResult;
@@ -28,6 +30,8 @@ import com.byteplus.bytepluscc.fwcenter.outputs.GetNatFireWallResult;
 import com.byteplus.bytepluscc.fwcenter.outputs.GetNatFireWallsResult;
 import com.byteplus.bytepluscc.fwcenter.outputs.GetVpcFireWallAclRuleResult;
 import com.byteplus.bytepluscc.fwcenter.outputs.GetVpcFireWallAclRulesResult;
+import com.byteplus.bytepluscc.fwcenter.outputs.GetVpcFireWallResult;
+import com.byteplus.bytepluscc.fwcenter.outputs.GetVpcFireWallsResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -458,6 +462,41 @@ public final class FwcenterFunctions {
         return Deployment.getInstance().invokeAsync("bytepluscc:fwcenter/getNatFireWalls:getNatFireWalls", TypeShape.of(GetNatFireWallsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallResult> getVpcFireWall(GetVpcFireWallArgs args) {
+        return getVpcFireWall(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallResult> getVpcFireWallPlain(GetVpcFireWallPlainArgs args) {
+        return getVpcFireWallPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallResult> getVpcFireWall(GetVpcFireWallArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:fwcenter/getVpcFireWall:getVpcFireWall", TypeShape.of(GetVpcFireWallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallResult> getVpcFireWall(GetVpcFireWallArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:fwcenter/getVpcFireWall:getVpcFireWall", TypeShape.of(GetVpcFireWallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallResult> getVpcFireWallPlain(GetVpcFireWallPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:fwcenter/getVpcFireWall:getVpcFireWall", TypeShape.of(GetVpcFireWallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Data Source schema for Byteplus::FWCenter::VpcFirewallAclRule
      * 
      */
@@ -540,5 +579,54 @@ public final class FwcenterFunctions {
      */
     public static CompletableFuture<GetVpcFireWallAclRulesResult> getVpcFireWallAclRulesPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("bytepluscc:fwcenter/getVpcFireWallAclRules:getVpcFireWallAclRules", TypeShape.of(GetVpcFireWallAclRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls() {
+        return getVpcFireWalls(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallsResult> getVpcFireWallsPlain() {
+        return getVpcFireWallsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls(InvokeArgs args) {
+        return getVpcFireWalls(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallsResult> getVpcFireWallsPlain(InvokeArgs args) {
+        return getVpcFireWallsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:fwcenter/getVpcFireWalls:getVpcFireWalls", TypeShape.of(GetVpcFireWallsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:fwcenter/getVpcFireWalls:getVpcFireWalls", TypeShape.of(GetVpcFireWallsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallsResult> getVpcFireWallsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:fwcenter/getVpcFireWalls:getVpcFireWalls", TypeShape.of(GetVpcFireWallsResult.class), args, Utilities.withVersion(options));
     }
 }
