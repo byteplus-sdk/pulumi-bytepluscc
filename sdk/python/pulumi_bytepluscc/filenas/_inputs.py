@@ -27,6 +27,8 @@ __all__ = [
     'MountPointPermissionGroupArgsDict',
     'MountPointPermissionGroupMountPointArgs',
     'MountPointPermissionGroupMountPointArgsDict',
+    'PermissionGroupPermissionRuleArgs',
+    'PermissionGroupPermissionRuleArgsDict',
 ]
 
 class InstanceCachePerformanceArgsDict(TypedDict):
@@ -464,5 +466,71 @@ class MountPointPermissionGroupMountPointArgs:
     @mount_point_name.setter
     def mount_point_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "mount_point_name", value)
+
+
+class PermissionGroupPermissionRuleArgsDict(TypedDict):
+    cidr_ip: pulumi.Input[_builtins.str]
+    """
+    Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+    """
+    rw_mode: pulumi.Input[_builtins.str]
+    """
+    Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+    """
+    user_mode: pulumi.Input[_builtins.str]
+    """
+    User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+    """
+
+@pulumi.input_type
+class PermissionGroupPermissionRuleArgs:
+    def __init__(__self__, *,
+                 cidr_ip: pulumi.Input[_builtins.str],
+                 rw_mode: pulumi.Input[_builtins.str],
+                 user_mode: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] cidr_ip: Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+        :param pulumi.Input[_builtins.str] rw_mode: Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+        :param pulumi.Input[_builtins.str] user_mode: User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+        """
+        pulumi.set(__self__, "cidr_ip", cidr_ip)
+        pulumi.set(__self__, "rw_mode", rw_mode)
+        pulumi.set(__self__, "user_mode", user_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="cidrIp")
+    def cidr_ip(self) -> pulumi.Input[_builtins.str]:
+        """
+        Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+        """
+        return pulumi.get(self, "cidr_ip")
+
+    @cidr_ip.setter
+    def cidr_ip(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "cidr_ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rwMode")
+    def rw_mode(self) -> pulumi.Input[_builtins.str]:
+        """
+        Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+        """
+        return pulumi.get(self, "rw_mode")
+
+    @rw_mode.setter
+    def rw_mode(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "rw_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userMode")
+    def user_mode(self) -> pulumi.Input[_builtins.str]:
+        """
+        User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+        """
+        return pulumi.get(self, "user_mode")
+
+    @user_mode.setter
+    def user_mode(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "user_mode", value)
 
 

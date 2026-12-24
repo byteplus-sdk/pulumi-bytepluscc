@@ -927,6 +927,341 @@ export namespace apig {
         traceId?: pulumi.Input<string | undefined>;
     }
 
+    export interface RouteAdvancedSetting {
+        /**
+         * CORS Settings
+         */
+        corsPolicySetting?: pulumi.Input<inputs.apig.RouteAdvancedSettingCorsPolicySetting | undefined>;
+        /**
+         * Edit Request Header. Length limit: 0–5
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        headerOperations?: pulumi.Input<pulumi.Input<inputs.apig.RouteAdvancedSettingHeaderOperation>[] | undefined>;
+        /**
+         * Traffic Mirroring. Length limit: 0–1
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        mirrorPolicies?: pulumi.Input<pulumi.Input<inputs.apig.RouteAdvancedSettingMirrorPolicy>[] | undefined>;
+        /**
+         * Retry settings
+         */
+        retryPolicySetting?: pulumi.Input<inputs.apig.RouteAdvancedSettingRetryPolicySetting | undefined>;
+        /**
+         * Timeout settings
+         */
+        timeoutSetting?: pulumi.Input<inputs.apig.RouteAdvancedSettingTimeoutSetting | undefined>;
+        /**
+         * URL rewrite settings
+         */
+        urlRewriteSetting?: pulumi.Input<inputs.apig.RouteAdvancedSettingUrlRewriteSetting | undefined>;
+    }
+
+    export interface RouteAdvancedSettingCorsPolicySetting {
+        /**
+         * Send Credentials. Default: false
+         */
+        allowCredentials?: pulumi.Input<boolean | undefined>;
+        /**
+         * Allowed Non-Simple Request Headers
+         */
+        allowHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+         */
+        allowMethods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Allowed Origin
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        allowOrigins?: pulumi.Input<pulumi.Input<inputs.apig.RouteAdvancedSettingCorsPolicySettingAllowOrigin>[] | undefined>;
+        /**
+         * Enable
+         */
+        enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * Non-simple response headers allowed for client access
+         */
+        exposeHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+         */
+        maxAge?: pulumi.Input<number | undefined>;
+    }
+
+    export interface RouteAdvancedSettingCorsPolicySettingAllowOrigin {
+        /**
+         * Match Type. Options: exact: exact match; regex: regex match
+         */
+        matchType?: pulumi.Input<string | undefined>;
+        /**
+         * CORS List
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteAdvancedSettingHeaderOperation {
+        /**
+         * Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Operation. Options: set: overwrite; add: append; remove: remove
+         */
+        operation?: pulumi.Input<string | undefined>;
+        /**
+         * Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteAdvancedSettingMirrorPolicy {
+        /**
+         * Ratio
+         */
+        percent?: pulumi.Input<inputs.apig.RouteAdvancedSettingMirrorPolicyPercent | undefined>;
+        /**
+         * Upstream。
+         */
+        upstream?: pulumi.Input<inputs.apig.RouteAdvancedSettingMirrorPolicyUpstream | undefined>;
+    }
+
+    export interface RouteAdvancedSettingMirrorPolicyPercent {
+        /**
+         * Ratio Value. Allowed range: 0–100
+         */
+        value?: pulumi.Input<number | undefined>;
+    }
+
+    export interface RouteAdvancedSettingMirrorPolicyUpstream {
+        /**
+         * Upstream Type
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Upstream ID。
+         */
+        upstreamId?: pulumi.Input<string | undefined>;
+        /**
+         * Canary Version
+         */
+        version?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteAdvancedSettingRetryPolicySetting {
+        /**
+         * Retry Count
+         */
+        attempts?: pulumi.Input<number | undefined>;
+        /**
+         * Enable
+         */
+        enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * Status code
+         */
+        httpCodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+         */
+        retryOns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface RouteAdvancedSettingTimeoutSetting {
+        /**
+         * Enable
+         */
+        enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * Timeout Duration (seconds)
+         */
+        timeout?: pulumi.Input<number | undefined>;
+    }
+
+    export interface RouteAdvancedSettingUrlRewriteSetting {
+        /**
+         * Enable
+         */
+        enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+         */
+        urlRewrite?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteCustomDomain {
+        /**
+         * Custom Domain Name
+         */
+        domain?: pulumi.Input<string | undefined>;
+        /**
+         * Custom Domain Name ID
+         */
+        domainId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteDomain {
+        /**
+         * Domain Name
+         */
+        domain?: pulumi.Input<string | undefined>;
+        /**
+         * Type. Values: public: public network. private: private network.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteFallbackSetting {
+        /**
+         * Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+         */
+        conditions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Enable
+         */
+        enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * Fallback Upstream List. Maximum: 1
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        fallbackUpstreams?: pulumi.Input<pulumi.Input<inputs.apig.RouteFallbackSettingFallbackUpstream>[] | undefined>;
+    }
+
+    export interface RouteFallbackSettingFallbackUpstream {
+        /**
+         * AI model configuration
+         */
+        aiProviderSettings?: pulumi.Input<inputs.apig.RouteFallbackSettingFallbackUpstreamAiProviderSettings | undefined>;
+        /**
+         * Upstream ID。
+         */
+        upstreamId?: pulumi.Input<string | undefined>;
+        /**
+         * Canary Version
+         */
+        version?: pulumi.Input<string | undefined>;
+        /**
+         * Weight. Value range: 1–10000.
+         */
+        weight?: pulumi.Input<number | undefined>;
+    }
+
+    export interface RouteFallbackSettingFallbackUpstreamAiProviderSettings {
+        /**
+         * Target Model
+         */
+        model?: pulumi.Input<string | undefined>;
+        /**
+         * Target path
+         */
+        targetPath?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteMatchRule {
+        /**
+         * Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        headers?: pulumi.Input<pulumi.Input<inputs.apig.RouteMatchRuleHeader>[] | undefined>;
+        /**
+         * Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+         */
+        methods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+         */
+        path?: pulumi.Input<inputs.apig.RouteMatchRulePath | undefined>;
+        /**
+         * Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        queryStrings?: pulumi.Input<pulumi.Input<inputs.apig.RouteMatchRuleQueryString>[] | undefined>;
+    }
+
+    export interface RouteMatchRuleHeader {
+        /**
+         * Match Key
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Match Value
+         */
+        value?: pulumi.Input<inputs.apig.RouteMatchRuleHeaderValue | undefined>;
+    }
+
+    export interface RouteMatchRuleHeaderValue {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent?: pulumi.Input<string | undefined>;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteMatchRulePath {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent?: pulumi.Input<string | undefined>;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteMatchRuleQueryString {
+        /**
+         * Match Key
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Match Value
+         */
+        value?: pulumi.Input<inputs.apig.RouteMatchRuleQueryStringValue | undefined>;
+    }
+
+    export interface RouteMatchRuleQueryStringValue {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent?: pulumi.Input<string | undefined>;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouteUpstreamList {
+        /**
+         * AI model configuration
+         */
+        aiProviderSettings?: pulumi.Input<inputs.apig.RouteUpstreamListAiProviderSettings | undefined>;
+        /**
+         * Upstream ID。
+         */
+        upstreamId?: pulumi.Input<string | undefined>;
+        /**
+         * Canary Version
+         */
+        version?: pulumi.Input<string | undefined>;
+        /**
+         * Weight. Value range: 1–10000.
+         */
+        weight?: pulumi.Input<number | undefined>;
+    }
+
+    export interface RouteUpstreamListAiProviderSettings {
+        /**
+         * Target Model
+         */
+        model?: pulumi.Input<string | undefined>;
+        /**
+         * Target path
+         */
+        targetPath?: pulumi.Input<string | undefined>;
+    }
+
     export interface UpstreamBackendTarget {
         /**
          * Health Check Status
@@ -8890,6 +9225,21 @@ export namespace filenas {
          */
         mountPointName?: pulumi.Input<string | undefined>;
     }
+
+    export interface PermissionGroupPermissionRule {
+        /**
+         * Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+         */
+        cidrIp: pulumi.Input<string>;
+        /**
+         * Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+         */
+        rwMode: pulumi.Input<string>;
+        /**
+         * User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+         */
+        userMode: pulumi.Input<string>;
+    }
 }
 
 export namespace fwcenter {
@@ -9074,6 +9424,17 @@ export namespace fwcenter {
          * Address type. ip: IPv4; ipv6: IPv6; domain: domain name; port: port.
          */
         type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface VpcFireWallTag {
+        /**
+         * Tag key, length limit: 1–128 characters.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value, length limit: 0–256 characters.
+         */
+        value?: pulumi.Input<string | undefined>;
     }
 }
 

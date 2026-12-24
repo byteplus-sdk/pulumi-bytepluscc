@@ -1890,6 +1890,335 @@ export namespace apig {
         traceId: string;
     }
 
+    export interface GetRouteAdvancedSetting {
+        /**
+         * CORS Settings
+         */
+        corsPolicySetting: outputs.apig.GetRouteAdvancedSettingCorsPolicySetting;
+        /**
+         * Edit Request Header. Length limit: 0–5
+         */
+        headerOperations: outputs.apig.GetRouteAdvancedSettingHeaderOperation[];
+        /**
+         * Traffic Mirroring. Length limit: 0–1
+         */
+        mirrorPolicies: outputs.apig.GetRouteAdvancedSettingMirrorPolicy[];
+        /**
+         * Retry settings
+         */
+        retryPolicySetting: outputs.apig.GetRouteAdvancedSettingRetryPolicySetting;
+        /**
+         * Timeout settings
+         */
+        timeoutSetting: outputs.apig.GetRouteAdvancedSettingTimeoutSetting;
+        /**
+         * URL rewrite settings
+         */
+        urlRewriteSetting: outputs.apig.GetRouteAdvancedSettingUrlRewriteSetting;
+    }
+
+    export interface GetRouteAdvancedSettingCorsPolicySetting {
+        /**
+         * Send Credentials. Default: false
+         */
+        allowCredentials: boolean;
+        /**
+         * Allowed Non-Simple Request Headers
+         */
+        allowHeaders: string[];
+        /**
+         * Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+         */
+        allowMethods: string[];
+        /**
+         * Allowed Origin
+         */
+        allowOrigins: outputs.apig.GetRouteAdvancedSettingCorsPolicySettingAllowOrigin[];
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Non-simple response headers allowed for client access
+         */
+        exposeHeaders: string[];
+        /**
+         * Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+         */
+        maxAge: number;
+    }
+
+    export interface GetRouteAdvancedSettingCorsPolicySettingAllowOrigin {
+        /**
+         * Match Type. Options: exact: exact match; regex: regex match
+         */
+        matchType: string;
+        /**
+         * CORS List
+         */
+        value: string;
+    }
+
+    export interface GetRouteAdvancedSettingHeaderOperation {
+        /**
+         * Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+         */
+        key: string;
+        /**
+         * Operation. Options: set: overwrite; add: append; remove: remove
+         */
+        operation: string;
+        /**
+         * Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+         */
+        value: string;
+    }
+
+    export interface GetRouteAdvancedSettingMirrorPolicy {
+        /**
+         * Ratio
+         */
+        percent: outputs.apig.GetRouteAdvancedSettingMirrorPolicyPercent;
+        /**
+         * Upstream。
+         */
+        upstream: outputs.apig.GetRouteAdvancedSettingMirrorPolicyUpstream;
+    }
+
+    export interface GetRouteAdvancedSettingMirrorPolicyPercent {
+        /**
+         * Ratio Value. Allowed range: 0–100
+         */
+        value: number;
+    }
+
+    export interface GetRouteAdvancedSettingMirrorPolicyUpstream {
+        /**
+         * Upstream Type
+         */
+        type: string;
+        /**
+         * Upstream ID。
+         */
+        upstreamId: string;
+        /**
+         * Canary Version
+         */
+        version: string;
+    }
+
+    export interface GetRouteAdvancedSettingRetryPolicySetting {
+        /**
+         * Retry Count
+         */
+        attempts: number;
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Status code
+         */
+        httpCodes: string[];
+        /**
+         * Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+         */
+        retryOns: string[];
+    }
+
+    export interface GetRouteAdvancedSettingTimeoutSetting {
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Timeout Duration (seconds)
+         */
+        timeout: number;
+    }
+
+    export interface GetRouteAdvancedSettingUrlRewriteSetting {
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+         */
+        urlRewrite: string;
+    }
+
+    export interface GetRouteCustomDomain {
+        /**
+         * Custom Domain Name
+         */
+        domain: string;
+        /**
+         * Custom Domain Name ID
+         */
+        domainId: string;
+    }
+
+    export interface GetRouteDomain {
+        /**
+         * Domain Name
+         */
+        domain: string;
+        /**
+         * Type. Values: public: public network. private: private network.
+         */
+        type: string;
+    }
+
+    export interface GetRouteFallbackSetting {
+        /**
+         * Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+         */
+        conditions: string[];
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Fallback Upstream List. Maximum: 1
+         */
+        fallbackUpstreams: outputs.apig.GetRouteFallbackSettingFallbackUpstream[];
+    }
+
+    export interface GetRouteFallbackSettingFallbackUpstream {
+        /**
+         * AI model configuration
+         */
+        aiProviderSettings: outputs.apig.GetRouteFallbackSettingFallbackUpstreamAiProviderSettings;
+        /**
+         * Upstream ID。
+         */
+        upstreamId: string;
+        /**
+         * Canary Version
+         */
+        version: string;
+        /**
+         * Weight. Value range: 1–10000.
+         */
+        weight: number;
+    }
+
+    export interface GetRouteFallbackSettingFallbackUpstreamAiProviderSettings {
+        /**
+         * Target Model
+         */
+        model: string;
+        /**
+         * Target path
+         */
+        targetPath: string;
+    }
+
+    export interface GetRouteMatchRule {
+        /**
+         * Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        headers: outputs.apig.GetRouteMatchRuleHeader[];
+        /**
+         * Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+         */
+        methods: string[];
+        /**
+         * Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+         */
+        path: outputs.apig.GetRouteMatchRulePath;
+        /**
+         * Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+         */
+        queryStrings: outputs.apig.GetRouteMatchRuleQueryString[];
+    }
+
+    export interface GetRouteMatchRuleHeader {
+        /**
+         * Match Key
+         */
+        key: string;
+        /**
+         * Match Value
+         */
+        value: outputs.apig.GetRouteMatchRuleHeaderValue;
+    }
+
+    export interface GetRouteMatchRuleHeaderValue {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent: string;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType: string;
+    }
+
+    export interface GetRouteMatchRulePath {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent: string;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType: string;
+    }
+
+    export interface GetRouteMatchRuleQueryString {
+        /**
+         * Match Key
+         */
+        key: string;
+        /**
+         * Match Value
+         */
+        value: outputs.apig.GetRouteMatchRuleQueryStringValue;
+    }
+
+    export interface GetRouteMatchRuleQueryStringValue {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent: string;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType: string;
+    }
+
+    export interface GetRouteUpstreamList {
+        /**
+         * AI model configuration
+         */
+        aiProviderSettings: outputs.apig.GetRouteUpstreamListAiProviderSettings;
+        /**
+         * Upstream ID。
+         */
+        upstreamId: string;
+        /**
+         * Canary Version
+         */
+        version: string;
+        /**
+         * Weight. Value range: 1–10000.
+         */
+        weight: number;
+    }
+
+    export interface GetRouteUpstreamListAiProviderSettings {
+        /**
+         * Target Model
+         */
+        model: string;
+        /**
+         * Target path
+         */
+        targetPath: string;
+    }
+
     export interface GetUpstreamBackendTarget {
         /**
          * Health Check Status
@@ -2272,6 +2601,341 @@ export namespace apig {
          * Value
          */
         value: string;
+    }
+
+    export interface RouteAdvancedSetting {
+        /**
+         * CORS Settings
+         */
+        corsPolicySetting: outputs.apig.RouteAdvancedSettingCorsPolicySetting;
+        /**
+         * Edit Request Header. Length limit: 0–5
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        headerOperations: outputs.apig.RouteAdvancedSettingHeaderOperation[];
+        /**
+         * Traffic Mirroring. Length limit: 0–1
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        mirrorPolicies: outputs.apig.RouteAdvancedSettingMirrorPolicy[];
+        /**
+         * Retry settings
+         */
+        retryPolicySetting: outputs.apig.RouteAdvancedSettingRetryPolicySetting;
+        /**
+         * Timeout settings
+         */
+        timeoutSetting: outputs.apig.RouteAdvancedSettingTimeoutSetting;
+        /**
+         * URL rewrite settings
+         */
+        urlRewriteSetting: outputs.apig.RouteAdvancedSettingUrlRewriteSetting;
+    }
+
+    export interface RouteAdvancedSettingCorsPolicySetting {
+        /**
+         * Send Credentials. Default: false
+         */
+        allowCredentials: boolean;
+        /**
+         * Allowed Non-Simple Request Headers
+         */
+        allowHeaders: string[];
+        /**
+         * Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.
+         */
+        allowMethods: string[];
+        /**
+         * Allowed Origin
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        allowOrigins: outputs.apig.RouteAdvancedSettingCorsPolicySettingAllowOrigin[];
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Non-simple response headers allowed for client access
+         */
+        exposeHeaders: string[];
+        /**
+         * Cache duration. Valid cache duration for preflight request results. Unit: seconds.
+         */
+        maxAge: number;
+    }
+
+    export interface RouteAdvancedSettingCorsPolicySettingAllowOrigin {
+        /**
+         * Match Type. Options: exact: exact match; regex: regex match
+         */
+        matchType: string;
+        /**
+         * CORS List
+         */
+        value: string;
+    }
+
+    export interface RouteAdvancedSettingHeaderOperation {
+        /**
+         * Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.
+         */
+        key: string;
+        /**
+         * Operation. Options: set: overwrite; add: append; remove: remove
+         */
+        operation: string;
+        /**
+         * Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters
+         */
+        value: string;
+    }
+
+    export interface RouteAdvancedSettingMirrorPolicy {
+        /**
+         * Ratio
+         */
+        percent: outputs.apig.RouteAdvancedSettingMirrorPolicyPercent;
+        /**
+         * Upstream。
+         */
+        upstream: outputs.apig.RouteAdvancedSettingMirrorPolicyUpstream;
+    }
+
+    export interface RouteAdvancedSettingMirrorPolicyPercent {
+        /**
+         * Ratio Value. Allowed range: 0–100
+         */
+        value: number;
+    }
+
+    export interface RouteAdvancedSettingMirrorPolicyUpstream {
+        /**
+         * Upstream Type
+         */
+        type: string;
+        /**
+         * Upstream ID。
+         */
+        upstreamId: string;
+        /**
+         * Canary Version
+         */
+        version: string;
+    }
+
+    export interface RouteAdvancedSettingRetryPolicySetting {
+        /**
+         * Retry Count
+         */
+        attempts: number;
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Status code
+         */
+        httpCodes: string[];
+        /**
+         * Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.
+         */
+        retryOns: string[];
+    }
+
+    export interface RouteAdvancedSettingTimeoutSetting {
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Timeout Duration (seconds)
+         */
+        timeout: number;
+    }
+
+    export interface RouteAdvancedSettingUrlRewriteSetting {
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters
+         */
+        urlRewrite: string;
+    }
+
+    export interface RouteCustomDomain {
+        /**
+         * Custom Domain Name
+         */
+        domain: string;
+        /**
+         * Custom Domain Name ID
+         */
+        domainId: string;
+    }
+
+    export interface RouteDomain {
+        /**
+         * Domain Name
+         */
+        domain: string;
+        /**
+         * Type. Values: public: public network. private: private network.
+         */
+        type: string;
+    }
+
+    export interface RouteFallbackSetting {
+        /**
+         * Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.
+         */
+        conditions: string[];
+        /**
+         * Enable
+         */
+        enable: boolean;
+        /**
+         * Fallback Upstream List. Maximum: 1
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        fallbackUpstreams: outputs.apig.RouteFallbackSettingFallbackUpstream[];
+    }
+
+    export interface RouteFallbackSettingFallbackUpstream {
+        /**
+         * AI model configuration
+         */
+        aiProviderSettings: outputs.apig.RouteFallbackSettingFallbackUpstreamAiProviderSettings;
+        /**
+         * Upstream ID。
+         */
+        upstreamId: string;
+        /**
+         * Canary Version
+         */
+        version: string;
+        /**
+         * Weight. Value range: 1–10000.
+         */
+        weight: number;
+    }
+
+    export interface RouteFallbackSettingFallbackUpstreamAiProviderSettings {
+        /**
+         * Target Model
+         */
+        model: string;
+        /**
+         * Target path
+         */
+        targetPath: string;
+    }
+
+    export interface RouteMatchRule {
+        /**
+         * Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (*). Length limit: 1–256 characters. Cannot contain spaces.
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        headers: outputs.apig.RouteMatchRuleHeader[];
+        /**
+         * Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH
+         */
+        methods: string[];
+        /**
+         * Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+         */
+        path: outputs.apig.RouteMatchRulePath;
+        /**
+         * Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        queryStrings: outputs.apig.RouteMatchRuleQueryString[];
+    }
+
+    export interface RouteMatchRuleHeader {
+        /**
+         * Match Key
+         */
+        key: string;
+        /**
+         * Match Value
+         */
+        value: outputs.apig.RouteMatchRuleHeaderValue;
+    }
+
+    export interface RouteMatchRuleHeaderValue {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent: string;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType: string;
+    }
+
+    export interface RouteMatchRulePath {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent: string;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType: string;
+    }
+
+    export interface RouteMatchRuleQueryString {
+        /**
+         * Match Key
+         */
+        key: string;
+        /**
+         * Match Value
+         */
+        value: outputs.apig.RouteMatchRuleQueryStringValue;
+    }
+
+    export interface RouteMatchRuleQueryStringValue {
+        /**
+         * Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.
+         */
+        matchContent: string;
+        /**
+         * Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match
+         */
+        matchType: string;
+    }
+
+    export interface RouteUpstreamList {
+        /**
+         * AI model configuration
+         */
+        aiProviderSettings: outputs.apig.RouteUpstreamListAiProviderSettings;
+        /**
+         * Upstream ID。
+         */
+        upstreamId: string;
+        /**
+         * Canary Version
+         */
+        version: string;
+        /**
+         * Weight. Value range: 1–10000.
+         */
+        weight: number;
+    }
+
+    export interface RouteUpstreamListAiProviderSettings {
+        /**
+         * Target Model
+         */
+        model: string;
+        /**
+         * Target path
+         */
+        targetPath: string;
     }
 
     export interface UpstreamBackendTarget {
@@ -17779,6 +18443,21 @@ export namespace filenas {
         mountPointName: string;
     }
 
+    export interface GetPermissionGroupPermissionRule {
+        /**
+         * Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+         */
+        cidrIp: string;
+        /**
+         * Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+         */
+        rwMode: string;
+        /**
+         * User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+         */
+        userMode: string;
+    }
+
     export interface InstanceCachePerformance {
         /**
          * Provisioned bandwidth, used to increase file system bandwidth
@@ -17872,6 +18551,21 @@ export namespace filenas {
          * Mount point name.
          */
         mountPointName: string;
+    }
+
+    export interface PermissionGroupPermissionRule {
+        /**
+         * Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+         */
+        cidrIp: string;
+        /**
+         * Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+         */
+        rwMode: string;
+        /**
+         * User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+         */
+        userMode: string;
     }
 
 }
@@ -18157,6 +18851,17 @@ export namespace fwcenter {
         type: string;
     }
 
+    export interface GetVpcFireWallTag {
+        /**
+         * Tag key, length limit: 1–128 characters.
+         */
+        key: string;
+        /**
+         * Tag value, length limit: 0–256 characters.
+         */
+        value: string;
+    }
+
     export interface NatFireWallControlPolicyDestPortListV1 {
         /**
          * Specific address information.
@@ -18245,6 +18950,17 @@ export namespace fwcenter {
          * Address type. ip: IPv4; ipv6: IPv6; domain: domain name; port: port.
          */
         type: string;
+    }
+
+    export interface VpcFireWallTag {
+        /**
+         * Tag key, length limit: 1–128 characters.
+         */
+        key: string;
+        /**
+         * Tag value, length limit: 0–256 characters.
+         */
+        value: string;
     }
 
 }

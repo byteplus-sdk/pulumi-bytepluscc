@@ -906,6 +906,121 @@ func (o MountPointPermissionGroupMountPointArrayOutput) Index(i pulumi.IntInput)
 	}).(MountPointPermissionGroupMountPointOutput)
 }
 
+type PermissionGroupPermissionRule struct {
+	// Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+	CidrIp string `pulumi:"cidrIp"`
+	// Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+	RwMode string `pulumi:"rwMode"`
+	// User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+	UserMode string `pulumi:"userMode"`
+}
+
+// PermissionGroupPermissionRuleInput is an input type that accepts PermissionGroupPermissionRuleArgs and PermissionGroupPermissionRuleOutput values.
+// You can construct a concrete instance of `PermissionGroupPermissionRuleInput` via:
+//
+//	PermissionGroupPermissionRuleArgs{...}
+type PermissionGroupPermissionRuleInput interface {
+	pulumi.Input
+
+	ToPermissionGroupPermissionRuleOutput() PermissionGroupPermissionRuleOutput
+	ToPermissionGroupPermissionRuleOutputWithContext(context.Context) PermissionGroupPermissionRuleOutput
+}
+
+type PermissionGroupPermissionRuleArgs struct {
+	// Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+	CidrIp pulumi.StringInput `pulumi:"cidrIp"`
+	// Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+	RwMode pulumi.StringInput `pulumi:"rwMode"`
+	// User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+	UserMode pulumi.StringInput `pulumi:"userMode"`
+}
+
+func (PermissionGroupPermissionRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (i PermissionGroupPermissionRuleArgs) ToPermissionGroupPermissionRuleOutput() PermissionGroupPermissionRuleOutput {
+	return i.ToPermissionGroupPermissionRuleOutputWithContext(context.Background())
+}
+
+func (i PermissionGroupPermissionRuleArgs) ToPermissionGroupPermissionRuleOutputWithContext(ctx context.Context) PermissionGroupPermissionRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PermissionGroupPermissionRuleOutput)
+}
+
+// PermissionGroupPermissionRuleArrayInput is an input type that accepts PermissionGroupPermissionRuleArray and PermissionGroupPermissionRuleArrayOutput values.
+// You can construct a concrete instance of `PermissionGroupPermissionRuleArrayInput` via:
+//
+//	PermissionGroupPermissionRuleArray{ PermissionGroupPermissionRuleArgs{...} }
+type PermissionGroupPermissionRuleArrayInput interface {
+	pulumi.Input
+
+	ToPermissionGroupPermissionRuleArrayOutput() PermissionGroupPermissionRuleArrayOutput
+	ToPermissionGroupPermissionRuleArrayOutputWithContext(context.Context) PermissionGroupPermissionRuleArrayOutput
+}
+
+type PermissionGroupPermissionRuleArray []PermissionGroupPermissionRuleInput
+
+func (PermissionGroupPermissionRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (i PermissionGroupPermissionRuleArray) ToPermissionGroupPermissionRuleArrayOutput() PermissionGroupPermissionRuleArrayOutput {
+	return i.ToPermissionGroupPermissionRuleArrayOutputWithContext(context.Background())
+}
+
+func (i PermissionGroupPermissionRuleArray) ToPermissionGroupPermissionRuleArrayOutputWithContext(ctx context.Context) PermissionGroupPermissionRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PermissionGroupPermissionRuleArrayOutput)
+}
+
+type PermissionGroupPermissionRuleOutput struct{ *pulumi.OutputState }
+
+func (PermissionGroupPermissionRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (o PermissionGroupPermissionRuleOutput) ToPermissionGroupPermissionRuleOutput() PermissionGroupPermissionRuleOutput {
+	return o
+}
+
+func (o PermissionGroupPermissionRuleOutput) ToPermissionGroupPermissionRuleOutputWithContext(ctx context.Context) PermissionGroupPermissionRuleOutput {
+	return o
+}
+
+// Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+func (o PermissionGroupPermissionRuleOutput) CidrIp() pulumi.StringOutput {
+	return o.ApplyT(func(v PermissionGroupPermissionRule) string { return v.CidrIp }).(pulumi.StringOutput)
+}
+
+// Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+func (o PermissionGroupPermissionRuleOutput) RwMode() pulumi.StringOutput {
+	return o.ApplyT(func(v PermissionGroupPermissionRule) string { return v.RwMode }).(pulumi.StringOutput)
+}
+
+// User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+func (o PermissionGroupPermissionRuleOutput) UserMode() pulumi.StringOutput {
+	return o.ApplyT(func(v PermissionGroupPermissionRule) string { return v.UserMode }).(pulumi.StringOutput)
+}
+
+type PermissionGroupPermissionRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (PermissionGroupPermissionRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (o PermissionGroupPermissionRuleArrayOutput) ToPermissionGroupPermissionRuleArrayOutput() PermissionGroupPermissionRuleArrayOutput {
+	return o
+}
+
+func (o PermissionGroupPermissionRuleArrayOutput) ToPermissionGroupPermissionRuleArrayOutputWithContext(ctx context.Context) PermissionGroupPermissionRuleArrayOutput {
+	return o
+}
+
+func (o PermissionGroupPermissionRuleArrayOutput) Index(i pulumi.IntInput) PermissionGroupPermissionRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PermissionGroupPermissionRule {
+		return vs[0].([]PermissionGroupPermissionRule)[vs[1].(int)]
+	}).(PermissionGroupPermissionRuleOutput)
+}
+
 type GetInstanceCachePerformance struct {
 	// Provisioned bandwidth, used to increase file system bandwidth
 	CacheBandwidth int `pulumi:"cacheBandwidth"`
@@ -1470,6 +1585,121 @@ func (o GetMountPointPermissionGroupMountPointArrayOutput) Index(i pulumi.IntInp
 	}).(GetMountPointPermissionGroupMountPointOutput)
 }
 
+type GetPermissionGroupPermissionRule struct {
+	// Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+	CidrIp string `pulumi:"cidrIp"`
+	// Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+	RwMode string `pulumi:"rwMode"`
+	// User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+	UserMode string `pulumi:"userMode"`
+}
+
+// GetPermissionGroupPermissionRuleInput is an input type that accepts GetPermissionGroupPermissionRuleArgs and GetPermissionGroupPermissionRuleOutput values.
+// You can construct a concrete instance of `GetPermissionGroupPermissionRuleInput` via:
+//
+//	GetPermissionGroupPermissionRuleArgs{...}
+type GetPermissionGroupPermissionRuleInput interface {
+	pulumi.Input
+
+	ToGetPermissionGroupPermissionRuleOutput() GetPermissionGroupPermissionRuleOutput
+	ToGetPermissionGroupPermissionRuleOutputWithContext(context.Context) GetPermissionGroupPermissionRuleOutput
+}
+
+type GetPermissionGroupPermissionRuleArgs struct {
+	// Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+	CidrIp pulumi.StringInput `pulumi:"cidrIp"`
+	// Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+	RwMode pulumi.StringInput `pulumi:"rwMode"`
+	// User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+	UserMode pulumi.StringInput `pulumi:"userMode"`
+}
+
+func (GetPermissionGroupPermissionRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (i GetPermissionGroupPermissionRuleArgs) ToGetPermissionGroupPermissionRuleOutput() GetPermissionGroupPermissionRuleOutput {
+	return i.ToGetPermissionGroupPermissionRuleOutputWithContext(context.Background())
+}
+
+func (i GetPermissionGroupPermissionRuleArgs) ToGetPermissionGroupPermissionRuleOutputWithContext(ctx context.Context) GetPermissionGroupPermissionRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPermissionGroupPermissionRuleOutput)
+}
+
+// GetPermissionGroupPermissionRuleArrayInput is an input type that accepts GetPermissionGroupPermissionRuleArray and GetPermissionGroupPermissionRuleArrayOutput values.
+// You can construct a concrete instance of `GetPermissionGroupPermissionRuleArrayInput` via:
+//
+//	GetPermissionGroupPermissionRuleArray{ GetPermissionGroupPermissionRuleArgs{...} }
+type GetPermissionGroupPermissionRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetPermissionGroupPermissionRuleArrayOutput() GetPermissionGroupPermissionRuleArrayOutput
+	ToGetPermissionGroupPermissionRuleArrayOutputWithContext(context.Context) GetPermissionGroupPermissionRuleArrayOutput
+}
+
+type GetPermissionGroupPermissionRuleArray []GetPermissionGroupPermissionRuleInput
+
+func (GetPermissionGroupPermissionRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (i GetPermissionGroupPermissionRuleArray) ToGetPermissionGroupPermissionRuleArrayOutput() GetPermissionGroupPermissionRuleArrayOutput {
+	return i.ToGetPermissionGroupPermissionRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetPermissionGroupPermissionRuleArray) ToGetPermissionGroupPermissionRuleArrayOutputWithContext(ctx context.Context) GetPermissionGroupPermissionRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPermissionGroupPermissionRuleArrayOutput)
+}
+
+type GetPermissionGroupPermissionRuleOutput struct{ *pulumi.OutputState }
+
+func (GetPermissionGroupPermissionRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (o GetPermissionGroupPermissionRuleOutput) ToGetPermissionGroupPermissionRuleOutput() GetPermissionGroupPermissionRuleOutput {
+	return o
+}
+
+func (o GetPermissionGroupPermissionRuleOutput) ToGetPermissionGroupPermissionRuleOutputWithContext(ctx context.Context) GetPermissionGroupPermissionRuleOutput {
+	return o
+}
+
+// Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.
+func (o GetPermissionGroupPermissionRuleOutput) CidrIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPermissionGroupPermissionRule) string { return v.CidrIp }).(pulumi.StringOutput)
+}
+
+// Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.
+func (o GetPermissionGroupPermissionRuleOutput) RwMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPermissionGroupPermissionRule) string { return v.RwMode }).(pulumi.StringOutput)
+}
+
+// User mapping mode. No*root*squash retains root identity, Root*squash maps the root user to an anonymous user, and All*squash maps all users to anonymous users.
+func (o GetPermissionGroupPermissionRuleOutput) UserMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPermissionGroupPermissionRule) string { return v.UserMode }).(pulumi.StringOutput)
+}
+
+type GetPermissionGroupPermissionRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPermissionGroupPermissionRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPermissionGroupPermissionRule)(nil)).Elem()
+}
+
+func (o GetPermissionGroupPermissionRuleArrayOutput) ToGetPermissionGroupPermissionRuleArrayOutput() GetPermissionGroupPermissionRuleArrayOutput {
+	return o
+}
+
+func (o GetPermissionGroupPermissionRuleArrayOutput) ToGetPermissionGroupPermissionRuleArrayOutputWithContext(ctx context.Context) GetPermissionGroupPermissionRuleArrayOutput {
+	return o
+}
+
+func (o GetPermissionGroupPermissionRuleArrayOutput) Index(i pulumi.IntInput) GetPermissionGroupPermissionRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPermissionGroupPermissionRule {
+		return vs[0].([]GetPermissionGroupPermissionRule)[vs[1].(int)]
+	}).(GetPermissionGroupPermissionRuleOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceCachePerformanceInput)(nil)).Elem(), InstanceCachePerformanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceCachePerformancePtrInput)(nil)).Elem(), InstanceCachePerformanceArgs{})
@@ -1483,6 +1713,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MountPointPermissionGroupPtrInput)(nil)).Elem(), MountPointPermissionGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MountPointPermissionGroupMountPointInput)(nil)).Elem(), MountPointPermissionGroupMountPointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MountPointPermissionGroupMountPointArrayInput)(nil)).Elem(), MountPointPermissionGroupMountPointArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionGroupPermissionRuleInput)(nil)).Elem(), PermissionGroupPermissionRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionGroupPermissionRuleArrayInput)(nil)).Elem(), PermissionGroupPermissionRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceCachePerformanceInput)(nil)).Elem(), GetInstanceCachePerformanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceCapacityInput)(nil)).Elem(), GetInstanceCapacityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceTagInput)(nil)).Elem(), GetInstanceTagArgs{})
@@ -1492,6 +1724,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMountPointPermissionGroupInput)(nil)).Elem(), GetMountPointPermissionGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMountPointPermissionGroupMountPointInput)(nil)).Elem(), GetMountPointPermissionGroupMountPointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMountPointPermissionGroupMountPointArrayInput)(nil)).Elem(), GetMountPointPermissionGroupMountPointArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPermissionGroupPermissionRuleInput)(nil)).Elem(), GetPermissionGroupPermissionRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPermissionGroupPermissionRuleArrayInput)(nil)).Elem(), GetPermissionGroupPermissionRuleArray{})
 	pulumi.RegisterOutputType(InstanceCachePerformanceOutput{})
 	pulumi.RegisterOutputType(InstanceCachePerformancePtrOutput{})
 	pulumi.RegisterOutputType(InstanceCapacityOutput{})
@@ -1504,6 +1738,8 @@ func init() {
 	pulumi.RegisterOutputType(MountPointPermissionGroupPtrOutput{})
 	pulumi.RegisterOutputType(MountPointPermissionGroupMountPointOutput{})
 	pulumi.RegisterOutputType(MountPointPermissionGroupMountPointArrayOutput{})
+	pulumi.RegisterOutputType(PermissionGroupPermissionRuleOutput{})
+	pulumi.RegisterOutputType(PermissionGroupPermissionRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceCachePerformanceOutput{})
 	pulumi.RegisterOutputType(GetInstanceCapacityOutput{})
 	pulumi.RegisterOutputType(GetInstanceTagOutput{})
@@ -1513,4 +1749,6 @@ func init() {
 	pulumi.RegisterOutputType(GetMountPointPermissionGroupOutput{})
 	pulumi.RegisterOutputType(GetMountPointPermissionGroupMountPointOutput{})
 	pulumi.RegisterOutputType(GetMountPointPermissionGroupMountPointArrayOutput{})
+	pulumi.RegisterOutputType(GetPermissionGroupPermissionRuleOutput{})
+	pulumi.RegisterOutputType(GetPermissionGroupPermissionRuleArrayOutput{})
 }

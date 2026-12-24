@@ -31,6 +31,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &NatFireWall{}
 	case "bytepluscc:fwcenter/natFireWallControlPolicy:NatFireWallControlPolicy":
 		r = &NatFireWallControlPolicy{}
+	case "bytepluscc:fwcenter/vpcFireWall:VpcFireWall":
+		r = &VpcFireWall{}
 	case "bytepluscc:fwcenter/vpcFireWallAclRule:VpcFireWallAclRule":
 		r = &VpcFireWallAclRule{}
 	default:
@@ -69,6 +71,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"bytepluscc",
 		"fwcenter/natFireWallControlPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"bytepluscc",
+		"fwcenter/vpcFireWall",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

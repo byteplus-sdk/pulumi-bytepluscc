@@ -50,6 +50,16 @@ export const getGateways: typeof import("./getGateways").getGateways = null as a
 export const getGatewaysOutput: typeof import("./getGateways").getGatewaysOutput = null as any;
 utilities.lazyLoad(exports, ["getGateways","getGatewaysOutput"], () => require("./getGateways"));
 
+export { GetRouteArgs, GetRouteResult, GetRouteOutputArgs } from "./getRoute";
+export const getRoute: typeof import("./getRoute").getRoute = null as any;
+export const getRouteOutput: typeof import("./getRoute").getRouteOutput = null as any;
+utilities.lazyLoad(exports, ["getRoute","getRouteOutput"], () => require("./getRoute"));
+
+export { GetRoutesResult } from "./getRoutes";
+export const getRoutes: typeof import("./getRoutes").getRoutes = null as any;
+export const getRoutesOutput: typeof import("./getRoutes").getRoutesOutput = null as any;
+utilities.lazyLoad(exports, ["getRoutes","getRoutesOutput"], () => require("./getRoutes"));
+
 export { GetUpstreamArgs, GetUpstreamResult, GetUpstreamOutputArgs } from "./getUpstream";
 export const getUpstream: typeof import("./getUpstream").getUpstream = null as any;
 export const getUpstreamOutput: typeof import("./getUpstream").getUpstreamOutput = null as any;
@@ -69,6 +79,11 @@ export { GetUpstreamsResult } from "./getUpstreams";
 export const getUpstreams: typeof import("./getUpstreams").getUpstreams = null as any;
 export const getUpstreamsOutput: typeof import("./getUpstreams").getUpstreamsOutput = null as any;
 utilities.lazyLoad(exports, ["getUpstreams","getUpstreamsOutput"], () => require("./getUpstreams"));
+
+export { RouteArgs, RouteState } from "./route";
+export type Route = import("./route").Route;
+export const Route: typeof import("./route").Route = null as any;
+utilities.lazyLoad(exports, ["Route"], () => require("./route"));
 
 export { UpstreamArgs, UpstreamState } from "./upstream";
 export type Upstream = import("./upstream").Upstream;
@@ -91,6 +106,8 @@ const _module = {
                 return new Gateway(name, <any>undefined, { urn })
             case "bytepluscc:apig/gatewayService:GatewayService":
                 return new GatewayService(name, <any>undefined, { urn })
+            case "bytepluscc:apig/route:Route":
+                return new Route(name, <any>undefined, { urn })
             case "bytepluscc:apig/upstream:Upstream":
                 return new Upstream(name, <any>undefined, { urn })
             case "bytepluscc:apig/upstreamSource:UpstreamSource":
@@ -103,5 +120,6 @@ const _module = {
 pulumi.runtime.registerResourceModule("bytepluscc", "apig/customDomain", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "apig/gateway", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "apig/gatewayService", _module)
+pulumi.runtime.registerResourceModule("bytepluscc", "apig/route", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "apig/upstream", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "apig/upstreamSource", _module)

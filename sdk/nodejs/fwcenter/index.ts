@@ -70,6 +70,11 @@ export const getNatFireWalls: typeof import("./getNatFireWalls").getNatFireWalls
 export const getNatFireWallsOutput: typeof import("./getNatFireWalls").getNatFireWallsOutput = null as any;
 utilities.lazyLoad(exports, ["getNatFireWalls","getNatFireWallsOutput"], () => require("./getNatFireWalls"));
 
+export { GetVpcFireWallArgs, GetVpcFireWallResult, GetVpcFireWallOutputArgs } from "./getVpcFireWall";
+export const getVpcFireWall: typeof import("./getVpcFireWall").getVpcFireWall = null as any;
+export const getVpcFireWallOutput: typeof import("./getVpcFireWall").getVpcFireWallOutput = null as any;
+utilities.lazyLoad(exports, ["getVpcFireWall","getVpcFireWallOutput"], () => require("./getVpcFireWall"));
+
 export { GetVpcFireWallAclRuleArgs, GetVpcFireWallAclRuleResult, GetVpcFireWallAclRuleOutputArgs } from "./getVpcFireWallAclRule";
 export const getVpcFireWallAclRule: typeof import("./getVpcFireWallAclRule").getVpcFireWallAclRule = null as any;
 export const getVpcFireWallAclRuleOutput: typeof import("./getVpcFireWallAclRule").getVpcFireWallAclRuleOutput = null as any;
@@ -80,6 +85,11 @@ export const getVpcFireWallAclRules: typeof import("./getVpcFireWallAclRules").g
 export const getVpcFireWallAclRulesOutput: typeof import("./getVpcFireWallAclRules").getVpcFireWallAclRulesOutput = null as any;
 utilities.lazyLoad(exports, ["getVpcFireWallAclRules","getVpcFireWallAclRulesOutput"], () => require("./getVpcFireWallAclRules"));
 
+export { GetVpcFireWallsResult } from "./getVpcFireWalls";
+export const getVpcFireWalls: typeof import("./getVpcFireWalls").getVpcFireWalls = null as any;
+export const getVpcFireWallsOutput: typeof import("./getVpcFireWalls").getVpcFireWallsOutput = null as any;
+utilities.lazyLoad(exports, ["getVpcFireWalls","getVpcFireWallsOutput"], () => require("./getVpcFireWalls"));
+
 export { NatFireWallArgs, NatFireWallState } from "./natFireWall";
 export type NatFireWall = import("./natFireWall").NatFireWall;
 export const NatFireWall: typeof import("./natFireWall").NatFireWall = null as any;
@@ -89,6 +99,11 @@ export { NatFireWallControlPolicyArgs, NatFireWallControlPolicyState } from "./n
 export type NatFireWallControlPolicy = import("./natFireWallControlPolicy").NatFireWallControlPolicy;
 export const NatFireWallControlPolicy: typeof import("./natFireWallControlPolicy").NatFireWallControlPolicy = null as any;
 utilities.lazyLoad(exports, ["NatFireWallControlPolicy"], () => require("./natFireWallControlPolicy"));
+
+export { VpcFireWallArgs, VpcFireWallState } from "./vpcFireWall";
+export type VpcFireWall = import("./vpcFireWall").VpcFireWall;
+export const VpcFireWall: typeof import("./vpcFireWall").VpcFireWall = null as any;
+utilities.lazyLoad(exports, ["VpcFireWall"], () => require("./vpcFireWall"));
 
 export { VpcFireWallAclRuleArgs, VpcFireWallAclRuleState } from "./vpcFireWallAclRule";
 export type VpcFireWallAclRule = import("./vpcFireWallAclRule").VpcFireWallAclRule;
@@ -110,6 +125,8 @@ const _module = {
                 return new NatFireWall(name, <any>undefined, { urn })
             case "bytepluscc:fwcenter/natFireWallControlPolicy:NatFireWallControlPolicy":
                 return new NatFireWallControlPolicy(name, <any>undefined, { urn })
+            case "bytepluscc:fwcenter/vpcFireWall:VpcFireWall":
+                return new VpcFireWall(name, <any>undefined, { urn })
             case "bytepluscc:fwcenter/vpcFireWallAclRule:VpcFireWallAclRule":
                 return new VpcFireWallAclRule(name, <any>undefined, { urn })
             default:
@@ -122,4 +139,5 @@ pulumi.runtime.registerResourceModule("bytepluscc", "fwcenter/controlPolicy", _m
 pulumi.runtime.registerResourceModule("bytepluscc", "fwcenter/dnsControlPolicy", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "fwcenter/natFireWall", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "fwcenter/natFireWallControlPolicy", _module)
+pulumi.runtime.registerResourceModule("bytepluscc", "fwcenter/vpcFireWall", _module)
 pulumi.runtime.registerResourceModule("bytepluscc", "fwcenter/vpcFireWallAclRule", _module)

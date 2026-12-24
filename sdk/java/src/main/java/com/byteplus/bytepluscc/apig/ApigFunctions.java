@@ -10,6 +10,8 @@ import com.byteplus.bytepluscc.apig.inputs.GetGatewayArgs;
 import com.byteplus.bytepluscc.apig.inputs.GetGatewayPlainArgs;
 import com.byteplus.bytepluscc.apig.inputs.GetGatewayServiceArgs;
 import com.byteplus.bytepluscc.apig.inputs.GetGatewayServicePlainArgs;
+import com.byteplus.bytepluscc.apig.inputs.GetRouteArgs;
+import com.byteplus.bytepluscc.apig.inputs.GetRoutePlainArgs;
 import com.byteplus.bytepluscc.apig.inputs.GetUpstreamArgs;
 import com.byteplus.bytepluscc.apig.inputs.GetUpstreamPlainArgs;
 import com.byteplus.bytepluscc.apig.inputs.GetUpstreamSourceArgs;
@@ -20,6 +22,8 @@ import com.byteplus.bytepluscc.apig.outputs.GetGatewayResult;
 import com.byteplus.bytepluscc.apig.outputs.GetGatewayServiceResult;
 import com.byteplus.bytepluscc.apig.outputs.GetGatewayServicesResult;
 import com.byteplus.bytepluscc.apig.outputs.GetGatewaysResult;
+import com.byteplus.bytepluscc.apig.outputs.GetRouteResult;
+import com.byteplus.bytepluscc.apig.outputs.GetRoutesResult;
 import com.byteplus.bytepluscc.apig.outputs.GetUpstreamResult;
 import com.byteplus.bytepluscc.apig.outputs.GetUpstreamSourceResult;
 import com.byteplus.bytepluscc.apig.outputs.GetUpstreamSourcesResult;
@@ -284,6 +288,90 @@ public final class ApigFunctions {
      */
     public static CompletableFuture<GetGatewaysResult> getGatewaysPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("bytepluscc:apig/getGateways:getGateways", TypeShape.of(GetGatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static Output<GetRouteResult> getRoute(GetRouteArgs args) {
+        return getRoute(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRouteResult> getRoutePlain(GetRoutePlainArgs args) {
+        return getRoutePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static Output<GetRouteResult> getRoute(GetRouteArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:apig/getRoute:getRoute", TypeShape.of(GetRouteResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static Output<GetRouteResult> getRoute(GetRouteArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:apig/getRoute:getRoute", TypeShape.of(GetRouteResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRouteResult> getRoutePlain(GetRoutePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:apig/getRoute:getRoute", TypeShape.of(GetRouteResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes() {
+        return getRoutes(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRoutesResult> getRoutesPlain() {
+        return getRoutesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes(InvokeArgs args) {
+        return getRoutes(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRoutesResult> getRoutesPlain(InvokeArgs args) {
+        return getRoutesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:apig/getRoutes:getRoutes", TypeShape.of(GetRoutesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:apig/getRoutes:getRoutes", TypeShape.of(GetRoutesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRoutesResult> getRoutesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:apig/getRoutes:getRoutes", TypeShape.of(GetRoutesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data Source schema for Byteplus::APIG::Upstream

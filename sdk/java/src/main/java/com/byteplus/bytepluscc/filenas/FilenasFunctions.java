@@ -8,12 +8,16 @@ import com.byteplus.bytepluscc.filenas.inputs.GetInstanceArgs;
 import com.byteplus.bytepluscc.filenas.inputs.GetInstancePlainArgs;
 import com.byteplus.bytepluscc.filenas.inputs.GetMountPointArgs;
 import com.byteplus.bytepluscc.filenas.inputs.GetMountPointPlainArgs;
+import com.byteplus.bytepluscc.filenas.inputs.GetPermissionGroupArgs;
+import com.byteplus.bytepluscc.filenas.inputs.GetPermissionGroupPlainArgs;
 import com.byteplus.bytepluscc.filenas.inputs.GetSnapshotArgs;
 import com.byteplus.bytepluscc.filenas.inputs.GetSnapshotPlainArgs;
 import com.byteplus.bytepluscc.filenas.outputs.GetInstanceResult;
 import com.byteplus.bytepluscc.filenas.outputs.GetInstancesResult;
 import com.byteplus.bytepluscc.filenas.outputs.GetMountPointResult;
 import com.byteplus.bytepluscc.filenas.outputs.GetMountPointsResult;
+import com.byteplus.bytepluscc.filenas.outputs.GetPermissionGroupResult;
+import com.byteplus.bytepluscc.filenas.outputs.GetPermissionGroupsResult;
 import com.byteplus.bytepluscc.filenas.outputs.GetSnapshotResult;
 import com.byteplus.bytepluscc.filenas.outputs.GetSnapshotsResult;
 import com.pulumi.core.Output;
@@ -192,6 +196,90 @@ public final class FilenasFunctions {
      */
     public static CompletableFuture<GetMountPointsResult> getMountPointsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("bytepluscc:filenas/getMountPoints:getMountPoints", TypeShape.of(GetMountPointsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static Output<GetPermissionGroupResult> getPermissionGroup(GetPermissionGroupArgs args) {
+        return getPermissionGroup(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static CompletableFuture<GetPermissionGroupResult> getPermissionGroupPlain(GetPermissionGroupPlainArgs args) {
+        return getPermissionGroupPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static Output<GetPermissionGroupResult> getPermissionGroup(GetPermissionGroupArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:filenas/getPermissionGroup:getPermissionGroup", TypeShape.of(GetPermissionGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static Output<GetPermissionGroupResult> getPermissionGroup(GetPermissionGroupArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:filenas/getPermissionGroup:getPermissionGroup", TypeShape.of(GetPermissionGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static CompletableFuture<GetPermissionGroupResult> getPermissionGroupPlain(GetPermissionGroupPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:filenas/getPermissionGroup:getPermissionGroup", TypeShape.of(GetPermissionGroupResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static Output<GetPermissionGroupsResult> getPermissionGroups() {
+        return getPermissionGroups(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static CompletableFuture<GetPermissionGroupsResult> getPermissionGroupsPlain() {
+        return getPermissionGroupsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static Output<GetPermissionGroupsResult> getPermissionGroups(InvokeArgs args) {
+        return getPermissionGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static CompletableFuture<GetPermissionGroupsResult> getPermissionGroupsPlain(InvokeArgs args) {
+        return getPermissionGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static Output<GetPermissionGroupsResult> getPermissionGroups(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:filenas/getPermissionGroups:getPermissionGroups", TypeShape.of(GetPermissionGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static Output<GetPermissionGroupsResult> getPermissionGroups(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("bytepluscc:filenas/getPermissionGroups:getPermissionGroups", TypeShape.of(GetPermissionGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Byteplus::FileNAS::PermissionGroup
+     * 
+     */
+    public static CompletableFuture<GetPermissionGroupsResult> getPermissionGroupsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("bytepluscc:filenas/getPermissionGroups:getPermissionGroups", TypeShape.of(GetPermissionGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data Source schema for Byteplus::FileNAS::Snapshot
