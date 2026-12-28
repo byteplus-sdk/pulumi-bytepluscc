@@ -37,6 +37,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos.Inputs
         [Input("lifecycleRuleId")]
         public Input<string>? LifecycleRuleId { get; set; }
 
+        /// <summary>
+        /// Expiration and deletion configuration for historical version objects
+        /// </summary>
         [Input("noCurrentVersionExpiration")]
         public Input<Inputs.BucketLifecycleConfigNoCurrentVersionExpirationGetArgs>? NoCurrentVersionExpiration { get; set; }
 

@@ -8,9 +8,14 @@ import com.byteplus.bytepluscc.tos.BucketArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketState;
 import com.byteplus.bytepluscc.tos.outputs.BucketAcl;
 import com.byteplus.bytepluscc.tos.outputs.BucketAclGrant;
+import com.byteplus.bytepluscc.tos.outputs.BucketCorsRule;
+import com.byteplus.bytepluscc.tos.outputs.BucketInventoryConfiguration;
 import com.byteplus.bytepluscc.tos.outputs.BucketLifecycleConfig;
+import com.byteplus.bytepluscc.tos.outputs.BucketNotificationRule;
 import com.byteplus.bytepluscc.tos.outputs.BucketObjectLockConfiguration;
+import com.byteplus.bytepluscc.tos.outputs.BucketRealTimeLog;
 import com.byteplus.bytepluscc.tos.outputs.BucketTag;
+import com.byteplus.bytepluscc.tos.outputs.BucketTlsConfig;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -34,13 +39,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.byteplus.bytepluscc.tos.Bucket;
  * import com.byteplus.bytepluscc.tos.BucketArgs;
- * import com.pulumi.bytepluscc.tos.inputs.BucketTagArgs;
- * import com.pulumi.bytepluscc.tos.inputs.BucketLifecycleConfigArgs;
- * import com.pulumi.bytepluscc.tos.inputs.BucketLifecycleConfigExpirationArgs;
- * import com.pulumi.bytepluscc.tos.inputs.BucketLifecycleConfigFilterArgs;
- * import com.pulumi.bytepluscc.tos.inputs.BucketObjectLockConfigurationArgs;
- * import com.pulumi.bytepluscc.tos.inputs.BucketObjectLockConfigurationRuleArgs;
- * import com.pulumi.bytepluscc.tos.inputs.BucketObjectLockConfigurationRuleDefaultRetentionArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -56,37 +54,9 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var example = new Bucket("example", BucketArgs.builder()
  *             .name("example-bucket")
+ *             .bucketType("fns")
  *             .storageClass("STANDARD")
  *             .enableVersionStatus("Enabled")
- *             .bucketType("fns")
- *             .tags(BucketTagArgs.builder()
- *                 .key("env")
- *                 .value("test")
- *                 .build())
- *             .policy("{\"Version\":\"1.0\",\"Statement\":[{\"Sid\":\"example\",\"Effect\":\"Allow\",\"Principal\":[\"replace-with-account-id\"],\"Action\":[\"tos:Get*\",\"tos:List*\",\"tos:HeadBucket\"],\"Resource\":[\"replace-with-bucket-resource-id\",\"replace-with-bucket-resource-id/*\"]}]}")
- *             .lifecycleConfigs(BucketLifecycleConfigArgs.builder()
- *                 .expiration(BucketLifecycleConfigExpirationArgs.builder()
- *                     .date("2027-01-18T00:00:00Z")
- *                     .build())
- *                 .filter(BucketLifecycleConfigFilterArgs.builder()
- *                     .greaterThanIncludeEqual("Disabled")
- *                     .lessThanIncludeEqual("Disabled")
- *                     .objectSizeGreaterThan(123)
- *                     .objectSizeLessThan(789)
- *                     .build())
- *                 .lifecycle_rule_id("example-rule")
- *                 .prefix("prefix")
- *                 .status("Enabled")
- *                 .build())
- *             .objectLockConfiguration(BucketObjectLockConfigurationArgs.builder()
- *                 .object_lock_enabled("Enabled")
- *                 .rule(BucketObjectLockConfigurationRuleArgs.builder()
- *                     .defaultRetention(BucketObjectLockConfigurationRuleDefaultRetentionArgs.builder()
- *                         .mode("COMPLIANCE")
- *                         .days(21)
- *                         .build())
- *                     .build())
- *                 .build())
  *             .build());
  * 
  *     }
@@ -118,9 +88,17 @@ public class Bucket extends com.pulumi.resources.CustomResource {
     public Output<BucketAcl> acl() {
         return this.acl;
     }
+    /**
+     * Access control grant configuration for the bucket
+     * 
+     */
     @Export(name="aclGrant", refs={BucketAclGrant.class}, tree="[0]")
     private Output<BucketAclGrant> aclGrant;
 
+    /**
+     * @return Access control grant configuration for the bucket
+     * 
+     */
     public Output<BucketAclGrant> aclGrant() {
         return this.aclGrant;
     }
@@ -151,6 +129,22 @@ public class Bucket extends com.pulumi.resources.CustomResource {
      */
     public Output<String> bucketType() {
         return this.bucketType;
+    }
+    /**
+     * Bucket cross-origin access rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Export(name="corsRules", refs={List.class,BucketCorsRule.class}, tree="[0,1]")
+    private Output<List<BucketCorsRule>> corsRules;
+
+    /**
+     * @return Bucket cross-origin access rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Output<List<BucketCorsRule>> corsRules() {
+        return this.corsRules;
     }
     /**
      * Bucket creation time
@@ -209,6 +203,36 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return this.intranetEndpoint;
     }
     /**
+     * All inventory configurations for the bucket
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Export(name="inventoryConfigurations", refs={List.class,BucketInventoryConfiguration.class}, tree="[0,1]")
+    private Output<List<BucketInventoryConfiguration>> inventoryConfigurations;
+
+    /**
+     * @return All inventory configurations for the bucket
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Output<List<BucketInventoryConfiguration>> inventoryConfigurations() {
+        return this.inventoryConfigurations;
+    }
+    /**
+     * KMS master key ID used for default server-side encryption of the bucket
+     * 
+     */
+    @Export(name="kmsMasterKeyId", refs={String.class}, tree="[0]")
+    private Output<String> kmsMasterKeyId;
+
+    /**
+     * @return KMS master key ID used for default server-side encryption of the bucket
+     * 
+     */
+    public Output<String> kmsMasterKeyId() {
+        return this.kmsMasterKeyId;
+    }
+    /**
      * Bucket lifecycle
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
@@ -253,6 +277,22 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
+     * Bucket event notification rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Export(name="notificationRules", refs={List.class,BucketNotificationRule.class}, tree="[0,1]")
+    private Output<List<BucketNotificationRule>> notificationRules;
+
+    /**
+     * @return Bucket event notification rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Output<List<BucketNotificationRule>> notificationRules() {
+        return this.notificationRules;
+    }
+    /**
      * Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
      * 
      */
@@ -295,6 +335,48 @@ public class Bucket extends com.pulumi.resources.CustomResource {
         return this.projectName;
     }
     /**
+     * Bucket real-time log analysis configuration
+     * 
+     */
+    @Export(name="realTimeLog", refs={BucketRealTimeLog.class}, tree="[0]")
+    private Output<BucketRealTimeLog> realTimeLog;
+
+    /**
+     * @return Bucket real-time log analysis configuration
+     * 
+     */
+    public Output<BucketRealTimeLog> realTimeLog() {
+        return this.realTimeLog;
+    }
+    /**
+     * Default server-side encryption algorithm for the bucket
+     * 
+     */
+    @Export(name="sseAlgorithm", refs={String.class}, tree="[0]")
+    private Output<String> sseAlgorithm;
+
+    /**
+     * @return Default server-side encryption algorithm for the bucket
+     * 
+     */
+    public Output<String> sseAlgorithm() {
+        return this.sseAlgorithm;
+    }
+    /**
+     * Bucket access tracking status
+     * 
+     */
+    @Export(name="status", refs={String.class}, tree="[0]")
+    private Output<String> status;
+
+    /**
+     * @return Bucket access tracking status
+     * 
+     */
+    public Output<String> status() {
+        return this.status;
+    }
+    /**
      * Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
      * 
      */
@@ -323,6 +405,20 @@ public class Bucket extends com.pulumi.resources.CustomResource {
      */
     public Output<List<BucketTag>> tags() {
         return this.tags;
+    }
+    /**
+     * Bucket TLS version configuration feature.
+     * 
+     */
+    @Export(name="tlsConfig", refs={BucketTlsConfig.class}, tree="[0]")
+    private Output<BucketTlsConfig> tlsConfig;
+
+    /**
+     * @return Bucket TLS version configuration feature.
+     * 
+     */
+    public Output<BucketTlsConfig> tlsConfig() {
+        return this.tlsConfig;
     }
 
     /**

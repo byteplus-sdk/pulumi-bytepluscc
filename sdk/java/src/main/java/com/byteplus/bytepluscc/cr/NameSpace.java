@@ -42,9 +42,9 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var namespaceDemo = new NameSpace("namespaceDemo", NameSpaceArgs.builder()
- *             .registry("test")
- *             .name("testnamespace")
- *             .project("default")
+ *             .registry("demo-registry")
+ *             .name("demo-namespace")
+ *             .repositoryDefaultAccessLevel("Private")
  *             .build());
  * 
  *     }
@@ -117,6 +117,20 @@ public class NameSpace extends com.pulumi.resources.CustomResource {
      */
     public Output<String> registry() {
         return this.registry;
+    }
+    /**
+     * Default access level for artifact repository, only set when creating a namespace
+     * 
+     */
+    @Export(name="repositoryDefaultAccessLevel", refs={String.class}, tree="[0]")
+    private Output<String> repositoryDefaultAccessLevel;
+
+    /**
+     * @return Default access level for artifact repository, only set when creating a namespace
+     * 
+     */
+    public Output<String> repositoryDefaultAccessLevel() {
+        return this.repositoryDefaultAccessLevel;
     }
 
     /**

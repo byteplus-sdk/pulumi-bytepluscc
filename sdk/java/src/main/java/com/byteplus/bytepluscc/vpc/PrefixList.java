@@ -35,7 +35,6 @@ import javax.annotation.Nullable;
  * import com.byteplus.bytepluscc.vpc.PrefixList;
  * import com.byteplus.bytepluscc.vpc.PrefixListArgs;
  * import com.pulumi.bytepluscc.vpc.inputs.PrefixListPrefixListEntryArgs;
- * import com.pulumi.bytepluscc.vpc.inputs.PrefixListTagArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -50,18 +49,12 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var prefixlistDemo = new PrefixList("prefixlistDemo", PrefixListArgs.builder()
- *             .description("PrefixlistDemo Example")
  *             .ipVersion("IPv4")
  *             .maxEntries(20)
  *             .prefixListName("my-prefix-list")
- *             .projectName("default")
  *             .prefixListEntries(PrefixListPrefixListEntryArgs.builder()
- *                 .cidr("192.168.0.0/*")
- *                 .description("privite description")
- *                 .build())
- *             .tags(PrefixListTagArgs.builder()
- *                 .key("env")
- *                 .value("test")
+ *                 .cidr("192.0.2.0/24")
+ *                 .description("Application subnet")
  *                 .build())
  *             .build());
  * 

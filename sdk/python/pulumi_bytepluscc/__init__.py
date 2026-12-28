@@ -1054,6 +1054,14 @@ _utilities.register(
  },
  {
   "pkg": "bytepluscc",
+  "mod": "hbase/allowList",
+  "fqn": "pulumi_bytepluscc.hbase",
+  "classes": {
+   "bytepluscc:hbase/allowList:AllowList": "AllowList"
+  }
+ },
+ {
+  "pkg": "bytepluscc",
   "mod": "hbase/instance",
   "fqn": "pulumi_bytepluscc.hbase",
   "classes": {

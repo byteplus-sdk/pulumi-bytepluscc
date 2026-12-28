@@ -25,9 +25,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Redis
     /// {
     ///     var redisEndpointPublicAddressDemo = new Bytepluscc.Redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo", new()
     ///     {
-    ///         InstanceId = "redis-cnlfii2cw1xxxxxx",
+    ///         InstanceId = "redis-demo-instance",
+    ///         EipId = "eip-demo-address",
     ///         Port = 6379,
-    ///         EipId = "eip-w08rcc38bsw0865yxxxxx",
     ///     });
     /// 
     /// });
@@ -36,7 +36,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Redis
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+    /// $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
     /// ```
     /// </summary>
     [ByteplusccResourceType("bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress")]

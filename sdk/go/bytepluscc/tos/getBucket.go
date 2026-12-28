@@ -31,12 +31,15 @@ type LookupBucketArgs struct {
 // A collection of values returned by getBucket.
 type LookupBucketResult struct {
 	// Bucket access control permissions
-	Acl      GetBucketAcl      `pulumi:"acl"`
+	Acl GetBucketAcl `pulumi:"acl"`
+	// Access control grant configuration for the bucket
 	AclGrant GetBucketAclGrant `pulumi:"aclGrant"`
 	// Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
 	AzRedundancy string `pulumi:"azRedundancy"`
 	// Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
 	BucketType string `pulumi:"bucketType"`
+	// Bucket cross-origin access rules
+	CorsRules []GetBucketCorsRule `pulumi:"corsRules"`
 	// Bucket creation time
 	CreationDate string `pulumi:"creationDate"`
 	// Bucket versioning status. Enabled: Enable versioning. Suspended: Suspend versioning
@@ -47,22 +50,36 @@ type LookupBucketResult struct {
 	Id string `pulumi:"id"`
 	// Private network access domain name for the bucket's TOS protocol
 	IntranetEndpoint string `pulumi:"intranetEndpoint"`
+	// All inventory configurations for the bucket
+	InventoryConfigurations []GetBucketInventoryConfiguration `pulumi:"inventoryConfigurations"`
+	// KMS master key ID used for default server-side encryption of the bucket
+	KmsMasterKeyId string `pulumi:"kmsMasterKeyId"`
 	// Bucket lifecycle
 	LifecycleConfigs []GetBucketLifecycleConfig `pulumi:"lifecycleConfigs"`
 	// Bucket region
 	Location string `pulumi:"location"`
 	// Bucket name
 	Name string `pulumi:"name"`
+	// Bucket event notification rules
+	NotificationRules []GetBucketNotificationRule `pulumi:"notificationRules"`
 	// Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
 	ObjectLockConfiguration GetBucketObjectLockConfiguration `pulumi:"objectLockConfiguration"`
 	// String in JSON format containing bucket policy information. The total size of all bucket policy JSONs for a single bucket must not exceed 20KB
 	Policy string `pulumi:"policy"`
 	// Project associated with the bucket
 	ProjectName string `pulumi:"projectName"`
+	// Bucket real-time log analysis configuration
+	RealTimeLog GetBucketRealTimeLog `pulumi:"realTimeLog"`
+	// Default server-side encryption algorithm for the bucket
+	SseAlgorithm string `pulumi:"sseAlgorithm"`
+	// Bucket access tracking status
+	Status string `pulumi:"status"`
 	// Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
 	StorageClass string `pulumi:"storageClass"`
 	// Bucket tag information
 	Tags []GetBucketTag `pulumi:"tags"`
+	// Bucket TLS version configuration feature.
+	TlsConfig GetBucketTlsConfig `pulumi:"tlsConfig"`
 }
 
 func LookupBucketOutput(ctx *pulumi.Context, args LookupBucketOutputArgs, opts ...pulumi.InvokeOption) LookupBucketResultOutput {
@@ -104,6 +121,7 @@ func (o LookupBucketResultOutput) Acl() GetBucketAclOutput {
 	return o.ApplyT(func(v LookupBucketResult) GetBucketAcl { return v.Acl }).(GetBucketAclOutput)
 }
 
+// Access control grant configuration for the bucket
 func (o LookupBucketResultOutput) AclGrant() GetBucketAclGrantOutput {
 	return o.ApplyT(func(v LookupBucketResult) GetBucketAclGrant { return v.AclGrant }).(GetBucketAclGrantOutput)
 }
@@ -116,6 +134,11 @@ func (o LookupBucketResultOutput) AzRedundancy() pulumi.StringOutput {
 // Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
 func (o LookupBucketResultOutput) BucketType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBucketResult) string { return v.BucketType }).(pulumi.StringOutput)
+}
+
+// Bucket cross-origin access rules
+func (o LookupBucketResultOutput) CorsRules() GetBucketCorsRuleArrayOutput {
+	return o.ApplyT(func(v LookupBucketResult) []GetBucketCorsRule { return v.CorsRules }).(GetBucketCorsRuleArrayOutput)
 }
 
 // Bucket creation time
@@ -143,6 +166,16 @@ func (o LookupBucketResultOutput) IntranetEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBucketResult) string { return v.IntranetEndpoint }).(pulumi.StringOutput)
 }
 
+// All inventory configurations for the bucket
+func (o LookupBucketResultOutput) InventoryConfigurations() GetBucketInventoryConfigurationArrayOutput {
+	return o.ApplyT(func(v LookupBucketResult) []GetBucketInventoryConfiguration { return v.InventoryConfigurations }).(GetBucketInventoryConfigurationArrayOutput)
+}
+
+// KMS master key ID used for default server-side encryption of the bucket
+func (o LookupBucketResultOutput) KmsMasterKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupBucketResult) string { return v.KmsMasterKeyId }).(pulumi.StringOutput)
+}
+
 // Bucket lifecycle
 func (o LookupBucketResultOutput) LifecycleConfigs() GetBucketLifecycleConfigArrayOutput {
 	return o.ApplyT(func(v LookupBucketResult) []GetBucketLifecycleConfig { return v.LifecycleConfigs }).(GetBucketLifecycleConfigArrayOutput)
@@ -156,6 +189,11 @@ func (o LookupBucketResultOutput) Location() pulumi.StringOutput {
 // Bucket name
 func (o LookupBucketResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBucketResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Bucket event notification rules
+func (o LookupBucketResultOutput) NotificationRules() GetBucketNotificationRuleArrayOutput {
+	return o.ApplyT(func(v LookupBucketResult) []GetBucketNotificationRule { return v.NotificationRules }).(GetBucketNotificationRuleArrayOutput)
 }
 
 // Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
@@ -173,6 +211,21 @@ func (o LookupBucketResultOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBucketResult) string { return v.ProjectName }).(pulumi.StringOutput)
 }
 
+// Bucket real-time log analysis configuration
+func (o LookupBucketResultOutput) RealTimeLog() GetBucketRealTimeLogOutput {
+	return o.ApplyT(func(v LookupBucketResult) GetBucketRealTimeLog { return v.RealTimeLog }).(GetBucketRealTimeLogOutput)
+}
+
+// Default server-side encryption algorithm for the bucket
+func (o LookupBucketResultOutput) SseAlgorithm() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupBucketResult) string { return v.SseAlgorithm }).(pulumi.StringOutput)
+}
+
+// Bucket access tracking status
+func (o LookupBucketResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupBucketResult) string { return v.Status }).(pulumi.StringOutput)
+}
+
 // Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
 func (o LookupBucketResultOutput) StorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBucketResult) string { return v.StorageClass }).(pulumi.StringOutput)
@@ -181,6 +234,11 @@ func (o LookupBucketResultOutput) StorageClass() pulumi.StringOutput {
 // Bucket tag information
 func (o LookupBucketResultOutput) Tags() GetBucketTagArrayOutput {
 	return o.ApplyT(func(v LookupBucketResult) []GetBucketTag { return v.Tags }).(GetBucketTagArrayOutput)
+}
+
+// Bucket TLS version configuration feature.
+func (o LookupBucketResultOutput) TlsConfig() GetBucketTlsConfigOutput {
+	return o.ApplyT(func(v LookupBucketResult) GetBucketTlsConfig { return v.TlsConfig }).(GetBucketTlsConfigOutput)
 }
 
 func init() {

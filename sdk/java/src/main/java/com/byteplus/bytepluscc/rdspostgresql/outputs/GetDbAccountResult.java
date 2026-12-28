@@ -27,6 +27,11 @@ public final class GetDbAccountResult {
      */
     private String accountPrivileges;
     /**
+     * @return Account Status. Unavailable: Not Available. Available: Available.
+     * 
+     */
+    private String accountStatus;
+    /**
      * @return Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
      * 
      */
@@ -70,6 +75,13 @@ public final class GetDbAccountResult {
         return this.accountPrivileges;
     }
     /**
+     * @return Account Status. Unavailable: Not Available. Available: Available.
+     * 
+     */
+    public String accountStatus() {
+        return this.accountStatus;
+    }
+    /**
      * @return Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
      * 
      */
@@ -110,6 +122,7 @@ public final class GetDbAccountResult {
         private String accountName;
         private String accountPassword;
         private String accountPrivileges;
+        private String accountStatus;
         private String accountType;
         private String id;
         private String instanceId;
@@ -120,6 +133,7 @@ public final class GetDbAccountResult {
     	      this.accountName = defaults.accountName;
     	      this.accountPassword = defaults.accountPassword;
     	      this.accountPrivileges = defaults.accountPrivileges;
+    	      this.accountStatus = defaults.accountStatus;
     	      this.accountType = defaults.accountType;
     	      this.id = defaults.id;
     	      this.instanceId = defaults.instanceId;
@@ -148,6 +162,14 @@ public final class GetDbAccountResult {
               throw new MissingRequiredPropertyException("GetDbAccountResult", "accountPrivileges");
             }
             this.accountPrivileges = accountPrivileges;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder accountStatus(String accountStatus) {
+            if (accountStatus == null) {
+              throw new MissingRequiredPropertyException("GetDbAccountResult", "accountStatus");
+            }
+            this.accountStatus = accountStatus;
             return this;
         }
         @CustomType.Setter
@@ -190,6 +212,7 @@ public final class GetDbAccountResult {
             _resultValue.accountName = accountName;
             _resultValue.accountPassword = accountPassword;
             _resultValue.accountPrivileges = accountPrivileges;
+            _resultValue.accountStatus = accountStatus;
             _resultValue.accountType = accountType;
             _resultValue.id = id;
             _resultValue.instanceId = instanceId;

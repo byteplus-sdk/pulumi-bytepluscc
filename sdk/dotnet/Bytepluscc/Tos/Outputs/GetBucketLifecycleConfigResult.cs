@@ -30,6 +30,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos.Outputs
         /// Rule ID
         /// </summary>
         public readonly string LifecycleRuleId;
+        /// <summary>
+        /// Expiration and deletion configuration for historical version objects
+        /// </summary>
         public readonly Outputs.GetBucketLifecycleConfigNoCurrentVersionExpirationResult NoCurrentVersionExpiration;
         /// <summary>
         /// Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time

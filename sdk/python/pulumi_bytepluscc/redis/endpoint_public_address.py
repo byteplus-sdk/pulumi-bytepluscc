@@ -278,15 +278,15 @@ class EndpointPublicAddress(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         redis_endpoint_public_address_demo = bytepluscc.redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo",
-            instance_id="redis-cnlfii2cw1xxxxxx",
-            port=6379,
-            eip_id="eip-w08rcc38bsw0865yxxxxx")
+            instance_id="redis-demo-instance",
+            eip_id="eip-demo-address",
+            port=6379)
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+        $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
         ```
 
 
@@ -314,15 +314,15 @@ class EndpointPublicAddress(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         redis_endpoint_public_address_demo = bytepluscc.redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo",
-            instance_id="redis-cnlfii2cw1xxxxxx",
-            port=6379,
-            eip_id="eip-w08rcc38bsw0865yxxxxx")
+            instance_id="redis-demo-instance",
+            eip_id="eip-demo-address",
+            port=6379)
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+        $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
         ```
 
 

@@ -84,6 +84,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Cr
         /// Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
         /// </summary>
         public readonly string Registry;
+        /// <summary>
+        /// Default access level for artifact repository, only set when creating a namespace
+        /// </summary>
+        public readonly string RepositoryDefaultAccessLevel;
 
         [OutputConstructor]
         private GetNameSpaceResult(
@@ -95,13 +99,16 @@ namespace Byteplus.Pulumi.Bytepluscc.Cr
 
             string project,
 
-            string registry)
+            string registry,
+
+            string repositoryDefaultAccessLevel)
         {
             CreatedTime = createdTime;
             Id = id;
             Name = name;
             Project = project;
             Registry = registry;
+            RepositoryDefaultAccessLevel = repositoryDefaultAccessLevel;
         }
     }
 }

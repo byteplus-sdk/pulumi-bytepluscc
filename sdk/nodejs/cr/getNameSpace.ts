@@ -48,6 +48,10 @@ export interface GetNameSpaceResult {
      * Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
      */
     readonly registry: string;
+    /**
+     * Default access level for artifact repository, only set when creating a namespace
+     */
+    readonly repositoryDefaultAccessLevel: string;
 }
 /**
  * Data Source schema for Byteplus::CR::NameSpace

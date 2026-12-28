@@ -21,18 +21,22 @@ class NameSpaceArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  registry: pulumi.Input[_builtins.str],
-                 project: pulumi.Input[Optional[_builtins.str]] = None):
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 repository_default_access_level: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a NameSpace resource.
 
         :param pulumi.Input[_builtins.str] name: Namespace name. Supports lowercase English letters, numbers, periods (.), hyphens (-), and underscores (_). Punctuation cannot appear at the beginning or end, nor be used consecutively. Length must be between 2 and 90 characters. Standard edition instance: The name must be unique within the same image repository instance. Trial edition instance: The namespace name must be unique across all accounts within the same region. If the namespace name you set is already taken, try another name or purchase a standard edition instance.
         :param pulumi.Input[_builtins.str] registry: Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
         :param pulumi.Input[_builtins.str] project: Name of the project to which the namespace belongs. This parameter is case-sensitive and must not exceed 64 characters. If the parameter is empty, the namespace is associated with the default project.
+        :param pulumi.Input[_builtins.str] repository_default_access_level: Default access level for artifact repository, only set when creating a namespace
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "registry", registry)
         if project is not None:
             pulumi.set(__self__, "project", project)
+        if repository_default_access_level is not None:
+            pulumi.set(__self__, "repository_default_access_level", repository_default_access_level)
 
     @_builtins.property
     @pulumi.getter
@@ -70,6 +74,18 @@ class NameSpaceArgs:
     def project(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project", value)
 
+    @_builtins.property
+    @pulumi.getter(name="repositoryDefaultAccessLevel")
+    def repository_default_access_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default access level for artifact repository, only set when creating a namespace
+        """
+        return pulumi.get(self, "repository_default_access_level")
+
+    @repository_default_access_level.setter
+    def repository_default_access_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "repository_default_access_level", value)
+
 
 @pulumi.input_type
 class _NameSpaceState:
@@ -77,7 +93,8 @@ class _NameSpaceState:
                  created_time: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
-                 registry: pulumi.Input[Optional[_builtins.str]] = None):
+                 registry: pulumi.Input[Optional[_builtins.str]] = None,
+                 repository_default_access_level: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering NameSpace resources.
 
@@ -85,6 +102,7 @@ class _NameSpaceState:
         :param pulumi.Input[_builtins.str] name: Namespace name. Supports lowercase English letters, numbers, periods (.), hyphens (-), and underscores (_). Punctuation cannot appear at the beginning or end, nor be used consecutively. Length must be between 2 and 90 characters. Standard edition instance: The name must be unique within the same image repository instance. Trial edition instance: The namespace name must be unique across all accounts within the same region. If the namespace name you set is already taken, try another name or purchase a standard edition instance.
         :param pulumi.Input[_builtins.str] project: Name of the project to which the namespace belongs. This parameter is case-sensitive and must not exceed 64 characters. If the parameter is empty, the namespace is associated with the default project.
         :param pulumi.Input[_builtins.str] registry: Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
+        :param pulumi.Input[_builtins.str] repository_default_access_level: Default access level for artifact repository, only set when creating a namespace
         """
         if created_time is not None:
             pulumi.set(__self__, "created_time", created_time)
@@ -94,6 +112,8 @@ class _NameSpaceState:
             pulumi.set(__self__, "project", project)
         if registry is not None:
             pulumi.set(__self__, "registry", registry)
+        if repository_default_access_level is not None:
+            pulumi.set(__self__, "repository_default_access_level", repository_default_access_level)
 
     @_builtins.property
     @pulumi.getter(name="createdTime")
@@ -143,6 +163,18 @@ class _NameSpaceState:
     def registry(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "registry", value)
 
+    @_builtins.property
+    @pulumi.getter(name="repositoryDefaultAccessLevel")
+    def repository_default_access_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default access level for artifact repository, only set when creating a namespace
+        """
+        return pulumi.get(self, "repository_default_access_level")
+
+    @repository_default_access_level.setter
+    def repository_default_access_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "repository_default_access_level", value)
+
 
 @pulumi.type_token("bytepluscc:cr/nameSpace:NameSpace")
 class NameSpace(pulumi.CustomResource):
@@ -153,6 +185,7 @@ class NameSpace(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  registry: pulumi.Input[Optional[_builtins.str]] = None,
+                 repository_default_access_level: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         A namespace is a collection of OCI artifact repositories that share related attributes. Namespace names are typically organization team names, product project names, or custom names within an enterprise.
@@ -164,9 +197,9 @@ class NameSpace(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         namespace_demo = bytepluscc.cr.NameSpace("NamespaceDemo",
-            registry="test",
-            name="testnamespace",
-            project="default")
+            registry="demo-registry",
+            name="demo-namespace",
+            repository_default_access_level="Private")
         ```
 
         ## Import
@@ -181,6 +214,7 @@ class NameSpace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Namespace name. Supports lowercase English letters, numbers, periods (.), hyphens (-), and underscores (_). Punctuation cannot appear at the beginning or end, nor be used consecutively. Length must be between 2 and 90 characters. Standard edition instance: The name must be unique within the same image repository instance. Trial edition instance: The namespace name must be unique across all accounts within the same region. If the namespace name you set is already taken, try another name or purchase a standard edition instance.
         :param pulumi.Input[_builtins.str] project: Name of the project to which the namespace belongs. This parameter is case-sensitive and must not exceed 64 characters. If the parameter is empty, the namespace is associated with the default project.
         :param pulumi.Input[_builtins.str] registry: Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
+        :param pulumi.Input[_builtins.str] repository_default_access_level: Default access level for artifact repository, only set when creating a namespace
         """
         ...
     @overload
@@ -198,9 +232,9 @@ class NameSpace(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         namespace_demo = bytepluscc.cr.NameSpace("NamespaceDemo",
-            registry="test",
-            name="testnamespace",
-            project="default")
+            registry="demo-registry",
+            name="demo-namespace",
+            repository_default_access_level="Private")
         ```
 
         ## Import
@@ -228,6 +262,7 @@ class NameSpace(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  registry: pulumi.Input[Optional[_builtins.str]] = None,
+                 repository_default_access_level: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -244,6 +279,7 @@ class NameSpace(pulumi.CustomResource):
             if registry is None and not opts.urn:
                 raise TypeError("Missing required property 'registry'")
             __props__.__dict__["registry"] = registry
+            __props__.__dict__["repository_default_access_level"] = repository_default_access_level
             __props__.__dict__["created_time"] = None
         super(NameSpace, __self__).__init__(
             'bytepluscc:cr/nameSpace:NameSpace',
@@ -258,7 +294,8 @@ class NameSpace(pulumi.CustomResource):
             created_time: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             project: pulumi.Input[Optional[_builtins.str]] = None,
-            registry: pulumi.Input[Optional[_builtins.str]] = None) -> 'NameSpace':
+            registry: pulumi.Input[Optional[_builtins.str]] = None,
+            repository_default_access_level: pulumi.Input[Optional[_builtins.str]] = None) -> 'NameSpace':
         """
         Get an existing NameSpace resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -270,6 +307,7 @@ class NameSpace(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Namespace name. Supports lowercase English letters, numbers, periods (.), hyphens (-), and underscores (_). Punctuation cannot appear at the beginning or end, nor be used consecutively. Length must be between 2 and 90 characters. Standard edition instance: The name must be unique within the same image repository instance. Trial edition instance: The namespace name must be unique across all accounts within the same region. If the namespace name you set is already taken, try another name or purchase a standard edition instance.
         :param pulumi.Input[_builtins.str] project: Name of the project to which the namespace belongs. This parameter is case-sensitive and must not exceed 64 characters. If the parameter is empty, the namespace is associated with the default project.
         :param pulumi.Input[_builtins.str] registry: Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
+        :param pulumi.Input[_builtins.str] repository_default_access_level: Default access level for artifact repository, only set when creating a namespace
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -279,6 +317,7 @@ class NameSpace(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["project"] = project
         __props__.__dict__["registry"] = registry
+        __props__.__dict__["repository_default_access_level"] = repository_default_access_level
         return NameSpace(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -312,4 +351,12 @@ class NameSpace(pulumi.CustomResource):
         Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
         """
         return pulumi.get(self, "registry")
+
+    @_builtins.property
+    @pulumi.getter(name="repositoryDefaultAccessLevel")
+    def repository_default_access_level(self) -> pulumi.Output[_builtins.str]:
+        """
+        Default access level for artifact repository, only set when creating a namespace
+        """
+        return pulumi.get(self, "repository_default_access_level")
 

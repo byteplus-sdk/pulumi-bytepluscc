@@ -68,6 +68,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// Bucket access control permissions
         /// </summary>
         public readonly Outputs.GetBucketAclResult Acl;
+        /// <summary>
+        /// Access control grant configuration for the bucket
+        /// </summary>
         public readonly Outputs.GetBucketAclGrantResult AclGrant;
         /// <summary>
         /// Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
@@ -77,6 +80,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
         /// </summary>
         public readonly string BucketType;
+        /// <summary>
+        /// Bucket cross-origin access rules
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetBucketCorsRuleResult> CorsRules;
         /// <summary>
         /// Bucket creation time
         /// </summary>
@@ -98,6 +105,14 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// </summary>
         public readonly string IntranetEndpoint;
         /// <summary>
+        /// All inventory configurations for the bucket
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetBucketInventoryConfigurationResult> InventoryConfigurations;
+        /// <summary>
+        /// KMS master key ID used for default server-side encryption of the bucket
+        /// </summary>
+        public readonly string KmsMasterKeyId;
+        /// <summary>
         /// Bucket lifecycle
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketLifecycleConfigResult> LifecycleConfigs;
@@ -109,6 +124,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// Bucket name
         /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// Bucket event notification rules
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetBucketNotificationRuleResult> NotificationRules;
         /// <summary>
         /// Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
         /// </summary>
@@ -122,6 +141,18 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// </summary>
         public readonly string ProjectName;
         /// <summary>
+        /// Bucket real-time log analysis configuration
+        /// </summary>
+        public readonly Outputs.GetBucketRealTimeLogResult RealTimeLog;
+        /// <summary>
+        /// Default server-side encryption algorithm for the bucket
+        /// </summary>
+        public readonly string SseAlgorithm;
+        /// <summary>
+        /// Bucket access tracking status
+        /// </summary>
+        public readonly string Status;
+        /// <summary>
         /// Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
         /// </summary>
         public readonly string StorageClass;
@@ -129,6 +160,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// Bucket tag information
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBucketTagResult> Tags;
+        /// <summary>
+        /// Bucket TLS version configuration feature.
+        /// </summary>
+        public readonly Outputs.GetBucketTlsConfigResult TlsConfig;
 
         [OutputConstructor]
         private GetBucketResult(
@@ -140,6 +175,8 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
 
             string bucketType,
 
+            ImmutableArray<Outputs.GetBucketCorsRuleResult> corsRules,
+
             string creationDate,
 
             string enableVersionStatus,
@@ -150,11 +187,17 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
 
             string intranetEndpoint,
 
+            ImmutableArray<Outputs.GetBucketInventoryConfigurationResult> inventoryConfigurations,
+
+            string kmsMasterKeyId,
+
             ImmutableArray<Outputs.GetBucketLifecycleConfigResult> lifecycleConfigs,
 
             string location,
 
             string name,
+
+            ImmutableArray<Outputs.GetBucketNotificationRuleResult> notificationRules,
 
             Outputs.GetBucketObjectLockConfigurationResult objectLockConfiguration,
 
@@ -162,27 +205,43 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
 
             string projectName,
 
+            Outputs.GetBucketRealTimeLogResult realTimeLog,
+
+            string sseAlgorithm,
+
+            string status,
+
             string storageClass,
 
-            ImmutableArray<Outputs.GetBucketTagResult> tags)
+            ImmutableArray<Outputs.GetBucketTagResult> tags,
+
+            Outputs.GetBucketTlsConfigResult tlsConfig)
         {
             Acl = acl;
             AclGrant = aclGrant;
             AzRedundancy = azRedundancy;
             BucketType = bucketType;
+            CorsRules = corsRules;
             CreationDate = creationDate;
             EnableVersionStatus = enableVersionStatus;
             ExtranetEndpoint = extranetEndpoint;
             Id = id;
             IntranetEndpoint = intranetEndpoint;
+            InventoryConfigurations = inventoryConfigurations;
+            KmsMasterKeyId = kmsMasterKeyId;
             LifecycleConfigs = lifecycleConfigs;
             Location = location;
             Name = name;
+            NotificationRules = notificationRules;
             ObjectLockConfiguration = objectLockConfiguration;
             Policy = policy;
             ProjectName = projectName;
+            RealTimeLog = realTimeLog;
+            SseAlgorithm = sseAlgorithm;
+            Status = status;
             StorageClass = storageClass;
             Tags = tags;
+            TlsConfig = tlsConfig;
         }
     }
 }

@@ -35,6 +35,11 @@ public final class GetNameSpaceResult {
      * 
      */
     private String registry;
+    /**
+     * @return Default access level for artifact repository, only set when creating a namespace
+     * 
+     */
+    private String repositoryDefaultAccessLevel;
 
     private GetNameSpaceResult() {}
     /**
@@ -72,6 +77,13 @@ public final class GetNameSpaceResult {
     public String registry() {
         return this.registry;
     }
+    /**
+     * @return Default access level for artifact repository, only set when creating a namespace
+     * 
+     */
+    public String repositoryDefaultAccessLevel() {
+        return this.repositoryDefaultAccessLevel;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -87,6 +99,7 @@ public final class GetNameSpaceResult {
         private String name;
         private String project;
         private String registry;
+        private String repositoryDefaultAccessLevel;
         public Builder() {}
         public Builder(GetNameSpaceResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -95,6 +108,7 @@ public final class GetNameSpaceResult {
     	      this.name = defaults.name;
     	      this.project = defaults.project;
     	      this.registry = defaults.registry;
+    	      this.repositoryDefaultAccessLevel = defaults.repositoryDefaultAccessLevel;
         }
 
         @CustomType.Setter
@@ -137,6 +151,14 @@ public final class GetNameSpaceResult {
             this.registry = registry;
             return this;
         }
+        @CustomType.Setter
+        public Builder repositoryDefaultAccessLevel(String repositoryDefaultAccessLevel) {
+            if (repositoryDefaultAccessLevel == null) {
+              throw new MissingRequiredPropertyException("GetNameSpaceResult", "repositoryDefaultAccessLevel");
+            }
+            this.repositoryDefaultAccessLevel = repositoryDefaultAccessLevel;
+            return this;
+        }
         public GetNameSpaceResult build() {
             final var _resultValue = new GetNameSpaceResult();
             _resultValue.createdTime = createdTime;
@@ -144,6 +166,7 @@ public final class GetNameSpaceResult {
             _resultValue.name = name;
             _resultValue.project = project;
             _resultValue.registry = registry;
+            _resultValue.repositoryDefaultAccessLevel = repositoryDefaultAccessLevel;
             return _resultValue;
         }
     }

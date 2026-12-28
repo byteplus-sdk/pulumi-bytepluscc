@@ -55274,6 +55274,213 @@
                 }
             }
         },
+        "bytepluscc:tos/BucketCorsRule:BucketCorsRule": {
+            "properties": {
+                "allowedHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Request headers allowed in cross-origin requests\n"
+                },
+                "allowedMethods": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed cross-origin request methods\n"
+                },
+                "allowedOrigins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed origins for cross-origin requests\n"
+                },
+                "exposeHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "CORS response headers allowed for client access\n"
+                },
+                "maxAgeSeconds": {
+                    "type": "integer",
+                    "description": "Time for client to cache OPTIONS preflight request results, in seconds\n"
+                },
+                "responseVary": {
+                    "type": "boolean",
+                    "description": "Whether to return the Vary: Origin response header\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "allowedHeaders",
+                        "allowedMethods",
+                        "allowedOrigins",
+                        "exposeHeaders",
+                        "maxAgeSeconds",
+                        "responseVary"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketInventoryConfiguration:BucketInventoryConfiguration": {
+            "properties": {
+                "destination": {
+                    "$ref": "#/types/bytepluscc:tos/BucketInventoryConfigurationDestination:BucketInventoryConfigurationDestination",
+                    "description": "Storage target for inventory files\n"
+                },
+                "filter": {
+                    "$ref": "#/types/bytepluscc:tos/BucketInventoryConfigurationFilter:BucketInventoryConfigurationFilter",
+                    "description": "Filter conditions for inventory objects\n"
+                },
+                "includedObjectVersions": {
+                    "type": "string",
+                    "description": "Exported object versions. All: all versions; Current: current version\n"
+                },
+                "inventoryId": {
+                    "type": "string",
+                    "description": "Inventory name for the bucket, unique within the current bucket\n"
+                },
+                "isEnabled": {
+                    "type": "boolean",
+                    "description": "Whether to enable this bucket inventory configuration\n"
+                },
+                "isUnCompressed": {
+                    "type": "boolean",
+                    "description": "Whether inventory files are not compressed\n"
+                },
+                "optionalFields": {
+                    "$ref": "#/types/bytepluscc:tos/BucketInventoryConfigurationOptionalFields:BucketInventoryConfigurationOptionalFields",
+                    "description": "Additional object attributes exported in inventory files\n"
+                },
+                "schedule": {
+                    "$ref": "#/types/bytepluscc:tos/BucketInventoryConfigurationSchedule:BucketInventoryConfigurationSchedule",
+                    "description": "Export interval for inventory files\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "destination",
+                        "filter",
+                        "includedObjectVersions",
+                        "inventoryId",
+                        "isEnabled",
+                        "isUnCompressed",
+                        "optionalFields",
+                        "schedule"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketInventoryConfigurationDestination:BucketInventoryConfigurationDestination": {
+            "properties": {
+                "tosBucketDestination": {
+                    "$ref": "#/types/bytepluscc:tos/BucketInventoryConfigurationDestinationTosBucketDestination:BucketInventoryConfigurationDestinationTosBucketDestination",
+                    "description": "TOS bucket and file configuration for saving inventory files\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "tosBucketDestination"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketInventoryConfigurationDestinationTosBucketDestination:BucketInventoryConfigurationDestinationTosBucketDestination": {
+            "properties": {
+                "accountId": {
+                    "type": "string",
+                    "description": "Account ID of the target bucket owner\n"
+                },
+                "bucket": {
+                    "type": "string",
+                    "description": "Destination bucket for saving inventory files\n"
+                },
+                "format": {
+                    "type": "string",
+                    "description": "Inventory file format, such as CSV\n"
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "Storage path prefix for inventory files in the target bucket\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "accountId",
+                        "bucket",
+                        "format",
+                        "prefix",
+                        "role"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketInventoryConfigurationFilter:BucketInventoryConfigurationFilter": {
+            "properties": {
+                "prefix": {
+                    "type": "string",
+                    "description": "Name prefix for exported objects; if not set, exports all objects in the bucket\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "prefix"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketInventoryConfigurationOptionalFields:BucketInventoryConfigurationOptionalFields": {
+            "properties": {
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "fields"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketInventoryConfigurationSchedule:BucketInventoryConfigurationSchedule": {
+            "properties": {
+                "frequency": {
+                    "type": "string",
+                    "description": "Export interval. Daily: every day; Weekly: every week; Once: one-time export\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "frequency"
+                    ]
+                }
+            }
+        },
         "bytepluscc:tos/BucketInventoryDestination:BucketInventoryDestination": {
             "properties": {
                 "tosBucketDestination": {
@@ -55396,7 +55603,8 @@
                     "description": "Rule ID\n"
                 },
                 "noCurrentVersionExpiration": {
-                    "$ref": "#/types/bytepluscc:tos/BucketLifecycleConfigNoCurrentVersionExpiration:BucketLifecycleConfigNoCurrentVersionExpiration"
+                    "$ref": "#/types/bytepluscc:tos/BucketLifecycleConfigNoCurrentVersionExpiration:BucketLifecycleConfigNoCurrentVersionExpiration",
+                    "description": "Expiration and deletion configuration for historical version objects\n"
                 },
                 "nonCurrentVersionTransitions": {
                     "type": "array",
@@ -56350,6 +56558,214 @@
                 }
             }
         },
+        "bytepluscc:tos/BucketNotificationRule:BucketNotificationRule": {
+            "properties": {
+                "destination": {
+                    "$ref": "#/types/bytepluscc:tos/BucketNotificationRuleDestination:BucketNotificationRuleDestination",
+                    "description": "Push target for event notifications\n"
+                },
+                "events": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of TOS event types for triggering notifications\n"
+                },
+                "filter": {
+                    "$ref": "#/types/bytepluscc:tos/BucketNotificationRuleFilter:BucketNotificationRuleFilter",
+                    "description": "Object filter conditions for triggering notifications\n"
+                },
+                "ruleId": {
+                    "type": "string",
+                    "description": "Unique event notification rule name within the bucket\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "destination",
+                        "events",
+                        "filter",
+                        "ruleId"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketNotificationRuleDestination:BucketNotificationRuleDestination": {
+            "properties": {
+                "kafkas": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/BucketNotificationRuleDestinationKafka:BucketNotificationRuleDestinationKafka"
+                    },
+                    "description": "Event delivery target list for Kafka message queue\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "rocketMqs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/BucketNotificationRuleDestinationRocketMq:BucketNotificationRuleDestinationRocketMq"
+                    },
+                    "description": "Event delivery target list for RocketMQ message queue\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "veFaaS": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/BucketNotificationRuleDestinationVeFaa:BucketNotificationRuleDestinationVeFaa"
+                    },
+                    "description": "Event delivery target list for function service\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "kafkas",
+                        "rocketMqs",
+                        "veFaaS"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketNotificationRuleDestinationKafka:BucketNotificationRuleDestinationKafka": {
+            "properties": {
+                "instanceId": {
+                    "type": "string",
+                    "description": "Kafka instance ID\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Region where the Kafka instance is located\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Role TRN authorized for TOS to access Kafka service\n"
+                },
+                "topic": {
+                    "type": "string",
+                    "description": "Name of the Kafka topic receiving event notifications\n"
+                },
+                "user": {
+                    "type": "string",
+                    "description": "Kafka username\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "instanceId",
+                        "region",
+                        "role",
+                        "topic",
+                        "user"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketNotificationRuleDestinationRocketMq:BucketNotificationRuleDestinationRocketMq": {
+            "properties": {
+                "accessKeyId": {
+                    "type": "string",
+                    "description": "AccessKey used to access RocketMQ\n"
+                },
+                "instanceId": {
+                    "type": "string",
+                    "description": "RocketMQ instance ID\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Role TRN that authorizes TOS to access RocketMQ service\n"
+                },
+                "topic": {
+                    "type": "string",
+                    "description": "RocketMQ Topic name for receiving event notifications\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "accessKeyId",
+                        "instanceId",
+                        "role",
+                        "topic"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketNotificationRuleDestinationVeFaa:BucketNotificationRuleDestinationVeFaa": {
+            "properties": {
+                "functionId": {
+                    "type": "string",
+                    "description": "Function ID receiving event notifications\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "functionId"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketNotificationRuleFilter:BucketNotificationRuleFilter": {
+            "properties": {
+                "tosKey": {
+                    "$ref": "#/types/bytepluscc:tos/BucketNotificationRuleFilterTosKey:BucketNotificationRuleFilterTosKey",
+                    "description": "Filter information for object names\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "tosKey"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketNotificationRuleFilterTosKey:BucketNotificationRuleFilterTosKey": {
+            "properties": {
+                "filterRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/BucketNotificationRuleFilterTosKeyFilterRule:BucketNotificationRuleFilterTosKeyFilterRule"
+                    },
+                    "description": "List of filter rules that object names must match\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "filterRules"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketNotificationRuleFilterTosKeyFilterRule:BucketNotificationRuleFilterTosKeyFilterRule": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Matching conditions. prefix: prefix; suffix: suffix\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Object name prefix or suffix to match\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "name",
+                        "value"
+                    ]
+                }
+            }
+        },
         "bytepluscc:tos/BucketObjectLockConfiguration:BucketObjectLockConfiguration": {
             "properties": {
                 "objectLockEnabled": {
@@ -56409,6 +56825,37 @@
                         "days",
                         "mode",
                         "years"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketRealTimeLog:BucketRealTimeLog": {
+            "properties": {
+                "role": {
+                    "type": "string",
+                    "description": "Role name granting TOS permission to create log projects, log topics, and write TLS logs\n"
+                },
+                "tlsProjectId": {
+                    "type": "string",
+                    "description": "Log Service TLS log project ID\n"
+                },
+                "tlsTopicId": {
+                    "type": "string",
+                    "description": "Log Service TLS log topic ID\n"
+                },
+                "useServiceTopic": {
+                    "type": "boolean",
+                    "description": "Whether to use log topics created by TOS service\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "role",
+                        "tlsProjectId",
+                        "tlsTopicId",
+                        "useServiceTopic"
                     ]
                 }
             }
@@ -56592,6 +57039,32 @@
                     "requiredOutputs": [
                         "key",
                         "value"
+                    ]
+                }
+            }
+        },
+        "bytepluscc:tos/BucketTlsConfig:BucketTlsConfig": {
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "description": "Status of the TLS version setting feature. Value description: true: enabled, false: disabled.\n"
+                },
+                "maxTlsVersion": {
+                    "type": "string",
+                    "description": "Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3\n"
+                },
+                "minTlsVersion": {
+                    "type": "string",
+                    "description": "Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enable",
+                        "maxTlsVersion",
+                        "minTlsVersion"
                     ]
                 }
             }
@@ -56980,6 +57453,220 @@
                 }
             }
         },
+        "bytepluscc:tos/getBucketCorsRule:getBucketCorsRule": {
+            "properties": {
+                "allowedHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Request headers allowed in cross-origin requests\n"
+                },
+                "allowedMethods": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed cross-origin request methods\n"
+                },
+                "allowedOrigins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed origins for cross-origin requests\n"
+                },
+                "exposeHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "CORS response headers allowed for client access\n"
+                },
+                "maxAgeSeconds": {
+                    "type": "integer",
+                    "description": "Time for client to cache OPTIONS preflight request results, in seconds\n"
+                },
+                "responseVary": {
+                    "type": "boolean",
+                    "description": "Whether to return the Vary: Origin response header\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "allowedHeaders",
+                "allowedMethods",
+                "allowedOrigins",
+                "exposeHeaders",
+                "maxAgeSeconds",
+                "responseVary"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketInventoryConfiguration:getBucketInventoryConfiguration": {
+            "properties": {
+                "destination": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketInventoryConfigurationDestination:getBucketInventoryConfigurationDestination",
+                    "description": "Storage target for inventory files\n"
+                },
+                "filter": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketInventoryConfigurationFilter:getBucketInventoryConfigurationFilter",
+                    "description": "Filter conditions for inventory objects\n"
+                },
+                "includedObjectVersions": {
+                    "type": "string",
+                    "description": "Exported object versions. All: all versions; Current: current version\n"
+                },
+                "inventoryId": {
+                    "type": "string",
+                    "description": "Inventory name for the bucket, unique within the current bucket\n"
+                },
+                "isEnabled": {
+                    "type": "boolean",
+                    "description": "Whether to enable this bucket inventory configuration\n"
+                },
+                "isUnCompressed": {
+                    "type": "boolean",
+                    "description": "Whether inventory files are not compressed\n"
+                },
+                "optionalFields": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketInventoryConfigurationOptionalFields:getBucketInventoryConfigurationOptionalFields",
+                    "description": "Additional object attributes exported in inventory files\n"
+                },
+                "schedule": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketInventoryConfigurationSchedule:getBucketInventoryConfigurationSchedule",
+                    "description": "Export interval for inventory files\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "destination",
+                "filter",
+                "includedObjectVersions",
+                "inventoryId",
+                "isEnabled",
+                "isUnCompressed",
+                "optionalFields",
+                "schedule"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketInventoryConfigurationDestination:getBucketInventoryConfigurationDestination": {
+            "properties": {
+                "tosBucketDestination": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketInventoryConfigurationDestinationTosBucketDestination:getBucketInventoryConfigurationDestinationTosBucketDestination",
+                    "description": "TOS bucket and file configuration for saving inventory files\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "tosBucketDestination"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketInventoryConfigurationDestinationTosBucketDestination:getBucketInventoryConfigurationDestinationTosBucketDestination": {
+            "properties": {
+                "accountId": {
+                    "type": "string",
+                    "description": "Account ID of the target bucket owner\n"
+                },
+                "bucket": {
+                    "type": "string",
+                    "description": "Destination bucket for saving inventory files\n"
+                },
+                "format": {
+                    "type": "string",
+                    "description": "Inventory file format, such as CSV\n"
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "Storage path prefix for inventory files in the target bucket\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "accountId",
+                "bucket",
+                "format",
+                "prefix",
+                "role"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketInventoryConfigurationFilter:getBucketInventoryConfigurationFilter": {
+            "properties": {
+                "prefix": {
+                    "type": "string",
+                    "description": "Name prefix for exported objects; if not set, exports all objects in the bucket\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "prefix"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketInventoryConfigurationOptionalFields:getBucketInventoryConfigurationOptionalFields": {
+            "properties": {
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "fields"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketInventoryConfigurationSchedule:getBucketInventoryConfigurationSchedule": {
+            "properties": {
+                "frequency": {
+                    "type": "string",
+                    "description": "Export interval. Daily: every day; Weekly: every week; Once: one-time export\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "frequency"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "bytepluscc:tos/getBucketInventoryDestination:getBucketInventoryDestination": {
             "properties": {
                 "tosBucketDestination": {
@@ -57107,7 +57794,8 @@
                     "description": "Rule ID\n"
                 },
                 "noCurrentVersionExpiration": {
-                    "$ref": "#/types/bytepluscc:tos/getBucketLifecycleConfigNoCurrentVersionExpiration:getBucketLifecycleConfigNoCurrentVersionExpiration"
+                    "$ref": "#/types/bytepluscc:tos/getBucketLifecycleConfigNoCurrentVersionExpiration:getBucketLifecycleConfigNoCurrentVersionExpiration",
+                    "description": "Expiration and deletion configuration for historical version objects\n"
                 },
                 "nonCurrentVersionTransitions": {
                     "type": "array",
@@ -58095,6 +58783,222 @@
                 }
             }
         },
+        "bytepluscc:tos/getBucketNotificationRule:getBucketNotificationRule": {
+            "properties": {
+                "destination": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketNotificationRuleDestination:getBucketNotificationRuleDestination",
+                    "description": "Push target for event notifications\n"
+                },
+                "events": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of TOS event types for triggering notifications\n"
+                },
+                "filter": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketNotificationRuleFilter:getBucketNotificationRuleFilter",
+                    "description": "Object filter conditions for triggering notifications\n"
+                },
+                "ruleId": {
+                    "type": "string",
+                    "description": "Unique event notification rule name within the bucket\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "destination",
+                "events",
+                "filter",
+                "ruleId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketNotificationRuleDestination:getBucketNotificationRuleDestination": {
+            "properties": {
+                "kafkas": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/getBucketNotificationRuleDestinationKafka:getBucketNotificationRuleDestinationKafka"
+                    },
+                    "description": "Event delivery target list for Kafka message queue\n"
+                },
+                "rocketMqs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/getBucketNotificationRuleDestinationRocketMq:getBucketNotificationRuleDestinationRocketMq"
+                    },
+                    "description": "Event delivery target list for RocketMQ message queue\n"
+                },
+                "veFaaS": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/getBucketNotificationRuleDestinationVeFaa:getBucketNotificationRuleDestinationVeFaa"
+                    },
+                    "description": "Event delivery target list for function service\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "kafkas",
+                "rocketMqs",
+                "veFaaS"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketNotificationRuleDestinationKafka:getBucketNotificationRuleDestinationKafka": {
+            "properties": {
+                "instanceId": {
+                    "type": "string",
+                    "description": "Kafka instance ID\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Region where the Kafka instance is located\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Role TRN authorized for TOS to access Kafka service\n"
+                },
+                "topic": {
+                    "type": "string",
+                    "description": "Name of the Kafka topic receiving event notifications\n"
+                },
+                "user": {
+                    "type": "string",
+                    "description": "Kafka username\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "instanceId",
+                "region",
+                "role",
+                "topic",
+                "user"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketNotificationRuleDestinationRocketMq:getBucketNotificationRuleDestinationRocketMq": {
+            "properties": {
+                "accessKeyId": {
+                    "type": "string",
+                    "description": "AccessKey used to access RocketMQ\n"
+                },
+                "instanceId": {
+                    "type": "string",
+                    "description": "RocketMQ instance ID\n"
+                },
+                "role": {
+                    "type": "string",
+                    "description": "Role TRN that authorizes TOS to access RocketMQ service\n"
+                },
+                "topic": {
+                    "type": "string",
+                    "description": "RocketMQ Topic name for receiving event notifications\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "accessKeyId",
+                "instanceId",
+                "role",
+                "topic"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketNotificationRuleDestinationVeFaa:getBucketNotificationRuleDestinationVeFaa": {
+            "properties": {
+                "functionId": {
+                    "type": "string",
+                    "description": "Function ID receiving event notifications\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "functionId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketNotificationRuleFilter:getBucketNotificationRuleFilter": {
+            "properties": {
+                "tosKey": {
+                    "$ref": "#/types/bytepluscc:tos/getBucketNotificationRuleFilterTosKey:getBucketNotificationRuleFilterTosKey",
+                    "description": "Filter information for object names\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "tosKey"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketNotificationRuleFilterTosKey:getBucketNotificationRuleFilterTosKey": {
+            "properties": {
+                "filterRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/getBucketNotificationRuleFilterTosKeyFilterRule:getBucketNotificationRuleFilterTosKeyFilterRule"
+                    },
+                    "description": "List of filter rules that object names must match\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "filterRules"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketNotificationRuleFilterTosKeyFilterRule:getBucketNotificationRuleFilterTosKeyFilterRule": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Matching conditions. prefix: prefix; suffix: suffix\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Object name prefix or suffix to match\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name",
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "bytepluscc:tos/getBucketObjectLockConfiguration:getBucketObjectLockConfiguration": {
             "properties": {
                 "objectLockEnabled": {
@@ -58154,6 +59058,38 @@
                 "days",
                 "mode",
                 "years"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketRealTimeLog:getBucketRealTimeLog": {
+            "properties": {
+                "role": {
+                    "type": "string",
+                    "description": "Role name granting TOS permission to create log projects, log topics, and write TLS logs\n"
+                },
+                "tlsProjectId": {
+                    "type": "string",
+                    "description": "Log Service TLS log project ID\n"
+                },
+                "tlsTopicId": {
+                    "type": "string",
+                    "description": "Log Service TLS log topic ID\n"
+                },
+                "useServiceTopic": {
+                    "type": "boolean",
+                    "description": "Whether to use log topics created by TOS service\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "role",
+                "tlsProjectId",
+                "tlsTopicId",
+                "useServiceTopic"
             ],
             "language": {
                 "nodejs": {
@@ -58329,6 +59265,33 @@
             "required": [
                 "key",
                 "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "bytepluscc:tos/getBucketTlsConfig:getBucketTlsConfig": {
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "description": "Status of the TLS version setting feature. Value description: true: enabled, false: disabled.\n"
+                },
+                "maxTlsVersion": {
+                    "type": "string",
+                    "description": "Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3\n"
+                },
+                "minTlsVersion": {
+                    "type": "string",
+                    "description": "Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enable",
+                "maxTlsVersion",
+                "minTlsVersion"
             ],
             "language": {
                 "nodejs": {
@@ -86981,7 +87944,7 @@
             }
         },
         "bytepluscc:cr/nameSpace:NameSpace": {
-            "description": "A namespace is a collection of OCI artifact repositories that share related attributes. Namespace names are typically organization team names, product project names, or custom names within an enterprise.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst namespaceDemo = new bytepluscc.cr.NameSpace(\"NamespaceDemo\", {\n    registry: \"test\",\n    name: \"testnamespace\",\n    project: \"default\",\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nnamespace_demo = bytepluscc.cr.NameSpace(\"NamespaceDemo\",\n    registry=\"test\",\n    name=\"testnamespace\",\n    project=\"default\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var namespaceDemo = new Bytepluscc.Cr.NameSpace(\"NamespaceDemo\", new()\n    {\n        Registry = \"test\",\n        Name = \"testnamespace\",\n        Project = \"default\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/cr\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := cr.NewNameSpace(ctx, \"NamespaceDemo\", \u0026cr.NameSpaceArgs{\n\t\t\tRegistry: pulumi.String(\"test\"),\n\t\t\tName:     pulumi.String(\"testnamespace\"),\n\t\t\tProject:  pulumi.String(\"default\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_cr_namespace\" \"NamespaceDemo\" {\n  registry = \"test\"\n  name     = \"testnamespace\"\n  project  = \"default\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.cr.NameSpace;\nimport com.byteplus.bytepluscc.cr.NameSpaceArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var namespaceDemo = new NameSpace(\"namespaceDemo\", NameSpaceArgs.builder()\n            .registry(\"test\")\n            .name(\"testnamespace\")\n            .project(\"default\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  namespaceDemo:\n    type: bytepluscc:cr:NameSpace\n    name: NamespaceDemo\n    properties:\n      registry: test\n      name: testnamespace\n      project: default\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:cr/nameSpace:NameSpace example \"registry|name\"\n```\n\n",
+            "description": "A namespace is a collection of OCI artifact repositories that share related attributes. Namespace names are typically organization team names, product project names, or custom names within an enterprise.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst namespaceDemo = new bytepluscc.cr.NameSpace(\"NamespaceDemo\", {\n    registry: \"demo-registry\",\n    name: \"demo-namespace\",\n    repositoryDefaultAccessLevel: \"Private\",\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nnamespace_demo = bytepluscc.cr.NameSpace(\"NamespaceDemo\",\n    registry=\"demo-registry\",\n    name=\"demo-namespace\",\n    repository_default_access_level=\"Private\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var namespaceDemo = new Bytepluscc.Cr.NameSpace(\"NamespaceDemo\", new()\n    {\n        Registry = \"demo-registry\",\n        Name = \"demo-namespace\",\n        RepositoryDefaultAccessLevel = \"Private\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/cr\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := cr.NewNameSpace(ctx, \"NamespaceDemo\", \u0026cr.NameSpaceArgs{\n\t\t\tRegistry:                     pulumi.String(\"demo-registry\"),\n\t\t\tName:                         pulumi.String(\"demo-namespace\"),\n\t\t\tRepositoryDefaultAccessLevel: pulumi.String(\"Private\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_cr_namespace\" \"NamespaceDemo\" {\n  registry                        = \"demo-registry\"\n  name                            = \"demo-namespace\"\n  repository_default_access_level = \"Private\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.cr.NameSpace;\nimport com.byteplus.bytepluscc.cr.NameSpaceArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var namespaceDemo = new NameSpace(\"namespaceDemo\", NameSpaceArgs.builder()\n            .registry(\"demo-registry\")\n            .name(\"demo-namespace\")\n            .repositoryDefaultAccessLevel(\"Private\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  namespaceDemo:\n    type: bytepluscc:cr:NameSpace\n    name: NamespaceDemo\n    properties:\n      registry: demo-registry\n      name: demo-namespace\n      repositoryDefaultAccessLevel: Private\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:cr/nameSpace:NameSpace example \"registry|name\"\n```\n\n",
             "properties": {
                 "createdTime": {
                     "type": "string",
@@ -86998,13 +87961,18 @@
                 "registry": {
                     "type": "string",
                     "description": "Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.\n"
+                },
+                "repositoryDefaultAccessLevel": {
+                    "type": "string",
+                    "description": "Default access level for artifact repository, only set when creating a namespace\n"
                 }
             },
             "required": [
                 "createdTime",
                 "name",
                 "project",
-                "registry"
+                "registry",
+                "repositoryDefaultAccessLevel"
             ],
             "inputProperties": {
                 "name": {
@@ -87018,6 +87986,10 @@
                 "registry": {
                     "type": "string",
                     "description": "Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.\n"
+                },
+                "repositoryDefaultAccessLevel": {
+                    "type": "string",
+                    "description": "Default access level for artifact repository, only set when creating a namespace\n"
                 }
             },
             "requiredInputs": [
@@ -87042,6 +88014,10 @@
                     "registry": {
                         "type": "string",
                         "description": "Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.\n"
+                    },
+                    "repositoryDefaultAccessLevel": {
+                        "type": "string",
+                        "description": "Default access level for artifact repository, only set when creating a namespace\n"
                     }
                 },
                 "type": "object"
@@ -98018,6 +98994,142 @@
                     "weight": {
                         "type": "integer",
                         "description": "Routing rule weight.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bytepluscc:hbase/allowList:AllowList": {
+            "description": "HBase Allowlist and all its instances are bound together. When deleting, unbind all current instances first, then delete the allowlist and keep the instances.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst hbaseAllowListDemo = new bytepluscc.hbase.AllowList(\"HbaseAllowListDemo\", {\n    allowListName: \"hbase-demo-allow-list\",\n    allowList: \"192.0.2.0/24\",\n    allowListType: \"IPv4\",\n    allowListDescription: \"Allow access from the application subnet\",\n    instanceIds: [\"hbase-demo-instance\"],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nhbase_allow_list_demo = bytepluscc.hbase.AllowList(\"HbaseAllowListDemo\",\n    allow_list_name=\"hbase-demo-allow-list\",\n    allow_list=\"192.0.2.0/24\",\n    allow_list_type=\"IPv4\",\n    allow_list_description=\"Allow access from the application subnet\",\n    instance_ids=[\"hbase-demo-instance\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var hbaseAllowListDemo = new Bytepluscc.Hbase.AllowList(\"HbaseAllowListDemo\", new()\n    {\n        AllowListName = \"hbase-demo-allow-list\",\n        AllowListValue = \"192.0.2.0/24\",\n        AllowListType = \"IPv4\",\n        AllowListDescription = \"Allow access from the application subnet\",\n        InstanceIds = new[]\n        {\n            \"hbase-demo-instance\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/hbase\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := hbase.NewAllowList(ctx, \"HbaseAllowListDemo\", \u0026hbase.AllowListArgs{\n\t\t\tAllowListName:        pulumi.String(\"hbase-demo-allow-list\"),\n\t\t\tAllowList:            pulumi.String(\"192.0.2.0/24\"),\n\t\t\tAllowListType:        pulumi.String(\"IPv4\"),\n\t\t\tAllowListDescription: pulumi.String(\"Allow access from the application subnet\"),\n\t\t\tInstanceIds: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"hbase-demo-instance\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_hbase_allowlist\" \"HbaseAllowListDemo\" {\n  allow_list_name        = \"hbase-demo-allow-list\"\n  allow_list             = \"192.0.2.0/24\"\n  allow_list_type        = \"IPv4\"\n  allow_list_description = \"Allow access from the application subnet\"\n  instance_ids           = [\"hbase-demo-instance\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.hbase.AllowList;\nimport com.byteplus.bytepluscc.hbase.AllowListArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var hbaseAllowListDemo = new AllowList(\"hbaseAllowListDemo\", AllowListArgs.builder()\n            .allowListName(\"hbase-demo-allow-list\")\n            .allowList(\"192.0.2.0/24\")\n            .allowListType(\"IPv4\")\n            .allowListDescription(\"Allow access from the application subnet\")\n            .instanceIds(\"hbase-demo-instance\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  hbaseAllowListDemo:\n    type: bytepluscc:hbase:AllowList\n    name: HbaseAllowListDemo\n    properties:\n      allowListName: hbase-demo-allow-list\n      allowList: 192.0.2.0/24\n      allowListType: IPv4\n      allowListDescription: Allow access from the application subnet\n      instanceIds:\n        - hbase-demo-instance\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:hbase/allowList:AllowList example \"allow_list_id\"\n```\n\n",
+            "properties": {
+                "allowList": {
+                    "type": "string",
+                    "description": "Allows access to the IPv4 address or CIDR address segment of the associated HBase instance, up to 300, non-repeatable. Multiple records are separated by commas, such as 10.1.1.1, 10.2.3.0/24. Set to 127.0.0.1 means all address access is prohibited. Forbid setting 0.0.0.0/0.\n",
+                    "language": {
+                        "csharp": {
+                            "name": "AllowListValue"
+                        }
+                    }
+                },
+                "allowListDescription": {
+                    "type": "string",
+                    "description": "Allowlist note, used to describe the purpose of the allowlist, up to 200 characters\n"
+                },
+                "allowListId": {
+                    "type": "string",
+                    "description": "The unique identifier returned by HBase when creating an allowlist. You can query the allowlist ID for a specific region using DescribeAllowLists.\n"
+                },
+                "allowListIpNum": {
+                    "type": "integer",
+                    "description": "Total number of IPv4 addresses and CIDR address ranges in the allowlist. Each address range is counted as one entry.\n"
+                },
+                "allowListName": {
+                    "type": "string",
+                    "description": "Allowlist name can be edited and must not duplicate an existing allowlist name. Length must be 1–32 characters. Only Chinese characters, letters, numbers, underscores (_) and hyphens (-) are supported. The name cannot start with a number or a hyphen.\n"
+                },
+                "allowListType": {
+                    "type": "string",
+                    "description": "IP address type in the Allowlist. Only IPv4 is currently supported; the default is IPv4 and cannot be changed after creation.\n"
+                },
+                "associatedInstanceNum": {
+                    "type": "integer",
+                    "description": "Current number of HBase instances bound to this allowlist. Modifying IP addresses or address ranges in the allowlist will affect access permissions for these instances.\n"
+                },
+                "instanceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of all HBase instance IDs associated with this Allowlist. When updated, newly added instances will be bound to this Allowlist, and removed instances will be unbound. Before unbinding, make sure any IP addresses that still need access to the instance are included in other allowlists bound to that instance.\n"
+                }
+            },
+            "required": [
+                "allowList",
+                "allowListDescription",
+                "allowListId",
+                "allowListIpNum",
+                "allowListName",
+                "allowListType",
+                "associatedInstanceNum",
+                "instanceIds"
+            ],
+            "inputProperties": {
+                "allowList": {
+                    "type": "string",
+                    "description": "Allows access to the IPv4 address or CIDR address segment of the associated HBase instance, up to 300, non-repeatable. Multiple records are separated by commas, such as 10.1.1.1, 10.2.3.0/24. Set to 127.0.0.1 means all address access is prohibited. Forbid setting 0.0.0.0/0.\n",
+                    "language": {
+                        "csharp": {
+                            "name": "AllowListValue"
+                        }
+                    }
+                },
+                "allowListDescription": {
+                    "type": "string",
+                    "description": "Allowlist note, used to describe the purpose of the allowlist, up to 200 characters\n"
+                },
+                "allowListName": {
+                    "type": "string",
+                    "description": "Allowlist name can be edited and must not duplicate an existing allowlist name. Length must be 1–32 characters. Only Chinese characters, letters, numbers, underscores (_) and hyphens (-) are supported. The name cannot start with a number or a hyphen.\n"
+                },
+                "allowListType": {
+                    "type": "string",
+                    "description": "IP address type in the Allowlist. Only IPv4 is currently supported; the default is IPv4 and cannot be changed after creation.\n"
+                },
+                "instanceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of all HBase instance IDs associated with this Allowlist. When updated, newly added instances will be bound to this Allowlist, and removed instances will be unbound. Before unbinding, make sure any IP addresses that still need access to the instance are included in other allowlists bound to that instance.\n"
+                }
+            },
+            "requiredInputs": [
+                "allowList",
+                "allowListName",
+                "allowListType"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AllowList resources.\n",
+                "properties": {
+                    "allowList": {
+                        "type": "string",
+                        "description": "Allows access to the IPv4 address or CIDR address segment of the associated HBase instance, up to 300, non-repeatable. Multiple records are separated by commas, such as 10.1.1.1, 10.2.3.0/24. Set to 127.0.0.1 means all address access is prohibited. Forbid setting 0.0.0.0/0.\n",
+                        "language": {
+                            "csharp": {
+                                "name": "AllowListValue"
+                            }
+                        }
+                    },
+                    "allowListDescription": {
+                        "type": "string",
+                        "description": "Allowlist note, used to describe the purpose of the allowlist, up to 200 characters\n"
+                    },
+                    "allowListId": {
+                        "type": "string",
+                        "description": "The unique identifier returned by HBase when creating an allowlist. You can query the allowlist ID for a specific region using DescribeAllowLists.\n"
+                    },
+                    "allowListIpNum": {
+                        "type": "integer",
+                        "description": "Total number of IPv4 addresses and CIDR address ranges in the allowlist. Each address range is counted as one entry.\n"
+                    },
+                    "allowListName": {
+                        "type": "string",
+                        "description": "Allowlist name can be edited and must not duplicate an existing allowlist name. Length must be 1–32 characters. Only Chinese characters, letters, numbers, underscores (_) and hyphens (-) are supported. The name cannot start with a number or a hyphen.\n"
+                    },
+                    "allowListType": {
+                        "type": "string",
+                        "description": "IP address type in the Allowlist. Only IPv4 is currently supported; the default is IPv4 and cannot be changed after creation.\n"
+                    },
+                    "associatedInstanceNum": {
+                        "type": "integer",
+                        "description": "Current number of HBase instances bound to this allowlist. Modifying IP addresses or address ranges in the allowlist will affect access permissions for these instances.\n"
+                    },
+                    "instanceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of all HBase instance IDs associated with this Allowlist. When updated, newly added instances will be bound to this Allowlist, and removed instances will be unbound. Before unbinding, make sure any IP addresses that still need access to the instance are included in other allowlists bound to that instance.\n"
                     }
                 },
                 "type": "object"
@@ -112955,7 +114067,7 @@
             }
         },
         "bytepluscc:rdspostgresql/dbAccount:DbAccount": {
-            "description": "RDS PostgreSQL Database Account\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst rDSPostgreSQLDBAccountNormalDemo = new bytepluscc.rdspostgresql.DbAccount(\"RDSPostgreSQLDBAccountNormalDemo\", {\n    instanceId: \"postgres-xxxxxxx\",\n    accountName: \"ccapi-test-Normal\",\n    accountPassword: \"**********\",\n    accountType: \"Normal\",\n    accountPrivileges: \"Inherit,Login,CreateRole,CreateDB\",\n    notAllowPrivileges: [\"DDL\"],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nr_ds_postgre_sqldb_account_normal_demo = bytepluscc.rdspostgresql.DbAccount(\"RDSPostgreSQLDBAccountNormalDemo\",\n    instance_id=\"postgres-xxxxxxx\",\n    account_name=\"ccapi-test-Normal\",\n    account_password=\"**********\",\n    account_type=\"Normal\",\n    account_privileges=\"Inherit,Login,CreateRole,CreateDB\",\n    not_allow_privileges=[\"DDL\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var rDSPostgreSQLDBAccountNormalDemo = new Bytepluscc.Rdspostgresql.DbAccount(\"RDSPostgreSQLDBAccountNormalDemo\", new()\n    {\n        InstanceId = \"postgres-xxxxxxx\",\n        AccountName = \"ccapi-test-Normal\",\n        AccountPassword = \"**********\",\n        AccountType = \"Normal\",\n        AccountPrivileges = \"Inherit,Login,CreateRole,CreateDB\",\n        NotAllowPrivileges = new[]\n        {\n            \"DDL\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/rdspostgresql\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := rdspostgresql.NewDbAccount(ctx, \"RDSPostgreSQLDBAccountNormalDemo\", \u0026rdspostgresql.DbAccountArgs{\n\t\t\tInstanceId:        pulumi.String(\"postgres-xxxxxxx\"),\n\t\t\tAccountName:       pulumi.String(\"ccapi-test-Normal\"),\n\t\t\tAccountPassword:   pulumi.String(\"**********\"),\n\t\t\tAccountType:       pulumi.String(\"Normal\"),\n\t\t\tAccountPrivileges: pulumi.String(\"Inherit,Login,CreateRole,CreateDB\"),\n\t\t\tNotAllowPrivileges: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"DDL\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_rdspostgresql_dbaccount\" \"RDSPostgreSQLDBAccountNormalDemo\" {\n  instance_id          = \"postgres-xxxxxxx\"\n  account_name         = \"ccapi-test-Normal\"\n  account_password     = \"**********\"\n  account_type         = \"Normal\"\n  account_privileges   = \"Inherit,Login,CreateRole,CreateDB\"\n  not_allow_privileges = [\"DDL\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.rdspostgresql.DbAccount;\nimport com.byteplus.bytepluscc.rdspostgresql.DbAccountArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var rDSPostgreSQLDBAccountNormalDemo = new DbAccount(\"rDSPostgreSQLDBAccountNormalDemo\", DbAccountArgs.builder()\n            .instanceId(\"postgres-xxxxxxx\")\n            .accountName(\"ccapi-test-Normal\")\n            .accountPassword(\"**********\")\n            .accountType(\"Normal\")\n            .accountPrivileges(\"Inherit,Login,CreateRole,CreateDB\")\n            .notAllowPrivileges(\"DDL\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  rDSPostgreSQLDBAccountNormalDemo:\n    type: bytepluscc:rdspostgresql:DbAccount\n    name: RDSPostgreSQLDBAccountNormalDemo\n    properties:\n      instanceId: postgres-xxxxxxx\n      accountName: ccapi-test-Normal\n      accountPassword: '**********'\n      accountType: Normal\n      accountPrivileges: Inherit,Login,CreateRole,CreateDB\n      notAllowPrivileges:\n        - DDL\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:rdspostgresql/dbAccount:DbAccount example \"instance_id|account_name\"\n```\n\n",
+            "description": "RDS PostgreSQL Database Account\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst rDSPostgreSQLDBAccountNormalDemo = new bytepluscc.rdspostgresql.DbAccount(\"RDSPostgreSQLDBAccountNormalDemo\", {\n    instanceId: \"postgres-demo-instance\",\n    accountName: \"demo_account\",\n    accountPassword: \"DemoOnly_ChangeMe123!\",\n    accountType: \"Normal\",\n    accountPrivileges: \"Inherit,Login\",\n    notAllowPrivileges: [\"DDL\"],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nr_ds_postgre_sqldb_account_normal_demo = bytepluscc.rdspostgresql.DbAccount(\"RDSPostgreSQLDBAccountNormalDemo\",\n    instance_id=\"postgres-demo-instance\",\n    account_name=\"demo_account\",\n    account_password=\"DemoOnly_ChangeMe123!\",\n    account_type=\"Normal\",\n    account_privileges=\"Inherit,Login\",\n    not_allow_privileges=[\"DDL\"])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var rDSPostgreSQLDBAccountNormalDemo = new Bytepluscc.Rdspostgresql.DbAccount(\"RDSPostgreSQLDBAccountNormalDemo\", new()\n    {\n        InstanceId = \"postgres-demo-instance\",\n        AccountName = \"demo_account\",\n        AccountPassword = \"DemoOnly_ChangeMe123!\",\n        AccountType = \"Normal\",\n        AccountPrivileges = \"Inherit,Login\",\n        NotAllowPrivileges = new[]\n        {\n            \"DDL\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/rdspostgresql\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := rdspostgresql.NewDbAccount(ctx, \"RDSPostgreSQLDBAccountNormalDemo\", \u0026rdspostgresql.DbAccountArgs{\n\t\t\tInstanceId:        pulumi.String(\"postgres-demo-instance\"),\n\t\t\tAccountName:       pulumi.String(\"demo_account\"),\n\t\t\tAccountPassword:   pulumi.String(\"DemoOnly_ChangeMe123!\"),\n\t\t\tAccountType:       pulumi.String(\"Normal\"),\n\t\t\tAccountPrivileges: pulumi.String(\"Inherit,Login\"),\n\t\t\tNotAllowPrivileges: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"DDL\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_rdspostgresql_dbaccount\" \"RDSPostgreSQLDBAccountNormalDemo\" {\n  instance_id          = \"postgres-demo-instance\"\n  account_name         = \"demo_account\"\n  account_password     = \"DemoOnly_ChangeMe123!\"\n  account_type         = \"Normal\"\n  account_privileges   = \"Inherit,Login\"\n  not_allow_privileges = [\"DDL\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.rdspostgresql.DbAccount;\nimport com.byteplus.bytepluscc.rdspostgresql.DbAccountArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var rDSPostgreSQLDBAccountNormalDemo = new DbAccount(\"rDSPostgreSQLDBAccountNormalDemo\", DbAccountArgs.builder()\n            .instanceId(\"postgres-demo-instance\")\n            .accountName(\"demo_account\")\n            .accountPassword(\"DemoOnly_ChangeMe123!\")\n            .accountType(\"Normal\")\n            .accountPrivileges(\"Inherit,Login\")\n            .notAllowPrivileges(\"DDL\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  rDSPostgreSQLDBAccountNormalDemo:\n    type: bytepluscc:rdspostgresql:DbAccount\n    name: RDSPostgreSQLDBAccountNormalDemo\n    properties:\n      instanceId: postgres-demo-instance\n      accountName: demo_account\n      accountPassword: DemoOnly_ChangeMe123!\n      accountType: Normal\n      accountPrivileges: Inherit,Login\n      notAllowPrivileges:\n        - DDL\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:rdspostgresql/dbAccount:DbAccount example \"instance_id|account_name\"\n```\n\n",
             "properties": {
                 "accountName": {
                     "type": "string",
@@ -112968,6 +114080,10 @@
                 "accountPrivileges": {
                     "type": "string",
                     "description": "Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.\n"
+                },
+                "accountStatus": {
+                    "type": "string",
+                    "description": "Account Status. Unavailable: Not Available. Available: Available.\n"
                 },
                 "accountType": {
                     "type": "string",
@@ -112989,6 +114105,7 @@
                 "accountName",
                 "accountPassword",
                 "accountPrivileges",
+                "accountStatus",
                 "accountType",
                 "instanceId",
                 "notAllowPrivileges"
@@ -113025,7 +114142,8 @@
             "requiredInputs": [
                 "accountName",
                 "accountPassword",
-                "accountType"
+                "accountType",
+                "instanceId"
             ],
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering DbAccount resources.\n",
@@ -113041,6 +114159,10 @@
                     "accountPrivileges": {
                         "type": "string",
                         "description": "Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.\n"
+                    },
+                    "accountStatus": {
+                        "type": "string",
+                        "description": "Account Status. Unavailable: Not Available. Available: Available.\n"
                     },
                     "accountType": {
                         "type": "string",
@@ -114400,7 +115522,7 @@
             }
         },
         "bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress": {
-            "description": "Enable public network access so that devices outside the VPC can access the Redis instance.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst redisEndpointPublicAddressDemo = new bytepluscc.redis.EndpointPublicAddress(\"RedisEndpointPublicAddressDemo\", {\n    instanceId: \"redis-cnlfii2cw1xxxxxx\",\n    port: 6379,\n    eipId: \"eip-w08rcc38bsw0865yxxxxx\",\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nredis_endpoint_public_address_demo = bytepluscc.redis.EndpointPublicAddress(\"RedisEndpointPublicAddressDemo\",\n    instance_id=\"redis-cnlfii2cw1xxxxxx\",\n    port=6379,\n    eip_id=\"eip-w08rcc38bsw0865yxxxxx\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var redisEndpointPublicAddressDemo = new Bytepluscc.Redis.EndpointPublicAddress(\"RedisEndpointPublicAddressDemo\", new()\n    {\n        InstanceId = \"redis-cnlfii2cw1xxxxxx\",\n        Port = 6379,\n        EipId = \"eip-w08rcc38bsw0865yxxxxx\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/redis\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := redis.NewEndpointPublicAddress(ctx, \"RedisEndpointPublicAddressDemo\", \u0026redis.EndpointPublicAddressArgs{\n\t\t\tInstanceId: pulumi.String(\"redis-cnlfii2cw1xxxxxx\"),\n\t\t\tPort:       pulumi.Int(6379),\n\t\t\tEipId:      pulumi.String(\"eip-w08rcc38bsw0865yxxxxx\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_redis_endpointpublicaddress\" \"RedisEndpointPublicAddressDemo\" {\n  instance_id = \"redis-cnlfii2cw1xxxxxx\"\n  port        = 6379\n  eip_id      = \"eip-w08rcc38bsw0865yxxxxx\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.redis.EndpointPublicAddress;\nimport com.byteplus.bytepluscc.redis.EndpointPublicAddressArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var redisEndpointPublicAddressDemo = new EndpointPublicAddress(\"redisEndpointPublicAddressDemo\", EndpointPublicAddressArgs.builder()\n            .instanceId(\"redis-cnlfii2cw1xxxxxx\")\n            .port(6379)\n            .eipId(\"eip-w08rcc38bsw0865yxxxxx\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  redisEndpointPublicAddressDemo:\n    type: bytepluscc:redis:EndpointPublicAddress\n    name: RedisEndpointPublicAddressDemo\n    properties:\n      instanceId: redis-cnlfii2cw1xxxxxx\n      port: 6379\n      eipId: eip-w08rcc38bsw0865yxxxxx\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example \"instance_id|eip_id\"\n```\n\n",
+            "description": "Enable public network access so that devices outside the VPC can access the Redis instance.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst redisEndpointPublicAddressDemo = new bytepluscc.redis.EndpointPublicAddress(\"RedisEndpointPublicAddressDemo\", {\n    instanceId: \"redis-demo-instance\",\n    eipId: \"eip-demo-address\",\n    port: 6379,\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nredis_endpoint_public_address_demo = bytepluscc.redis.EndpointPublicAddress(\"RedisEndpointPublicAddressDemo\",\n    instance_id=\"redis-demo-instance\",\n    eip_id=\"eip-demo-address\",\n    port=6379)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var redisEndpointPublicAddressDemo = new Bytepluscc.Redis.EndpointPublicAddress(\"RedisEndpointPublicAddressDemo\", new()\n    {\n        InstanceId = \"redis-demo-instance\",\n        EipId = \"eip-demo-address\",\n        Port = 6379,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/redis\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := redis.NewEndpointPublicAddress(ctx, \"RedisEndpointPublicAddressDemo\", \u0026redis.EndpointPublicAddressArgs{\n\t\t\tInstanceId: pulumi.String(\"redis-demo-instance\"),\n\t\t\tEipId:      pulumi.String(\"eip-demo-address\"),\n\t\t\tPort:       pulumi.Int(6379),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_redis_endpointpublicaddress\" \"RedisEndpointPublicAddressDemo\" {\n  instance_id = \"redis-demo-instance\"\n  eip_id      = \"eip-demo-address\"\n  port        = 6379\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.redis.EndpointPublicAddress;\nimport com.byteplus.bytepluscc.redis.EndpointPublicAddressArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var redisEndpointPublicAddressDemo = new EndpointPublicAddress(\"redisEndpointPublicAddressDemo\", EndpointPublicAddressArgs.builder()\n            .instanceId(\"redis-demo-instance\")\n            .eipId(\"eip-demo-address\")\n            .port(6379)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  redisEndpointPublicAddressDemo:\n    type: bytepluscc:redis:EndpointPublicAddress\n    name: RedisEndpointPublicAddressDemo\n    properties:\n      instanceId: redis-demo-instance\n      eipId: eip-demo-address\n      port: 6379\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example \"instance_id\"\n```\n\n",
             "properties": {
                 "addrType": {
                     "type": "string",
@@ -120303,14 +121425,15 @@
             }
         },
         "bytepluscc:tos/bucket:Bucket": {
-            "description": "A bucket is a container for storing objects. All objects must belong to a bucket. Buckets have various configuration properties, including region and access permissions. You can create different types of buckets to store different data based on your needs.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst example = new bytepluscc.tos.Bucket(\"Example\", {\n    name: \"example-bucket\",\n    storageClass: \"STANDARD\",\n    enableVersionStatus: \"Enabled\",\n    bucketType: \"fns\",\n    tags: [{\n        key: \"env\",\n        value: \"test\",\n    }],\n    policy: \"{\\\"Version\\\":\\\"1.0\\\",\\\"Statement\\\":[{\\\"Sid\\\":\\\"example\\\",\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":[\\\"replace-with-account-id\\\"],\\\"Action\\\":[\\\"tos:Get*\\\",\\\"tos:List*\\\",\\\"tos:HeadBucket\\\"],\\\"Resource\\\":[\\\"replace-with-bucket-resource-id\\\",\\\"replace-with-bucket-resource-id/*\\\"]}]}\",\n    lifecycleConfigs: [{\n        expiration: {\n            date: \"2027-01-18T00:00:00Z\",\n        },\n        filter: {\n            greaterThanIncludeEqual: \"Disabled\",\n            lessThanIncludeEqual: \"Disabled\",\n            objectSizeGreaterThan: 123,\n            objectSizeLessThan: 789,\n        },\n        lifecycle_rule_id: \"example-rule\",\n        prefix: \"prefix\",\n        status: \"Enabled\",\n    }],\n    objectLockConfiguration: {\n        object_lock_enabled: \"Enabled\",\n        rule: {\n            defaultRetention: {\n                mode: \"COMPLIANCE\",\n                days: 21,\n            },\n        },\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nexample = bytepluscc.tos.Bucket(\"Example\",\n    name=\"example-bucket\",\n    storage_class=\"STANDARD\",\n    enable_version_status=\"Enabled\",\n    bucket_type=\"fns\",\n    tags=[{\n        \"key\": \"env\",\n        \"value\": \"test\",\n    }],\n    policy=\"{\\\"Version\\\":\\\"1.0\\\",\\\"Statement\\\":[{\\\"Sid\\\":\\\"example\\\",\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":[\\\"replace-with-account-id\\\"],\\\"Action\\\":[\\\"tos:Get*\\\",\\\"tos:List*\\\",\\\"tos:HeadBucket\\\"],\\\"Resource\\\":[\\\"replace-with-bucket-resource-id\\\",\\\"replace-with-bucket-resource-id/*\\\"]}]}\",\n    lifecycle_configs=[{\n        \"expiration\": {\n            \"date\": \"2027-01-18T00:00:00Z\",\n        },\n        \"filter\": {\n            \"greater_than_include_equal\": \"Disabled\",\n            \"less_than_include_equal\": \"Disabled\",\n            \"object_size_greater_than\": 123,\n            \"object_size_less_than\": 789,\n        },\n        \"lifecycle_rule_id\": \"example-rule\",\n        \"prefix\": \"prefix\",\n        \"status\": \"Enabled\",\n    }],\n    object_lock_configuration={\n        \"object_lock_enabled\": \"Enabled\",\n        \"rule\": {\n            \"default_retention\": {\n                \"mode\": \"COMPLIANCE\",\n                \"days\": 21,\n            },\n        },\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Bytepluscc.Tos.Bucket(\"Example\", new()\n    {\n        Name = \"example-bucket\",\n        StorageClass = \"STANDARD\",\n        EnableVersionStatus = \"Enabled\",\n        BucketType = \"fns\",\n        Tags = new[]\n        {\n            new Bytepluscc.Tos.Inputs.BucketTagArgs\n            {\n                Key = \"env\",\n                Value = \"test\",\n            },\n        },\n        Policy = \"{\\\"Version\\\":\\\"1.0\\\",\\\"Statement\\\":[{\\\"Sid\\\":\\\"example\\\",\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":[\\\"replace-with-account-id\\\"],\\\"Action\\\":[\\\"tos:Get*\\\",\\\"tos:List*\\\",\\\"tos:HeadBucket\\\"],\\\"Resource\\\":[\\\"replace-with-bucket-resource-id\\\",\\\"replace-with-bucket-resource-id/*\\\"]}]}\",\n        LifecycleConfigs = new[]\n        {\n            new Bytepluscc.Tos.Inputs.BucketLifecycleConfigArgs\n            {\n                Expiration = new Bytepluscc.Tos.Inputs.BucketLifecycleConfigExpirationArgs\n                {\n                    Date = \"2027-01-18T00:00:00Z\",\n                },\n                Filter = new Bytepluscc.Tos.Inputs.BucketLifecycleConfigFilterArgs\n                {\n                    GreaterThanIncludeEqual = \"Disabled\",\n                    LessThanIncludeEqual = \"Disabled\",\n                    ObjectSizeGreaterThan = 123,\n                    ObjectSizeLessThan = 789,\n                },\n                Lifecycle_rule_id = \"example-rule\",\n                Prefix = \"prefix\",\n                Status = \"Enabled\",\n            },\n        },\n        ObjectLockConfiguration = new Bytepluscc.Tos.Inputs.BucketObjectLockConfigurationArgs\n        {\n            Object_lock_enabled = \"Enabled\",\n            Rule = new Bytepluscc.Tos.Inputs.BucketObjectLockConfigurationRuleArgs\n            {\n                DefaultRetention = new Bytepluscc.Tos.Inputs.BucketObjectLockConfigurationRuleDefaultRetentionArgs\n                {\n                    Mode = \"COMPLIANCE\",\n                    Days = 21,\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/tos\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := tos.NewBucket(ctx, \"Example\", \u0026tos.BucketArgs{\n\t\t\tName:                pulumi.String(\"example-bucket\"),\n\t\t\tStorageClass:        pulumi.String(\"STANDARD\"),\n\t\t\tEnableVersionStatus: pulumi.String(\"Enabled\"),\n\t\t\tBucketType:          pulumi.String(\"fns\"),\n\t\t\tTags: tos.BucketTagArray{\n\t\t\t\t\u0026tos.BucketTagArgs{\n\t\t\t\t\tKey:   pulumi.String(\"env\"),\n\t\t\t\t\tValue: pulumi.String(\"test\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tPolicy: pulumi.String(\"{\\\"Version\\\":\\\"1.0\\\",\\\"Statement\\\":[{\\\"Sid\\\":\\\"example\\\",\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":[\\\"replace-with-account-id\\\"],\\\"Action\\\":[\\\"tos:Get*\\\",\\\"tos:List*\\\",\\\"tos:HeadBucket\\\"],\\\"Resource\\\":[\\\"replace-with-bucket-resource-id\\\",\\\"replace-with-bucket-resource-id/*\\\"]}]}\"),\n\t\t\tLifecycleConfigs: tos.BucketLifecycleConfigArray{\n\t\t\t\t\u0026tos.BucketLifecycleConfigArgs{\n\t\t\t\t\tExpiration: \u0026tos.BucketLifecycleConfigExpirationArgs{\n\t\t\t\t\t\tDate: pulumi.String(\"2027-01-18T00:00:00Z\"),\n\t\t\t\t\t},\n\t\t\t\t\tFilter: \u0026tos.BucketLifecycleConfigFilterArgs{\n\t\t\t\t\t\tGreaterThanIncludeEqual: pulumi.String(\"Disabled\"),\n\t\t\t\t\t\tLessThanIncludeEqual:    pulumi.String(\"Disabled\"),\n\t\t\t\t\t\tObjectSizeGreaterThan:   pulumi.Int(123),\n\t\t\t\t\t\tObjectSizeLessThan:      pulumi.Int(789),\n\t\t\t\t\t},\n\t\t\t\t\tLifecycle_rule_id: \"example-rule\",\n\t\t\t\t\tPrefix:            pulumi.String(\"prefix\"),\n\t\t\t\t\tStatus:            pulumi.String(\"Enabled\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tObjectLockConfiguration: \u0026tos.BucketObjectLockConfigurationArgs{\n\t\t\t\tObject_lock_enabled: \"Enabled\",\n\t\t\t\tRule: \u0026tos.BucketObjectLockConfigurationRuleArgs{\n\t\t\t\t\tDefaultRetention: \u0026tos.BucketObjectLockConfigurationRuleDefaultRetentionArgs{\n\t\t\t\t\t\tMode: pulumi.String(\"COMPLIANCE\"),\n\t\t\t\t\t\tDays: pulumi.Int(21),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_tos_bucket\" \"Example\" {\n  name                  = \"example-bucket\"\n  storage_class         = \"STANDARD\"\n  enable_version_status = \"Enabled\"\n  bucket_type           = \"fns\"\n  tags {\n    key   = \"env\"\n    value = \"test\"\n  }\n  policy = \"{\\\"Version\\\":\\\"1.0\\\",\\\"Statement\\\":[{\\\"Sid\\\":\\\"example\\\",\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":[\\\"replace-with-account-id\\\"],\\\"Action\\\":[\\\"tos:Get*\\\",\\\"tos:List*\\\",\\\"tos:HeadBucket\\\"],\\\"Resource\\\":[\\\"replace-with-bucket-resource-id\\\",\\\"replace-with-bucket-resource-id/*\\\"]}]}\"\n  lifecycle_configs {\n    expiration = {\n      date = \"2027-01-18T00:00:00Z\"\n    }\n    filter = {\n      greater_than_include_equal = \"Disabled\"\n      less_than_include_equal    = \"Disabled\"\n      object_size_greater_than   = 123\n      object_size_less_than      = 789\n    }\n    lifecycle_rule_id = \"example-rule\"\n    prefix            = \"prefix\"\n    status            = \"Enabled\"\n  }\n  object_lock_configuration = {\n    object_lock_enabled = \"Enabled\"\n    rule = {\n      default_retention = {\n        mode = \"COMPLIANCE\"\n        days = 21\n      }\n    }\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.tos.Bucket;\nimport com.byteplus.bytepluscc.tos.BucketArgs;\nimport com.pulumi.bytepluscc.tos.inputs.BucketTagArgs;\nimport com.pulumi.bytepluscc.tos.inputs.BucketLifecycleConfigArgs;\nimport com.pulumi.bytepluscc.tos.inputs.BucketLifecycleConfigExpirationArgs;\nimport com.pulumi.bytepluscc.tos.inputs.BucketLifecycleConfigFilterArgs;\nimport com.pulumi.bytepluscc.tos.inputs.BucketObjectLockConfigurationArgs;\nimport com.pulumi.bytepluscc.tos.inputs.BucketObjectLockConfigurationRuleArgs;\nimport com.pulumi.bytepluscc.tos.inputs.BucketObjectLockConfigurationRuleDefaultRetentionArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .name(\"example-bucket\")\n            .storageClass(\"STANDARD\")\n            .enableVersionStatus(\"Enabled\")\n            .bucketType(\"fns\")\n            .tags(BucketTagArgs.builder()\n                .key(\"env\")\n                .value(\"test\")\n                .build())\n            .policy(\"{\\\"Version\\\":\\\"1.0\\\",\\\"Statement\\\":[{\\\"Sid\\\":\\\"example\\\",\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":[\\\"replace-with-account-id\\\"],\\\"Action\\\":[\\\"tos:Get*\\\",\\\"tos:List*\\\",\\\"tos:HeadBucket\\\"],\\\"Resource\\\":[\\\"replace-with-bucket-resource-id\\\",\\\"replace-with-bucket-resource-id/*\\\"]}]}\")\n            .lifecycleConfigs(BucketLifecycleConfigArgs.builder()\n                .expiration(BucketLifecycleConfigExpirationArgs.builder()\n                    .date(\"2027-01-18T00:00:00Z\")\n                    .build())\n                .filter(BucketLifecycleConfigFilterArgs.builder()\n                    .greaterThanIncludeEqual(\"Disabled\")\n                    .lessThanIncludeEqual(\"Disabled\")\n                    .objectSizeGreaterThan(123)\n                    .objectSizeLessThan(789)\n                    .build())\n                .lifecycle_rule_id(\"example-rule\")\n                .prefix(\"prefix\")\n                .status(\"Enabled\")\n                .build())\n            .objectLockConfiguration(BucketObjectLockConfigurationArgs.builder()\n                .object_lock_enabled(\"Enabled\")\n                .rule(BucketObjectLockConfigurationRuleArgs.builder()\n                    .defaultRetention(BucketObjectLockConfigurationRuleDefaultRetentionArgs.builder()\n                        .mode(\"COMPLIANCE\")\n                        .days(21)\n                        .build())\n                    .build())\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: bytepluscc:tos:Bucket\n    name: Example\n    properties:\n      name: example-bucket\n      storageClass: STANDARD\n      enableVersionStatus: Enabled\n      bucketType: fns\n      tags:\n        - key: env\n          value: test\n      policy: '{\"Version\":\"1.0\",\"Statement\":[{\"Sid\":\"example\",\"Effect\":\"Allow\",\"Principal\":[\"replace-with-account-id\"],\"Action\":[\"tos:Get*\",\"tos:List*\",\"tos:HeadBucket\"],\"Resource\":[\"replace-with-bucket-resource-id\",\"replace-with-bucket-resource-id/*\"]}]}'\n      lifecycleConfigs:\n        - expiration:\n            date: 2027-01-18T00:00:00Z\n          filter:\n            greaterThanIncludeEqual: Disabled\n            lessThanIncludeEqual: Disabled\n            objectSizeGreaterThan: 123\n            objectSizeLessThan: 789\n          lifecycle_rule_id: example-rule\n          prefix: prefix\n          status: Enabled\n      objectLockConfiguration:\n        object_lock_enabled: Enabled\n        rule:\n          defaultRetention:\n            mode: COMPLIANCE\n            days: 21\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:tos/bucket:Bucket example \"name\"\n```\n\n",
+            "description": "A bucket is a container for storing objects. All objects must belong to a bucket. Buckets have various configuration properties, including region and access permissions. You can create different types of buckets to store different data based on your needs.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst example = new bytepluscc.tos.Bucket(\"Example\", {\n    name: \"example-bucket\",\n    bucketType: \"fns\",\n    storageClass: \"STANDARD\",\n    enableVersionStatus: \"Enabled\",\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nexample = bytepluscc.tos.Bucket(\"Example\",\n    name=\"example-bucket\",\n    bucket_type=\"fns\",\n    storage_class=\"STANDARD\",\n    enable_version_status=\"Enabled\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Bytepluscc.Tos.Bucket(\"Example\", new()\n    {\n        Name = \"example-bucket\",\n        BucketType = \"fns\",\n        StorageClass = \"STANDARD\",\n        EnableVersionStatus = \"Enabled\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/tos\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := tos.NewBucket(ctx, \"Example\", \u0026tos.BucketArgs{\n\t\t\tName:                pulumi.String(\"example-bucket\"),\n\t\t\tBucketType:          pulumi.String(\"fns\"),\n\t\t\tStorageClass:        pulumi.String(\"STANDARD\"),\n\t\t\tEnableVersionStatus: pulumi.String(\"Enabled\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_tos_bucket\" \"Example\" {\n  name                  = \"example-bucket\"\n  bucket_type           = \"fns\"\n  storage_class         = \"STANDARD\"\n  enable_version_status = \"Enabled\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.tos.Bucket;\nimport com.byteplus.bytepluscc.tos.BucketArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .name(\"example-bucket\")\n            .bucketType(\"fns\")\n            .storageClass(\"STANDARD\")\n            .enableVersionStatus(\"Enabled\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: bytepluscc:tos:Bucket\n    name: Example\n    properties:\n      name: example-bucket\n      bucketType: fns\n      storageClass: STANDARD\n      enableVersionStatus: Enabled\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:tos/bucket:Bucket example \"name\"\n```\n\n",
             "properties": {
                 "acl": {
                     "$ref": "#/types/bytepluscc:tos/BucketAcl:BucketAcl",
                     "description": "Bucket access control permissions\n"
                 },
                 "aclGrant": {
-                    "$ref": "#/types/bytepluscc:tos/BucketAclGrant:BucketAclGrant"
+                    "$ref": "#/types/bytepluscc:tos/BucketAclGrant:BucketAclGrant",
+                    "description": "Access control grant configuration for the bucket\n"
                 },
                 "azRedundancy": {
                     "type": "string",
@@ -120319,6 +121442,13 @@
                 "bucketType": {
                     "type": "string",
                     "description": "Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type\n"
+                },
+                "corsRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/BucketCorsRule:BucketCorsRule"
+                    },
+                    "description": "Bucket cross-origin access rules\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
                 },
                 "creationDate": {
                     "type": "string",
@@ -120336,6 +121466,17 @@
                     "type": "string",
                     "description": "Private network access domain name for the bucket's TOS protocol\n"
                 },
+                "inventoryConfigurations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/BucketInventoryConfiguration:BucketInventoryConfiguration"
+                    },
+                    "description": "All inventory configurations for the bucket\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "kmsMasterKeyId": {
+                    "type": "string",
+                    "description": "KMS master key ID used for default server-side encryption of the bucket\n"
+                },
                 "lifecycleConfigs": {
                     "type": "array",
                     "items": {
@@ -120351,6 +121492,13 @@
                     "type": "string",
                     "description": "Bucket name\n"
                 },
+                "notificationRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/bytepluscc:tos/BucketNotificationRule:BucketNotificationRule"
+                    },
+                    "description": "Bucket event notification rules\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
                 "objectLockConfiguration": {
                     "$ref": "#/types/bytepluscc:tos/BucketObjectLockConfiguration:BucketObjectLockConfiguration",
                     "description": "Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time\n"
@@ -120363,6 +121511,18 @@
                     "type": "string",
                     "description": "Project associated with the bucket\n"
                 },
+                "realTimeLog": {
+                    "$ref": "#/types/bytepluscc:tos/BucketRealTimeLog:BucketRealTimeLog",
+                    "description": "Bucket real-time log analysis configuration\n"
+                },
+                "sseAlgorithm": {
+                    "type": "string",
+                    "description": "Default server-side encryption algorithm for the bucket\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Bucket access tracking status\n"
+                },
                 "storageClass": {
                     "type": "string",
                     "description": "Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage\n"
@@ -120373,6 +121533,10 @@
                         "$ref": "#/types/bytepluscc:tos/BucketTag:BucketTag"
                     },
                     "description": "Bucket tag information\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "tlsConfig": {
+                    "$ref": "#/types/bytepluscc:tos/BucketTlsConfig:BucketTlsConfig",
+                    "description": "Bucket TLS version configuration feature.\n"
                 }
             },
             "required": [
@@ -120380,18 +121544,26 @@
                 "aclGrant",
                 "azRedundancy",
                 "bucketType",
+                "corsRules",
                 "creationDate",
                 "enableVersionStatus",
                 "extranetEndpoint",
                 "intranetEndpoint",
+                "inventoryConfigurations",
+                "kmsMasterKeyId",
                 "lifecycleConfigs",
                 "location",
                 "name",
+                "notificationRules",
                 "objectLockConfiguration",
                 "policy",
                 "projectName",
+                "realTimeLog",
+                "sseAlgorithm",
+                "status",
                 "storageClass",
-                "tags"
+                "tags",
+                "tlsConfig"
             ],
             "inputProperties": {
                 "acl": {
@@ -120399,7 +121571,8 @@
                     "description": "Bucket access control permissions\n"
                 },
                 "aclGrant": {
-                    "$ref": "#/types/bytepluscc:tos/BucketAclGrant:BucketAclGrant"
+                    "$ref": "#/types/bytepluscc:tos/BucketAclGrant:BucketAclGrant",
+                    "description": "Access control grant configuration for the bucket\n"
                 },
                 "azRedundancy": {
                     "type": "string",
@@ -120446,6 +121619,10 @@
                         "$ref": "#/types/bytepluscc:tos/BucketTag:BucketTag"
                     },
                     "description": "Bucket tag information\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                },
+                "tlsConfig": {
+                    "$ref": "#/types/bytepluscc:tos/BucketTlsConfig:BucketTlsConfig",
+                    "description": "Bucket TLS version configuration feature.\n"
                 }
             },
             "requiredInputs": [
@@ -120459,7 +121636,8 @@
                         "description": "Bucket access control permissions\n"
                     },
                     "aclGrant": {
-                        "$ref": "#/types/bytepluscc:tos/BucketAclGrant:BucketAclGrant"
+                        "$ref": "#/types/bytepluscc:tos/BucketAclGrant:BucketAclGrant",
+                        "description": "Access control grant configuration for the bucket\n"
                     },
                     "azRedundancy": {
                         "type": "string",
@@ -120468,6 +121646,13 @@
                     "bucketType": {
                         "type": "string",
                         "description": "Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type\n"
+                    },
+                    "corsRules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:tos/BucketCorsRule:BucketCorsRule"
+                        },
+                        "description": "Bucket cross-origin access rules\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
                     },
                     "creationDate": {
                         "type": "string",
@@ -120485,6 +121670,17 @@
                         "type": "string",
                         "description": "Private network access domain name for the bucket's TOS protocol\n"
                     },
+                    "inventoryConfigurations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:tos/BucketInventoryConfiguration:BucketInventoryConfiguration"
+                        },
+                        "description": "All inventory configurations for the bucket\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    },
+                    "kmsMasterKeyId": {
+                        "type": "string",
+                        "description": "KMS master key ID used for default server-side encryption of the bucket\n"
+                    },
                     "lifecycleConfigs": {
                         "type": "array",
                         "items": {
@@ -120500,6 +121696,13 @@
                         "type": "string",
                         "description": "Bucket name\n"
                     },
+                    "notificationRules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:tos/BucketNotificationRule:BucketNotificationRule"
+                        },
+                        "description": "Bucket event notification rules\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    },
                     "objectLockConfiguration": {
                         "$ref": "#/types/bytepluscc:tos/BucketObjectLockConfiguration:BucketObjectLockConfiguration",
                         "description": "Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time\n"
@@ -120512,6 +121715,18 @@
                         "type": "string",
                         "description": "Project associated with the bucket\n"
                     },
+                    "realTimeLog": {
+                        "$ref": "#/types/bytepluscc:tos/BucketRealTimeLog:BucketRealTimeLog",
+                        "description": "Bucket real-time log analysis configuration\n"
+                    },
+                    "sseAlgorithm": {
+                        "type": "string",
+                        "description": "Default server-side encryption algorithm for the bucket\n"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Bucket access tracking status\n"
+                    },
                     "storageClass": {
                         "type": "string",
                         "description": "Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage\n"
@@ -120522,6 +121737,10 @@
                             "$ref": "#/types/bytepluscc:tos/BucketTag:BucketTag"
                         },
                         "description": "Bucket tag information\nImportant Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.\n"
+                    },
+                    "tlsConfig": {
+                        "$ref": "#/types/bytepluscc:tos/BucketTlsConfig:BucketTlsConfig",
+                        "description": "Bucket TLS version configuration feature.\n"
                     }
                 },
                 "type": "object"
@@ -133484,7 +134703,7 @@
             }
         },
         "bytepluscc:vpc/prefixList:PrefixList": {
-            "description": "A prefix list is a collection of CIDR blocks used to simplify the configuration of security group rules and route table entries. When the prefix list is modified, all associated resources are updated synchronously.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst prefixlistDemo = new bytepluscc.vpc.PrefixList(\"PrefixlistDemo\", {\n    description: \"PrefixlistDemo Example\",\n    ipVersion: \"IPv4\",\n    maxEntries: 20,\n    prefixListName: \"my-prefix-list\",\n    projectName: \"default\",\n    prefixListEntries: [{\n        cidr: \"192.168.0.0/*\",\n        description: \"privite description\",\n    }],\n    tags: [{\n        key: \"env\",\n        value: \"test\",\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nprefixlist_demo = bytepluscc.vpc.PrefixList(\"PrefixlistDemo\",\n    description=\"PrefixlistDemo Example\",\n    ip_version=\"IPv4\",\n    max_entries=20,\n    prefix_list_name=\"my-prefix-list\",\n    project_name=\"default\",\n    prefix_list_entries=[{\n        \"cidr\": \"192.168.0.0/*\",\n        \"description\": \"privite description\",\n    }],\n    tags=[{\n        \"key\": \"env\",\n        \"value\": \"test\",\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var prefixlistDemo = new Bytepluscc.Vpc.PrefixList(\"PrefixlistDemo\", new()\n    {\n        Description = \"PrefixlistDemo Example\",\n        IpVersion = \"IPv4\",\n        MaxEntries = 20,\n        PrefixListName = \"my-prefix-list\",\n        ProjectName = \"default\",\n        PrefixListEntries = new[]\n        {\n            new Bytepluscc.Vpc.Inputs.PrefixListPrefixListEntryArgs\n            {\n                Cidr = \"192.168.0.0/*\",\n                Description = \"privite description\",\n            },\n        },\n        Tags = new[]\n        {\n            new Bytepluscc.Vpc.Inputs.PrefixListTagArgs\n            {\n                Key = \"env\",\n                Value = \"test\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/vpc\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := vpc.NewPrefixList(ctx, \"PrefixlistDemo\", \u0026vpc.PrefixListArgs{\n\t\t\tDescription:    pulumi.String(\"PrefixlistDemo Example\"),\n\t\t\tIpVersion:      pulumi.String(\"IPv4\"),\n\t\t\tMaxEntries:     pulumi.Int(20),\n\t\t\tPrefixListName: pulumi.String(\"my-prefix-list\"),\n\t\t\tProjectName:    pulumi.String(\"default\"),\n\t\t\tPrefixListEntries: vpc.PrefixListPrefixListEntryArray{\n\t\t\t\t\u0026vpc.PrefixListPrefixListEntryArgs{\n\t\t\t\t\tCidr:        pulumi.String(\"192.168.0.0/*\"),\n\t\t\t\t\tDescription: pulumi.String(\"privite description\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tTags: vpc.PrefixListTagArray{\n\t\t\t\t\u0026vpc.PrefixListTagArgs{\n\t\t\t\t\tKey:   pulumi.String(\"env\"),\n\t\t\t\t\tValue: pulumi.String(\"test\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_vpc_prefixlist\" \"PrefixlistDemo\" {\n  description      = \"PrefixlistDemo Example\"\n  ip_version       = \"IPv4\"\n  max_entries      = 20\n  prefix_list_name = \"my-prefix-list\"\n  project_name     = \"default\"\n  prefix_list_entries {\n    cidr        = \"192.168.0.0/*\"\n    description = \"privite description\"\n  }\n  tags {\n    key   = \"env\"\n    value = \"test\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.vpc.PrefixList;\nimport com.byteplus.bytepluscc.vpc.PrefixListArgs;\nimport com.pulumi.bytepluscc.vpc.inputs.PrefixListPrefixListEntryArgs;\nimport com.pulumi.bytepluscc.vpc.inputs.PrefixListTagArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var prefixlistDemo = new PrefixList(\"prefixlistDemo\", PrefixListArgs.builder()\n            .description(\"PrefixlistDemo Example\")\n            .ipVersion(\"IPv4\")\n            .maxEntries(20)\n            .prefixListName(\"my-prefix-list\")\n            .projectName(\"default\")\n            .prefixListEntries(PrefixListPrefixListEntryArgs.builder()\n                .cidr(\"192.168.0.0/*\")\n                .description(\"privite description\")\n                .build())\n            .tags(PrefixListTagArgs.builder()\n                .key(\"env\")\n                .value(\"test\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  prefixlistDemo:\n    type: bytepluscc:vpc:PrefixList\n    name: PrefixlistDemo\n    properties:\n      description: PrefixlistDemo Example\n      ipVersion: IPv4\n      maxEntries: 20\n      prefixListName: my-prefix-list\n      projectName: default\n      prefixListEntries:\n        - cidr: 192.168.0.0/*\n          description: privite description\n      tags:\n        - key: env\n          value: test\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:vpc/prefixList:PrefixList example \"prefix_list_id\"\n```\n\n",
+            "description": "A prefix list is a collection of CIDR blocks used to simplify the configuration of security group rules and route table entries. When the prefix list is modified, all associated resources are updated synchronously.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as bytepluscc from \"@byteplus/pulumi-bytepluscc\";\n\nconst prefixlistDemo = new bytepluscc.vpc.PrefixList(\"PrefixlistDemo\", {\n    ipVersion: \"IPv4\",\n    maxEntries: 20,\n    prefixListName: \"my-prefix-list\",\n    prefixListEntries: [{\n        cidr: \"192.0.2.0/24\",\n        description: \"Application subnet\",\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_bytepluscc as bytepluscc\n\nprefixlist_demo = bytepluscc.vpc.PrefixList(\"PrefixlistDemo\",\n    ip_version=\"IPv4\",\n    max_entries=20,\n    prefix_list_name=\"my-prefix-list\",\n    prefix_list_entries=[{\n        \"cidr\": \"192.0.2.0/24\",\n        \"description\": \"Application subnet\",\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Bytepluscc = Byteplus.Pulumi.Bytepluscc;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var prefixlistDemo = new Bytepluscc.Vpc.PrefixList(\"PrefixlistDemo\", new()\n    {\n        IpVersion = \"IPv4\",\n        MaxEntries = 20,\n        PrefixListName = \"my-prefix-list\",\n        PrefixListEntries = new[]\n        {\n            new Bytepluscc.Vpc.Inputs.PrefixListPrefixListEntryArgs\n            {\n                Cidr = \"192.0.2.0/24\",\n                Description = \"Application subnet\",\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/byteplus-sdk/pulumi-bytepluscc/sdk/go/bytepluscc/vpc\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := vpc.NewPrefixList(ctx, \"PrefixlistDemo\", \u0026vpc.PrefixListArgs{\n\t\t\tIpVersion:      pulumi.String(\"IPv4\"),\n\t\t\tMaxEntries:     pulumi.Int(20),\n\t\t\tPrefixListName: pulumi.String(\"my-prefix-list\"),\n\t\t\tPrefixListEntries: vpc.PrefixListPrefixListEntryArray{\n\t\t\t\t\u0026vpc.PrefixListPrefixListEntryArgs{\n\t\t\t\t\tCidr:        pulumi.String(\"192.0.2.0/24\"),\n\t\t\t\t\tDescription: pulumi.String(\"Application subnet\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    bytepluscc = {\n      source = \"pulumi/bytepluscc\"\n    }\n  }\n}\n\nresource \"bytepluscc_vpc_prefixlist\" \"PrefixlistDemo\" {\n  ip_version       = \"IPv4\"\n  max_entries      = 20\n  prefix_list_name = \"my-prefix-list\"\n  prefix_list_entries {\n    cidr        = \"192.0.2.0/24\"\n    description = \"Application subnet\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.byteplus.bytepluscc.vpc.PrefixList;\nimport com.byteplus.bytepluscc.vpc.PrefixListArgs;\nimport com.pulumi.bytepluscc.vpc.inputs.PrefixListPrefixListEntryArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var prefixlistDemo = new PrefixList(\"prefixlistDemo\", PrefixListArgs.builder()\n            .ipVersion(\"IPv4\")\n            .maxEntries(20)\n            .prefixListName(\"my-prefix-list\")\n            .prefixListEntries(PrefixListPrefixListEntryArgs.builder()\n                .cidr(\"192.0.2.0/24\")\n                .description(\"Application subnet\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  prefixlistDemo:\n    type: bytepluscc:vpc:PrefixList\n    name: PrefixlistDemo\n    properties:\n      ipVersion: IPv4\n      maxEntries: 20\n      prefixListName: my-prefix-list\n      prefixListEntries:\n        - cidr: 192.0.2.0/24\n          description: Application subnet\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n```sh\n$ pulumi import bytepluscc:vpc/prefixList:PrefixList example \"prefix_list_id\"\n```\n\n",
             "properties": {
                 "associationCount": {
                     "type": "integer",
@@ -148297,6 +149516,10 @@
                     "registry": {
                         "description": "Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.\n",
                         "type": "string"
+                    },
+                    "repositoryDefaultAccessLevel": {
+                        "description": "Default access level for artifact repository, only set when creating a namespace\n",
+                        "type": "string"
                     }
                 },
                 "required": [
@@ -148304,7 +149527,8 @@
                     "id",
                     "name",
                     "project",
-                    "registry"
+                    "registry",
+                    "repositoryDefaultAccessLevel"
                 ],
                 "type": "object"
             }
@@ -155083,6 +156307,102 @@
             "description": "Plural Data Source schema for Byteplus::GTM::Rule\n",
             "outputs": {
                 "description": "A collection of values returned by getRules.\n",
+                "properties": {
+                    "id": {
+                        "description": "Uniquely identifies the data source.\n",
+                        "type": "string"
+                    },
+                    "ids": {
+                        "description": "Set of Resource Identifiers.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "id",
+                    "ids"
+                ],
+                "type": "object"
+            }
+        },
+        "bytepluscc:hbase/getAllowList:getAllowList": {
+            "description": "Data Source schema for Byteplus::HBase::AllowList\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getAllowList.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Uniquely identifies the resource.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getAllowList.\n",
+                "properties": {
+                    "allowList": {
+                        "description": "Allows access to the IPv4 address or CIDR address segment of the associated HBase instance, up to 300, non-repeatable. Multiple records are separated by commas, such as 10.1.1.1, 10.2.3.0/24. Set to 127.0.0.1 means all address access is prohibited. Forbid setting 0.0.0.0/0.\n",
+                        "type": "string"
+                    },
+                    "allowListDescription": {
+                        "description": "Allowlist note, used to describe the purpose of the allowlist, up to 200 characters\n",
+                        "type": "string"
+                    },
+                    "allowListId": {
+                        "description": "The unique identifier returned by HBase when creating an allowlist. You can query the allowlist ID for a specific region using DescribeAllowLists.\n",
+                        "type": "string"
+                    },
+                    "allowListIpNum": {
+                        "description": "Total number of IPv4 addresses and CIDR address ranges in the allowlist. Each address range is counted as one entry.\n",
+                        "type": "integer"
+                    },
+                    "allowListName": {
+                        "description": "Allowlist name can be edited and must not duplicate an existing allowlist name. Length must be 1–32 characters. Only Chinese characters, letters, numbers, underscores (_) and hyphens (-) are supported. The name cannot start with a number or a hyphen.\n",
+                        "type": "string"
+                    },
+                    "allowListType": {
+                        "description": "IP address type in the Allowlist. Only IPv4 is currently supported; the default is IPv4 and cannot be changed after creation.\n",
+                        "type": "string"
+                    },
+                    "associatedInstanceNum": {
+                        "description": "Current number of HBase instances bound to this allowlist. Modifying IP addresses or address ranges in the allowlist will affect access permissions for these instances.\n",
+                        "type": "integer"
+                    },
+                    "id": {
+                        "description": "Uniquely identifies the resource.\n",
+                        "type": "string"
+                    },
+                    "instanceIds": {
+                        "description": "List of all HBase instance IDs associated with this Allowlist. When updated, newly added instances will be bound to this Allowlist, and removed instances will be unbound. Before unbinding, make sure any IP addresses that still need access to the instance are included in other allowlists bound to that instance.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "allowList",
+                    "allowListDescription",
+                    "allowListId",
+                    "allowListIpNum",
+                    "allowListName",
+                    "allowListType",
+                    "associatedInstanceNum",
+                    "id",
+                    "instanceIds"
+                ],
+                "type": "object"
+            }
+        },
+        "bytepluscc:hbase/getAllowLists:getAllowLists": {
+            "description": "Plural Data Source schema for Byteplus::HBase::AllowList\n",
+            "outputs": {
+                "description": "A collection of values returned by getAllowLists.\n",
                 "properties": {
                     "id": {
                         "description": "Uniquely identifies the data source.\n",
@@ -164820,6 +166140,10 @@
                         "description": "Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.\n",
                         "type": "string"
                     },
+                    "accountStatus": {
+                        "description": "Account Status. Unavailable: Not Available. Available: Available.\n",
+                        "type": "string"
+                    },
                     "accountType": {
                         "description": "Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.\n",
                         "type": "string"
@@ -164844,6 +166168,7 @@
                     "accountName",
                     "accountPassword",
                     "accountPrivileges",
+                    "accountStatus",
                     "accountType",
                     "id",
                     "instanceId",
@@ -169659,7 +170984,8 @@
                         "description": "Bucket access control permissions\n"
                     },
                     "aclGrant": {
-                        "$ref": "#/types/bytepluscc:tos/getBucketAclGrant:getBucketAclGrant"
+                        "$ref": "#/types/bytepluscc:tos/getBucketAclGrant:getBucketAclGrant",
+                        "description": "Access control grant configuration for the bucket\n"
                     },
                     "azRedundancy": {
                         "description": "Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy\n",
@@ -169668,6 +170994,13 @@
                     "bucketType": {
                         "description": "Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type\n",
                         "type": "string"
+                    },
+                    "corsRules": {
+                        "description": "Bucket cross-origin access rules\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:tos/getBucketCorsRule:getBucketCorsRule"
+                        },
+                        "type": "array"
                     },
                     "creationDate": {
                         "description": "Bucket creation time\n",
@@ -169689,6 +171022,17 @@
                         "description": "Private network access domain name for the bucket's TOS protocol\n",
                         "type": "string"
                     },
+                    "inventoryConfigurations": {
+                        "description": "All inventory configurations for the bucket\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:tos/getBucketInventoryConfiguration:getBucketInventoryConfiguration"
+                        },
+                        "type": "array"
+                    },
+                    "kmsMasterKeyId": {
+                        "description": "KMS master key ID used for default server-side encryption of the bucket\n",
+                        "type": "string"
+                    },
                     "lifecycleConfigs": {
                         "description": "Bucket lifecycle\n",
                         "items": {
@@ -169704,6 +171048,13 @@
                         "description": "Bucket name\n",
                         "type": "string"
                     },
+                    "notificationRules": {
+                        "description": "Bucket event notification rules\n",
+                        "items": {
+                            "$ref": "#/types/bytepluscc:tos/getBucketNotificationRule:getBucketNotificationRule"
+                        },
+                        "type": "array"
+                    },
                     "objectLockConfiguration": {
                         "$ref": "#/types/bytepluscc:tos/getBucketObjectLockConfiguration:getBucketObjectLockConfiguration",
                         "description": "Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time\n"
@@ -169716,6 +171067,18 @@
                         "description": "Project associated with the bucket\n",
                         "type": "string"
                     },
+                    "realTimeLog": {
+                        "$ref": "#/types/bytepluscc:tos/getBucketRealTimeLog:getBucketRealTimeLog",
+                        "description": "Bucket real-time log analysis configuration\n"
+                    },
+                    "sseAlgorithm": {
+                        "description": "Default server-side encryption algorithm for the bucket\n",
+                        "type": "string"
+                    },
+                    "status": {
+                        "description": "Bucket access tracking status\n",
+                        "type": "string"
+                    },
                     "storageClass": {
                         "description": "Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage\n",
                         "type": "string"
@@ -169726,6 +171089,10 @@
                             "$ref": "#/types/bytepluscc:tos/getBucketTag:getBucketTag"
                         },
                         "type": "array"
+                    },
+                    "tlsConfig": {
+                        "$ref": "#/types/bytepluscc:tos/getBucketTlsConfig:getBucketTlsConfig",
+                        "description": "Bucket TLS version configuration feature.\n"
                     }
                 },
                 "required": [
@@ -169733,19 +171100,27 @@
                     "aclGrant",
                     "azRedundancy",
                     "bucketType",
+                    "corsRules",
                     "creationDate",
                     "enableVersionStatus",
                     "extranetEndpoint",
                     "id",
                     "intranetEndpoint",
+                    "inventoryConfigurations",
+                    "kmsMasterKeyId",
                     "lifecycleConfigs",
                     "location",
                     "name",
+                    "notificationRules",
                     "objectLockConfiguration",
                     "policy",
                     "projectName",
+                    "realTimeLog",
+                    "sseAlgorithm",
+                    "status",
                     "storageClass",
-                    "tags"
+                    "tags",
+                    "tlsConfig"
                 ],
                 "type": "object"
             }

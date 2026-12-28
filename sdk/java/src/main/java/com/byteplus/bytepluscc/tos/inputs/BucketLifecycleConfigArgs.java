@@ -83,9 +83,17 @@ public final class BucketLifecycleConfigArgs extends com.pulumi.resources.Resour
         return Optional.ofNullable(this.lifecycleRuleId);
     }
 
+    /**
+     * Expiration and deletion configuration for historical version objects
+     * 
+     */
     @Import(name="noCurrentVersionExpiration")
     private @Nullable Output<BucketLifecycleConfigNoCurrentVersionExpirationArgs> noCurrentVersionExpiration;
 
+    /**
+     * @return Expiration and deletion configuration for historical version objects
+     * 
+     */
     public Optional<Output<BucketLifecycleConfigNoCurrentVersionExpirationArgs>> noCurrentVersionExpiration() {
         return Optional.ofNullable(this.noCurrentVersionExpiration);
     }
@@ -288,11 +296,23 @@ public final class BucketLifecycleConfigArgs extends com.pulumi.resources.Resour
             return lifecycleRuleId(Output.of(lifecycleRuleId));
         }
 
+        /**
+         * @param noCurrentVersionExpiration Expiration and deletion configuration for historical version objects
+         * 
+         * @return builder
+         * 
+         */
         public Builder noCurrentVersionExpiration(@Nullable Output<BucketLifecycleConfigNoCurrentVersionExpirationArgs> noCurrentVersionExpiration) {
             $.noCurrentVersionExpiration = noCurrentVersionExpiration;
             return this;
         }
 
+        /**
+         * @param noCurrentVersionExpiration Expiration and deletion configuration for historical version objects
+         * 
+         * @return builder
+         * 
+         */
         public Builder noCurrentVersionExpiration(BucketLifecycleConfigNoCurrentVersionExpirationArgs noCurrentVersionExpiration) {
             return noCurrentVersionExpiration(Output.of(noCurrentVersionExpiration));
         }

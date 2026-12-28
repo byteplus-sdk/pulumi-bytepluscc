@@ -77,6 +77,10 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
         /// </summary>
         public readonly string AccountPrivileges;
         /// <summary>
+        /// Account Status. Unavailable: Not Available. Available: Available.
+        /// </summary>
+        public readonly string AccountStatus;
+        /// <summary>
         /// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
         /// </summary>
         public readonly string AccountType;
@@ -101,6 +105,8 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
 
             string accountPrivileges,
 
+            string accountStatus,
+
             string accountType,
 
             string id,
@@ -112,6 +118,7 @@ namespace Byteplus.Pulumi.Bytepluscc.Rdspostgresql
             AccountName = accountName;
             AccountPassword = accountPassword;
             AccountPrivileges = accountPrivileges;
+            AccountStatus = accountStatus;
             AccountType = accountType;
             Id = id;
             InstanceId = instanceId;

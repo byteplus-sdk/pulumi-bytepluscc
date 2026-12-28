@@ -34,6 +34,9 @@ export interface GetBucketResult {
      * Bucket access control permissions
      */
     readonly acl: outputs.tos.GetBucketAcl;
+    /**
+     * Access control grant configuration for the bucket
+     */
     readonly aclGrant: outputs.tos.GetBucketAclGrant;
     /**
      * Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
@@ -43,6 +46,10 @@ export interface GetBucketResult {
      * Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
      */
     readonly bucketType: string;
+    /**
+     * Bucket cross-origin access rules
+     */
+    readonly corsRules: outputs.tos.GetBucketCorsRule[];
     /**
      * Bucket creation time
      */
@@ -64,6 +71,14 @@ export interface GetBucketResult {
      */
     readonly intranetEndpoint: string;
     /**
+     * All inventory configurations for the bucket
+     */
+    readonly inventoryConfigurations: outputs.tos.GetBucketInventoryConfiguration[];
+    /**
+     * KMS master key ID used for default server-side encryption of the bucket
+     */
+    readonly kmsMasterKeyId: string;
+    /**
      * Bucket lifecycle
      */
     readonly lifecycleConfigs: outputs.tos.GetBucketLifecycleConfig[];
@@ -75,6 +90,10 @@ export interface GetBucketResult {
      * Bucket name
      */
     readonly name: string;
+    /**
+     * Bucket event notification rules
+     */
+    readonly notificationRules: outputs.tos.GetBucketNotificationRule[];
     /**
      * Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
      */
@@ -88,6 +107,18 @@ export interface GetBucketResult {
      */
     readonly projectName: string;
     /**
+     * Bucket real-time log analysis configuration
+     */
+    readonly realTimeLog: outputs.tos.GetBucketRealTimeLog;
+    /**
+     * Default server-side encryption algorithm for the bucket
+     */
+    readonly sseAlgorithm: string;
+    /**
+     * Bucket access tracking status
+     */
+    readonly status: string;
+    /**
      * Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
      */
     readonly storageClass: string;
@@ -95,6 +126,10 @@ export interface GetBucketResult {
      * Bucket tag information
      */
     readonly tags: outputs.tos.GetBucketTag[];
+    /**
+     * Bucket TLS version configuration feature.
+     */
+    readonly tlsConfig: outputs.tos.GetBucketTlsConfig;
 }
 /**
  * Data Source schema for Byteplus::TOS::Bucket

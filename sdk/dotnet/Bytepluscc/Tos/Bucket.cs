@@ -26,50 +26,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
     ///     var example = new Bytepluscc.Tos.Bucket("Example", new()
     ///     {
     ///         Name = "example-bucket",
+    ///         BucketType = "fns",
     ///         StorageClass = "STANDARD",
     ///         EnableVersionStatus = "Enabled",
-    ///         BucketType = "fns",
-    ///         Tags = new[]
-    ///         {
-    ///             new Bytepluscc.Tos.Inputs.BucketTagArgs
-    ///             {
-    ///                 Key = "env",
-    ///                 Value = "test",
-    ///             },
-    ///         },
-    ///         Policy = "{\"Version\":\"1.0\",\"Statement\":[{\"Sid\":\"example\",\"Effect\":\"Allow\",\"Principal\":[\"replace-with-account-id\"],\"Action\":[\"tos:Get*\",\"tos:List*\",\"tos:HeadBucket\"],\"Resource\":[\"replace-with-bucket-resource-id\",\"replace-with-bucket-resource-id/*\"]}]}",
-    ///         LifecycleConfigs = new[]
-    ///         {
-    ///             new Bytepluscc.Tos.Inputs.BucketLifecycleConfigArgs
-    ///             {
-    ///                 Expiration = new Bytepluscc.Tos.Inputs.BucketLifecycleConfigExpirationArgs
-    ///                 {
-    ///                     Date = "2027-01-18T00:00:00Z",
-    ///                 },
-    ///                 Filter = new Bytepluscc.Tos.Inputs.BucketLifecycleConfigFilterArgs
-    ///                 {
-    ///                     GreaterThanIncludeEqual = "Disabled",
-    ///                     LessThanIncludeEqual = "Disabled",
-    ///                     ObjectSizeGreaterThan = 123,
-    ///                     ObjectSizeLessThan = 789,
-    ///                 },
-    ///                 Lifecycle_rule_id = "example-rule",
-    ///                 Prefix = "prefix",
-    ///                 Status = "Enabled",
-    ///             },
-    ///         },
-    ///         ObjectLockConfiguration = new Bytepluscc.Tos.Inputs.BucketObjectLockConfigurationArgs
-    ///         {
-    ///             Object_lock_enabled = "Enabled",
-    ///             Rule = new Bytepluscc.Tos.Inputs.BucketObjectLockConfigurationRuleArgs
-    ///             {
-    ///                 DefaultRetention = new Bytepluscc.Tos.Inputs.BucketObjectLockConfigurationRuleDefaultRetentionArgs
-    ///                 {
-    ///                     Mode = "COMPLIANCE",
-    ///                     Days = 21,
-    ///                 },
-    ///             },
-    ///         },
     ///     });
     /// 
     /// });
@@ -90,6 +49,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         [Output("acl")]
         public Output<Outputs.BucketAcl> Acl { get; private set; } = null!;
 
+        /// <summary>
+        /// Access control grant configuration for the bucket
+        /// </summary>
         [Output("aclGrant")]
         public Output<Outputs.BucketAclGrant> AclGrant { get; private set; } = null!;
 
@@ -104,6 +66,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// </summary>
         [Output("bucketType")]
         public Output<string> BucketType { get; private set; } = null!;
+
+        /// <summary>
+        /// Bucket cross-origin access rules
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        [Output("corsRules")]
+        public Output<ImmutableArray<Outputs.BucketCorsRule>> CorsRules { get; private set; } = null!;
 
         /// <summary>
         /// Bucket creation time
@@ -130,6 +99,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         public Output<string> IntranetEndpoint { get; private set; } = null!;
 
         /// <summary>
+        /// All inventory configurations for the bucket
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        [Output("inventoryConfigurations")]
+        public Output<ImmutableArray<Outputs.BucketInventoryConfiguration>> InventoryConfigurations { get; private set; } = null!;
+
+        /// <summary>
+        /// KMS master key ID used for default server-side encryption of the bucket
+        /// </summary>
+        [Output("kmsMasterKeyId")]
+        public Output<string> KmsMasterKeyId { get; private set; } = null!;
+
+        /// <summary>
         /// Bucket lifecycle
         /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         /// </summary>
@@ -147,6 +129,13 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// Bucket event notification rules
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        [Output("notificationRules")]
+        public Output<ImmutableArray<Outputs.BucketNotificationRule>> NotificationRules { get; private set; } = null!;
 
         /// <summary>
         /// Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
@@ -167,6 +156,24 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
+        /// Bucket real-time log analysis configuration
+        /// </summary>
+        [Output("realTimeLog")]
+        public Output<Outputs.BucketRealTimeLog> RealTimeLog { get; private set; } = null!;
+
+        /// <summary>
+        /// Default server-side encryption algorithm for the bucket
+        /// </summary>
+        [Output("sseAlgorithm")]
+        public Output<string> SseAlgorithm { get; private set; } = null!;
+
+        /// <summary>
+        /// Bucket access tracking status
+        /// </summary>
+        [Output("status")]
+        public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
         /// Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
         /// </summary>
         [Output("storageClass")]
@@ -178,6 +185,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<Outputs.BucketTag>> Tags { get; private set; } = null!;
+
+        /// <summary>
+        /// Bucket TLS version configuration feature.
+        /// </summary>
+        [Output("tlsConfig")]
+        public Output<Outputs.BucketTlsConfig> TlsConfig { get; private set; } = null!;
 
 
         /// <summary>
@@ -232,6 +245,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         [Input("acl")]
         public Input<Inputs.BucketAclArgs>? Acl { get; set; }
 
+        /// <summary>
+        /// Access control grant configuration for the bucket
+        /// </summary>
         [Input("aclGrant")]
         public Input<Inputs.BucketAclGrantArgs>? AclGrant { get; set; }
 
@@ -309,6 +325,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
             set => _tags = value;
         }
 
+        /// <summary>
+        /// Bucket TLS version configuration feature.
+        /// </summary>
+        [Input("tlsConfig")]
+        public Input<Inputs.BucketTlsConfigArgs>? TlsConfig { get; set; }
+
         public BucketArgs()
         {
         }
@@ -323,6 +345,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         [Input("acl")]
         public Input<Inputs.BucketAclGetArgs>? Acl { get; set; }
 
+        /// <summary>
+        /// Access control grant configuration for the bucket
+        /// </summary>
         [Input("aclGrant")]
         public Input<Inputs.BucketAclGrantGetArgs>? AclGrant { get; set; }
 
@@ -337,6 +362,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// </summary>
         [Input("bucketType")]
         public Input<string>? BucketType { get; set; }
+
+        [Input("corsRules")]
+        private InputList<Inputs.BucketCorsRuleGetArgs>? _corsRules;
+
+        /// <summary>
+        /// Bucket cross-origin access rules
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        public InputList<Inputs.BucketCorsRuleGetArgs> CorsRules
+        {
+            get => _corsRules ?? (_corsRules = new InputList<Inputs.BucketCorsRuleGetArgs>());
+            set => _corsRules = value;
+        }
 
         /// <summary>
         /// Bucket creation time
@@ -361,6 +399,25 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         /// </summary>
         [Input("intranetEndpoint")]
         public Input<string>? IntranetEndpoint { get; set; }
+
+        [Input("inventoryConfigurations")]
+        private InputList<Inputs.BucketInventoryConfigurationGetArgs>? _inventoryConfigurations;
+
+        /// <summary>
+        /// All inventory configurations for the bucket
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        public InputList<Inputs.BucketInventoryConfigurationGetArgs> InventoryConfigurations
+        {
+            get => _inventoryConfigurations ?? (_inventoryConfigurations = new InputList<Inputs.BucketInventoryConfigurationGetArgs>());
+            set => _inventoryConfigurations = value;
+        }
+
+        /// <summary>
+        /// KMS master key ID used for default server-side encryption of the bucket
+        /// </summary>
+        [Input("kmsMasterKeyId")]
+        public Input<string>? KmsMasterKeyId { get; set; }
 
         [Input("lifecycleConfigs")]
         private InputList<Inputs.BucketLifecycleConfigGetArgs>? _lifecycleConfigs;
@@ -387,6 +444,19 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("notificationRules")]
+        private InputList<Inputs.BucketNotificationRuleGetArgs>? _notificationRules;
+
+        /// <summary>
+        /// Bucket event notification rules
+        /// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        /// </summary>
+        public InputList<Inputs.BucketNotificationRuleGetArgs> NotificationRules
+        {
+            get => _notificationRules ?? (_notificationRules = new InputList<Inputs.BucketNotificationRuleGetArgs>());
+            set => _notificationRules = value;
+        }
+
         /// <summary>
         /// Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
         /// </summary>
@@ -406,6 +476,24 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
+        /// Bucket real-time log analysis configuration
+        /// </summary>
+        [Input("realTimeLog")]
+        public Input<Inputs.BucketRealTimeLogGetArgs>? RealTimeLog { get; set; }
+
+        /// <summary>
+        /// Default server-side encryption algorithm for the bucket
+        /// </summary>
+        [Input("sseAlgorithm")]
+        public Input<string>? SseAlgorithm { get; set; }
+
+        /// <summary>
+        /// Bucket access tracking status
+        /// </summary>
+        [Input("status")]
+        public Input<string>? Status { get; set; }
+
+        /// <summary>
         /// Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
         /// </summary>
         [Input("storageClass")]
@@ -423,6 +511,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Tos
             get => _tags ?? (_tags = new InputList<Inputs.BucketTagGetArgs>());
             set => _tags = value;
         }
+
+        /// <summary>
+        /// Bucket TLS version configuration feature.
+        /// </summary>
+        [Input("tlsConfig")]
+        public Input<Inputs.BucketTlsConfigGetArgs>? TlsConfig { get; set; }
 
         public BucketState()
         {
