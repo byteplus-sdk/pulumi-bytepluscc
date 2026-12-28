@@ -8,6 +8,7 @@ import com.byteplus.bytepluscc.tos.inputs.BucketAclGrantArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketLifecycleConfigArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketObjectLockConfigurationArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketTagArgs;
+import com.byteplus.bytepluscc.tos.inputs.BucketTlsConfigArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -37,9 +38,17 @@ public final class BucketArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.acl);
     }
 
+    /**
+     * Access control grant configuration for the bucket
+     * 
+     */
     @Import(name="aclGrant")
     private @Nullable Output<BucketAclGrantArgs> aclGrant;
 
+    /**
+     * @return Access control grant configuration for the bucket
+     * 
+     */
     public Optional<Output<BucketAclGrantArgs>> aclGrant() {
         return Optional.ofNullable(this.aclGrant);
     }
@@ -198,6 +207,21 @@ public final class BucketArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.tags);
     }
 
+    /**
+     * Bucket TLS version configuration feature.
+     * 
+     */
+    @Import(name="tlsConfig")
+    private @Nullable Output<BucketTlsConfigArgs> tlsConfig;
+
+    /**
+     * @return Bucket TLS version configuration feature.
+     * 
+     */
+    public Optional<Output<BucketTlsConfigArgs>> tlsConfig() {
+        return Optional.ofNullable(this.tlsConfig);
+    }
+
     private BucketArgs() {}
 
     private BucketArgs(BucketArgs $) {
@@ -213,6 +237,7 @@ public final class BucketArgs extends com.pulumi.resources.ResourceArgs {
         this.projectName = $.projectName;
         this.storageClass = $.storageClass;
         this.tags = $.tags;
+        this.tlsConfig = $.tlsConfig;
     }
 
     public static Builder builder() {
@@ -254,11 +279,23 @@ public final class BucketArgs extends com.pulumi.resources.ResourceArgs {
             return acl(Output.of(acl));
         }
 
+        /**
+         * @param aclGrant Access control grant configuration for the bucket
+         * 
+         * @return builder
+         * 
+         */
         public Builder aclGrant(@Nullable Output<BucketAclGrantArgs> aclGrant) {
             $.aclGrant = aclGrant;
             return this;
         }
 
+        /**
+         * @param aclGrant Access control grant configuration for the bucket
+         * 
+         * @return builder
+         * 
+         */
         public Builder aclGrant(BucketAclGrantArgs aclGrant) {
             return aclGrant(Output.of(aclGrant));
         }
@@ -497,6 +534,27 @@ public final class BucketArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder tags(BucketTagArgs... tags) {
             return tags(List.of(tags));
+        }
+
+        /**
+         * @param tlsConfig Bucket TLS version configuration feature.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tlsConfig(@Nullable Output<BucketTlsConfigArgs> tlsConfig) {
+            $.tlsConfig = tlsConfig;
+            return this;
+        }
+
+        /**
+         * @param tlsConfig Bucket TLS version configuration feature.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tlsConfig(BucketTlsConfigArgs tlsConfig) {
+            return tlsConfig(Output.of(tlsConfig));
         }
 
         public BucketArgs build() {

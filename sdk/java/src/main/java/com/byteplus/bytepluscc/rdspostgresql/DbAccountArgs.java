@@ -81,15 +81,15 @@ public final class DbAccountArgs extends com.pulumi.resources.ResourceArgs {
      * Instance ID
      * 
      */
-    @Import(name="instanceId")
-    private @Nullable Output<String> instanceId;
+    @Import(name="instanceId", required=true)
+    private Output<String> instanceId;
 
     /**
      * @return Instance ID
      * 
      */
-    public Optional<Output<String>> instanceId() {
-        return Optional.ofNullable(this.instanceId);
+    public Output<String> instanceId() {
+        return this.instanceId;
     }
 
     /**
@@ -226,7 +226,7 @@ public final class DbAccountArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder instanceId(@Nullable Output<String> instanceId) {
+        public Builder instanceId(Output<String> instanceId) {
             $.instanceId = instanceId;
             return this;
         }
@@ -281,6 +281,9 @@ public final class DbAccountArgs extends com.pulumi.resources.ResourceArgs {
             }
             if ($.accountType == null) {
                 throw new MissingRequiredPropertyException("DbAccountArgs", "accountType");
+            }
+            if ($.instanceId == null) {
+                throw new MissingRequiredPropertyException("DbAccountArgs", "instanceId");
             }
             return $;
         }

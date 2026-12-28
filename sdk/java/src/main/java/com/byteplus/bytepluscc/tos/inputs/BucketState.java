@@ -5,9 +5,14 @@ package com.byteplus.bytepluscc.tos.inputs;
 
 import com.byteplus.bytepluscc.tos.inputs.BucketAclArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketAclGrantArgs;
+import com.byteplus.bytepluscc.tos.inputs.BucketCorsRuleArgs;
+import com.byteplus.bytepluscc.tos.inputs.BucketInventoryConfigurationArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketLifecycleConfigArgs;
+import com.byteplus.bytepluscc.tos.inputs.BucketNotificationRuleArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketObjectLockConfigurationArgs;
+import com.byteplus.bytepluscc.tos.inputs.BucketRealTimeLogArgs;
 import com.byteplus.bytepluscc.tos.inputs.BucketTagArgs;
+import com.byteplus.bytepluscc.tos.inputs.BucketTlsConfigArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -36,9 +41,17 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.acl);
     }
 
+    /**
+     * Access control grant configuration for the bucket
+     * 
+     */
     @Import(name="aclGrant")
     private @Nullable Output<BucketAclGrantArgs> aclGrant;
 
+    /**
+     * @return Access control grant configuration for the bucket
+     * 
+     */
     public Optional<Output<BucketAclGrantArgs>> aclGrant() {
         return Optional.ofNullable(this.aclGrant);
     }
@@ -71,6 +84,23 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> bucketType() {
         return Optional.ofNullable(this.bucketType);
+    }
+
+    /**
+     * Bucket cross-origin access rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Import(name="corsRules")
+    private @Nullable Output<List<BucketCorsRuleArgs>> corsRules;
+
+    /**
+     * @return Bucket cross-origin access rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Optional<Output<List<BucketCorsRuleArgs>>> corsRules() {
+        return Optional.ofNullable(this.corsRules);
     }
 
     /**
@@ -134,6 +164,38 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * All inventory configurations for the bucket
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Import(name="inventoryConfigurations")
+    private @Nullable Output<List<BucketInventoryConfigurationArgs>> inventoryConfigurations;
+
+    /**
+     * @return All inventory configurations for the bucket
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Optional<Output<List<BucketInventoryConfigurationArgs>>> inventoryConfigurations() {
+        return Optional.ofNullable(this.inventoryConfigurations);
+    }
+
+    /**
+     * KMS master key ID used for default server-side encryption of the bucket
+     * 
+     */
+    @Import(name="kmsMasterKeyId")
+    private @Nullable Output<String> kmsMasterKeyId;
+
+    /**
+     * @return KMS master key ID used for default server-side encryption of the bucket
+     * 
+     */
+    public Optional<Output<String>> kmsMasterKeyId() {
+        return Optional.ofNullable(this.kmsMasterKeyId);
+    }
+
+    /**
      * Bucket lifecycle
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      * 
@@ -178,6 +240,23 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
+    }
+
+    /**
+     * Bucket event notification rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Import(name="notificationRules")
+    private @Nullable Output<List<BucketNotificationRuleArgs>> notificationRules;
+
+    /**
+     * @return Bucket event notification rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Optional<Output<List<BucketNotificationRuleArgs>>> notificationRules() {
+        return Optional.ofNullable(this.notificationRules);
     }
 
     /**
@@ -226,6 +305,51 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Bucket real-time log analysis configuration
+     * 
+     */
+    @Import(name="realTimeLog")
+    private @Nullable Output<BucketRealTimeLogArgs> realTimeLog;
+
+    /**
+     * @return Bucket real-time log analysis configuration
+     * 
+     */
+    public Optional<Output<BucketRealTimeLogArgs>> realTimeLog() {
+        return Optional.ofNullable(this.realTimeLog);
+    }
+
+    /**
+     * Default server-side encryption algorithm for the bucket
+     * 
+     */
+    @Import(name="sseAlgorithm")
+    private @Nullable Output<String> sseAlgorithm;
+
+    /**
+     * @return Default server-side encryption algorithm for the bucket
+     * 
+     */
+    public Optional<Output<String>> sseAlgorithm() {
+        return Optional.ofNullable(this.sseAlgorithm);
+    }
+
+    /**
+     * Bucket access tracking status
+     * 
+     */
+    @Import(name="status")
+    private @Nullable Output<String> status;
+
+    /**
+     * @return Bucket access tracking status
+     * 
+     */
+    public Optional<Output<String>> status() {
+        return Optional.ofNullable(this.status);
+    }
+
+    /**
      * Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
      * 
      */
@@ -257,6 +381,21 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.tags);
     }
 
+    /**
+     * Bucket TLS version configuration feature.
+     * 
+     */
+    @Import(name="tlsConfig")
+    private @Nullable Output<BucketTlsConfigArgs> tlsConfig;
+
+    /**
+     * @return Bucket TLS version configuration feature.
+     * 
+     */
+    public Optional<Output<BucketTlsConfigArgs>> tlsConfig() {
+        return Optional.ofNullable(this.tlsConfig);
+    }
+
     private BucketState() {}
 
     private BucketState(BucketState $) {
@@ -264,18 +403,26 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
         this.aclGrant = $.aclGrant;
         this.azRedundancy = $.azRedundancy;
         this.bucketType = $.bucketType;
+        this.corsRules = $.corsRules;
         this.creationDate = $.creationDate;
         this.enableVersionStatus = $.enableVersionStatus;
         this.extranetEndpoint = $.extranetEndpoint;
         this.intranetEndpoint = $.intranetEndpoint;
+        this.inventoryConfigurations = $.inventoryConfigurations;
+        this.kmsMasterKeyId = $.kmsMasterKeyId;
         this.lifecycleConfigs = $.lifecycleConfigs;
         this.location = $.location;
         this.name = $.name;
+        this.notificationRules = $.notificationRules;
         this.objectLockConfiguration = $.objectLockConfiguration;
         this.policy = $.policy;
         this.projectName = $.projectName;
+        this.realTimeLog = $.realTimeLog;
+        this.sseAlgorithm = $.sseAlgorithm;
+        this.status = $.status;
         this.storageClass = $.storageClass;
         this.tags = $.tags;
+        this.tlsConfig = $.tlsConfig;
     }
 
     public static Builder builder() {
@@ -317,11 +464,23 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
             return acl(Output.of(acl));
         }
 
+        /**
+         * @param aclGrant Access control grant configuration for the bucket
+         * 
+         * @return builder
+         * 
+         */
         public Builder aclGrant(@Nullable Output<BucketAclGrantArgs> aclGrant) {
             $.aclGrant = aclGrant;
             return this;
         }
 
+        /**
+         * @param aclGrant Access control grant configuration for the bucket
+         * 
+         * @return builder
+         * 
+         */
         public Builder aclGrant(BucketAclGrantArgs aclGrant) {
             return aclGrant(Output.of(aclGrant));
         }
@@ -366,6 +525,40 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder bucketType(String bucketType) {
             return bucketType(Output.of(bucketType));
+        }
+
+        /**
+         * @param corsRules Bucket cross-origin access rules
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder corsRules(@Nullable Output<List<BucketCorsRuleArgs>> corsRules) {
+            $.corsRules = corsRules;
+            return this;
+        }
+
+        /**
+         * @param corsRules Bucket cross-origin access rules
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder corsRules(List<BucketCorsRuleArgs> corsRules) {
+            return corsRules(Output.of(corsRules));
+        }
+
+        /**
+         * @param corsRules Bucket cross-origin access rules
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder corsRules(BucketCorsRuleArgs... corsRules) {
+            return corsRules(List.of(corsRules));
         }
 
         /**
@@ -453,6 +646,61 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param inventoryConfigurations All inventory configurations for the bucket
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder inventoryConfigurations(@Nullable Output<List<BucketInventoryConfigurationArgs>> inventoryConfigurations) {
+            $.inventoryConfigurations = inventoryConfigurations;
+            return this;
+        }
+
+        /**
+         * @param inventoryConfigurations All inventory configurations for the bucket
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder inventoryConfigurations(List<BucketInventoryConfigurationArgs> inventoryConfigurations) {
+            return inventoryConfigurations(Output.of(inventoryConfigurations));
+        }
+
+        /**
+         * @param inventoryConfigurations All inventory configurations for the bucket
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder inventoryConfigurations(BucketInventoryConfigurationArgs... inventoryConfigurations) {
+            return inventoryConfigurations(List.of(inventoryConfigurations));
+        }
+
+        /**
+         * @param kmsMasterKeyId KMS master key ID used for default server-side encryption of the bucket
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kmsMasterKeyId(@Nullable Output<String> kmsMasterKeyId) {
+            $.kmsMasterKeyId = kmsMasterKeyId;
+            return this;
+        }
+
+        /**
+         * @param kmsMasterKeyId KMS master key ID used for default server-side encryption of the bucket
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kmsMasterKeyId(String kmsMasterKeyId) {
+            return kmsMasterKeyId(Output.of(kmsMasterKeyId));
+        }
+
+        /**
          * @param lifecycleConfigs Bucket lifecycle
          * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
          * 
@@ -529,6 +777,40 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param notificationRules Bucket event notification rules
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder notificationRules(@Nullable Output<List<BucketNotificationRuleArgs>> notificationRules) {
+            $.notificationRules = notificationRules;
+            return this;
+        }
+
+        /**
+         * @param notificationRules Bucket event notification rules
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder notificationRules(List<BucketNotificationRuleArgs> notificationRules) {
+            return notificationRules(Output.of(notificationRules));
+        }
+
+        /**
+         * @param notificationRules Bucket event notification rules
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder notificationRules(BucketNotificationRuleArgs... notificationRules) {
+            return notificationRules(List.of(notificationRules));
+        }
+
+        /**
          * @param objectLockConfiguration Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
          * 
          * @return builder
@@ -592,6 +874,69 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param realTimeLog Bucket real-time log analysis configuration
+         * 
+         * @return builder
+         * 
+         */
+        public Builder realTimeLog(@Nullable Output<BucketRealTimeLogArgs> realTimeLog) {
+            $.realTimeLog = realTimeLog;
+            return this;
+        }
+
+        /**
+         * @param realTimeLog Bucket real-time log analysis configuration
+         * 
+         * @return builder
+         * 
+         */
+        public Builder realTimeLog(BucketRealTimeLogArgs realTimeLog) {
+            return realTimeLog(Output.of(realTimeLog));
+        }
+
+        /**
+         * @param sseAlgorithm Default server-side encryption algorithm for the bucket
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sseAlgorithm(@Nullable Output<String> sseAlgorithm) {
+            $.sseAlgorithm = sseAlgorithm;
+            return this;
+        }
+
+        /**
+         * @param sseAlgorithm Default server-side encryption algorithm for the bucket
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sseAlgorithm(String sseAlgorithm) {
+            return sseAlgorithm(Output.of(sseAlgorithm));
+        }
+
+        /**
+         * @param status Bucket access tracking status
+         * 
+         * @return builder
+         * 
+         */
+        public Builder status(@Nullable Output<String> status) {
+            $.status = status;
+            return this;
+        }
+
+        /**
+         * @param status Bucket access tracking status
+         * 
+         * @return builder
+         * 
+         */
+        public Builder status(String status) {
+            return status(Output.of(status));
+        }
+
+        /**
          * @param storageClass Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
          * 
          * @return builder
@@ -644,6 +989,27 @@ public final class BucketState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder tags(BucketTagArgs... tags) {
             return tags(List.of(tags));
+        }
+
+        /**
+         * @param tlsConfig Bucket TLS version configuration feature.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tlsConfig(@Nullable Output<BucketTlsConfigArgs> tlsConfig) {
+            $.tlsConfig = tlsConfig;
+            return this;
+        }
+
+        /**
+         * @param tlsConfig Bucket TLS version configuration feature.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tlsConfig(BucketTlsConfigArgs tlsConfig) {
+            return tlsConfig(Output.of(tlsConfig));
         }
 
         public BucketState build() {

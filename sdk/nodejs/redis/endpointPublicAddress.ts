@@ -14,16 +14,16 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const redisEndpointPublicAddressDemo = new bytepluscc.redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo", {
- *     instanceId: "redis-cnlfii2cw1xxxxxx",
+ *     instanceId: "redis-demo-instance",
+ *     eipId: "eip-demo-address",
  *     port: 6379,
- *     eipId: "eip-w08rcc38bsw0865yxxxxx",
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+ * $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
  * ```
  */
 export class EndpointPublicAddress extends pulumi.CustomResource {

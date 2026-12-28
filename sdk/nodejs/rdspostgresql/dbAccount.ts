@@ -14,11 +14,11 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const rDSPostgreSQLDBAccountNormalDemo = new bytepluscc.rdspostgresql.DbAccount("RDSPostgreSQLDBAccountNormalDemo", {
- *     instanceId: "postgres-xxxxxxx",
- *     accountName: "ccapi-test-Normal",
- *     accountPassword: "**********",
+ *     instanceId: "postgres-demo-instance",
+ *     accountName: "demo_account",
+ *     accountPassword: "DemoOnly_ChangeMe123!",
  *     accountType: "Normal",
- *     accountPrivileges: "Inherit,Login,CreateRole,CreateDB",
+ *     accountPrivileges: "Inherit,Login",
  *     notAllowPrivileges: ["DDL"],
  * });
  * ```
@@ -70,6 +70,10 @@ export class DbAccount extends pulumi.CustomResource {
      */
     declare public readonly accountPrivileges: pulumi.Output<string>;
     /**
+     * Account Status. Unavailable: Not Available. Available: Available.
+     */
+    declare public /*out*/ readonly accountStatus: pulumi.Output<string>;
+    /**
      * Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
      */
     declare public readonly accountType: pulumi.Output<string>;
@@ -98,6 +102,7 @@ export class DbAccount extends pulumi.CustomResource {
             resourceInputs["accountName"] = state?.accountName;
             resourceInputs["accountPassword"] = state?.accountPassword;
             resourceInputs["accountPrivileges"] = state?.accountPrivileges;
+            resourceInputs["accountStatus"] = state?.accountStatus;
             resourceInputs["accountType"] = state?.accountType;
             resourceInputs["instanceId"] = state?.instanceId;
             resourceInputs["notAllowPrivileges"] = state?.notAllowPrivileges;
@@ -112,12 +117,16 @@ export class DbAccount extends pulumi.CustomResource {
             if (args?.accountType === undefined && !opts.urn) {
                 throw new Error("Missing required property 'accountType'");
             }
+            if (args?.instanceId === undefined && !opts.urn) {
+                throw new Error("Missing required property 'instanceId'");
+            }
             resourceInputs["accountName"] = args?.accountName;
             resourceInputs["accountPassword"] = args?.accountPassword;
             resourceInputs["accountPrivileges"] = args?.accountPrivileges;
             resourceInputs["accountType"] = args?.accountType;
             resourceInputs["instanceId"] = args?.instanceId;
             resourceInputs["notAllowPrivileges"] = args?.notAllowPrivileges;
+            resourceInputs["accountStatus"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DbAccount.__pulumiType, name, resourceInputs, opts);
@@ -140,6 +149,10 @@ export interface DbAccountState {
      * Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
      */
     accountPrivileges?: pulumi.Input<string | undefined>;
+    /**
+     * Account Status. Unavailable: Not Available. Available: Available.
+     */
+    accountStatus?: pulumi.Input<string | undefined>;
     /**
      * Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
      */
@@ -177,7 +190,7 @@ export interface DbAccountArgs {
     /**
      * Instance ID
      */
-    instanceId?: pulumi.Input<string | undefined>;
+    instanceId: pulumi.Input<string>;
     /**
      * Permissions disabled for the account. Currently, only DDL is supported. Note: This field can only be provided for high privilege or normal accounts, that is, when AccountType is set to Super or Normal.
      */

@@ -29,21 +29,13 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := vpc.NewPrefixList(ctx, "PrefixlistDemo", &vpc.PrefixListArgs{
-//				Description:    pulumi.String("PrefixlistDemo Example"),
 //				IpVersion:      pulumi.String("IPv4"),
 //				MaxEntries:     pulumi.Int(20),
 //				PrefixListName: pulumi.String("my-prefix-list"),
-//				ProjectName:    pulumi.String("default"),
 //				PrefixListEntries: vpc.PrefixListPrefixListEntryArray{
 //					&vpc.PrefixListPrefixListEntryArgs{
-//						Cidr:        pulumi.String("192.168.0.0/*"),
-//						Description: pulumi.String("privite description"),
-//					},
-//				},
-//				Tags: vpc.PrefixListTagArray{
-//					&vpc.PrefixListTagArgs{
-//						Key:   pulumi.String("env"),
-//						Value: pulumi.String("test"),
+//						Cidr:        pulumi.String("192.0.2.0/24"),
+//						Description: pulumi.String("Application subnet"),
 //					},
 //				},
 //			})

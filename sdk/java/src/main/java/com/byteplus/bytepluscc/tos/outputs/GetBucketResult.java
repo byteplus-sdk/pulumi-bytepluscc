@@ -5,9 +5,14 @@ package com.byteplus.bytepluscc.tos.outputs;
 
 import com.byteplus.bytepluscc.tos.outputs.GetBucketAcl;
 import com.byteplus.bytepluscc.tos.outputs.GetBucketAclGrant;
+import com.byteplus.bytepluscc.tos.outputs.GetBucketCorsRule;
+import com.byteplus.bytepluscc.tos.outputs.GetBucketInventoryConfiguration;
 import com.byteplus.bytepluscc.tos.outputs.GetBucketLifecycleConfig;
+import com.byteplus.bytepluscc.tos.outputs.GetBucketNotificationRule;
 import com.byteplus.bytepluscc.tos.outputs.GetBucketObjectLockConfiguration;
+import com.byteplus.bytepluscc.tos.outputs.GetBucketRealTimeLog;
 import com.byteplus.bytepluscc.tos.outputs.GetBucketTag;
+import com.byteplus.bytepluscc.tos.outputs.GetBucketTlsConfig;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -21,6 +26,10 @@ public final class GetBucketResult {
      * 
      */
     private GetBucketAcl acl;
+    /**
+     * @return Access control grant configuration for the bucket
+     * 
+     */
     private GetBucketAclGrant aclGrant;
     /**
      * @return Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
@@ -32,6 +41,11 @@ public final class GetBucketResult {
      * 
      */
     private String bucketType;
+    /**
+     * @return Bucket cross-origin access rules
+     * 
+     */
+    private List<GetBucketCorsRule> corsRules;
     /**
      * @return Bucket creation time
      * 
@@ -58,6 +72,16 @@ public final class GetBucketResult {
      */
     private String intranetEndpoint;
     /**
+     * @return All inventory configurations for the bucket
+     * 
+     */
+    private List<GetBucketInventoryConfiguration> inventoryConfigurations;
+    /**
+     * @return KMS master key ID used for default server-side encryption of the bucket
+     * 
+     */
+    private String kmsMasterKeyId;
+    /**
      * @return Bucket lifecycle
      * 
      */
@@ -72,6 +96,11 @@ public final class GetBucketResult {
      * 
      */
     private String name;
+    /**
+     * @return Bucket event notification rules
+     * 
+     */
+    private List<GetBucketNotificationRule> notificationRules;
     /**
      * @return Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
      * 
@@ -88,6 +117,21 @@ public final class GetBucketResult {
      */
     private String projectName;
     /**
+     * @return Bucket real-time log analysis configuration
+     * 
+     */
+    private GetBucketRealTimeLog realTimeLog;
+    /**
+     * @return Default server-side encryption algorithm for the bucket
+     * 
+     */
+    private String sseAlgorithm;
+    /**
+     * @return Bucket access tracking status
+     * 
+     */
+    private String status;
+    /**
      * @return Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
      * 
      */
@@ -97,6 +141,11 @@ public final class GetBucketResult {
      * 
      */
     private List<GetBucketTag> tags;
+    /**
+     * @return Bucket TLS version configuration feature.
+     * 
+     */
+    private GetBucketTlsConfig tlsConfig;
 
     private GetBucketResult() {}
     /**
@@ -106,6 +155,10 @@ public final class GetBucketResult {
     public GetBucketAcl acl() {
         return this.acl;
     }
+    /**
+     * @return Access control grant configuration for the bucket
+     * 
+     */
     public GetBucketAclGrant aclGrant() {
         return this.aclGrant;
     }
@@ -122,6 +175,13 @@ public final class GetBucketResult {
      */
     public String bucketType() {
         return this.bucketType;
+    }
+    /**
+     * @return Bucket cross-origin access rules
+     * 
+     */
+    public List<GetBucketCorsRule> corsRules() {
+        return this.corsRules;
     }
     /**
      * @return Bucket creation time
@@ -159,6 +219,20 @@ public final class GetBucketResult {
         return this.intranetEndpoint;
     }
     /**
+     * @return All inventory configurations for the bucket
+     * 
+     */
+    public List<GetBucketInventoryConfiguration> inventoryConfigurations() {
+        return this.inventoryConfigurations;
+    }
+    /**
+     * @return KMS master key ID used for default server-side encryption of the bucket
+     * 
+     */
+    public String kmsMasterKeyId() {
+        return this.kmsMasterKeyId;
+    }
+    /**
      * @return Bucket lifecycle
      * 
      */
@@ -178,6 +252,13 @@ public final class GetBucketResult {
      */
     public String name() {
         return this.name;
+    }
+    /**
+     * @return Bucket event notification rules
+     * 
+     */
+    public List<GetBucketNotificationRule> notificationRules() {
+        return this.notificationRules;
     }
     /**
      * @return Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
@@ -201,6 +282,27 @@ public final class GetBucketResult {
         return this.projectName;
     }
     /**
+     * @return Bucket real-time log analysis configuration
+     * 
+     */
+    public GetBucketRealTimeLog realTimeLog() {
+        return this.realTimeLog;
+    }
+    /**
+     * @return Default server-side encryption algorithm for the bucket
+     * 
+     */
+    public String sseAlgorithm() {
+        return this.sseAlgorithm;
+    }
+    /**
+     * @return Bucket access tracking status
+     * 
+     */
+    public String status() {
+        return this.status;
+    }
+    /**
      * @return Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
      * 
      */
@@ -213,6 +315,13 @@ public final class GetBucketResult {
      */
     public List<GetBucketTag> tags() {
         return this.tags;
+    }
+    /**
+     * @return Bucket TLS version configuration feature.
+     * 
+     */
+    public GetBucketTlsConfig tlsConfig() {
+        return this.tlsConfig;
     }
 
     public static Builder builder() {
@@ -228,19 +337,27 @@ public final class GetBucketResult {
         private GetBucketAclGrant aclGrant;
         private String azRedundancy;
         private String bucketType;
+        private List<GetBucketCorsRule> corsRules;
         private String creationDate;
         private String enableVersionStatus;
         private String extranetEndpoint;
         private String id;
         private String intranetEndpoint;
+        private List<GetBucketInventoryConfiguration> inventoryConfigurations;
+        private String kmsMasterKeyId;
         private List<GetBucketLifecycleConfig> lifecycleConfigs;
         private String location;
         private String name;
+        private List<GetBucketNotificationRule> notificationRules;
         private GetBucketObjectLockConfiguration objectLockConfiguration;
         private String policy;
         private String projectName;
+        private GetBucketRealTimeLog realTimeLog;
+        private String sseAlgorithm;
+        private String status;
         private String storageClass;
         private List<GetBucketTag> tags;
+        private GetBucketTlsConfig tlsConfig;
         public Builder() {}
         public Builder(GetBucketResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -248,19 +365,27 @@ public final class GetBucketResult {
     	      this.aclGrant = defaults.aclGrant;
     	      this.azRedundancy = defaults.azRedundancy;
     	      this.bucketType = defaults.bucketType;
+    	      this.corsRules = defaults.corsRules;
     	      this.creationDate = defaults.creationDate;
     	      this.enableVersionStatus = defaults.enableVersionStatus;
     	      this.extranetEndpoint = defaults.extranetEndpoint;
     	      this.id = defaults.id;
     	      this.intranetEndpoint = defaults.intranetEndpoint;
+    	      this.inventoryConfigurations = defaults.inventoryConfigurations;
+    	      this.kmsMasterKeyId = defaults.kmsMasterKeyId;
     	      this.lifecycleConfigs = defaults.lifecycleConfigs;
     	      this.location = defaults.location;
     	      this.name = defaults.name;
+    	      this.notificationRules = defaults.notificationRules;
     	      this.objectLockConfiguration = defaults.objectLockConfiguration;
     	      this.policy = defaults.policy;
     	      this.projectName = defaults.projectName;
+    	      this.realTimeLog = defaults.realTimeLog;
+    	      this.sseAlgorithm = defaults.sseAlgorithm;
+    	      this.status = defaults.status;
     	      this.storageClass = defaults.storageClass;
     	      this.tags = defaults.tags;
+    	      this.tlsConfig = defaults.tlsConfig;
         }
 
         @CustomType.Setter
@@ -294,6 +419,17 @@ public final class GetBucketResult {
             }
             this.bucketType = bucketType;
             return this;
+        }
+        @CustomType.Setter
+        public Builder corsRules(List<GetBucketCorsRule> corsRules) {
+            if (corsRules == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "corsRules");
+            }
+            this.corsRules = corsRules;
+            return this;
+        }
+        public Builder corsRules(GetBucketCorsRule... corsRules) {
+            return corsRules(List.of(corsRules));
         }
         @CustomType.Setter
         public Builder creationDate(String creationDate) {
@@ -336,6 +472,25 @@ public final class GetBucketResult {
             return this;
         }
         @CustomType.Setter
+        public Builder inventoryConfigurations(List<GetBucketInventoryConfiguration> inventoryConfigurations) {
+            if (inventoryConfigurations == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "inventoryConfigurations");
+            }
+            this.inventoryConfigurations = inventoryConfigurations;
+            return this;
+        }
+        public Builder inventoryConfigurations(GetBucketInventoryConfiguration... inventoryConfigurations) {
+            return inventoryConfigurations(List.of(inventoryConfigurations));
+        }
+        @CustomType.Setter
+        public Builder kmsMasterKeyId(String kmsMasterKeyId) {
+            if (kmsMasterKeyId == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "kmsMasterKeyId");
+            }
+            this.kmsMasterKeyId = kmsMasterKeyId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder lifecycleConfigs(List<GetBucketLifecycleConfig> lifecycleConfigs) {
             if (lifecycleConfigs == null) {
               throw new MissingRequiredPropertyException("GetBucketResult", "lifecycleConfigs");
@@ -363,6 +518,17 @@ public final class GetBucketResult {
             return this;
         }
         @CustomType.Setter
+        public Builder notificationRules(List<GetBucketNotificationRule> notificationRules) {
+            if (notificationRules == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "notificationRules");
+            }
+            this.notificationRules = notificationRules;
+            return this;
+        }
+        public Builder notificationRules(GetBucketNotificationRule... notificationRules) {
+            return notificationRules(List.of(notificationRules));
+        }
+        @CustomType.Setter
         public Builder objectLockConfiguration(GetBucketObjectLockConfiguration objectLockConfiguration) {
             if (objectLockConfiguration == null) {
               throw new MissingRequiredPropertyException("GetBucketResult", "objectLockConfiguration");
@@ -387,6 +553,30 @@ public final class GetBucketResult {
             return this;
         }
         @CustomType.Setter
+        public Builder realTimeLog(GetBucketRealTimeLog realTimeLog) {
+            if (realTimeLog == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "realTimeLog");
+            }
+            this.realTimeLog = realTimeLog;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder sseAlgorithm(String sseAlgorithm) {
+            if (sseAlgorithm == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "sseAlgorithm");
+            }
+            this.sseAlgorithm = sseAlgorithm;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder status(String status) {
+            if (status == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "status");
+            }
+            this.status = status;
+            return this;
+        }
+        @CustomType.Setter
         public Builder storageClass(String storageClass) {
             if (storageClass == null) {
               throw new MissingRequiredPropertyException("GetBucketResult", "storageClass");
@@ -405,25 +595,41 @@ public final class GetBucketResult {
         public Builder tags(GetBucketTag... tags) {
             return tags(List.of(tags));
         }
+        @CustomType.Setter
+        public Builder tlsConfig(GetBucketTlsConfig tlsConfig) {
+            if (tlsConfig == null) {
+              throw new MissingRequiredPropertyException("GetBucketResult", "tlsConfig");
+            }
+            this.tlsConfig = tlsConfig;
+            return this;
+        }
         public GetBucketResult build() {
             final var _resultValue = new GetBucketResult();
             _resultValue.acl = acl;
             _resultValue.aclGrant = aclGrant;
             _resultValue.azRedundancy = azRedundancy;
             _resultValue.bucketType = bucketType;
+            _resultValue.corsRules = corsRules;
             _resultValue.creationDate = creationDate;
             _resultValue.enableVersionStatus = enableVersionStatus;
             _resultValue.extranetEndpoint = extranetEndpoint;
             _resultValue.id = id;
             _resultValue.intranetEndpoint = intranetEndpoint;
+            _resultValue.inventoryConfigurations = inventoryConfigurations;
+            _resultValue.kmsMasterKeyId = kmsMasterKeyId;
             _resultValue.lifecycleConfigs = lifecycleConfigs;
             _resultValue.location = location;
             _resultValue.name = name;
+            _resultValue.notificationRules = notificationRules;
             _resultValue.objectLockConfiguration = objectLockConfiguration;
             _resultValue.policy = policy;
             _resultValue.projectName = projectName;
+            _resultValue.realTimeLog = realTimeLog;
+            _resultValue.sseAlgorithm = sseAlgorithm;
+            _resultValue.status = status;
             _resultValue.storageClass = storageClass;
             _resultValue.tags = tags;
+            _resultValue.tlsConfig = tlsConfig;
             return _resultValue;
         }
     }

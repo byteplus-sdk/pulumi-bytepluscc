@@ -29,9 +29,9 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cr.NewNameSpace(ctx, "NamespaceDemo", &cr.NameSpaceArgs{
-//				Registry: pulumi.String("test"),
-//				Name:     pulumi.String("testnamespace"),
-//				Project:  pulumi.String("default"),
+//				Registry:                     pulumi.String("demo-registry"),
+//				Name:                         pulumi.String("demo-namespace"),
+//				RepositoryDefaultAccessLevel: pulumi.String("Private"),
 //			})
 //			if err != nil {
 //				return err
@@ -58,6 +58,8 @@ type NameSpace struct {
 	Project pulumi.StringOutput `pulumi:"project"`
 	// Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 	Registry pulumi.StringOutput `pulumi:"registry"`
+	// Default access level for artifact repository, only set when creating a namespace
+	RepositoryDefaultAccessLevel pulumi.StringOutput `pulumi:"repositoryDefaultAccessLevel"`
 }
 
 // NewNameSpace registers a new resource with the given unique name, arguments, and options.
@@ -104,6 +106,8 @@ type nameSpaceState struct {
 	Project *string `pulumi:"project"`
 	// Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 	Registry *string `pulumi:"registry"`
+	// Default access level for artifact repository, only set when creating a namespace
+	RepositoryDefaultAccessLevel *string `pulumi:"repositoryDefaultAccessLevel"`
 }
 
 type NameSpaceState struct {
@@ -115,6 +119,8 @@ type NameSpaceState struct {
 	Project pulumi.StringPtrInput
 	// Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 	Registry pulumi.StringPtrInput
+	// Default access level for artifact repository, only set when creating a namespace
+	RepositoryDefaultAccessLevel pulumi.StringPtrInput
 }
 
 func (NameSpaceState) ElementType() reflect.Type {
@@ -128,6 +134,8 @@ type nameSpaceArgs struct {
 	Project *string `pulumi:"project"`
 	// Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 	Registry string `pulumi:"registry"`
+	// Default access level for artifact repository, only set when creating a namespace
+	RepositoryDefaultAccessLevel *string `pulumi:"repositoryDefaultAccessLevel"`
 }
 
 // The set of arguments for constructing a NameSpace resource.
@@ -138,6 +146,8 @@ type NameSpaceArgs struct {
 	Project pulumi.StringPtrInput
 	// Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 	Registry pulumi.StringInput
+	// Default access level for artifact repository, only set when creating a namespace
+	RepositoryDefaultAccessLevel pulumi.StringPtrInput
 }
 
 func (NameSpaceArgs) ElementType() reflect.Type {
@@ -245,6 +255,11 @@ func (o NameSpaceOutput) Project() pulumi.StringOutput {
 // Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 func (o NameSpaceOutput) Registry() pulumi.StringOutput {
 	return o.ApplyT(func(v *NameSpace) pulumi.StringOutput { return v.Registry }).(pulumi.StringOutput)
+}
+
+// Default access level for artifact repository, only set when creating a namespace
+func (o NameSpaceOutput) RepositoryDefaultAccessLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v *NameSpace) pulumi.StringOutput { return v.RepositoryDefaultAccessLevel }).(pulumi.StringOutput)
 }
 
 type NameSpaceArrayOutput struct{ *pulumi.OutputState }

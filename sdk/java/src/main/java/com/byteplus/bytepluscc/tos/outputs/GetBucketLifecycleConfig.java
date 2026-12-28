@@ -38,6 +38,10 @@ public final class GetBucketLifecycleConfig {
      * 
      */
     private String lifecycleRuleId;
+    /**
+     * @return Expiration and deletion configuration for historical version objects
+     * 
+     */
     private GetBucketLifecycleConfigNoCurrentVersionExpiration noCurrentVersionExpiration;
     /**
      * @return Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
@@ -94,6 +98,10 @@ public final class GetBucketLifecycleConfig {
     public String lifecycleRuleId() {
         return this.lifecycleRuleId;
     }
+    /**
+     * @return Expiration and deletion configuration for historical version objects
+     * 
+     */
     public GetBucketLifecycleConfigNoCurrentVersionExpiration noCurrentVersionExpiration() {
         return this.noCurrentVersionExpiration;
     }

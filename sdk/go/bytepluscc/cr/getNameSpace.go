@@ -40,6 +40,8 @@ type LookupNameSpaceResult struct {
 	Project string `pulumi:"project"`
 	// Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 	Registry string `pulumi:"registry"`
+	// Default access level for artifact repository, only set when creating a namespace
+	RepositoryDefaultAccessLevel string `pulumi:"repositoryDefaultAccessLevel"`
 }
 
 func LookupNameSpaceOutput(ctx *pulumi.Context, args LookupNameSpaceOutputArgs, opts ...pulumi.InvokeOption) LookupNameSpaceResultOutput {
@@ -99,6 +101,11 @@ func (o LookupNameSpaceResultOutput) Project() pulumi.StringOutput {
 // Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
 func (o LookupNameSpaceResultOutput) Registry() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNameSpaceResult) string { return v.Registry }).(pulumi.StringOutput)
+}
+
+// Default access level for artifact repository, only set when creating a namespace
+func (o LookupNameSpaceResultOutput) RepositoryDefaultAccessLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNameSpaceResult) string { return v.RepositoryDefaultAccessLevel }).(pulumi.StringOutput)
 }
 
 func init() {

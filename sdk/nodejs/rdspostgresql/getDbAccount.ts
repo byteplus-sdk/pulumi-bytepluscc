@@ -41,6 +41,10 @@ export interface GetDbAccountResult {
      */
     readonly accountPrivileges: string;
     /**
+     * Account Status. Unavailable: Not Available. Available: Available.
+     */
+    readonly accountStatus: string;
+    /**
      * Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
      */
     readonly accountType: string;

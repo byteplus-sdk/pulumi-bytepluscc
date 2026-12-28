@@ -36,6 +36,8 @@ type LookupDbAccountResult struct {
 	AccountPassword string `pulumi:"accountPassword"`
 	// Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
 	AccountPrivileges string `pulumi:"accountPrivileges"`
+	// Account Status. Unavailable: Not Available. Available: Available.
+	AccountStatus string `pulumi:"accountStatus"`
 	// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
 	AccountType string `pulumi:"accountType"`
 	// Uniquely identifies the resource.
@@ -93,6 +95,11 @@ func (o LookupDbAccountResultOutput) AccountPassword() pulumi.StringOutput {
 // Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
 func (o LookupDbAccountResultOutput) AccountPrivileges() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbAccountResult) string { return v.AccountPrivileges }).(pulumi.StringOutput)
+}
+
+// Account Status. Unavailable: Not Available. Available: Available.
+func (o LookupDbAccountResultOutput) AccountStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDbAccountResult) string { return v.AccountStatus }).(pulumi.StringOutput)
 }
 
 // Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.

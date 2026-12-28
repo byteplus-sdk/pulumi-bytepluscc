@@ -27,7 +27,7 @@ class GetBucketResult:
     """
     A collection of values returned by getBucket.
     """
-    def __init__(__self__, acl=None, acl_grant=None, az_redundancy=None, bucket_type=None, creation_date=None, enable_version_status=None, extranet_endpoint=None, id=None, intranet_endpoint=None, lifecycle_configs=None, location=None, name=None, object_lock_configuration=None, policy=None, project_name=None, storage_class=None, tags=None):
+    def __init__(__self__, acl=None, acl_grant=None, az_redundancy=None, bucket_type=None, cors_rules=None, creation_date=None, enable_version_status=None, extranet_endpoint=None, id=None, intranet_endpoint=None, inventory_configurations=None, kms_master_key_id=None, lifecycle_configs=None, location=None, name=None, notification_rules=None, object_lock_configuration=None, policy=None, project_name=None, real_time_log=None, sse_algorithm=None, status=None, storage_class=None, tags=None, tls_config=None):
         if acl and not isinstance(acl, dict):
             raise TypeError("Expected argument 'acl' to be a dict")
         pulumi.set(__self__, "acl", acl)
@@ -40,6 +40,9 @@ class GetBucketResult:
         if bucket_type and not isinstance(bucket_type, str):
             raise TypeError("Expected argument 'bucket_type' to be a str")
         pulumi.set(__self__, "bucket_type", bucket_type)
+        if cors_rules and not isinstance(cors_rules, list):
+            raise TypeError("Expected argument 'cors_rules' to be a list")
+        pulumi.set(__self__, "cors_rules", cors_rules)
         if creation_date and not isinstance(creation_date, str):
             raise TypeError("Expected argument 'creation_date' to be a str")
         pulumi.set(__self__, "creation_date", creation_date)
@@ -55,6 +58,12 @@ class GetBucketResult:
         if intranet_endpoint and not isinstance(intranet_endpoint, str):
             raise TypeError("Expected argument 'intranet_endpoint' to be a str")
         pulumi.set(__self__, "intranet_endpoint", intranet_endpoint)
+        if inventory_configurations and not isinstance(inventory_configurations, list):
+            raise TypeError("Expected argument 'inventory_configurations' to be a list")
+        pulumi.set(__self__, "inventory_configurations", inventory_configurations)
+        if kms_master_key_id and not isinstance(kms_master_key_id, str):
+            raise TypeError("Expected argument 'kms_master_key_id' to be a str")
+        pulumi.set(__self__, "kms_master_key_id", kms_master_key_id)
         if lifecycle_configs and not isinstance(lifecycle_configs, list):
             raise TypeError("Expected argument 'lifecycle_configs' to be a list")
         pulumi.set(__self__, "lifecycle_configs", lifecycle_configs)
@@ -64,6 +73,9 @@ class GetBucketResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if notification_rules and not isinstance(notification_rules, list):
+            raise TypeError("Expected argument 'notification_rules' to be a list")
+        pulumi.set(__self__, "notification_rules", notification_rules)
         if object_lock_configuration and not isinstance(object_lock_configuration, dict):
             raise TypeError("Expected argument 'object_lock_configuration' to be a dict")
         pulumi.set(__self__, "object_lock_configuration", object_lock_configuration)
@@ -73,12 +85,24 @@ class GetBucketResult:
         if project_name and not isinstance(project_name, str):
             raise TypeError("Expected argument 'project_name' to be a str")
         pulumi.set(__self__, "project_name", project_name)
+        if real_time_log and not isinstance(real_time_log, dict):
+            raise TypeError("Expected argument 'real_time_log' to be a dict")
+        pulumi.set(__self__, "real_time_log", real_time_log)
+        if sse_algorithm and not isinstance(sse_algorithm, str):
+            raise TypeError("Expected argument 'sse_algorithm' to be a str")
+        pulumi.set(__self__, "sse_algorithm", sse_algorithm)
+        if status and not isinstance(status, str):
+            raise TypeError("Expected argument 'status' to be a str")
+        pulumi.set(__self__, "status", status)
         if storage_class and not isinstance(storage_class, str):
             raise TypeError("Expected argument 'storage_class' to be a str")
         pulumi.set(__self__, "storage_class", storage_class)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
+        if tls_config and not isinstance(tls_config, dict):
+            raise TypeError("Expected argument 'tls_config' to be a dict")
+        pulumi.set(__self__, "tls_config", tls_config)
 
     @_builtins.property
     @pulumi.getter
@@ -91,6 +115,9 @@ class GetBucketResult:
     @_builtins.property
     @pulumi.getter(name="aclGrant")
     def acl_grant(self) -> 'outputs.GetBucketAclGrantResult':
+        """
+        Access control grant configuration for the bucket
+        """
         return pulumi.get(self, "acl_grant")
 
     @_builtins.property
@@ -108,6 +135,14 @@ class GetBucketResult:
         Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
         """
         return pulumi.get(self, "bucket_type")
+
+    @_builtins.property
+    @pulumi.getter(name="corsRules")
+    def cors_rules(self) -> Sequence['outputs.GetBucketCorsRuleResult']:
+        """
+        Bucket cross-origin access rules
+        """
+        return pulumi.get(self, "cors_rules")
 
     @_builtins.property
     @pulumi.getter(name="creationDate")
@@ -150,6 +185,22 @@ class GetBucketResult:
         return pulumi.get(self, "intranet_endpoint")
 
     @_builtins.property
+    @pulumi.getter(name="inventoryConfigurations")
+    def inventory_configurations(self) -> Sequence['outputs.GetBucketInventoryConfigurationResult']:
+        """
+        All inventory configurations for the bucket
+        """
+        return pulumi.get(self, "inventory_configurations")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsMasterKeyId")
+    def kms_master_key_id(self) -> _builtins.str:
+        """
+        KMS master key ID used for default server-side encryption of the bucket
+        """
+        return pulumi.get(self, "kms_master_key_id")
+
+    @_builtins.property
     @pulumi.getter(name="lifecycleConfigs")
     def lifecycle_configs(self) -> Sequence['outputs.GetBucketLifecycleConfigResult']:
         """
@@ -172,6 +223,14 @@ class GetBucketResult:
         Bucket name
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="notificationRules")
+    def notification_rules(self) -> Sequence['outputs.GetBucketNotificationRuleResult']:
+        """
+        Bucket event notification rules
+        """
+        return pulumi.get(self, "notification_rules")
 
     @_builtins.property
     @pulumi.getter(name="objectLockConfiguration")
@@ -198,6 +257,30 @@ class GetBucketResult:
         return pulumi.get(self, "project_name")
 
     @_builtins.property
+    @pulumi.getter(name="realTimeLog")
+    def real_time_log(self) -> 'outputs.GetBucketRealTimeLogResult':
+        """
+        Bucket real-time log analysis configuration
+        """
+        return pulumi.get(self, "real_time_log")
+
+    @_builtins.property
+    @pulumi.getter(name="sseAlgorithm")
+    def sse_algorithm(self) -> _builtins.str:
+        """
+        Default server-side encryption algorithm for the bucket
+        """
+        return pulumi.get(self, "sse_algorithm")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Bucket access tracking status
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> _builtins.str:
         """
@@ -213,6 +296,14 @@ class GetBucketResult:
         """
         return pulumi.get(self, "tags")
 
+    @_builtins.property
+    @pulumi.getter(name="tlsConfig")
+    def tls_config(self) -> 'outputs.GetBucketTlsConfigResult':
+        """
+        Bucket TLS version configuration feature.
+        """
+        return pulumi.get(self, "tls_config")
+
 
 class AwaitableGetBucketResult(GetBucketResult):
     # pylint: disable=using-constant-test
@@ -224,19 +315,27 @@ class AwaitableGetBucketResult(GetBucketResult):
             acl_grant=self.acl_grant,
             az_redundancy=self.az_redundancy,
             bucket_type=self.bucket_type,
+            cors_rules=self.cors_rules,
             creation_date=self.creation_date,
             enable_version_status=self.enable_version_status,
             extranet_endpoint=self.extranet_endpoint,
             id=self.id,
             intranet_endpoint=self.intranet_endpoint,
+            inventory_configurations=self.inventory_configurations,
+            kms_master_key_id=self.kms_master_key_id,
             lifecycle_configs=self.lifecycle_configs,
             location=self.location,
             name=self.name,
+            notification_rules=self.notification_rules,
             object_lock_configuration=self.object_lock_configuration,
             policy=self.policy,
             project_name=self.project_name,
+            real_time_log=self.real_time_log,
+            sse_algorithm=self.sse_algorithm,
+            status=self.status,
             storage_class=self.storage_class,
-            tags=self.tags)
+            tags=self.tags,
+            tls_config=self.tls_config)
 
 
 def get_bucket(id: Optional[_builtins.str] = None,
@@ -257,19 +356,27 @@ def get_bucket(id: Optional[_builtins.str] = None,
         acl_grant=pulumi.get(__ret__, 'acl_grant'),
         az_redundancy=pulumi.get(__ret__, 'az_redundancy'),
         bucket_type=pulumi.get(__ret__, 'bucket_type'),
+        cors_rules=pulumi.get(__ret__, 'cors_rules'),
         creation_date=pulumi.get(__ret__, 'creation_date'),
         enable_version_status=pulumi.get(__ret__, 'enable_version_status'),
         extranet_endpoint=pulumi.get(__ret__, 'extranet_endpoint'),
         id=pulumi.get(__ret__, 'id'),
         intranet_endpoint=pulumi.get(__ret__, 'intranet_endpoint'),
+        inventory_configurations=pulumi.get(__ret__, 'inventory_configurations'),
+        kms_master_key_id=pulumi.get(__ret__, 'kms_master_key_id'),
         lifecycle_configs=pulumi.get(__ret__, 'lifecycle_configs'),
         location=pulumi.get(__ret__, 'location'),
         name=pulumi.get(__ret__, 'name'),
+        notification_rules=pulumi.get(__ret__, 'notification_rules'),
         object_lock_configuration=pulumi.get(__ret__, 'object_lock_configuration'),
         policy=pulumi.get(__ret__, 'policy'),
         project_name=pulumi.get(__ret__, 'project_name'),
+        real_time_log=pulumi.get(__ret__, 'real_time_log'),
+        sse_algorithm=pulumi.get(__ret__, 'sse_algorithm'),
+        status=pulumi.get(__ret__, 'status'),
         storage_class=pulumi.get(__ret__, 'storage_class'),
-        tags=pulumi.get(__ret__, 'tags'))
+        tags=pulumi.get(__ret__, 'tags'),
+        tls_config=pulumi.get(__ret__, 'tls_config'))
 def get_bucket_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketResult]:
     """
@@ -287,16 +394,24 @@ def get_bucket_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         acl_grant=pulumi.get(__response__, 'acl_grant'),
         az_redundancy=pulumi.get(__response__, 'az_redundancy'),
         bucket_type=pulumi.get(__response__, 'bucket_type'),
+        cors_rules=pulumi.get(__response__, 'cors_rules'),
         creation_date=pulumi.get(__response__, 'creation_date'),
         enable_version_status=pulumi.get(__response__, 'enable_version_status'),
         extranet_endpoint=pulumi.get(__response__, 'extranet_endpoint'),
         id=pulumi.get(__response__, 'id'),
         intranet_endpoint=pulumi.get(__response__, 'intranet_endpoint'),
+        inventory_configurations=pulumi.get(__response__, 'inventory_configurations'),
+        kms_master_key_id=pulumi.get(__response__, 'kms_master_key_id'),
         lifecycle_configs=pulumi.get(__response__, 'lifecycle_configs'),
         location=pulumi.get(__response__, 'location'),
         name=pulumi.get(__response__, 'name'),
+        notification_rules=pulumi.get(__response__, 'notification_rules'),
         object_lock_configuration=pulumi.get(__response__, 'object_lock_configuration'),
         policy=pulumi.get(__response__, 'policy'),
         project_name=pulumi.get(__response__, 'project_name'),
+        real_time_log=pulumi.get(__response__, 'real_time_log'),
+        sse_algorithm=pulumi.get(__response__, 'sse_algorithm'),
+        status=pulumi.get(__response__, 'status'),
         storage_class=pulumi.get(__response__, 'storage_class'),
-        tags=pulumi.get(__response__, 'tags')))
+        tags=pulumi.get(__response__, 'tags'),
+        tls_config=pulumi.get(__response__, 'tls_config')))

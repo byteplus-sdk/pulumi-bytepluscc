@@ -62,6 +62,21 @@ public final class DbAccountState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Account Status. Unavailable: Not Available. Available: Available.
+     * 
+     */
+    @Import(name="accountStatus")
+    private @Nullable Output<String> accountStatus;
+
+    /**
+     * @return Account Status. Unavailable: Not Available. Available: Available.
+     * 
+     */
+    public Optional<Output<String>> accountStatus() {
+        return Optional.ofNullable(this.accountStatus);
+    }
+
+    /**
      * Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
      * 
      */
@@ -112,6 +127,7 @@ public final class DbAccountState extends com.pulumi.resources.ResourceArgs {
         this.accountName = $.accountName;
         this.accountPassword = $.accountPassword;
         this.accountPrivileges = $.accountPrivileges;
+        this.accountStatus = $.accountStatus;
         this.accountType = $.accountType;
         this.instanceId = $.instanceId;
         this.notAllowPrivileges = $.notAllowPrivileges;
@@ -196,6 +212,27 @@ public final class DbAccountState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder accountPrivileges(String accountPrivileges) {
             return accountPrivileges(Output.of(accountPrivileges));
+        }
+
+        /**
+         * @param accountStatus Account Status. Unavailable: Not Available. Available: Available.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountStatus(@Nullable Output<String> accountStatus) {
+            $.accountStatus = accountStatus;
+            return this;
+        }
+
+        /**
+         * @param accountStatus Account Status. Unavailable: Not Available. Available: Available.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountStatus(String accountStatus) {
+            return accountStatus(Output.of(accountStatus));
         }
 
         /**

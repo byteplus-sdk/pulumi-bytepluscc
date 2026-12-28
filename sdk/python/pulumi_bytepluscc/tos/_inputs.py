@@ -23,6 +23,20 @@ __all__ = [
     'BucketAclOwnerArgsDict',
     'BucketCorsCorsRuleArgs',
     'BucketCorsCorsRuleArgsDict',
+    'BucketCorsRuleArgs',
+    'BucketCorsRuleArgsDict',
+    'BucketInventoryConfigurationArgs',
+    'BucketInventoryConfigurationArgsDict',
+    'BucketInventoryConfigurationDestinationArgs',
+    'BucketInventoryConfigurationDestinationArgsDict',
+    'BucketInventoryConfigurationDestinationTosBucketDestinationArgs',
+    'BucketInventoryConfigurationDestinationTosBucketDestinationArgsDict',
+    'BucketInventoryConfigurationFilterArgs',
+    'BucketInventoryConfigurationFilterArgsDict',
+    'BucketInventoryConfigurationOptionalFieldsArgs',
+    'BucketInventoryConfigurationOptionalFieldsArgsDict',
+    'BucketInventoryConfigurationScheduleArgs',
+    'BucketInventoryConfigurationScheduleArgsDict',
     'BucketInventoryDestinationArgs',
     'BucketInventoryDestinationArgsDict',
     'BucketInventoryDestinationTosBucketDestinationArgs',
@@ -101,12 +115,30 @@ __all__ = [
     'BucketNotificationNotificationRuleFilterTosKeyArgsDict',
     'BucketNotificationNotificationRuleFilterTosKeyFilterRuleArgs',
     'BucketNotificationNotificationRuleFilterTosKeyFilterRuleArgsDict',
+    'BucketNotificationRuleArgs',
+    'BucketNotificationRuleArgsDict',
+    'BucketNotificationRuleDestinationArgs',
+    'BucketNotificationRuleDestinationArgsDict',
+    'BucketNotificationRuleDestinationKafkaArgs',
+    'BucketNotificationRuleDestinationKafkaArgsDict',
+    'BucketNotificationRuleDestinationRocketMqArgs',
+    'BucketNotificationRuleDestinationRocketMqArgsDict',
+    'BucketNotificationRuleDestinationVeFaaArgs',
+    'BucketNotificationRuleDestinationVeFaaArgsDict',
+    'BucketNotificationRuleFilterArgs',
+    'BucketNotificationRuleFilterArgsDict',
+    'BucketNotificationRuleFilterTosKeyArgs',
+    'BucketNotificationRuleFilterTosKeyArgsDict',
+    'BucketNotificationRuleFilterTosKeyFilterRuleArgs',
+    'BucketNotificationRuleFilterTosKeyFilterRuleArgsDict',
     'BucketObjectLockConfigurationArgs',
     'BucketObjectLockConfigurationArgsDict',
     'BucketObjectLockConfigurationRuleArgs',
     'BucketObjectLockConfigurationRuleArgsDict',
     'BucketObjectLockConfigurationRuleDefaultRetentionArgs',
     'BucketObjectLockConfigurationRuleDefaultRetentionArgsDict',
+    'BucketRealTimeLogArgs',
+    'BucketRealTimeLogArgsDict',
     'BucketRealtimeLogRealTimeLogArgs',
     'BucketRealtimeLogRealTimeLogArgsDict',
     'BucketReplicationRuleArgs',
@@ -119,6 +151,8 @@ __all__ = [
     'BucketReplicationRuleProgressArgsDict',
     'BucketTagArgs',
     'BucketTagArgsDict',
+    'BucketTlsConfigArgs',
+    'BucketTlsConfigArgsDict',
     'BucketWebsiteErrorDocumentArgs',
     'BucketWebsiteErrorDocumentArgsDict',
     'BucketWebsiteIndexDocumentArgs',
@@ -518,6 +552,529 @@ class BucketCorsCorsRuleArgs:
         pulumi.set(self, "response_vary", value)
 
 
+class BucketCorsRuleArgsDict(TypedDict):
+    allowed_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Request headers allowed in cross-origin requests
+    """
+    allowed_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Allowed cross-origin request methods
+    """
+    allowed_origins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Allowed origins for cross-origin requests
+    """
+    expose_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    CORS response headers allowed for client access
+    """
+    max_age_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Time for client to cache OPTIONS preflight request results, in seconds
+    """
+    response_vary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to return the Vary: Origin response header
+    """
+
+@pulumi.input_type
+class BucketCorsRuleArgs:
+    def __init__(__self__, *,
+                 allowed_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 expose_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_age_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 response_vary: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_headers: Request headers allowed in cross-origin requests
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_methods: Allowed cross-origin request methods
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: Allowed origins for cross-origin requests
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] expose_headers: CORS response headers allowed for client access
+        :param pulumi.Input[_builtins.int] max_age_seconds: Time for client to cache OPTIONS preflight request results, in seconds
+        :param pulumi.Input[_builtins.bool] response_vary: Whether to return the Vary: Origin response header
+        """
+        if allowed_headers is not None:
+            pulumi.set(__self__, "allowed_headers", allowed_headers)
+        if allowed_methods is not None:
+            pulumi.set(__self__, "allowed_methods", allowed_methods)
+        if allowed_origins is not None:
+            pulumi.set(__self__, "allowed_origins", allowed_origins)
+        if expose_headers is not None:
+            pulumi.set(__self__, "expose_headers", expose_headers)
+        if max_age_seconds is not None:
+            pulumi.set(__self__, "max_age_seconds", max_age_seconds)
+        if response_vary is not None:
+            pulumi.set(__self__, "response_vary", response_vary)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedHeaders")
+    def allowed_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Request headers allowed in cross-origin requests
+        """
+        return pulumi.get(self, "allowed_headers")
+
+    @allowed_headers.setter
+    def allowed_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedMethods")
+    def allowed_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Allowed cross-origin request methods
+        """
+        return pulumi.get(self, "allowed_methods")
+
+    @allowed_methods.setter
+    def allowed_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_methods", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedOrigins")
+    def allowed_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Allowed origins for cross-origin requests
+        """
+        return pulumi.get(self, "allowed_origins")
+
+    @allowed_origins.setter
+    def allowed_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_origins", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exposeHeaders")
+    def expose_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        CORS response headers allowed for client access
+        """
+        return pulumi.get(self, "expose_headers")
+
+    @expose_headers.setter
+    def expose_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "expose_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxAgeSeconds")
+    def max_age_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Time for client to cache OPTIONS preflight request results, in seconds
+        """
+        return pulumi.get(self, "max_age_seconds")
+
+    @max_age_seconds.setter
+    def max_age_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_age_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseVary")
+    def response_vary(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to return the Vary: Origin response header
+        """
+        return pulumi.get(self, "response_vary")
+
+    @response_vary.setter
+    def response_vary(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "response_vary", value)
+
+
+class BucketInventoryConfigurationArgsDict(TypedDict):
+    destination: NotRequired[pulumi.Input[Optional['BucketInventoryConfigurationDestinationArgsDict']]]
+    """
+    Storage target for inventory files
+    """
+    filter: NotRequired[pulumi.Input[Optional['BucketInventoryConfigurationFilterArgsDict']]]
+    """
+    Filter conditions for inventory objects
+    """
+    included_object_versions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Exported object versions. All: all versions; Current: current version
+    """
+    inventory_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Inventory name for the bucket, unique within the current bucket
+    """
+    is_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable this bucket inventory configuration
+    """
+    is_un_compressed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether inventory files are not compressed
+    """
+    optional_fields: NotRequired[pulumi.Input[Optional['BucketInventoryConfigurationOptionalFieldsArgsDict']]]
+    """
+    Additional object attributes exported in inventory files
+    """
+    schedule: NotRequired[pulumi.Input[Optional['BucketInventoryConfigurationScheduleArgsDict']]]
+    """
+    Export interval for inventory files
+    """
+
+@pulumi.input_type
+class BucketInventoryConfigurationArgs:
+    def __init__(__self__, *,
+                 destination: pulumi.Input[Optional['BucketInventoryConfigurationDestinationArgs']] = None,
+                 filter: pulumi.Input[Optional['BucketInventoryConfigurationFilterArgs']] = None,
+                 included_object_versions: pulumi.Input[Optional[_builtins.str]] = None,
+                 inventory_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_un_compressed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 optional_fields: pulumi.Input[Optional['BucketInventoryConfigurationOptionalFieldsArgs']] = None,
+                 schedule: pulumi.Input[Optional['BucketInventoryConfigurationScheduleArgs']] = None):
+        """
+        :param pulumi.Input['BucketInventoryConfigurationDestinationArgs'] destination: Storage target for inventory files
+        :param pulumi.Input['BucketInventoryConfigurationFilterArgs'] filter: Filter conditions for inventory objects
+        :param pulumi.Input[_builtins.str] included_object_versions: Exported object versions. All: all versions; Current: current version
+        :param pulumi.Input[_builtins.str] inventory_id: Inventory name for the bucket, unique within the current bucket
+        :param pulumi.Input[_builtins.bool] is_enabled: Whether to enable this bucket inventory configuration
+        :param pulumi.Input[_builtins.bool] is_un_compressed: Whether inventory files are not compressed
+        :param pulumi.Input['BucketInventoryConfigurationOptionalFieldsArgs'] optional_fields: Additional object attributes exported in inventory files
+        :param pulumi.Input['BucketInventoryConfigurationScheduleArgs'] schedule: Export interval for inventory files
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if filter is not None:
+            pulumi.set(__self__, "filter", filter)
+        if included_object_versions is not None:
+            pulumi.set(__self__, "included_object_versions", included_object_versions)
+        if inventory_id is not None:
+            pulumi.set(__self__, "inventory_id", inventory_id)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if is_un_compressed is not None:
+            pulumi.set(__self__, "is_un_compressed", is_un_compressed)
+        if optional_fields is not None:
+            pulumi.set(__self__, "optional_fields", optional_fields)
+        if schedule is not None:
+            pulumi.set(__self__, "schedule", schedule)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> pulumi.Input[Optional['BucketInventoryConfigurationDestinationArgs']]:
+        """
+        Storage target for inventory files
+        """
+        return pulumi.get(self, "destination")
+
+    @destination.setter
+    def destination(self, value: pulumi.Input[Optional['BucketInventoryConfigurationDestinationArgs']]):
+        pulumi.set(self, "destination", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> pulumi.Input[Optional['BucketInventoryConfigurationFilterArgs']]:
+        """
+        Filter conditions for inventory objects
+        """
+        return pulumi.get(self, "filter")
+
+    @filter.setter
+    def filter(self, value: pulumi.Input[Optional['BucketInventoryConfigurationFilterArgs']]):
+        pulumi.set(self, "filter", value)
+
+    @_builtins.property
+    @pulumi.getter(name="includedObjectVersions")
+    def included_object_versions(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Exported object versions. All: all versions; Current: current version
+        """
+        return pulumi.get(self, "included_object_versions")
+
+    @included_object_versions.setter
+    def included_object_versions(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "included_object_versions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inventoryId")
+    def inventory_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Inventory name for the bucket, unique within the current bucket
+        """
+        return pulumi.get(self, "inventory_id")
+
+    @inventory_id.setter
+    def inventory_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "inventory_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable this bucket inventory configuration
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @is_enabled.setter
+    def is_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isUnCompressed")
+    def is_un_compressed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether inventory files are not compressed
+        """
+        return pulumi.get(self, "is_un_compressed")
+
+    @is_un_compressed.setter
+    def is_un_compressed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_un_compressed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="optionalFields")
+    def optional_fields(self) -> pulumi.Input[Optional['BucketInventoryConfigurationOptionalFieldsArgs']]:
+        """
+        Additional object attributes exported in inventory files
+        """
+        return pulumi.get(self, "optional_fields")
+
+    @optional_fields.setter
+    def optional_fields(self, value: pulumi.Input[Optional['BucketInventoryConfigurationOptionalFieldsArgs']]):
+        pulumi.set(self, "optional_fields", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schedule(self) -> pulumi.Input[Optional['BucketInventoryConfigurationScheduleArgs']]:
+        """
+        Export interval for inventory files
+        """
+        return pulumi.get(self, "schedule")
+
+    @schedule.setter
+    def schedule(self, value: pulumi.Input[Optional['BucketInventoryConfigurationScheduleArgs']]):
+        pulumi.set(self, "schedule", value)
+
+
+class BucketInventoryConfigurationDestinationArgsDict(TypedDict):
+    tos_bucket_destination: NotRequired[pulumi.Input[Optional['BucketInventoryConfigurationDestinationTosBucketDestinationArgsDict']]]
+    """
+    TOS bucket and file configuration for saving inventory files
+    """
+
+@pulumi.input_type
+class BucketInventoryConfigurationDestinationArgs:
+    def __init__(__self__, *,
+                 tos_bucket_destination: pulumi.Input[Optional['BucketInventoryConfigurationDestinationTosBucketDestinationArgs']] = None):
+        """
+        :param pulumi.Input['BucketInventoryConfigurationDestinationTosBucketDestinationArgs'] tos_bucket_destination: TOS bucket and file configuration for saving inventory files
+        """
+        if tos_bucket_destination is not None:
+            pulumi.set(__self__, "tos_bucket_destination", tos_bucket_destination)
+
+    @_builtins.property
+    @pulumi.getter(name="tosBucketDestination")
+    def tos_bucket_destination(self) -> pulumi.Input[Optional['BucketInventoryConfigurationDestinationTosBucketDestinationArgs']]:
+        """
+        TOS bucket and file configuration for saving inventory files
+        """
+        return pulumi.get(self, "tos_bucket_destination")
+
+    @tos_bucket_destination.setter
+    def tos_bucket_destination(self, value: pulumi.Input[Optional['BucketInventoryConfigurationDestinationTosBucketDestinationArgs']]):
+        pulumi.set(self, "tos_bucket_destination", value)
+
+
+class BucketInventoryConfigurationDestinationTosBucketDestinationArgsDict(TypedDict):
+    account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Account ID of the target bucket owner
+    """
+    bucket: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Destination bucket for saving inventory files
+    """
+    format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Inventory file format, such as CSV
+    """
+    prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Storage path prefix for inventory files in the target bucket
+    """
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+    """
+
+@pulumi.input_type
+class BucketInventoryConfigurationDestinationTosBucketDestinationArgs:
+    def __init__(__self__, *,
+                 account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 format: pulumi.Input[Optional[_builtins.str]] = None,
+                 prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] account_id: Account ID of the target bucket owner
+        :param pulumi.Input[_builtins.str] bucket: Destination bucket for saving inventory files
+        :param pulumi.Input[_builtins.str] format: Inventory file format, such as CSV
+        :param pulumi.Input[_builtins.str] prefix: Storage path prefix for inventory files in the target bucket
+        :param pulumi.Input[_builtins.str] role: Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+        """
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+        if bucket is not None:
+            pulumi.set(__self__, "bucket", bucket)
+        if format is not None:
+            pulumi.set(__self__, "format", format)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Account ID of the target bucket owner
+        """
+        return pulumi.get(self, "account_id")
+
+    @account_id.setter
+    def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Destination bucket for saving inventory files
+        """
+        return pulumi.get(self, "bucket")
+
+    @bucket.setter
+    def bucket(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Inventory file format, such as CSV
+        """
+        return pulumi.get(self, "format")
+
+    @format.setter
+    def format(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "format", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Storage path prefix for inventory files in the target bucket
+        """
+        return pulumi.get(self, "prefix")
+
+    @prefix.setter
+    def prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "prefix", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+
+class BucketInventoryConfigurationFilterArgsDict(TypedDict):
+    prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name prefix for exported objects; if not set, exports all objects in the bucket
+    """
+
+@pulumi.input_type
+class BucketInventoryConfigurationFilterArgs:
+    def __init__(__self__, *,
+                 prefix: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] prefix: Name prefix for exported objects; if not set, exports all objects in the bucket
+        """
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name prefix for exported objects; if not set, exports all objects in the bucket
+        """
+        return pulumi.get(self, "prefix")
+
+    @prefix.setter
+    def prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "prefix", value)
+
+
+class BucketInventoryConfigurationOptionalFieldsArgsDict(TypedDict):
+    fields: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+    """
+
+@pulumi.input_type
+class BucketInventoryConfigurationOptionalFieldsArgs:
+    def __init__(__self__, *,
+                 fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fields: List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+        """
+        if fields is not None:
+            pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+        """
+        return pulumi.get(self, "fields")
+
+    @fields.setter
+    def fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "fields", value)
+
+
+class BucketInventoryConfigurationScheduleArgsDict(TypedDict):
+    frequency: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Export interval. Daily: every day; Weekly: every week; Once: one-time export
+    """
+
+@pulumi.input_type
+class BucketInventoryConfigurationScheduleArgs:
+    def __init__(__self__, *,
+                 frequency: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] frequency: Export interval. Daily: every day; Weekly: every week; Once: one-time export
+        """
+        if frequency is not None:
+            pulumi.set(__self__, "frequency", frequency)
+
+    @_builtins.property
+    @pulumi.getter
+    def frequency(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Export interval. Daily: every day; Weekly: every week; Once: one-time export
+        """
+        return pulumi.get(self, "frequency")
+
+    @frequency.setter
+    def frequency(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "frequency", value)
+
+
 class BucketInventoryDestinationArgsDict(TypedDict):
     tos_bucket_destination: NotRequired[pulumi.Input[Optional['BucketInventoryDestinationTosBucketDestinationArgsDict']]]
     """
@@ -761,6 +1318,9 @@ class BucketLifecycleConfigArgsDict(TypedDict):
     Rule ID
     """
     no_current_version_expiration: NotRequired[pulumi.Input[Optional['BucketLifecycleConfigNoCurrentVersionExpirationArgsDict']]]
+    """
+    Expiration and deletion configuration for historical version objects
+    """
     non_current_version_transitions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BucketLifecycleConfigNonCurrentVersionTransitionArgsDict']]]]]
     """
     Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
@@ -803,6 +1363,7 @@ class BucketLifecycleConfigArgs:
         :param pulumi.Input['BucketLifecycleConfigExpirationArgs'] expiration: Expiration attribute for deleting the latest version object in the lifecycle rule based on last modified time
         :param pulumi.Input['BucketLifecycleConfigFilterArgs'] filter: Filter conditions for applying the rule
         :param pulumi.Input[_builtins.str] lifecycle_rule_id: Rule ID
+        :param pulumi.Input['BucketLifecycleConfigNoCurrentVersionExpirationArgs'] no_current_version_expiration: Expiration and deletion configuration for historical version objects
         :param pulumi.Input[Sequence[pulumi.Input['BucketLifecycleConfigNonCurrentVersionTransitionArgs']]] non_current_version_transitions: Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] prefix: Prefix to which the rule applies
@@ -884,6 +1445,9 @@ class BucketLifecycleConfigArgs:
     @_builtins.property
     @pulumi.getter(name="noCurrentVersionExpiration")
     def no_current_version_expiration(self) -> pulumi.Input[Optional['BucketLifecycleConfigNoCurrentVersionExpirationArgs']]:
+        """
+        Expiration and deletion configuration for historical version objects
+        """
         return pulumi.get(self, "no_current_version_expiration")
 
     @no_current_version_expiration.setter
@@ -3274,6 +3838,510 @@ class BucketNotificationNotificationRuleFilterTosKeyFilterRuleArgs:
         pulumi.set(self, "value", value)
 
 
+class BucketNotificationRuleArgsDict(TypedDict):
+    destination: NotRequired[pulumi.Input[Optional['BucketNotificationRuleDestinationArgsDict']]]
+    """
+    Push target for event notifications
+    """
+    events: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    List of TOS event types for triggering notifications
+    """
+    filter: NotRequired[pulumi.Input[Optional['BucketNotificationRuleFilterArgsDict']]]
+    """
+    Object filter conditions for triggering notifications
+    """
+    rule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Unique event notification rule name within the bucket
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleArgs:
+    def __init__(__self__, *,
+                 destination: pulumi.Input[Optional['BucketNotificationRuleDestinationArgs']] = None,
+                 events: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 filter: pulumi.Input[Optional['BucketNotificationRuleFilterArgs']] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input['BucketNotificationRuleDestinationArgs'] destination: Push target for event notifications
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] events: List of TOS event types for triggering notifications
+        :param pulumi.Input['BucketNotificationRuleFilterArgs'] filter: Object filter conditions for triggering notifications
+        :param pulumi.Input[_builtins.str] rule_id: Unique event notification rule name within the bucket
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if events is not None:
+            pulumi.set(__self__, "events", events)
+        if filter is not None:
+            pulumi.set(__self__, "filter", filter)
+        if rule_id is not None:
+            pulumi.set(__self__, "rule_id", rule_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> pulumi.Input[Optional['BucketNotificationRuleDestinationArgs']]:
+        """
+        Push target for event notifications
+        """
+        return pulumi.get(self, "destination")
+
+    @destination.setter
+    def destination(self, value: pulumi.Input[Optional['BucketNotificationRuleDestinationArgs']]):
+        pulumi.set(self, "destination", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def events(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of TOS event types for triggering notifications
+        """
+        return pulumi.get(self, "events")
+
+    @events.setter
+    def events(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "events", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> pulumi.Input[Optional['BucketNotificationRuleFilterArgs']]:
+        """
+        Object filter conditions for triggering notifications
+        """
+        return pulumi.get(self, "filter")
+
+    @filter.setter
+    def filter(self, value: pulumi.Input[Optional['BucketNotificationRuleFilterArgs']]):
+        pulumi.set(self, "filter", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Unique event notification rule name within the bucket
+        """
+        return pulumi.get(self, "rule_id")
+
+    @rule_id.setter
+    def rule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rule_id", value)
+
+
+class BucketNotificationRuleDestinationArgsDict(TypedDict):
+    kafkas: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationKafkaArgsDict']]]]]
+    """
+    Event delivery target list for Kafka message queue
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+    rocket_mqs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationRocketMqArgsDict']]]]]
+    """
+    Event delivery target list for RocketMQ message queue
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+    ve_faa_s: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationVeFaaArgsDict']]]]]
+    """
+    Event delivery target list for function service
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleDestinationArgs:
+    def __init__(__self__, *,
+                 kafkas: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationKafkaArgs']]]] = None,
+                 rocket_mqs: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationRocketMqArgs']]]] = None,
+                 ve_faa_s: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationVeFaaArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['BucketNotificationRuleDestinationKafkaArgs']]] kafkas: Event delivery target list for Kafka message queue
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[Sequence[pulumi.Input['BucketNotificationRuleDestinationRocketMqArgs']]] rocket_mqs: Event delivery target list for RocketMQ message queue
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[Sequence[pulumi.Input['BucketNotificationRuleDestinationVeFaaArgs']]] ve_faa_s: Event delivery target list for function service
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        if kafkas is not None:
+            pulumi.set(__self__, "kafkas", kafkas)
+        if rocket_mqs is not None:
+            pulumi.set(__self__, "rocket_mqs", rocket_mqs)
+        if ve_faa_s is not None:
+            pulumi.set(__self__, "ve_faa_s", ve_faa_s)
+
+    @_builtins.property
+    @pulumi.getter
+    def kafkas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationKafkaArgs']]]]:
+        """
+        Event delivery target list for Kafka message queue
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "kafkas")
+
+    @kafkas.setter
+    def kafkas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationKafkaArgs']]]]):
+        pulumi.set(self, "kafkas", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rocketMqs")
+    def rocket_mqs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationRocketMqArgs']]]]:
+        """
+        Event delivery target list for RocketMQ message queue
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "rocket_mqs")
+
+    @rocket_mqs.setter
+    def rocket_mqs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationRocketMqArgs']]]]):
+        pulumi.set(self, "rocket_mqs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="veFaaS")
+    def ve_faa_s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationVeFaaArgs']]]]:
+        """
+        Event delivery target list for function service
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "ve_faa_s")
+
+    @ve_faa_s.setter
+    def ve_faa_s(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleDestinationVeFaaArgs']]]]):
+        pulumi.set(self, "ve_faa_s", value)
+
+
+class BucketNotificationRuleDestinationKafkaArgsDict(TypedDict):
+    instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Kafka instance ID
+    """
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Region where the Kafka instance is located
+    """
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Role TRN authorized for TOS to access Kafka service
+    """
+    topic: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the Kafka topic receiving event notifications
+    """
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Kafka username
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleDestinationKafkaArgs:
+    def __init__(__self__, *,
+                 instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 topic: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] instance_id: Kafka instance ID
+        :param pulumi.Input[_builtins.str] region: Region where the Kafka instance is located
+        :param pulumi.Input[_builtins.str] role: Role TRN authorized for TOS to access Kafka service
+        :param pulumi.Input[_builtins.str] topic: Name of the Kafka topic receiving event notifications
+        :param pulumi.Input[_builtins.str] user: Kafka username
+        """
+        if instance_id is not None:
+            pulumi.set(__self__, "instance_id", instance_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if topic is not None:
+            pulumi.set(__self__, "topic", topic)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kafka instance ID
+        """
+        return pulumi.get(self, "instance_id")
+
+    @instance_id.setter
+    def instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Region where the Kafka instance is located
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Role TRN authorized for TOS to access Kafka service
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the Kafka topic receiving event notifications
+        """
+        return pulumi.get(self, "topic")
+
+    @topic.setter
+    def topic(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "topic", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kafka username
+        """
+        return pulumi.get(self, "user")
+
+    @user.setter
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user", value)
+
+
+class BucketNotificationRuleDestinationRocketMqArgsDict(TypedDict):
+    access_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    AccessKey used to access RocketMQ
+    """
+    instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    RocketMQ instance ID
+    """
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Role TRN that authorizes TOS to access RocketMQ service
+    """
+    topic: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    RocketMQ Topic name for receiving event notifications
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleDestinationRocketMqArgs:
+    def __init__(__self__, *,
+                 access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 topic: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] access_key_id: AccessKey used to access RocketMQ
+        :param pulumi.Input[_builtins.str] instance_id: RocketMQ instance ID
+        :param pulumi.Input[_builtins.str] role: Role TRN that authorizes TOS to access RocketMQ service
+        :param pulumi.Input[_builtins.str] topic: RocketMQ Topic name for receiving event notifications
+        """
+        if access_key_id is not None:
+            pulumi.set(__self__, "access_key_id", access_key_id)
+        if instance_id is not None:
+            pulumi.set(__self__, "instance_id", instance_id)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if topic is not None:
+            pulumi.set(__self__, "topic", topic)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeyId")
+    def access_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AccessKey used to access RocketMQ
+        """
+        return pulumi.get(self, "access_key_id")
+
+    @access_key_id.setter
+    def access_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "access_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        RocketMQ instance ID
+        """
+        return pulumi.get(self, "instance_id")
+
+    @instance_id.setter
+    def instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Role TRN that authorizes TOS to access RocketMQ service
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        RocketMQ Topic name for receiving event notifications
+        """
+        return pulumi.get(self, "topic")
+
+    @topic.setter
+    def topic(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "topic", value)
+
+
+class BucketNotificationRuleDestinationVeFaaArgsDict(TypedDict):
+    function_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Function ID receiving event notifications
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleDestinationVeFaaArgs:
+    def __init__(__self__, *,
+                 function_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] function_id: Function ID receiving event notifications
+        """
+        if function_id is not None:
+            pulumi.set(__self__, "function_id", function_id)
+
+    @_builtins.property
+    @pulumi.getter(name="functionId")
+    def function_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Function ID receiving event notifications
+        """
+        return pulumi.get(self, "function_id")
+
+    @function_id.setter
+    def function_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "function_id", value)
+
+
+class BucketNotificationRuleFilterArgsDict(TypedDict):
+    tos_key: NotRequired[pulumi.Input[Optional['BucketNotificationRuleFilterTosKeyArgsDict']]]
+    """
+    Filter information for object names
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleFilterArgs:
+    def __init__(__self__, *,
+                 tos_key: pulumi.Input[Optional['BucketNotificationRuleFilterTosKeyArgs']] = None):
+        """
+        :param pulumi.Input['BucketNotificationRuleFilterTosKeyArgs'] tos_key: Filter information for object names
+        """
+        if tos_key is not None:
+            pulumi.set(__self__, "tos_key", tos_key)
+
+    @_builtins.property
+    @pulumi.getter(name="tosKey")
+    def tos_key(self) -> pulumi.Input[Optional['BucketNotificationRuleFilterTosKeyArgs']]:
+        """
+        Filter information for object names
+        """
+        return pulumi.get(self, "tos_key")
+
+    @tos_key.setter
+    def tos_key(self, value: pulumi.Input[Optional['BucketNotificationRuleFilterTosKeyArgs']]):
+        pulumi.set(self, "tos_key", value)
+
+
+class BucketNotificationRuleFilterTosKeyArgsDict(TypedDict):
+    filter_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleFilterTosKeyFilterRuleArgsDict']]]]]
+    """
+    List of filter rules that object names must match
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleFilterTosKeyArgs:
+    def __init__(__self__, *,
+                 filter_rules: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleFilterTosKeyFilterRuleArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['BucketNotificationRuleFilterTosKeyFilterRuleArgs']]] filter_rules: List of filter rules that object names must match
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        if filter_rules is not None:
+            pulumi.set(__self__, "filter_rules", filter_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="filterRules")
+    def filter_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleFilterTosKeyFilterRuleArgs']]]]:
+        """
+        List of filter rules that object names must match
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "filter_rules")
+
+    @filter_rules.setter
+    def filter_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleFilterTosKeyFilterRuleArgs']]]]):
+        pulumi.set(self, "filter_rules", value)
+
+
+class BucketNotificationRuleFilterTosKeyFilterRuleArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Matching conditions. prefix: prefix; suffix: suffix
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Object name prefix or suffix to match
+    """
+
+@pulumi.input_type
+class BucketNotificationRuleFilterTosKeyFilterRuleArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Matching conditions. prefix: prefix; suffix: suffix
+        :param pulumi.Input[_builtins.str] value: Object name prefix or suffix to match
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Matching conditions. prefix: prefix; suffix: suffix
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Object name prefix or suffix to match
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
 class BucketObjectLockConfigurationArgsDict(TypedDict):
     object_lock_enabled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3419,6 +4487,95 @@ class BucketObjectLockConfigurationRuleDefaultRetentionArgs:
     @years.setter
     def years(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "years", value)
+
+
+class BucketRealTimeLogArgsDict(TypedDict):
+    role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Role name granting TOS permission to create log projects, log topics, and write TLS logs
+    """
+    tls_project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Log Service TLS log project ID
+    """
+    tls_topic_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Log Service TLS log topic ID
+    """
+    use_service_topic: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to use log topics created by TOS service
+    """
+
+@pulumi.input_type
+class BucketRealTimeLogArgs:
+    def __init__(__self__, *,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 tls_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 tls_topic_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_service_topic: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] role: Role name granting TOS permission to create log projects, log topics, and write TLS logs
+        :param pulumi.Input[_builtins.str] tls_project_id: Log Service TLS log project ID
+        :param pulumi.Input[_builtins.str] tls_topic_id: Log Service TLS log topic ID
+        :param pulumi.Input[_builtins.bool] use_service_topic: Whether to use log topics created by TOS service
+        """
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if tls_project_id is not None:
+            pulumi.set(__self__, "tls_project_id", tls_project_id)
+        if tls_topic_id is not None:
+            pulumi.set(__self__, "tls_topic_id", tls_topic_id)
+        if use_service_topic is not None:
+            pulumi.set(__self__, "use_service_topic", use_service_topic)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Role name granting TOS permission to create log projects, log topics, and write TLS logs
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tlsProjectId")
+    def tls_project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Log Service TLS log project ID
+        """
+        return pulumi.get(self, "tls_project_id")
+
+    @tls_project_id.setter
+    def tls_project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tls_project_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tlsTopicId")
+    def tls_topic_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Log Service TLS log topic ID
+        """
+        return pulumi.get(self, "tls_topic_id")
+
+    @tls_topic_id.setter
+    def tls_topic_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tls_topic_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="useServiceTopic")
+    def use_service_topic(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to use log topics created by TOS service
+        """
+        return pulumi.get(self, "use_service_topic")
+
+    @use_service_topic.setter
+    def use_service_topic(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_service_topic", value)
 
 
 class BucketRealtimeLogRealTimeLogArgsDict(TypedDict):
@@ -3865,6 +5022,75 @@ class BucketTagArgs:
     @value.setter
     def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
+
+
+class BucketTlsConfigArgsDict(TypedDict):
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+    """
+    max_tls_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+    """
+    min_tls_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+    """
+
+@pulumi.input_type
+class BucketTlsConfigArgs:
+    def __init__(__self__, *,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 max_tls_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_tls_version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable: Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+        :param pulumi.Input[_builtins.str] max_tls_version: Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        :param pulumi.Input[_builtins.str] min_tls_version: Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if max_tls_version is not None:
+            pulumi.set(__self__, "max_tls_version", max_tls_version)
+        if min_tls_version is not None:
+            pulumi.set(__self__, "min_tls_version", min_tls_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxTlsVersion")
+    def max_tls_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        return pulumi.get(self, "max_tls_version")
+
+    @max_tls_version.setter
+    def max_tls_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_tls_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minTlsVersion")
+    def min_tls_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        return pulumi.get(self, "min_tls_version")
+
+    @min_tls_version.setter
+    def min_tls_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "min_tls_version", value)
 
 
 class BucketWebsiteErrorDocumentArgsDict(TypedDict):

@@ -25,25 +25,15 @@ namespace Byteplus.Pulumi.Bytepluscc.Vpc
     /// {
     ///     var prefixlistDemo = new Bytepluscc.Vpc.PrefixList("PrefixlistDemo", new()
     ///     {
-    ///         Description = "PrefixlistDemo Example",
     ///         IpVersion = "IPv4",
     ///         MaxEntries = 20,
     ///         PrefixListName = "my-prefix-list",
-    ///         ProjectName = "default",
     ///         PrefixListEntries = new[]
     ///         {
     ///             new Bytepluscc.Vpc.Inputs.PrefixListPrefixListEntryArgs
     ///             {
-    ///                 Cidr = "192.168.0.0/*",
-    ///                 Description = "privite description",
-    ///             },
-    ///         },
-    ///         Tags = new[]
-    ///         {
-    ///             new Bytepluscc.Vpc.Inputs.PrefixListTagArgs
-    ///             {
-    ///                 Key = "env",
-    ///                 Value = "test",
+    ///                 Cidr = "192.0.2.0/24",
+    ///                 Description = "Application subnet",
     ///             },
     ///         },
     ///     });

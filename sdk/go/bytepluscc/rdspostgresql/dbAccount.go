@@ -29,11 +29,11 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := rdspostgresql.NewDbAccount(ctx, "RDSPostgreSQLDBAccountNormalDemo", &rdspostgresql.DbAccountArgs{
-//				InstanceId:        pulumi.String("postgres-xxxxxxx"),
-//				AccountName:       pulumi.String("ccapi-test-Normal"),
-//				AccountPassword:   pulumi.String("**********"),
+//				InstanceId:        pulumi.String("postgres-demo-instance"),
+//				AccountName:       pulumi.String("demo_account"),
+//				AccountPassword:   pulumi.String("DemoOnly_ChangeMe123!"),
 //				AccountType:       pulumi.String("Normal"),
-//				AccountPrivileges: pulumi.String("Inherit,Login,CreateRole,CreateDB"),
+//				AccountPrivileges: pulumi.String("Inherit,Login"),
 //				NotAllowPrivileges: pulumi.StringArray{
 //					pulumi.String("DDL"),
 //				},
@@ -61,6 +61,8 @@ type DbAccount struct {
 	AccountPassword pulumi.StringOutput `pulumi:"accountPassword"`
 	// Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
 	AccountPrivileges pulumi.StringOutput `pulumi:"accountPrivileges"`
+	// Account Status. Unavailable: Not Available. Available: Available.
+	AccountStatus pulumi.StringOutput `pulumi:"accountStatus"`
 	// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
 	AccountType pulumi.StringOutput `pulumi:"accountType"`
 	// Instance ID
@@ -84,6 +86,9 @@ func NewDbAccount(ctx *pulumi.Context,
 	}
 	if args.AccountType == nil {
 		return nil, errors.New("invalid value for required argument 'AccountType'")
+	}
+	if args.InstanceId == nil {
+		return nil, errors.New("invalid value for required argument 'InstanceId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DbAccount
@@ -114,6 +119,8 @@ type dbAccountState struct {
 	AccountPassword *string `pulumi:"accountPassword"`
 	// Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
 	AccountPrivileges *string `pulumi:"accountPrivileges"`
+	// Account Status. Unavailable: Not Available. Available: Available.
+	AccountStatus *string `pulumi:"accountStatus"`
 	// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
 	AccountType *string `pulumi:"accountType"`
 	// Instance ID
@@ -129,6 +136,8 @@ type DbAccountState struct {
 	AccountPassword pulumi.StringPtrInput
 	// Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
 	AccountPrivileges pulumi.StringPtrInput
+	// Account Status. Unavailable: Not Available. Available: Available.
+	AccountStatus pulumi.StringPtrInput
 	// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
 	AccountType pulumi.StringPtrInput
 	// Instance ID
@@ -151,7 +160,7 @@ type dbAccountArgs struct {
 	// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
 	AccountType string `pulumi:"accountType"`
 	// Instance ID
-	InstanceId *string `pulumi:"instanceId"`
+	InstanceId string `pulumi:"instanceId"`
 	// Permissions disabled for the account. Currently, only DDL is supported. Note: This field can only be provided for high privilege or normal accounts, that is, when AccountType is set to Super or Normal.
 	NotAllowPrivileges []string `pulumi:"notAllowPrivileges"`
 }
@@ -167,7 +176,7 @@ type DbAccountArgs struct {
 	// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
 	AccountType pulumi.StringInput
 	// Instance ID
-	InstanceId pulumi.StringPtrInput
+	InstanceId pulumi.StringInput
 	// Permissions disabled for the account. Currently, only DDL is supported. Note: This field can only be provided for high privilege or normal accounts, that is, when AccountType is set to Super or Normal.
 	NotAllowPrivileges pulumi.StringArrayInput
 }
@@ -272,6 +281,11 @@ func (o DbAccountOutput) AccountPassword() pulumi.StringOutput {
 // Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
 func (o DbAccountOutput) AccountPrivileges() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbAccount) pulumi.StringOutput { return v.AccountPrivileges }).(pulumi.StringOutput)
+}
+
+// Account Status. Unavailable: Not Available. Available: Available.
+func (o DbAccountOutput) AccountStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v *DbAccount) pulumi.StringOutput { return v.AccountStatus }).(pulumi.StringOutput)
 }
 
 // Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.

@@ -846,6 +846,1073 @@ func (o BucketCorsCorsRuleArrayOutput) Index(i pulumi.IntInput) BucketCorsCorsRu
 	}).(BucketCorsCorsRuleOutput)
 }
 
+type BucketCorsRule struct {
+	// Request headers allowed in cross-origin requests
+	AllowedHeaders []string `pulumi:"allowedHeaders"`
+	// Allowed cross-origin request methods
+	AllowedMethods []string `pulumi:"allowedMethods"`
+	// Allowed origins for cross-origin requests
+	AllowedOrigins []string `pulumi:"allowedOrigins"`
+	// CORS response headers allowed for client access
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// Time for client to cache OPTIONS preflight request results, in seconds
+	MaxAgeSeconds *int `pulumi:"maxAgeSeconds"`
+	// Whether to return the Vary: Origin response header
+	ResponseVary *bool `pulumi:"responseVary"`
+}
+
+// BucketCorsRuleInput is an input type that accepts BucketCorsRuleArgs and BucketCorsRuleOutput values.
+// You can construct a concrete instance of `BucketCorsRuleInput` via:
+//
+//	BucketCorsRuleArgs{...}
+type BucketCorsRuleInput interface {
+	pulumi.Input
+
+	ToBucketCorsRuleOutput() BucketCorsRuleOutput
+	ToBucketCorsRuleOutputWithContext(context.Context) BucketCorsRuleOutput
+}
+
+type BucketCorsRuleArgs struct {
+	// Request headers allowed in cross-origin requests
+	AllowedHeaders pulumi.StringArrayInput `pulumi:"allowedHeaders"`
+	// Allowed cross-origin request methods
+	AllowedMethods pulumi.StringArrayInput `pulumi:"allowedMethods"`
+	// Allowed origins for cross-origin requests
+	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
+	// CORS response headers allowed for client access
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// Time for client to cache OPTIONS preflight request results, in seconds
+	MaxAgeSeconds pulumi.IntPtrInput `pulumi:"maxAgeSeconds"`
+	// Whether to return the Vary: Origin response header
+	ResponseVary pulumi.BoolPtrInput `pulumi:"responseVary"`
+}
+
+func (BucketCorsRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketCorsRule)(nil)).Elem()
+}
+
+func (i BucketCorsRuleArgs) ToBucketCorsRuleOutput() BucketCorsRuleOutput {
+	return i.ToBucketCorsRuleOutputWithContext(context.Background())
+}
+
+func (i BucketCorsRuleArgs) ToBucketCorsRuleOutputWithContext(ctx context.Context) BucketCorsRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketCorsRuleOutput)
+}
+
+// BucketCorsRuleArrayInput is an input type that accepts BucketCorsRuleArray and BucketCorsRuleArrayOutput values.
+// You can construct a concrete instance of `BucketCorsRuleArrayInput` via:
+//
+//	BucketCorsRuleArray{ BucketCorsRuleArgs{...} }
+type BucketCorsRuleArrayInput interface {
+	pulumi.Input
+
+	ToBucketCorsRuleArrayOutput() BucketCorsRuleArrayOutput
+	ToBucketCorsRuleArrayOutputWithContext(context.Context) BucketCorsRuleArrayOutput
+}
+
+type BucketCorsRuleArray []BucketCorsRuleInput
+
+func (BucketCorsRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketCorsRule)(nil)).Elem()
+}
+
+func (i BucketCorsRuleArray) ToBucketCorsRuleArrayOutput() BucketCorsRuleArrayOutput {
+	return i.ToBucketCorsRuleArrayOutputWithContext(context.Background())
+}
+
+func (i BucketCorsRuleArray) ToBucketCorsRuleArrayOutputWithContext(ctx context.Context) BucketCorsRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketCorsRuleArrayOutput)
+}
+
+type BucketCorsRuleOutput struct{ *pulumi.OutputState }
+
+func (BucketCorsRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketCorsRule)(nil)).Elem()
+}
+
+func (o BucketCorsRuleOutput) ToBucketCorsRuleOutput() BucketCorsRuleOutput {
+	return o
+}
+
+func (o BucketCorsRuleOutput) ToBucketCorsRuleOutputWithContext(ctx context.Context) BucketCorsRuleOutput {
+	return o
+}
+
+// Request headers allowed in cross-origin requests
+func (o BucketCorsRuleOutput) AllowedHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v BucketCorsRule) []string { return v.AllowedHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Allowed cross-origin request methods
+func (o BucketCorsRuleOutput) AllowedMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v BucketCorsRule) []string { return v.AllowedMethods }).(pulumi.StringArrayOutput)
+}
+
+// Allowed origins for cross-origin requests
+func (o BucketCorsRuleOutput) AllowedOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v BucketCorsRule) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
+}
+
+// CORS response headers allowed for client access
+func (o BucketCorsRuleOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v BucketCorsRule) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Time for client to cache OPTIONS preflight request results, in seconds
+func (o BucketCorsRuleOutput) MaxAgeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v BucketCorsRule) *int { return v.MaxAgeSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Whether to return the Vary: Origin response header
+func (o BucketCorsRuleOutput) ResponseVary() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BucketCorsRule) *bool { return v.ResponseVary }).(pulumi.BoolPtrOutput)
+}
+
+type BucketCorsRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (BucketCorsRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketCorsRule)(nil)).Elem()
+}
+
+func (o BucketCorsRuleArrayOutput) ToBucketCorsRuleArrayOutput() BucketCorsRuleArrayOutput {
+	return o
+}
+
+func (o BucketCorsRuleArrayOutput) ToBucketCorsRuleArrayOutputWithContext(ctx context.Context) BucketCorsRuleArrayOutput {
+	return o
+}
+
+func (o BucketCorsRuleArrayOutput) Index(i pulumi.IntInput) BucketCorsRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketCorsRule {
+		return vs[0].([]BucketCorsRule)[vs[1].(int)]
+	}).(BucketCorsRuleOutput)
+}
+
+type BucketInventoryConfiguration struct {
+	// Storage target for inventory files
+	Destination *BucketInventoryConfigurationDestination `pulumi:"destination"`
+	// Filter conditions for inventory objects
+	Filter *BucketInventoryConfigurationFilter `pulumi:"filter"`
+	// Exported object versions. All: all versions; Current: current version
+	IncludedObjectVersions *string `pulumi:"includedObjectVersions"`
+	// Inventory name for the bucket, unique within the current bucket
+	InventoryId *string `pulumi:"inventoryId"`
+	// Whether to enable this bucket inventory configuration
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// Whether inventory files are not compressed
+	IsUnCompressed *bool `pulumi:"isUnCompressed"`
+	// Additional object attributes exported in inventory files
+	OptionalFields *BucketInventoryConfigurationOptionalFields `pulumi:"optionalFields"`
+	// Export interval for inventory files
+	Schedule *BucketInventoryConfigurationSchedule `pulumi:"schedule"`
+}
+
+// BucketInventoryConfigurationInput is an input type that accepts BucketInventoryConfigurationArgs and BucketInventoryConfigurationOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationInput` via:
+//
+//	BucketInventoryConfigurationArgs{...}
+type BucketInventoryConfigurationInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationOutput() BucketInventoryConfigurationOutput
+	ToBucketInventoryConfigurationOutputWithContext(context.Context) BucketInventoryConfigurationOutput
+}
+
+type BucketInventoryConfigurationArgs struct {
+	// Storage target for inventory files
+	Destination BucketInventoryConfigurationDestinationPtrInput `pulumi:"destination"`
+	// Filter conditions for inventory objects
+	Filter BucketInventoryConfigurationFilterPtrInput `pulumi:"filter"`
+	// Exported object versions. All: all versions; Current: current version
+	IncludedObjectVersions pulumi.StringPtrInput `pulumi:"includedObjectVersions"`
+	// Inventory name for the bucket, unique within the current bucket
+	InventoryId pulumi.StringPtrInput `pulumi:"inventoryId"`
+	// Whether to enable this bucket inventory configuration
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// Whether inventory files are not compressed
+	IsUnCompressed pulumi.BoolPtrInput `pulumi:"isUnCompressed"`
+	// Additional object attributes exported in inventory files
+	OptionalFields BucketInventoryConfigurationOptionalFieldsPtrInput `pulumi:"optionalFields"`
+	// Export interval for inventory files
+	Schedule BucketInventoryConfigurationSchedulePtrInput `pulumi:"schedule"`
+}
+
+func (BucketInventoryConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (i BucketInventoryConfigurationArgs) ToBucketInventoryConfigurationOutput() BucketInventoryConfigurationOutput {
+	return i.ToBucketInventoryConfigurationOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationArgs) ToBucketInventoryConfigurationOutputWithContext(ctx context.Context) BucketInventoryConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationOutput)
+}
+
+// BucketInventoryConfigurationArrayInput is an input type that accepts BucketInventoryConfigurationArray and BucketInventoryConfigurationArrayOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationArrayInput` via:
+//
+//	BucketInventoryConfigurationArray{ BucketInventoryConfigurationArgs{...} }
+type BucketInventoryConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationArrayOutput() BucketInventoryConfigurationArrayOutput
+	ToBucketInventoryConfigurationArrayOutputWithContext(context.Context) BucketInventoryConfigurationArrayOutput
+}
+
+type BucketInventoryConfigurationArray []BucketInventoryConfigurationInput
+
+func (BucketInventoryConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (i BucketInventoryConfigurationArray) ToBucketInventoryConfigurationArrayOutput() BucketInventoryConfigurationArrayOutput {
+	return i.ToBucketInventoryConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationArray) ToBucketInventoryConfigurationArrayOutputWithContext(ctx context.Context) BucketInventoryConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationArrayOutput)
+}
+
+type BucketInventoryConfigurationOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationOutput) ToBucketInventoryConfigurationOutput() BucketInventoryConfigurationOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationOutput) ToBucketInventoryConfigurationOutputWithContext(ctx context.Context) BucketInventoryConfigurationOutput {
+	return o
+}
+
+// Storage target for inventory files
+func (o BucketInventoryConfigurationOutput) Destination() BucketInventoryConfigurationDestinationPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *BucketInventoryConfigurationDestination { return v.Destination }).(BucketInventoryConfigurationDestinationPtrOutput)
+}
+
+// Filter conditions for inventory objects
+func (o BucketInventoryConfigurationOutput) Filter() BucketInventoryConfigurationFilterPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *BucketInventoryConfigurationFilter { return v.Filter }).(BucketInventoryConfigurationFilterPtrOutput)
+}
+
+// Exported object versions. All: all versions; Current: current version
+func (o BucketInventoryConfigurationOutput) IncludedObjectVersions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *string { return v.IncludedObjectVersions }).(pulumi.StringPtrOutput)
+}
+
+// Inventory name for the bucket, unique within the current bucket
+func (o BucketInventoryConfigurationOutput) InventoryId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *string { return v.InventoryId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable this bucket inventory configuration
+func (o BucketInventoryConfigurationOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether inventory files are not compressed
+func (o BucketInventoryConfigurationOutput) IsUnCompressed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *bool { return v.IsUnCompressed }).(pulumi.BoolPtrOutput)
+}
+
+// Additional object attributes exported in inventory files
+func (o BucketInventoryConfigurationOutput) OptionalFields() BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *BucketInventoryConfigurationOptionalFields {
+		return v.OptionalFields
+	}).(BucketInventoryConfigurationOptionalFieldsPtrOutput)
+}
+
+// Export interval for inventory files
+func (o BucketInventoryConfigurationOutput) Schedule() BucketInventoryConfigurationSchedulePtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfiguration) *BucketInventoryConfigurationSchedule { return v.Schedule }).(BucketInventoryConfigurationSchedulePtrOutput)
+}
+
+type BucketInventoryConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationArrayOutput) ToBucketInventoryConfigurationArrayOutput() BucketInventoryConfigurationArrayOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationArrayOutput) ToBucketInventoryConfigurationArrayOutputWithContext(ctx context.Context) BucketInventoryConfigurationArrayOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationArrayOutput) Index(i pulumi.IntInput) BucketInventoryConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketInventoryConfiguration {
+		return vs[0].([]BucketInventoryConfiguration)[vs[1].(int)]
+	}).(BucketInventoryConfigurationOutput)
+}
+
+type BucketInventoryConfigurationDestination struct {
+	// TOS bucket and file configuration for saving inventory files
+	TosBucketDestination *BucketInventoryConfigurationDestinationTosBucketDestination `pulumi:"tosBucketDestination"`
+}
+
+// BucketInventoryConfigurationDestinationInput is an input type that accepts BucketInventoryConfigurationDestinationArgs and BucketInventoryConfigurationDestinationOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationDestinationInput` via:
+//
+//	BucketInventoryConfigurationDestinationArgs{...}
+type BucketInventoryConfigurationDestinationInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationDestinationOutput() BucketInventoryConfigurationDestinationOutput
+	ToBucketInventoryConfigurationDestinationOutputWithContext(context.Context) BucketInventoryConfigurationDestinationOutput
+}
+
+type BucketInventoryConfigurationDestinationArgs struct {
+	// TOS bucket and file configuration for saving inventory files
+	TosBucketDestination BucketInventoryConfigurationDestinationTosBucketDestinationPtrInput `pulumi:"tosBucketDestination"`
+}
+
+func (BucketInventoryConfigurationDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationDestination)(nil)).Elem()
+}
+
+func (i BucketInventoryConfigurationDestinationArgs) ToBucketInventoryConfigurationDestinationOutput() BucketInventoryConfigurationDestinationOutput {
+	return i.ToBucketInventoryConfigurationDestinationOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationDestinationArgs) ToBucketInventoryConfigurationDestinationOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationDestinationOutput)
+}
+
+func (i BucketInventoryConfigurationDestinationArgs) ToBucketInventoryConfigurationDestinationPtrOutput() BucketInventoryConfigurationDestinationPtrOutput {
+	return i.ToBucketInventoryConfigurationDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationDestinationArgs) ToBucketInventoryConfigurationDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationDestinationOutput).ToBucketInventoryConfigurationDestinationPtrOutputWithContext(ctx)
+}
+
+// BucketInventoryConfigurationDestinationPtrInput is an input type that accepts BucketInventoryConfigurationDestinationArgs, BucketInventoryConfigurationDestinationPtr and BucketInventoryConfigurationDestinationPtrOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationDestinationPtrInput` via:
+//
+//	        BucketInventoryConfigurationDestinationArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketInventoryConfigurationDestinationPtrInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationDestinationPtrOutput() BucketInventoryConfigurationDestinationPtrOutput
+	ToBucketInventoryConfigurationDestinationPtrOutputWithContext(context.Context) BucketInventoryConfigurationDestinationPtrOutput
+}
+
+type bucketInventoryConfigurationDestinationPtrType BucketInventoryConfigurationDestinationArgs
+
+func BucketInventoryConfigurationDestinationPtr(v *BucketInventoryConfigurationDestinationArgs) BucketInventoryConfigurationDestinationPtrInput {
+	return (*bucketInventoryConfigurationDestinationPtrType)(v)
+}
+
+func (*bucketInventoryConfigurationDestinationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationDestination)(nil)).Elem()
+}
+
+func (i *bucketInventoryConfigurationDestinationPtrType) ToBucketInventoryConfigurationDestinationPtrOutput() BucketInventoryConfigurationDestinationPtrOutput {
+	return i.ToBucketInventoryConfigurationDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketInventoryConfigurationDestinationPtrType) ToBucketInventoryConfigurationDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationDestinationPtrOutput)
+}
+
+type BucketInventoryConfigurationDestinationOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationDestination)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationDestinationOutput) ToBucketInventoryConfigurationDestinationOutput() BucketInventoryConfigurationDestinationOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationOutput) ToBucketInventoryConfigurationDestinationOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationOutput) ToBucketInventoryConfigurationDestinationPtrOutput() BucketInventoryConfigurationDestinationPtrOutput {
+	return o.ToBucketInventoryConfigurationDestinationPtrOutputWithContext(context.Background())
+}
+
+func (o BucketInventoryConfigurationDestinationOutput) ToBucketInventoryConfigurationDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketInventoryConfigurationDestination) *BucketInventoryConfigurationDestination {
+		return &v
+	}).(BucketInventoryConfigurationDestinationPtrOutput)
+}
+
+// TOS bucket and file configuration for saving inventory files
+func (o BucketInventoryConfigurationDestinationOutput) TosBucketDestination() BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationDestination) *BucketInventoryConfigurationDestinationTosBucketDestination {
+		return v.TosBucketDestination
+	}).(BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput)
+}
+
+type BucketInventoryConfigurationDestinationPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationDestinationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationDestination)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationDestinationPtrOutput) ToBucketInventoryConfigurationDestinationPtrOutput() BucketInventoryConfigurationDestinationPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationPtrOutput) ToBucketInventoryConfigurationDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationPtrOutput) Elem() BucketInventoryConfigurationDestinationOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestination) BucketInventoryConfigurationDestination {
+		if v != nil {
+			return *v
+		}
+		var ret BucketInventoryConfigurationDestination
+		return ret
+	}).(BucketInventoryConfigurationDestinationOutput)
+}
+
+// TOS bucket and file configuration for saving inventory files
+func (o BucketInventoryConfigurationDestinationPtrOutput) TosBucketDestination() BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestination) *BucketInventoryConfigurationDestinationTosBucketDestination {
+		if v == nil {
+			return nil
+		}
+		return v.TosBucketDestination
+	}).(BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput)
+}
+
+type BucketInventoryConfigurationDestinationTosBucketDestination struct {
+	// Account ID of the target bucket owner
+	AccountId *string `pulumi:"accountId"`
+	// Destination bucket for saving inventory files
+	Bucket *string `pulumi:"bucket"`
+	// Inventory file format, such as CSV
+	Format *string `pulumi:"format"`
+	// Storage path prefix for inventory files in the target bucket
+	Prefix *string `pulumi:"prefix"`
+	// Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+	Role *string `pulumi:"role"`
+}
+
+// BucketInventoryConfigurationDestinationTosBucketDestinationInput is an input type that accepts BucketInventoryConfigurationDestinationTosBucketDestinationArgs and BucketInventoryConfigurationDestinationTosBucketDestinationOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationDestinationTosBucketDestinationInput` via:
+//
+//	BucketInventoryConfigurationDestinationTosBucketDestinationArgs{...}
+type BucketInventoryConfigurationDestinationTosBucketDestinationInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationDestinationTosBucketDestinationOutput() BucketInventoryConfigurationDestinationTosBucketDestinationOutput
+	ToBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationOutput
+}
+
+type BucketInventoryConfigurationDestinationTosBucketDestinationArgs struct {
+	// Account ID of the target bucket owner
+	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
+	// Destination bucket for saving inventory files
+	Bucket pulumi.StringPtrInput `pulumi:"bucket"`
+	// Inventory file format, such as CSV
+	Format pulumi.StringPtrInput `pulumi:"format"`
+	// Storage path prefix for inventory files in the target bucket
+	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
+	// Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+	Role pulumi.StringPtrInput `pulumi:"role"`
+}
+
+func (BucketInventoryConfigurationDestinationTosBucketDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationDestinationTosBucketDestination)(nil)).Elem()
+}
+
+func (i BucketInventoryConfigurationDestinationTosBucketDestinationArgs) ToBucketInventoryConfigurationDestinationTosBucketDestinationOutput() BucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return i.ToBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationDestinationTosBucketDestinationArgs) ToBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationDestinationTosBucketDestinationOutput)
+}
+
+func (i BucketInventoryConfigurationDestinationTosBucketDestinationArgs) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput() BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return i.ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationDestinationTosBucketDestinationArgs) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationDestinationTosBucketDestinationOutput).ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(ctx)
+}
+
+// BucketInventoryConfigurationDestinationTosBucketDestinationPtrInput is an input type that accepts BucketInventoryConfigurationDestinationTosBucketDestinationArgs, BucketInventoryConfigurationDestinationTosBucketDestinationPtr and BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationDestinationTosBucketDestinationPtrInput` via:
+//
+//	        BucketInventoryConfigurationDestinationTosBucketDestinationArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketInventoryConfigurationDestinationTosBucketDestinationPtrInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput() BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput
+	ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput
+}
+
+type bucketInventoryConfigurationDestinationTosBucketDestinationPtrType BucketInventoryConfigurationDestinationTosBucketDestinationArgs
+
+func BucketInventoryConfigurationDestinationTosBucketDestinationPtr(v *BucketInventoryConfigurationDestinationTosBucketDestinationArgs) BucketInventoryConfigurationDestinationTosBucketDestinationPtrInput {
+	return (*bucketInventoryConfigurationDestinationTosBucketDestinationPtrType)(v)
+}
+
+func (*bucketInventoryConfigurationDestinationTosBucketDestinationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationDestinationTosBucketDestination)(nil)).Elem()
+}
+
+func (i *bucketInventoryConfigurationDestinationTosBucketDestinationPtrType) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput() BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return i.ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketInventoryConfigurationDestinationTosBucketDestinationPtrType) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput)
+}
+
+type BucketInventoryConfigurationDestinationTosBucketDestinationOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationDestinationTosBucketDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationDestinationTosBucketDestination)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) ToBucketInventoryConfigurationDestinationTosBucketDestinationOutput() BucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) ToBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput() BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return o.ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(context.Background())
+}
+
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketInventoryConfigurationDestinationTosBucketDestination) *BucketInventoryConfigurationDestinationTosBucketDestination {
+		return &v
+	}).(BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput)
+}
+
+// Account ID of the target bucket owner
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) AccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationDestinationTosBucketDestination) *string { return v.AccountId }).(pulumi.StringPtrOutput)
+}
+
+// Destination bucket for saving inventory files
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationDestinationTosBucketDestination) *string { return v.Bucket }).(pulumi.StringPtrOutput)
+}
+
+// Inventory file format, such as CSV
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) Format() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationDestinationTosBucketDestination) *string { return v.Format }).(pulumi.StringPtrOutput)
+}
+
+// Storage path prefix for inventory files in the target bucket
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationDestinationTosBucketDestination) *string { return v.Prefix }).(pulumi.StringPtrOutput)
+}
+
+// Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationDestinationTosBucketDestination) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+type BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationDestinationTosBucketDestination)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput() BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) ToBucketInventoryConfigurationDestinationTosBucketDestinationPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) Elem() BucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestinationTosBucketDestination) BucketInventoryConfigurationDestinationTosBucketDestination {
+		if v != nil {
+			return *v
+		}
+		var ret BucketInventoryConfigurationDestinationTosBucketDestination
+		return ret
+	}).(BucketInventoryConfigurationDestinationTosBucketDestinationOutput)
+}
+
+// Account ID of the target bucket owner
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) AccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestinationTosBucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccountId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Destination bucket for saving inventory files
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestinationTosBucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Bucket
+	}).(pulumi.StringPtrOutput)
+}
+
+// Inventory file format, such as CSV
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) Format() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestinationTosBucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Format
+	}).(pulumi.StringPtrOutput)
+}
+
+// Storage path prefix for inventory files in the target bucket
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestinationTosBucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Prefix
+	}).(pulumi.StringPtrOutput)
+}
+
+// Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+func (o BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationDestinationTosBucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Role
+	}).(pulumi.StringPtrOutput)
+}
+
+type BucketInventoryConfigurationFilter struct {
+	// Name prefix for exported objects; if not set, exports all objects in the bucket
+	Prefix *string `pulumi:"prefix"`
+}
+
+// BucketInventoryConfigurationFilterInput is an input type that accepts BucketInventoryConfigurationFilterArgs and BucketInventoryConfigurationFilterOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationFilterInput` via:
+//
+//	BucketInventoryConfigurationFilterArgs{...}
+type BucketInventoryConfigurationFilterInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationFilterOutput() BucketInventoryConfigurationFilterOutput
+	ToBucketInventoryConfigurationFilterOutputWithContext(context.Context) BucketInventoryConfigurationFilterOutput
+}
+
+type BucketInventoryConfigurationFilterArgs struct {
+	// Name prefix for exported objects; if not set, exports all objects in the bucket
+	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
+}
+
+func (BucketInventoryConfigurationFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationFilter)(nil)).Elem()
+}
+
+func (i BucketInventoryConfigurationFilterArgs) ToBucketInventoryConfigurationFilterOutput() BucketInventoryConfigurationFilterOutput {
+	return i.ToBucketInventoryConfigurationFilterOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationFilterArgs) ToBucketInventoryConfigurationFilterOutputWithContext(ctx context.Context) BucketInventoryConfigurationFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationFilterOutput)
+}
+
+func (i BucketInventoryConfigurationFilterArgs) ToBucketInventoryConfigurationFilterPtrOutput() BucketInventoryConfigurationFilterPtrOutput {
+	return i.ToBucketInventoryConfigurationFilterPtrOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationFilterArgs) ToBucketInventoryConfigurationFilterPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationFilterOutput).ToBucketInventoryConfigurationFilterPtrOutputWithContext(ctx)
+}
+
+// BucketInventoryConfigurationFilterPtrInput is an input type that accepts BucketInventoryConfigurationFilterArgs, BucketInventoryConfigurationFilterPtr and BucketInventoryConfigurationFilterPtrOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationFilterPtrInput` via:
+//
+//	        BucketInventoryConfigurationFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketInventoryConfigurationFilterPtrInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationFilterPtrOutput() BucketInventoryConfigurationFilterPtrOutput
+	ToBucketInventoryConfigurationFilterPtrOutputWithContext(context.Context) BucketInventoryConfigurationFilterPtrOutput
+}
+
+type bucketInventoryConfigurationFilterPtrType BucketInventoryConfigurationFilterArgs
+
+func BucketInventoryConfigurationFilterPtr(v *BucketInventoryConfigurationFilterArgs) BucketInventoryConfigurationFilterPtrInput {
+	return (*bucketInventoryConfigurationFilterPtrType)(v)
+}
+
+func (*bucketInventoryConfigurationFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationFilter)(nil)).Elem()
+}
+
+func (i *bucketInventoryConfigurationFilterPtrType) ToBucketInventoryConfigurationFilterPtrOutput() BucketInventoryConfigurationFilterPtrOutput {
+	return i.ToBucketInventoryConfigurationFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketInventoryConfigurationFilterPtrType) ToBucketInventoryConfigurationFilterPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationFilterPtrOutput)
+}
+
+type BucketInventoryConfigurationFilterOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationFilter)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationFilterOutput) ToBucketInventoryConfigurationFilterOutput() BucketInventoryConfigurationFilterOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationFilterOutput) ToBucketInventoryConfigurationFilterOutputWithContext(ctx context.Context) BucketInventoryConfigurationFilterOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationFilterOutput) ToBucketInventoryConfigurationFilterPtrOutput() BucketInventoryConfigurationFilterPtrOutput {
+	return o.ToBucketInventoryConfigurationFilterPtrOutputWithContext(context.Background())
+}
+
+func (o BucketInventoryConfigurationFilterOutput) ToBucketInventoryConfigurationFilterPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketInventoryConfigurationFilter) *BucketInventoryConfigurationFilter {
+		return &v
+	}).(BucketInventoryConfigurationFilterPtrOutput)
+}
+
+// Name prefix for exported objects; if not set, exports all objects in the bucket
+func (o BucketInventoryConfigurationFilterOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationFilter) *string { return v.Prefix }).(pulumi.StringPtrOutput)
+}
+
+type BucketInventoryConfigurationFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationFilter)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationFilterPtrOutput) ToBucketInventoryConfigurationFilterPtrOutput() BucketInventoryConfigurationFilterPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationFilterPtrOutput) ToBucketInventoryConfigurationFilterPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationFilterPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationFilterPtrOutput) Elem() BucketInventoryConfigurationFilterOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationFilter) BucketInventoryConfigurationFilter {
+		if v != nil {
+			return *v
+		}
+		var ret BucketInventoryConfigurationFilter
+		return ret
+	}).(BucketInventoryConfigurationFilterOutput)
+}
+
+// Name prefix for exported objects; if not set, exports all objects in the bucket
+func (o BucketInventoryConfigurationFilterPtrOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Prefix
+	}).(pulumi.StringPtrOutput)
+}
+
+type BucketInventoryConfigurationOptionalFields struct {
+	// List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+	Fields []string `pulumi:"fields"`
+}
+
+// BucketInventoryConfigurationOptionalFieldsInput is an input type that accepts BucketInventoryConfigurationOptionalFieldsArgs and BucketInventoryConfigurationOptionalFieldsOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationOptionalFieldsInput` via:
+//
+//	BucketInventoryConfigurationOptionalFieldsArgs{...}
+type BucketInventoryConfigurationOptionalFieldsInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationOptionalFieldsOutput() BucketInventoryConfigurationOptionalFieldsOutput
+	ToBucketInventoryConfigurationOptionalFieldsOutputWithContext(context.Context) BucketInventoryConfigurationOptionalFieldsOutput
+}
+
+type BucketInventoryConfigurationOptionalFieldsArgs struct {
+	// List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+	Fields pulumi.StringArrayInput `pulumi:"fields"`
+}
+
+func (BucketInventoryConfigurationOptionalFieldsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationOptionalFields)(nil)).Elem()
+}
+
+func (i BucketInventoryConfigurationOptionalFieldsArgs) ToBucketInventoryConfigurationOptionalFieldsOutput() BucketInventoryConfigurationOptionalFieldsOutput {
+	return i.ToBucketInventoryConfigurationOptionalFieldsOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationOptionalFieldsArgs) ToBucketInventoryConfigurationOptionalFieldsOutputWithContext(ctx context.Context) BucketInventoryConfigurationOptionalFieldsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationOptionalFieldsOutput)
+}
+
+func (i BucketInventoryConfigurationOptionalFieldsArgs) ToBucketInventoryConfigurationOptionalFieldsPtrOutput() BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return i.ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationOptionalFieldsArgs) ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationOptionalFieldsOutput).ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(ctx)
+}
+
+// BucketInventoryConfigurationOptionalFieldsPtrInput is an input type that accepts BucketInventoryConfigurationOptionalFieldsArgs, BucketInventoryConfigurationOptionalFieldsPtr and BucketInventoryConfigurationOptionalFieldsPtrOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationOptionalFieldsPtrInput` via:
+//
+//	        BucketInventoryConfigurationOptionalFieldsArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketInventoryConfigurationOptionalFieldsPtrInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationOptionalFieldsPtrOutput() BucketInventoryConfigurationOptionalFieldsPtrOutput
+	ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(context.Context) BucketInventoryConfigurationOptionalFieldsPtrOutput
+}
+
+type bucketInventoryConfigurationOptionalFieldsPtrType BucketInventoryConfigurationOptionalFieldsArgs
+
+func BucketInventoryConfigurationOptionalFieldsPtr(v *BucketInventoryConfigurationOptionalFieldsArgs) BucketInventoryConfigurationOptionalFieldsPtrInput {
+	return (*bucketInventoryConfigurationOptionalFieldsPtrType)(v)
+}
+
+func (*bucketInventoryConfigurationOptionalFieldsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationOptionalFields)(nil)).Elem()
+}
+
+func (i *bucketInventoryConfigurationOptionalFieldsPtrType) ToBucketInventoryConfigurationOptionalFieldsPtrOutput() BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return i.ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketInventoryConfigurationOptionalFieldsPtrType) ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationOptionalFieldsPtrOutput)
+}
+
+type BucketInventoryConfigurationOptionalFieldsOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationOptionalFieldsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationOptionalFields)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationOptionalFieldsOutput) ToBucketInventoryConfigurationOptionalFieldsOutput() BucketInventoryConfigurationOptionalFieldsOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationOptionalFieldsOutput) ToBucketInventoryConfigurationOptionalFieldsOutputWithContext(ctx context.Context) BucketInventoryConfigurationOptionalFieldsOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationOptionalFieldsOutput) ToBucketInventoryConfigurationOptionalFieldsPtrOutput() BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return o.ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(context.Background())
+}
+
+func (o BucketInventoryConfigurationOptionalFieldsOutput) ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketInventoryConfigurationOptionalFields) *BucketInventoryConfigurationOptionalFields {
+		return &v
+	}).(BucketInventoryConfigurationOptionalFieldsPtrOutput)
+}
+
+// List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+func (o BucketInventoryConfigurationOptionalFieldsOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationOptionalFields) []string { return v.Fields }).(pulumi.StringArrayOutput)
+}
+
+type BucketInventoryConfigurationOptionalFieldsPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationOptionalFieldsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationOptionalFields)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationOptionalFieldsPtrOutput) ToBucketInventoryConfigurationOptionalFieldsPtrOutput() BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationOptionalFieldsPtrOutput) ToBucketInventoryConfigurationOptionalFieldsPtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationOptionalFieldsPtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationOptionalFieldsPtrOutput) Elem() BucketInventoryConfigurationOptionalFieldsOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationOptionalFields) BucketInventoryConfigurationOptionalFields {
+		if v != nil {
+			return *v
+		}
+		var ret BucketInventoryConfigurationOptionalFields
+		return ret
+	}).(BucketInventoryConfigurationOptionalFieldsOutput)
+}
+
+// List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+func (o BucketInventoryConfigurationOptionalFieldsPtrOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationOptionalFields) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Fields
+	}).(pulumi.StringArrayOutput)
+}
+
+type BucketInventoryConfigurationSchedule struct {
+	// Export interval. Daily: every day; Weekly: every week; Once: one-time export
+	Frequency *string `pulumi:"frequency"`
+}
+
+// BucketInventoryConfigurationScheduleInput is an input type that accepts BucketInventoryConfigurationScheduleArgs and BucketInventoryConfigurationScheduleOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationScheduleInput` via:
+//
+//	BucketInventoryConfigurationScheduleArgs{...}
+type BucketInventoryConfigurationScheduleInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationScheduleOutput() BucketInventoryConfigurationScheduleOutput
+	ToBucketInventoryConfigurationScheduleOutputWithContext(context.Context) BucketInventoryConfigurationScheduleOutput
+}
+
+type BucketInventoryConfigurationScheduleArgs struct {
+	// Export interval. Daily: every day; Weekly: every week; Once: one-time export
+	Frequency pulumi.StringPtrInput `pulumi:"frequency"`
+}
+
+func (BucketInventoryConfigurationScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationSchedule)(nil)).Elem()
+}
+
+func (i BucketInventoryConfigurationScheduleArgs) ToBucketInventoryConfigurationScheduleOutput() BucketInventoryConfigurationScheduleOutput {
+	return i.ToBucketInventoryConfigurationScheduleOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationScheduleArgs) ToBucketInventoryConfigurationScheduleOutputWithContext(ctx context.Context) BucketInventoryConfigurationScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationScheduleOutput)
+}
+
+func (i BucketInventoryConfigurationScheduleArgs) ToBucketInventoryConfigurationSchedulePtrOutput() BucketInventoryConfigurationSchedulePtrOutput {
+	return i.ToBucketInventoryConfigurationSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i BucketInventoryConfigurationScheduleArgs) ToBucketInventoryConfigurationSchedulePtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationScheduleOutput).ToBucketInventoryConfigurationSchedulePtrOutputWithContext(ctx)
+}
+
+// BucketInventoryConfigurationSchedulePtrInput is an input type that accepts BucketInventoryConfigurationScheduleArgs, BucketInventoryConfigurationSchedulePtr and BucketInventoryConfigurationSchedulePtrOutput values.
+// You can construct a concrete instance of `BucketInventoryConfigurationSchedulePtrInput` via:
+//
+//	        BucketInventoryConfigurationScheduleArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketInventoryConfigurationSchedulePtrInput interface {
+	pulumi.Input
+
+	ToBucketInventoryConfigurationSchedulePtrOutput() BucketInventoryConfigurationSchedulePtrOutput
+	ToBucketInventoryConfigurationSchedulePtrOutputWithContext(context.Context) BucketInventoryConfigurationSchedulePtrOutput
+}
+
+type bucketInventoryConfigurationSchedulePtrType BucketInventoryConfigurationScheduleArgs
+
+func BucketInventoryConfigurationSchedulePtr(v *BucketInventoryConfigurationScheduleArgs) BucketInventoryConfigurationSchedulePtrInput {
+	return (*bucketInventoryConfigurationSchedulePtrType)(v)
+}
+
+func (*bucketInventoryConfigurationSchedulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationSchedule)(nil)).Elem()
+}
+
+func (i *bucketInventoryConfigurationSchedulePtrType) ToBucketInventoryConfigurationSchedulePtrOutput() BucketInventoryConfigurationSchedulePtrOutput {
+	return i.ToBucketInventoryConfigurationSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i *bucketInventoryConfigurationSchedulePtrType) ToBucketInventoryConfigurationSchedulePtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketInventoryConfigurationSchedulePtrOutput)
+}
+
+type BucketInventoryConfigurationScheduleOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketInventoryConfigurationSchedule)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationScheduleOutput) ToBucketInventoryConfigurationScheduleOutput() BucketInventoryConfigurationScheduleOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationScheduleOutput) ToBucketInventoryConfigurationScheduleOutputWithContext(ctx context.Context) BucketInventoryConfigurationScheduleOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationScheduleOutput) ToBucketInventoryConfigurationSchedulePtrOutput() BucketInventoryConfigurationSchedulePtrOutput {
+	return o.ToBucketInventoryConfigurationSchedulePtrOutputWithContext(context.Background())
+}
+
+func (o BucketInventoryConfigurationScheduleOutput) ToBucketInventoryConfigurationSchedulePtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationSchedulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketInventoryConfigurationSchedule) *BucketInventoryConfigurationSchedule {
+		return &v
+	}).(BucketInventoryConfigurationSchedulePtrOutput)
+}
+
+// Export interval. Daily: every day; Weekly: every week; Once: one-time export
+func (o BucketInventoryConfigurationScheduleOutput) Frequency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketInventoryConfigurationSchedule) *string { return v.Frequency }).(pulumi.StringPtrOutput)
+}
+
+type BucketInventoryConfigurationSchedulePtrOutput struct{ *pulumi.OutputState }
+
+func (BucketInventoryConfigurationSchedulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketInventoryConfigurationSchedule)(nil)).Elem()
+}
+
+func (o BucketInventoryConfigurationSchedulePtrOutput) ToBucketInventoryConfigurationSchedulePtrOutput() BucketInventoryConfigurationSchedulePtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationSchedulePtrOutput) ToBucketInventoryConfigurationSchedulePtrOutputWithContext(ctx context.Context) BucketInventoryConfigurationSchedulePtrOutput {
+	return o
+}
+
+func (o BucketInventoryConfigurationSchedulePtrOutput) Elem() BucketInventoryConfigurationScheduleOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationSchedule) BucketInventoryConfigurationSchedule {
+		if v != nil {
+			return *v
+		}
+		var ret BucketInventoryConfigurationSchedule
+		return ret
+	}).(BucketInventoryConfigurationScheduleOutput)
+}
+
+// Export interval. Daily: every day; Weekly: every week; Once: one-time export
+func (o BucketInventoryConfigurationSchedulePtrOutput) Frequency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketInventoryConfigurationSchedule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Frequency
+	}).(pulumi.StringPtrOutput)
+}
+
 type BucketInventoryDestination struct {
 	// Bucket information related to the inventory files.
 	TosBucketDestination *BucketInventoryDestinationTosBucketDestination `pulumi:"tosBucketDestination"`
@@ -1617,7 +2684,8 @@ type BucketLifecycleConfig struct {
 	// Filter conditions for applying the rule
 	Filter *BucketLifecycleConfigFilter `pulumi:"filter"`
 	// Rule ID
-	LifecycleRuleId            *string                                          `pulumi:"lifecycleRuleId"`
+	LifecycleRuleId *string `pulumi:"lifecycleRuleId"`
+	// Expiration and deletion configuration for historical version objects
 	NoCurrentVersionExpiration *BucketLifecycleConfigNoCurrentVersionExpiration `pulumi:"noCurrentVersionExpiration"`
 	// Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
@@ -1653,7 +2721,8 @@ type BucketLifecycleConfigArgs struct {
 	// Filter conditions for applying the rule
 	Filter BucketLifecycleConfigFilterPtrInput `pulumi:"filter"`
 	// Rule ID
-	LifecycleRuleId            pulumi.StringPtrInput                                   `pulumi:"lifecycleRuleId"`
+	LifecycleRuleId pulumi.StringPtrInput `pulumi:"lifecycleRuleId"`
+	// Expiration and deletion configuration for historical version objects
 	NoCurrentVersionExpiration BucketLifecycleConfigNoCurrentVersionExpirationPtrInput `pulumi:"noCurrentVersionExpiration"`
 	// Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
 	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
@@ -1743,6 +2812,7 @@ func (o BucketLifecycleConfigOutput) LifecycleRuleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BucketLifecycleConfig) *string { return v.LifecycleRuleId }).(pulumi.StringPtrOutput)
 }
 
+// Expiration and deletion configuration for historical version objects
 func (o BucketLifecycleConfigOutput) NoCurrentVersionExpiration() BucketLifecycleConfigNoCurrentVersionExpirationPtrOutput {
 	return o.ApplyT(func(v BucketLifecycleConfig) *BucketLifecycleConfigNoCurrentVersionExpiration {
 		return v.NoCurrentVersionExpiration
@@ -6937,6 +8007,1059 @@ func (o BucketNotificationNotificationRuleFilterTosKeyFilterRuleArrayOutput) Ind
 	}).(BucketNotificationNotificationRuleFilterTosKeyFilterRuleOutput)
 }
 
+type BucketNotificationRule struct {
+	// Push target for event notifications
+	Destination *BucketNotificationRuleDestination `pulumi:"destination"`
+	// List of TOS event types for triggering notifications
+	Events []string `pulumi:"events"`
+	// Object filter conditions for triggering notifications
+	Filter *BucketNotificationRuleFilter `pulumi:"filter"`
+	// Unique event notification rule name within the bucket
+	RuleId *string `pulumi:"ruleId"`
+}
+
+// BucketNotificationRuleInput is an input type that accepts BucketNotificationRuleArgs and BucketNotificationRuleOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleInput` via:
+//
+//	BucketNotificationRuleArgs{...}
+type BucketNotificationRuleInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleOutput() BucketNotificationRuleOutput
+	ToBucketNotificationRuleOutputWithContext(context.Context) BucketNotificationRuleOutput
+}
+
+type BucketNotificationRuleArgs struct {
+	// Push target for event notifications
+	Destination BucketNotificationRuleDestinationPtrInput `pulumi:"destination"`
+	// List of TOS event types for triggering notifications
+	Events pulumi.StringArrayInput `pulumi:"events"`
+	// Object filter conditions for triggering notifications
+	Filter BucketNotificationRuleFilterPtrInput `pulumi:"filter"`
+	// Unique event notification rule name within the bucket
+	RuleId pulumi.StringPtrInput `pulumi:"ruleId"`
+}
+
+func (BucketNotificationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRule)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleArgs) ToBucketNotificationRuleOutput() BucketNotificationRuleOutput {
+	return i.ToBucketNotificationRuleOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleArgs) ToBucketNotificationRuleOutputWithContext(ctx context.Context) BucketNotificationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleOutput)
+}
+
+// BucketNotificationRuleArrayInput is an input type that accepts BucketNotificationRuleArray and BucketNotificationRuleArrayOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleArrayInput` via:
+//
+//	BucketNotificationRuleArray{ BucketNotificationRuleArgs{...} }
+type BucketNotificationRuleArrayInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleArrayOutput() BucketNotificationRuleArrayOutput
+	ToBucketNotificationRuleArrayOutputWithContext(context.Context) BucketNotificationRuleArrayOutput
+}
+
+type BucketNotificationRuleArray []BucketNotificationRuleInput
+
+func (BucketNotificationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRule)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleArray) ToBucketNotificationRuleArrayOutput() BucketNotificationRuleArrayOutput {
+	return i.ToBucketNotificationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleArray) ToBucketNotificationRuleArrayOutputWithContext(ctx context.Context) BucketNotificationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleArrayOutput)
+}
+
+type BucketNotificationRuleOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRule)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleOutput) ToBucketNotificationRuleOutput() BucketNotificationRuleOutput {
+	return o
+}
+
+func (o BucketNotificationRuleOutput) ToBucketNotificationRuleOutputWithContext(ctx context.Context) BucketNotificationRuleOutput {
+	return o
+}
+
+// Push target for event notifications
+func (o BucketNotificationRuleOutput) Destination() BucketNotificationRuleDestinationPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRule) *BucketNotificationRuleDestination { return v.Destination }).(BucketNotificationRuleDestinationPtrOutput)
+}
+
+// List of TOS event types for triggering notifications
+func (o BucketNotificationRuleOutput) Events() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v BucketNotificationRule) []string { return v.Events }).(pulumi.StringArrayOutput)
+}
+
+// Object filter conditions for triggering notifications
+func (o BucketNotificationRuleOutput) Filter() BucketNotificationRuleFilterPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRule) *BucketNotificationRuleFilter { return v.Filter }).(BucketNotificationRuleFilterPtrOutput)
+}
+
+// Unique event notification rule name within the bucket
+func (o BucketNotificationRuleOutput) RuleId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRule) *string { return v.RuleId }).(pulumi.StringPtrOutput)
+}
+
+type BucketNotificationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRule)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleArrayOutput) ToBucketNotificationRuleArrayOutput() BucketNotificationRuleArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleArrayOutput) ToBucketNotificationRuleArrayOutputWithContext(ctx context.Context) BucketNotificationRuleArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleArrayOutput) Index(i pulumi.IntInput) BucketNotificationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketNotificationRule {
+		return vs[0].([]BucketNotificationRule)[vs[1].(int)]
+	}).(BucketNotificationRuleOutput)
+}
+
+type BucketNotificationRuleDestination struct {
+	// Event delivery target list for Kafka message queue
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Kafkas []BucketNotificationRuleDestinationKafka `pulumi:"kafkas"`
+	// Event delivery target list for RocketMQ message queue
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	RocketMqs []BucketNotificationRuleDestinationRocketMq `pulumi:"rocketMqs"`
+	// Event delivery target list for function service
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	VeFaaS []BucketNotificationRuleDestinationVeFaa `pulumi:"veFaaS"`
+}
+
+// BucketNotificationRuleDestinationInput is an input type that accepts BucketNotificationRuleDestinationArgs and BucketNotificationRuleDestinationOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationInput` via:
+//
+//	BucketNotificationRuleDestinationArgs{...}
+type BucketNotificationRuleDestinationInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationOutput() BucketNotificationRuleDestinationOutput
+	ToBucketNotificationRuleDestinationOutputWithContext(context.Context) BucketNotificationRuleDestinationOutput
+}
+
+type BucketNotificationRuleDestinationArgs struct {
+	// Event delivery target list for Kafka message queue
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	Kafkas BucketNotificationRuleDestinationKafkaArrayInput `pulumi:"kafkas"`
+	// Event delivery target list for RocketMQ message queue
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	RocketMqs BucketNotificationRuleDestinationRocketMqArrayInput `pulumi:"rocketMqs"`
+	// Event delivery target list for function service
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	VeFaaS BucketNotificationRuleDestinationVeFaaArrayInput `pulumi:"veFaaS"`
+}
+
+func (BucketNotificationRuleDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestination)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleDestinationArgs) ToBucketNotificationRuleDestinationOutput() BucketNotificationRuleDestinationOutput {
+	return i.ToBucketNotificationRuleDestinationOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationArgs) ToBucketNotificationRuleDestinationOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationOutput)
+}
+
+func (i BucketNotificationRuleDestinationArgs) ToBucketNotificationRuleDestinationPtrOutput() BucketNotificationRuleDestinationPtrOutput {
+	return i.ToBucketNotificationRuleDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationArgs) ToBucketNotificationRuleDestinationPtrOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationOutput).ToBucketNotificationRuleDestinationPtrOutputWithContext(ctx)
+}
+
+// BucketNotificationRuleDestinationPtrInput is an input type that accepts BucketNotificationRuleDestinationArgs, BucketNotificationRuleDestinationPtr and BucketNotificationRuleDestinationPtrOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationPtrInput` via:
+//
+//	        BucketNotificationRuleDestinationArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketNotificationRuleDestinationPtrInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationPtrOutput() BucketNotificationRuleDestinationPtrOutput
+	ToBucketNotificationRuleDestinationPtrOutputWithContext(context.Context) BucketNotificationRuleDestinationPtrOutput
+}
+
+type bucketNotificationRuleDestinationPtrType BucketNotificationRuleDestinationArgs
+
+func BucketNotificationRuleDestinationPtr(v *BucketNotificationRuleDestinationArgs) BucketNotificationRuleDestinationPtrInput {
+	return (*bucketNotificationRuleDestinationPtrType)(v)
+}
+
+func (*bucketNotificationRuleDestinationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketNotificationRuleDestination)(nil)).Elem()
+}
+
+func (i *bucketNotificationRuleDestinationPtrType) ToBucketNotificationRuleDestinationPtrOutput() BucketNotificationRuleDestinationPtrOutput {
+	return i.ToBucketNotificationRuleDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketNotificationRuleDestinationPtrType) ToBucketNotificationRuleDestinationPtrOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationPtrOutput)
+}
+
+type BucketNotificationRuleDestinationOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestination)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationOutput) ToBucketNotificationRuleDestinationOutput() BucketNotificationRuleDestinationOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationOutput) ToBucketNotificationRuleDestinationOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationOutput) ToBucketNotificationRuleDestinationPtrOutput() BucketNotificationRuleDestinationPtrOutput {
+	return o.ToBucketNotificationRuleDestinationPtrOutputWithContext(context.Background())
+}
+
+func (o BucketNotificationRuleDestinationOutput) ToBucketNotificationRuleDestinationPtrOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketNotificationRuleDestination) *BucketNotificationRuleDestination {
+		return &v
+	}).(BucketNotificationRuleDestinationPtrOutput)
+}
+
+// Event delivery target list for Kafka message queue
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleDestinationOutput) Kafkas() BucketNotificationRuleDestinationKafkaArrayOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestination) []BucketNotificationRuleDestinationKafka { return v.Kafkas }).(BucketNotificationRuleDestinationKafkaArrayOutput)
+}
+
+// Event delivery target list for RocketMQ message queue
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleDestinationOutput) RocketMqs() BucketNotificationRuleDestinationRocketMqArrayOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestination) []BucketNotificationRuleDestinationRocketMq {
+		return v.RocketMqs
+	}).(BucketNotificationRuleDestinationRocketMqArrayOutput)
+}
+
+// Event delivery target list for function service
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleDestinationOutput) VeFaaS() BucketNotificationRuleDestinationVeFaaArrayOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestination) []BucketNotificationRuleDestinationVeFaa { return v.VeFaaS }).(BucketNotificationRuleDestinationVeFaaArrayOutput)
+}
+
+type BucketNotificationRuleDestinationPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketNotificationRuleDestination)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationPtrOutput) ToBucketNotificationRuleDestinationPtrOutput() BucketNotificationRuleDestinationPtrOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationPtrOutput) ToBucketNotificationRuleDestinationPtrOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationPtrOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationPtrOutput) Elem() BucketNotificationRuleDestinationOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleDestination) BucketNotificationRuleDestination {
+		if v != nil {
+			return *v
+		}
+		var ret BucketNotificationRuleDestination
+		return ret
+	}).(BucketNotificationRuleDestinationOutput)
+}
+
+// Event delivery target list for Kafka message queue
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleDestinationPtrOutput) Kafkas() BucketNotificationRuleDestinationKafkaArrayOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleDestination) []BucketNotificationRuleDestinationKafka {
+		if v == nil {
+			return nil
+		}
+		return v.Kafkas
+	}).(BucketNotificationRuleDestinationKafkaArrayOutput)
+}
+
+// Event delivery target list for RocketMQ message queue
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleDestinationPtrOutput) RocketMqs() BucketNotificationRuleDestinationRocketMqArrayOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleDestination) []BucketNotificationRuleDestinationRocketMq {
+		if v == nil {
+			return nil
+		}
+		return v.RocketMqs
+	}).(BucketNotificationRuleDestinationRocketMqArrayOutput)
+}
+
+// Event delivery target list for function service
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleDestinationPtrOutput) VeFaaS() BucketNotificationRuleDestinationVeFaaArrayOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleDestination) []BucketNotificationRuleDestinationVeFaa {
+		if v == nil {
+			return nil
+		}
+		return v.VeFaaS
+	}).(BucketNotificationRuleDestinationVeFaaArrayOutput)
+}
+
+type BucketNotificationRuleDestinationKafka struct {
+	// Kafka instance ID
+	InstanceId *string `pulumi:"instanceId"`
+	// Region where the Kafka instance is located
+	Region *string `pulumi:"region"`
+	// Role TRN authorized for TOS to access Kafka service
+	Role *string `pulumi:"role"`
+	// Name of the Kafka topic receiving event notifications
+	Topic *string `pulumi:"topic"`
+	// Kafka username
+	User *string `pulumi:"user"`
+}
+
+// BucketNotificationRuleDestinationKafkaInput is an input type that accepts BucketNotificationRuleDestinationKafkaArgs and BucketNotificationRuleDestinationKafkaOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationKafkaInput` via:
+//
+//	BucketNotificationRuleDestinationKafkaArgs{...}
+type BucketNotificationRuleDestinationKafkaInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationKafkaOutput() BucketNotificationRuleDestinationKafkaOutput
+	ToBucketNotificationRuleDestinationKafkaOutputWithContext(context.Context) BucketNotificationRuleDestinationKafkaOutput
+}
+
+type BucketNotificationRuleDestinationKafkaArgs struct {
+	// Kafka instance ID
+	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
+	// Region where the Kafka instance is located
+	Region pulumi.StringPtrInput `pulumi:"region"`
+	// Role TRN authorized for TOS to access Kafka service
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// Name of the Kafka topic receiving event notifications
+	Topic pulumi.StringPtrInput `pulumi:"topic"`
+	// Kafka username
+	User pulumi.StringPtrInput `pulumi:"user"`
+}
+
+func (BucketNotificationRuleDestinationKafkaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleDestinationKafkaArgs) ToBucketNotificationRuleDestinationKafkaOutput() BucketNotificationRuleDestinationKafkaOutput {
+	return i.ToBucketNotificationRuleDestinationKafkaOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationKafkaArgs) ToBucketNotificationRuleDestinationKafkaOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationKafkaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationKafkaOutput)
+}
+
+// BucketNotificationRuleDestinationKafkaArrayInput is an input type that accepts BucketNotificationRuleDestinationKafkaArray and BucketNotificationRuleDestinationKafkaArrayOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationKafkaArrayInput` via:
+//
+//	BucketNotificationRuleDestinationKafkaArray{ BucketNotificationRuleDestinationKafkaArgs{...} }
+type BucketNotificationRuleDestinationKafkaArrayInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationKafkaArrayOutput() BucketNotificationRuleDestinationKafkaArrayOutput
+	ToBucketNotificationRuleDestinationKafkaArrayOutputWithContext(context.Context) BucketNotificationRuleDestinationKafkaArrayOutput
+}
+
+type BucketNotificationRuleDestinationKafkaArray []BucketNotificationRuleDestinationKafkaInput
+
+func (BucketNotificationRuleDestinationKafkaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleDestinationKafkaArray) ToBucketNotificationRuleDestinationKafkaArrayOutput() BucketNotificationRuleDestinationKafkaArrayOutput {
+	return i.ToBucketNotificationRuleDestinationKafkaArrayOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationKafkaArray) ToBucketNotificationRuleDestinationKafkaArrayOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationKafkaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationKafkaArrayOutput)
+}
+
+type BucketNotificationRuleDestinationKafkaOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationKafkaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationKafkaOutput) ToBucketNotificationRuleDestinationKafkaOutput() BucketNotificationRuleDestinationKafkaOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationKafkaOutput) ToBucketNotificationRuleDestinationKafkaOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationKafkaOutput {
+	return o
+}
+
+// Kafka instance ID
+func (o BucketNotificationRuleDestinationKafkaOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationKafka) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
+}
+
+// Region where the Kafka instance is located
+func (o BucketNotificationRuleDestinationKafkaOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationKafka) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// Role TRN authorized for TOS to access Kafka service
+func (o BucketNotificationRuleDestinationKafkaOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationKafka) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// Name of the Kafka topic receiving event notifications
+func (o BucketNotificationRuleDestinationKafkaOutput) Topic() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationKafka) *string { return v.Topic }).(pulumi.StringPtrOutput)
+}
+
+// Kafka username
+func (o BucketNotificationRuleDestinationKafkaOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationKafka) *string { return v.User }).(pulumi.StringPtrOutput)
+}
+
+type BucketNotificationRuleDestinationKafkaArrayOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationKafkaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationKafkaArrayOutput) ToBucketNotificationRuleDestinationKafkaArrayOutput() BucketNotificationRuleDestinationKafkaArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationKafkaArrayOutput) ToBucketNotificationRuleDestinationKafkaArrayOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationKafkaArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationKafkaArrayOutput) Index(i pulumi.IntInput) BucketNotificationRuleDestinationKafkaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketNotificationRuleDestinationKafka {
+		return vs[0].([]BucketNotificationRuleDestinationKafka)[vs[1].(int)]
+	}).(BucketNotificationRuleDestinationKafkaOutput)
+}
+
+type BucketNotificationRuleDestinationRocketMq struct {
+	// AccessKey used to access RocketMQ
+	AccessKeyId *string `pulumi:"accessKeyId"`
+	// RocketMQ instance ID
+	InstanceId *string `pulumi:"instanceId"`
+	// Role TRN that authorizes TOS to access RocketMQ service
+	Role *string `pulumi:"role"`
+	// RocketMQ Topic name for receiving event notifications
+	Topic *string `pulumi:"topic"`
+}
+
+// BucketNotificationRuleDestinationRocketMqInput is an input type that accepts BucketNotificationRuleDestinationRocketMqArgs and BucketNotificationRuleDestinationRocketMqOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationRocketMqInput` via:
+//
+//	BucketNotificationRuleDestinationRocketMqArgs{...}
+type BucketNotificationRuleDestinationRocketMqInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationRocketMqOutput() BucketNotificationRuleDestinationRocketMqOutput
+	ToBucketNotificationRuleDestinationRocketMqOutputWithContext(context.Context) BucketNotificationRuleDestinationRocketMqOutput
+}
+
+type BucketNotificationRuleDestinationRocketMqArgs struct {
+	// AccessKey used to access RocketMQ
+	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
+	// RocketMQ instance ID
+	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
+	// Role TRN that authorizes TOS to access RocketMQ service
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// RocketMQ Topic name for receiving event notifications
+	Topic pulumi.StringPtrInput `pulumi:"topic"`
+}
+
+func (BucketNotificationRuleDestinationRocketMqArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleDestinationRocketMqArgs) ToBucketNotificationRuleDestinationRocketMqOutput() BucketNotificationRuleDestinationRocketMqOutput {
+	return i.ToBucketNotificationRuleDestinationRocketMqOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationRocketMqArgs) ToBucketNotificationRuleDestinationRocketMqOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationRocketMqOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationRocketMqOutput)
+}
+
+// BucketNotificationRuleDestinationRocketMqArrayInput is an input type that accepts BucketNotificationRuleDestinationRocketMqArray and BucketNotificationRuleDestinationRocketMqArrayOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationRocketMqArrayInput` via:
+//
+//	BucketNotificationRuleDestinationRocketMqArray{ BucketNotificationRuleDestinationRocketMqArgs{...} }
+type BucketNotificationRuleDestinationRocketMqArrayInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationRocketMqArrayOutput() BucketNotificationRuleDestinationRocketMqArrayOutput
+	ToBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(context.Context) BucketNotificationRuleDestinationRocketMqArrayOutput
+}
+
+type BucketNotificationRuleDestinationRocketMqArray []BucketNotificationRuleDestinationRocketMqInput
+
+func (BucketNotificationRuleDestinationRocketMqArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleDestinationRocketMqArray) ToBucketNotificationRuleDestinationRocketMqArrayOutput() BucketNotificationRuleDestinationRocketMqArrayOutput {
+	return i.ToBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationRocketMqArray) ToBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationRocketMqArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationRocketMqArrayOutput)
+}
+
+type BucketNotificationRuleDestinationRocketMqOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationRocketMqOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationRocketMqOutput) ToBucketNotificationRuleDestinationRocketMqOutput() BucketNotificationRuleDestinationRocketMqOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationRocketMqOutput) ToBucketNotificationRuleDestinationRocketMqOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationRocketMqOutput {
+	return o
+}
+
+// AccessKey used to access RocketMQ
+func (o BucketNotificationRuleDestinationRocketMqOutput) AccessKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationRocketMq) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
+}
+
+// RocketMQ instance ID
+func (o BucketNotificationRuleDestinationRocketMqOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationRocketMq) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
+}
+
+// Role TRN that authorizes TOS to access RocketMQ service
+func (o BucketNotificationRuleDestinationRocketMqOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationRocketMq) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// RocketMQ Topic name for receiving event notifications
+func (o BucketNotificationRuleDestinationRocketMqOutput) Topic() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationRocketMq) *string { return v.Topic }).(pulumi.StringPtrOutput)
+}
+
+type BucketNotificationRuleDestinationRocketMqArrayOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationRocketMqArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationRocketMqArrayOutput) ToBucketNotificationRuleDestinationRocketMqArrayOutput() BucketNotificationRuleDestinationRocketMqArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationRocketMqArrayOutput) ToBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationRocketMqArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationRocketMqArrayOutput) Index(i pulumi.IntInput) BucketNotificationRuleDestinationRocketMqOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketNotificationRuleDestinationRocketMq {
+		return vs[0].([]BucketNotificationRuleDestinationRocketMq)[vs[1].(int)]
+	}).(BucketNotificationRuleDestinationRocketMqOutput)
+}
+
+type BucketNotificationRuleDestinationVeFaa struct {
+	// Function ID receiving event notifications
+	FunctionId *string `pulumi:"functionId"`
+}
+
+// BucketNotificationRuleDestinationVeFaaInput is an input type that accepts BucketNotificationRuleDestinationVeFaaArgs and BucketNotificationRuleDestinationVeFaaOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationVeFaaInput` via:
+//
+//	BucketNotificationRuleDestinationVeFaaArgs{...}
+type BucketNotificationRuleDestinationVeFaaInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationVeFaaOutput() BucketNotificationRuleDestinationVeFaaOutput
+	ToBucketNotificationRuleDestinationVeFaaOutputWithContext(context.Context) BucketNotificationRuleDestinationVeFaaOutput
+}
+
+type BucketNotificationRuleDestinationVeFaaArgs struct {
+	// Function ID receiving event notifications
+	FunctionId pulumi.StringPtrInput `pulumi:"functionId"`
+}
+
+func (BucketNotificationRuleDestinationVeFaaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleDestinationVeFaaArgs) ToBucketNotificationRuleDestinationVeFaaOutput() BucketNotificationRuleDestinationVeFaaOutput {
+	return i.ToBucketNotificationRuleDestinationVeFaaOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationVeFaaArgs) ToBucketNotificationRuleDestinationVeFaaOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationVeFaaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationVeFaaOutput)
+}
+
+// BucketNotificationRuleDestinationVeFaaArrayInput is an input type that accepts BucketNotificationRuleDestinationVeFaaArray and BucketNotificationRuleDestinationVeFaaArrayOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleDestinationVeFaaArrayInput` via:
+//
+//	BucketNotificationRuleDestinationVeFaaArray{ BucketNotificationRuleDestinationVeFaaArgs{...} }
+type BucketNotificationRuleDestinationVeFaaArrayInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleDestinationVeFaaArrayOutput() BucketNotificationRuleDestinationVeFaaArrayOutput
+	ToBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(context.Context) BucketNotificationRuleDestinationVeFaaArrayOutput
+}
+
+type BucketNotificationRuleDestinationVeFaaArray []BucketNotificationRuleDestinationVeFaaInput
+
+func (BucketNotificationRuleDestinationVeFaaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleDestinationVeFaaArray) ToBucketNotificationRuleDestinationVeFaaArrayOutput() BucketNotificationRuleDestinationVeFaaArrayOutput {
+	return i.ToBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleDestinationVeFaaArray) ToBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationVeFaaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleDestinationVeFaaArrayOutput)
+}
+
+type BucketNotificationRuleDestinationVeFaaOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationVeFaaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationVeFaaOutput) ToBucketNotificationRuleDestinationVeFaaOutput() BucketNotificationRuleDestinationVeFaaOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationVeFaaOutput) ToBucketNotificationRuleDestinationVeFaaOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationVeFaaOutput {
+	return o
+}
+
+// Function ID receiving event notifications
+func (o BucketNotificationRuleDestinationVeFaaOutput) FunctionId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleDestinationVeFaa) *string { return v.FunctionId }).(pulumi.StringPtrOutput)
+}
+
+type BucketNotificationRuleDestinationVeFaaArrayOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleDestinationVeFaaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleDestinationVeFaaArrayOutput) ToBucketNotificationRuleDestinationVeFaaArrayOutput() BucketNotificationRuleDestinationVeFaaArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationVeFaaArrayOutput) ToBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(ctx context.Context) BucketNotificationRuleDestinationVeFaaArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleDestinationVeFaaArrayOutput) Index(i pulumi.IntInput) BucketNotificationRuleDestinationVeFaaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketNotificationRuleDestinationVeFaa {
+		return vs[0].([]BucketNotificationRuleDestinationVeFaa)[vs[1].(int)]
+	}).(BucketNotificationRuleDestinationVeFaaOutput)
+}
+
+type BucketNotificationRuleFilter struct {
+	// Filter information for object names
+	TosKey *BucketNotificationRuleFilterTosKey `pulumi:"tosKey"`
+}
+
+// BucketNotificationRuleFilterInput is an input type that accepts BucketNotificationRuleFilterArgs and BucketNotificationRuleFilterOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleFilterInput` via:
+//
+//	BucketNotificationRuleFilterArgs{...}
+type BucketNotificationRuleFilterInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleFilterOutput() BucketNotificationRuleFilterOutput
+	ToBucketNotificationRuleFilterOutputWithContext(context.Context) BucketNotificationRuleFilterOutput
+}
+
+type BucketNotificationRuleFilterArgs struct {
+	// Filter information for object names
+	TosKey BucketNotificationRuleFilterTosKeyPtrInput `pulumi:"tosKey"`
+}
+
+func (BucketNotificationRuleFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleFilter)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleFilterArgs) ToBucketNotificationRuleFilterOutput() BucketNotificationRuleFilterOutput {
+	return i.ToBucketNotificationRuleFilterOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleFilterArgs) ToBucketNotificationRuleFilterOutputWithContext(ctx context.Context) BucketNotificationRuleFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterOutput)
+}
+
+func (i BucketNotificationRuleFilterArgs) ToBucketNotificationRuleFilterPtrOutput() BucketNotificationRuleFilterPtrOutput {
+	return i.ToBucketNotificationRuleFilterPtrOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleFilterArgs) ToBucketNotificationRuleFilterPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterOutput).ToBucketNotificationRuleFilterPtrOutputWithContext(ctx)
+}
+
+// BucketNotificationRuleFilterPtrInput is an input type that accepts BucketNotificationRuleFilterArgs, BucketNotificationRuleFilterPtr and BucketNotificationRuleFilterPtrOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleFilterPtrInput` via:
+//
+//	        BucketNotificationRuleFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketNotificationRuleFilterPtrInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleFilterPtrOutput() BucketNotificationRuleFilterPtrOutput
+	ToBucketNotificationRuleFilterPtrOutputWithContext(context.Context) BucketNotificationRuleFilterPtrOutput
+}
+
+type bucketNotificationRuleFilterPtrType BucketNotificationRuleFilterArgs
+
+func BucketNotificationRuleFilterPtr(v *BucketNotificationRuleFilterArgs) BucketNotificationRuleFilterPtrInput {
+	return (*bucketNotificationRuleFilterPtrType)(v)
+}
+
+func (*bucketNotificationRuleFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketNotificationRuleFilter)(nil)).Elem()
+}
+
+func (i *bucketNotificationRuleFilterPtrType) ToBucketNotificationRuleFilterPtrOutput() BucketNotificationRuleFilterPtrOutput {
+	return i.ToBucketNotificationRuleFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketNotificationRuleFilterPtrType) ToBucketNotificationRuleFilterPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterPtrOutput)
+}
+
+type BucketNotificationRuleFilterOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleFilter)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleFilterOutput) ToBucketNotificationRuleFilterOutput() BucketNotificationRuleFilterOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterOutput) ToBucketNotificationRuleFilterOutputWithContext(ctx context.Context) BucketNotificationRuleFilterOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterOutput) ToBucketNotificationRuleFilterPtrOutput() BucketNotificationRuleFilterPtrOutput {
+	return o.ToBucketNotificationRuleFilterPtrOutputWithContext(context.Background())
+}
+
+func (o BucketNotificationRuleFilterOutput) ToBucketNotificationRuleFilterPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketNotificationRuleFilter) *BucketNotificationRuleFilter {
+		return &v
+	}).(BucketNotificationRuleFilterPtrOutput)
+}
+
+// Filter information for object names
+func (o BucketNotificationRuleFilterOutput) TosKey() BucketNotificationRuleFilterTosKeyPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleFilter) *BucketNotificationRuleFilterTosKey { return v.TosKey }).(BucketNotificationRuleFilterTosKeyPtrOutput)
+}
+
+type BucketNotificationRuleFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketNotificationRuleFilter)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleFilterPtrOutput) ToBucketNotificationRuleFilterPtrOutput() BucketNotificationRuleFilterPtrOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterPtrOutput) ToBucketNotificationRuleFilterPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterPtrOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterPtrOutput) Elem() BucketNotificationRuleFilterOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleFilter) BucketNotificationRuleFilter {
+		if v != nil {
+			return *v
+		}
+		var ret BucketNotificationRuleFilter
+		return ret
+	}).(BucketNotificationRuleFilterOutput)
+}
+
+// Filter information for object names
+func (o BucketNotificationRuleFilterPtrOutput) TosKey() BucketNotificationRuleFilterTosKeyPtrOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleFilter) *BucketNotificationRuleFilterTosKey {
+		if v == nil {
+			return nil
+		}
+		return v.TosKey
+	}).(BucketNotificationRuleFilterTosKeyPtrOutput)
+}
+
+type BucketNotificationRuleFilterTosKey struct {
+	// List of filter rules that object names must match
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	FilterRules []BucketNotificationRuleFilterTosKeyFilterRule `pulumi:"filterRules"`
+}
+
+// BucketNotificationRuleFilterTosKeyInput is an input type that accepts BucketNotificationRuleFilterTosKeyArgs and BucketNotificationRuleFilterTosKeyOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleFilterTosKeyInput` via:
+//
+//	BucketNotificationRuleFilterTosKeyArgs{...}
+type BucketNotificationRuleFilterTosKeyInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleFilterTosKeyOutput() BucketNotificationRuleFilterTosKeyOutput
+	ToBucketNotificationRuleFilterTosKeyOutputWithContext(context.Context) BucketNotificationRuleFilterTosKeyOutput
+}
+
+type BucketNotificationRuleFilterTosKeyArgs struct {
+	// List of filter rules that object names must match
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	FilterRules BucketNotificationRuleFilterTosKeyFilterRuleArrayInput `pulumi:"filterRules"`
+}
+
+func (BucketNotificationRuleFilterTosKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleFilterTosKey)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleFilterTosKeyArgs) ToBucketNotificationRuleFilterTosKeyOutput() BucketNotificationRuleFilterTosKeyOutput {
+	return i.ToBucketNotificationRuleFilterTosKeyOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleFilterTosKeyArgs) ToBucketNotificationRuleFilterTosKeyOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterTosKeyOutput)
+}
+
+func (i BucketNotificationRuleFilterTosKeyArgs) ToBucketNotificationRuleFilterTosKeyPtrOutput() BucketNotificationRuleFilterTosKeyPtrOutput {
+	return i.ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleFilterTosKeyArgs) ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterTosKeyOutput).ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(ctx)
+}
+
+// BucketNotificationRuleFilterTosKeyPtrInput is an input type that accepts BucketNotificationRuleFilterTosKeyArgs, BucketNotificationRuleFilterTosKeyPtr and BucketNotificationRuleFilterTosKeyPtrOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleFilterTosKeyPtrInput` via:
+//
+//	        BucketNotificationRuleFilterTosKeyArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketNotificationRuleFilterTosKeyPtrInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleFilterTosKeyPtrOutput() BucketNotificationRuleFilterTosKeyPtrOutput
+	ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(context.Context) BucketNotificationRuleFilterTosKeyPtrOutput
+}
+
+type bucketNotificationRuleFilterTosKeyPtrType BucketNotificationRuleFilterTosKeyArgs
+
+func BucketNotificationRuleFilterTosKeyPtr(v *BucketNotificationRuleFilterTosKeyArgs) BucketNotificationRuleFilterTosKeyPtrInput {
+	return (*bucketNotificationRuleFilterTosKeyPtrType)(v)
+}
+
+func (*bucketNotificationRuleFilterTosKeyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketNotificationRuleFilterTosKey)(nil)).Elem()
+}
+
+func (i *bucketNotificationRuleFilterTosKeyPtrType) ToBucketNotificationRuleFilterTosKeyPtrOutput() BucketNotificationRuleFilterTosKeyPtrOutput {
+	return i.ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketNotificationRuleFilterTosKeyPtrType) ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterTosKeyPtrOutput)
+}
+
+type BucketNotificationRuleFilterTosKeyOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleFilterTosKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleFilterTosKey)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleFilterTosKeyOutput) ToBucketNotificationRuleFilterTosKeyOutput() BucketNotificationRuleFilterTosKeyOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterTosKeyOutput) ToBucketNotificationRuleFilterTosKeyOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterTosKeyOutput) ToBucketNotificationRuleFilterTosKeyPtrOutput() BucketNotificationRuleFilterTosKeyPtrOutput {
+	return o.ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(context.Background())
+}
+
+func (o BucketNotificationRuleFilterTosKeyOutput) ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketNotificationRuleFilterTosKey) *BucketNotificationRuleFilterTosKey {
+		return &v
+	}).(BucketNotificationRuleFilterTosKeyPtrOutput)
+}
+
+// List of filter rules that object names must match
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleFilterTosKeyOutput) FilterRules() BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return o.ApplyT(func(v BucketNotificationRuleFilterTosKey) []BucketNotificationRuleFilterTosKeyFilterRule {
+		return v.FilterRules
+	}).(BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput)
+}
+
+type BucketNotificationRuleFilterTosKeyPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleFilterTosKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketNotificationRuleFilterTosKey)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleFilterTosKeyPtrOutput) ToBucketNotificationRuleFilterTosKeyPtrOutput() BucketNotificationRuleFilterTosKeyPtrOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterTosKeyPtrOutput) ToBucketNotificationRuleFilterTosKeyPtrOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyPtrOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterTosKeyPtrOutput) Elem() BucketNotificationRuleFilterTosKeyOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleFilterTosKey) BucketNotificationRuleFilterTosKey {
+		if v != nil {
+			return *v
+		}
+		var ret BucketNotificationRuleFilterTosKey
+		return ret
+	}).(BucketNotificationRuleFilterTosKeyOutput)
+}
+
+// List of filter rules that object names must match
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o BucketNotificationRuleFilterTosKeyPtrOutput) FilterRules() BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return o.ApplyT(func(v *BucketNotificationRuleFilterTosKey) []BucketNotificationRuleFilterTosKeyFilterRule {
+		if v == nil {
+			return nil
+		}
+		return v.FilterRules
+	}).(BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput)
+}
+
+type BucketNotificationRuleFilterTosKeyFilterRule struct {
+	// Matching conditions. prefix: prefix; suffix: suffix
+	Name *string `pulumi:"name"`
+	// Object name prefix or suffix to match
+	Value *string `pulumi:"value"`
+}
+
+// BucketNotificationRuleFilterTosKeyFilterRuleInput is an input type that accepts BucketNotificationRuleFilterTosKeyFilterRuleArgs and BucketNotificationRuleFilterTosKeyFilterRuleOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleFilterTosKeyFilterRuleInput` via:
+//
+//	BucketNotificationRuleFilterTosKeyFilterRuleArgs{...}
+type BucketNotificationRuleFilterTosKeyFilterRuleInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleFilterTosKeyFilterRuleOutput() BucketNotificationRuleFilterTosKeyFilterRuleOutput
+	ToBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(context.Context) BucketNotificationRuleFilterTosKeyFilterRuleOutput
+}
+
+type BucketNotificationRuleFilterTosKeyFilterRuleArgs struct {
+	// Matching conditions. prefix: prefix; suffix: suffix
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Object name prefix or suffix to match
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (BucketNotificationRuleFilterTosKeyFilterRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleFilterTosKeyFilterRuleArgs) ToBucketNotificationRuleFilterTosKeyFilterRuleOutput() BucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return i.ToBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleFilterTosKeyFilterRuleArgs) ToBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterTosKeyFilterRuleOutput)
+}
+
+// BucketNotificationRuleFilterTosKeyFilterRuleArrayInput is an input type that accepts BucketNotificationRuleFilterTosKeyFilterRuleArray and BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput values.
+// You can construct a concrete instance of `BucketNotificationRuleFilterTosKeyFilterRuleArrayInput` via:
+//
+//	BucketNotificationRuleFilterTosKeyFilterRuleArray{ BucketNotificationRuleFilterTosKeyFilterRuleArgs{...} }
+type BucketNotificationRuleFilterTosKeyFilterRuleArrayInput interface {
+	pulumi.Input
+
+	ToBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput() BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput
+	ToBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(context.Context) BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput
+}
+
+type BucketNotificationRuleFilterTosKeyFilterRuleArray []BucketNotificationRuleFilterTosKeyFilterRuleInput
+
+func (BucketNotificationRuleFilterTosKeyFilterRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (i BucketNotificationRuleFilterTosKeyFilterRuleArray) ToBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput() BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return i.ToBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(context.Background())
+}
+
+func (i BucketNotificationRuleFilterTosKeyFilterRuleArray) ToBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput)
+}
+
+type BucketNotificationRuleFilterTosKeyFilterRuleOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleFilterTosKeyFilterRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleFilterTosKeyFilterRuleOutput) ToBucketNotificationRuleFilterTosKeyFilterRuleOutput() BucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterTosKeyFilterRuleOutput) ToBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return o
+}
+
+// Matching conditions. prefix: prefix; suffix: suffix
+func (o BucketNotificationRuleFilterTosKeyFilterRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleFilterTosKeyFilterRule) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Object name prefix or suffix to match
+func (o BucketNotificationRuleFilterTosKeyFilterRuleOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketNotificationRuleFilterTosKeyFilterRule) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (o BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) ToBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput() BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) ToBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(ctx context.Context) BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return o
+}
+
+func (o BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) Index(i pulumi.IntInput) BucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketNotificationRuleFilterTosKeyFilterRule {
+		return vs[0].([]BucketNotificationRuleFilterTosKeyFilterRule)[vs[1].(int)]
+	}).(BucketNotificationRuleFilterTosKeyFilterRuleOutput)
+}
+
 type BucketObjectLockConfiguration struct {
 	// Enable retention policy Only Enabled is supported, which means the retention policy is enabled
 	ObjectLockEnabled *string `pulumi:"objectLockEnabled"`
@@ -7405,6 +9528,200 @@ func (o BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput) Years() pulu
 		}
 		return v.Years
 	}).(pulumi.IntPtrOutput)
+}
+
+type BucketRealTimeLogType struct {
+	// Role name granting TOS permission to create log projects, log topics, and write TLS logs
+	Role *string `pulumi:"role"`
+	// Log Service TLS log project ID
+	TlsProjectId *string `pulumi:"tlsProjectId"`
+	// Log Service TLS log topic ID
+	TlsTopicId *string `pulumi:"tlsTopicId"`
+	// Whether to use log topics created by TOS service
+	UseServiceTopic *bool `pulumi:"useServiceTopic"`
+}
+
+// BucketRealTimeLogTypeInput is an input type that accepts BucketRealTimeLogTypeArgs and BucketRealTimeLogTypeOutput values.
+// You can construct a concrete instance of `BucketRealTimeLogTypeInput` via:
+//
+//	BucketRealTimeLogTypeArgs{...}
+type BucketRealTimeLogTypeInput interface {
+	pulumi.Input
+
+	ToBucketRealTimeLogTypeOutput() BucketRealTimeLogTypeOutput
+	ToBucketRealTimeLogTypeOutputWithContext(context.Context) BucketRealTimeLogTypeOutput
+}
+
+type BucketRealTimeLogTypeArgs struct {
+	// Role name granting TOS permission to create log projects, log topics, and write TLS logs
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// Log Service TLS log project ID
+	TlsProjectId pulumi.StringPtrInput `pulumi:"tlsProjectId"`
+	// Log Service TLS log topic ID
+	TlsTopicId pulumi.StringPtrInput `pulumi:"tlsTopicId"`
+	// Whether to use log topics created by TOS service
+	UseServiceTopic pulumi.BoolPtrInput `pulumi:"useServiceTopic"`
+}
+
+func (BucketRealTimeLogTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketRealTimeLogType)(nil)).Elem()
+}
+
+func (i BucketRealTimeLogTypeArgs) ToBucketRealTimeLogTypeOutput() BucketRealTimeLogTypeOutput {
+	return i.ToBucketRealTimeLogTypeOutputWithContext(context.Background())
+}
+
+func (i BucketRealTimeLogTypeArgs) ToBucketRealTimeLogTypeOutputWithContext(ctx context.Context) BucketRealTimeLogTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketRealTimeLogTypeOutput)
+}
+
+func (i BucketRealTimeLogTypeArgs) ToBucketRealTimeLogTypePtrOutput() BucketRealTimeLogTypePtrOutput {
+	return i.ToBucketRealTimeLogTypePtrOutputWithContext(context.Background())
+}
+
+func (i BucketRealTimeLogTypeArgs) ToBucketRealTimeLogTypePtrOutputWithContext(ctx context.Context) BucketRealTimeLogTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketRealTimeLogTypeOutput).ToBucketRealTimeLogTypePtrOutputWithContext(ctx)
+}
+
+// BucketRealTimeLogTypePtrInput is an input type that accepts BucketRealTimeLogTypeArgs, BucketRealTimeLogTypePtr and BucketRealTimeLogTypePtrOutput values.
+// You can construct a concrete instance of `BucketRealTimeLogTypePtrInput` via:
+//
+//	        BucketRealTimeLogTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketRealTimeLogTypePtrInput interface {
+	pulumi.Input
+
+	ToBucketRealTimeLogTypePtrOutput() BucketRealTimeLogTypePtrOutput
+	ToBucketRealTimeLogTypePtrOutputWithContext(context.Context) BucketRealTimeLogTypePtrOutput
+}
+
+type bucketRealTimeLogTypePtrType BucketRealTimeLogTypeArgs
+
+func BucketRealTimeLogTypePtr(v *BucketRealTimeLogTypeArgs) BucketRealTimeLogTypePtrInput {
+	return (*bucketRealTimeLogTypePtrType)(v)
+}
+
+func (*bucketRealTimeLogTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketRealTimeLogType)(nil)).Elem()
+}
+
+func (i *bucketRealTimeLogTypePtrType) ToBucketRealTimeLogTypePtrOutput() BucketRealTimeLogTypePtrOutput {
+	return i.ToBucketRealTimeLogTypePtrOutputWithContext(context.Background())
+}
+
+func (i *bucketRealTimeLogTypePtrType) ToBucketRealTimeLogTypePtrOutputWithContext(ctx context.Context) BucketRealTimeLogTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketRealTimeLogTypePtrOutput)
+}
+
+type BucketRealTimeLogTypeOutput struct{ *pulumi.OutputState }
+
+func (BucketRealTimeLogTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketRealTimeLogType)(nil)).Elem()
+}
+
+func (o BucketRealTimeLogTypeOutput) ToBucketRealTimeLogTypeOutput() BucketRealTimeLogTypeOutput {
+	return o
+}
+
+func (o BucketRealTimeLogTypeOutput) ToBucketRealTimeLogTypeOutputWithContext(ctx context.Context) BucketRealTimeLogTypeOutput {
+	return o
+}
+
+func (o BucketRealTimeLogTypeOutput) ToBucketRealTimeLogTypePtrOutput() BucketRealTimeLogTypePtrOutput {
+	return o.ToBucketRealTimeLogTypePtrOutputWithContext(context.Background())
+}
+
+func (o BucketRealTimeLogTypeOutput) ToBucketRealTimeLogTypePtrOutputWithContext(ctx context.Context) BucketRealTimeLogTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketRealTimeLogType) *BucketRealTimeLogType {
+		return &v
+	}).(BucketRealTimeLogTypePtrOutput)
+}
+
+// Role name granting TOS permission to create log projects, log topics, and write TLS logs
+func (o BucketRealTimeLogTypeOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketRealTimeLogType) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// Log Service TLS log project ID
+func (o BucketRealTimeLogTypeOutput) TlsProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketRealTimeLogType) *string { return v.TlsProjectId }).(pulumi.StringPtrOutput)
+}
+
+// Log Service TLS log topic ID
+func (o BucketRealTimeLogTypeOutput) TlsTopicId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketRealTimeLogType) *string { return v.TlsTopicId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to use log topics created by TOS service
+func (o BucketRealTimeLogTypeOutput) UseServiceTopic() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BucketRealTimeLogType) *bool { return v.UseServiceTopic }).(pulumi.BoolPtrOutput)
+}
+
+type BucketRealTimeLogTypePtrOutput struct{ *pulumi.OutputState }
+
+func (BucketRealTimeLogTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketRealTimeLogType)(nil)).Elem()
+}
+
+func (o BucketRealTimeLogTypePtrOutput) ToBucketRealTimeLogTypePtrOutput() BucketRealTimeLogTypePtrOutput {
+	return o
+}
+
+func (o BucketRealTimeLogTypePtrOutput) ToBucketRealTimeLogTypePtrOutputWithContext(ctx context.Context) BucketRealTimeLogTypePtrOutput {
+	return o
+}
+
+func (o BucketRealTimeLogTypePtrOutput) Elem() BucketRealTimeLogTypeOutput {
+	return o.ApplyT(func(v *BucketRealTimeLogType) BucketRealTimeLogType {
+		if v != nil {
+			return *v
+		}
+		var ret BucketRealTimeLogType
+		return ret
+	}).(BucketRealTimeLogTypeOutput)
+}
+
+// Role name granting TOS permission to create log projects, log topics, and write TLS logs
+func (o BucketRealTimeLogTypePtrOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketRealTimeLogType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Role
+	}).(pulumi.StringPtrOutput)
+}
+
+// Log Service TLS log project ID
+func (o BucketRealTimeLogTypePtrOutput) TlsProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketRealTimeLogType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TlsProjectId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Log Service TLS log topic ID
+func (o BucketRealTimeLogTypePtrOutput) TlsTopicId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketRealTimeLogType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TlsTopicId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to use log topics created by TOS service
+func (o BucketRealTimeLogTypePtrOutput) UseServiceTopic() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *BucketRealTimeLogType) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseServiceTopic
+	}).(pulumi.BoolPtrOutput)
 }
 
 type BucketRealtimeLogRealTimeLog struct {
@@ -8230,6 +10547,181 @@ func (o BucketTagArrayOutput) Index(i pulumi.IntInput) BucketTagOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BucketTag {
 		return vs[0].([]BucketTag)[vs[1].(int)]
 	}).(BucketTagOutput)
+}
+
+type BucketTlsConfig struct {
+	// Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+	Enable *bool `pulumi:"enable"`
+	// Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MaxTlsVersion *string `pulumi:"maxTlsVersion"`
+	// Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MinTlsVersion *string `pulumi:"minTlsVersion"`
+}
+
+// BucketTlsConfigInput is an input type that accepts BucketTlsConfigArgs and BucketTlsConfigOutput values.
+// You can construct a concrete instance of `BucketTlsConfigInput` via:
+//
+//	BucketTlsConfigArgs{...}
+type BucketTlsConfigInput interface {
+	pulumi.Input
+
+	ToBucketTlsConfigOutput() BucketTlsConfigOutput
+	ToBucketTlsConfigOutputWithContext(context.Context) BucketTlsConfigOutput
+}
+
+type BucketTlsConfigArgs struct {
+	// Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MaxTlsVersion pulumi.StringPtrInput `pulumi:"maxTlsVersion"`
+	// Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MinTlsVersion pulumi.StringPtrInput `pulumi:"minTlsVersion"`
+}
+
+func (BucketTlsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketTlsConfig)(nil)).Elem()
+}
+
+func (i BucketTlsConfigArgs) ToBucketTlsConfigOutput() BucketTlsConfigOutput {
+	return i.ToBucketTlsConfigOutputWithContext(context.Background())
+}
+
+func (i BucketTlsConfigArgs) ToBucketTlsConfigOutputWithContext(ctx context.Context) BucketTlsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketTlsConfigOutput)
+}
+
+func (i BucketTlsConfigArgs) ToBucketTlsConfigPtrOutput() BucketTlsConfigPtrOutput {
+	return i.ToBucketTlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i BucketTlsConfigArgs) ToBucketTlsConfigPtrOutputWithContext(ctx context.Context) BucketTlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketTlsConfigOutput).ToBucketTlsConfigPtrOutputWithContext(ctx)
+}
+
+// BucketTlsConfigPtrInput is an input type that accepts BucketTlsConfigArgs, BucketTlsConfigPtr and BucketTlsConfigPtrOutput values.
+// You can construct a concrete instance of `BucketTlsConfigPtrInput` via:
+//
+//	        BucketTlsConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketTlsConfigPtrInput interface {
+	pulumi.Input
+
+	ToBucketTlsConfigPtrOutput() BucketTlsConfigPtrOutput
+	ToBucketTlsConfigPtrOutputWithContext(context.Context) BucketTlsConfigPtrOutput
+}
+
+type bucketTlsConfigPtrType BucketTlsConfigArgs
+
+func BucketTlsConfigPtr(v *BucketTlsConfigArgs) BucketTlsConfigPtrInput {
+	return (*bucketTlsConfigPtrType)(v)
+}
+
+func (*bucketTlsConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketTlsConfig)(nil)).Elem()
+}
+
+func (i *bucketTlsConfigPtrType) ToBucketTlsConfigPtrOutput() BucketTlsConfigPtrOutput {
+	return i.ToBucketTlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketTlsConfigPtrType) ToBucketTlsConfigPtrOutputWithContext(ctx context.Context) BucketTlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketTlsConfigPtrOutput)
+}
+
+type BucketTlsConfigOutput struct{ *pulumi.OutputState }
+
+func (BucketTlsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketTlsConfig)(nil)).Elem()
+}
+
+func (o BucketTlsConfigOutput) ToBucketTlsConfigOutput() BucketTlsConfigOutput {
+	return o
+}
+
+func (o BucketTlsConfigOutput) ToBucketTlsConfigOutputWithContext(ctx context.Context) BucketTlsConfigOutput {
+	return o
+}
+
+func (o BucketTlsConfigOutput) ToBucketTlsConfigPtrOutput() BucketTlsConfigPtrOutput {
+	return o.ToBucketTlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (o BucketTlsConfigOutput) ToBucketTlsConfigPtrOutputWithContext(ctx context.Context) BucketTlsConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketTlsConfig) *BucketTlsConfig {
+		return &v
+	}).(BucketTlsConfigPtrOutput)
+}
+
+// Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+func (o BucketTlsConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v BucketTlsConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+func (o BucketTlsConfigOutput) MaxTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketTlsConfig) *string { return v.MaxTlsVersion }).(pulumi.StringPtrOutput)
+}
+
+// Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+func (o BucketTlsConfigOutput) MinTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BucketTlsConfig) *string { return v.MinTlsVersion }).(pulumi.StringPtrOutput)
+}
+
+type BucketTlsConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketTlsConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketTlsConfig)(nil)).Elem()
+}
+
+func (o BucketTlsConfigPtrOutput) ToBucketTlsConfigPtrOutput() BucketTlsConfigPtrOutput {
+	return o
+}
+
+func (o BucketTlsConfigPtrOutput) ToBucketTlsConfigPtrOutputWithContext(ctx context.Context) BucketTlsConfigPtrOutput {
+	return o
+}
+
+func (o BucketTlsConfigPtrOutput) Elem() BucketTlsConfigOutput {
+	return o.ApplyT(func(v *BucketTlsConfig) BucketTlsConfig {
+		if v != nil {
+			return *v
+		}
+		var ret BucketTlsConfig
+		return ret
+	}).(BucketTlsConfigOutput)
+}
+
+// Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+func (o BucketTlsConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *BucketTlsConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+func (o BucketTlsConfigPtrOutput) MaxTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketTlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxTlsVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+func (o BucketTlsConfigPtrOutput) MinTlsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BucketTlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MinTlsVersion
+	}).(pulumi.StringPtrOutput)
 }
 
 type BucketWebsiteErrorDocument struct {
@@ -9977,6 +12469,610 @@ func (o GetBucketCorsCorsRuleArrayOutput) Index(i pulumi.IntInput) GetBucketCors
 	}).(GetBucketCorsCorsRuleOutput)
 }
 
+type GetBucketCorsRule struct {
+	// Request headers allowed in cross-origin requests
+	AllowedHeaders []string `pulumi:"allowedHeaders"`
+	// Allowed cross-origin request methods
+	AllowedMethods []string `pulumi:"allowedMethods"`
+	// Allowed origins for cross-origin requests
+	AllowedOrigins []string `pulumi:"allowedOrigins"`
+	// CORS response headers allowed for client access
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// Time for client to cache OPTIONS preflight request results, in seconds
+	MaxAgeSeconds int `pulumi:"maxAgeSeconds"`
+	// Whether to return the Vary: Origin response header
+	ResponseVary bool `pulumi:"responseVary"`
+}
+
+// GetBucketCorsRuleInput is an input type that accepts GetBucketCorsRuleArgs and GetBucketCorsRuleOutput values.
+// You can construct a concrete instance of `GetBucketCorsRuleInput` via:
+//
+//	GetBucketCorsRuleArgs{...}
+type GetBucketCorsRuleInput interface {
+	pulumi.Input
+
+	ToGetBucketCorsRuleOutput() GetBucketCorsRuleOutput
+	ToGetBucketCorsRuleOutputWithContext(context.Context) GetBucketCorsRuleOutput
+}
+
+type GetBucketCorsRuleArgs struct {
+	// Request headers allowed in cross-origin requests
+	AllowedHeaders pulumi.StringArrayInput `pulumi:"allowedHeaders"`
+	// Allowed cross-origin request methods
+	AllowedMethods pulumi.StringArrayInput `pulumi:"allowedMethods"`
+	// Allowed origins for cross-origin requests
+	AllowedOrigins pulumi.StringArrayInput `pulumi:"allowedOrigins"`
+	// CORS response headers allowed for client access
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// Time for client to cache OPTIONS preflight request results, in seconds
+	MaxAgeSeconds pulumi.IntInput `pulumi:"maxAgeSeconds"`
+	// Whether to return the Vary: Origin response header
+	ResponseVary pulumi.BoolInput `pulumi:"responseVary"`
+}
+
+func (GetBucketCorsRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketCorsRule)(nil)).Elem()
+}
+
+func (i GetBucketCorsRuleArgs) ToGetBucketCorsRuleOutput() GetBucketCorsRuleOutput {
+	return i.ToGetBucketCorsRuleOutputWithContext(context.Background())
+}
+
+func (i GetBucketCorsRuleArgs) ToGetBucketCorsRuleOutputWithContext(ctx context.Context) GetBucketCorsRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketCorsRuleOutput)
+}
+
+// GetBucketCorsRuleArrayInput is an input type that accepts GetBucketCorsRuleArray and GetBucketCorsRuleArrayOutput values.
+// You can construct a concrete instance of `GetBucketCorsRuleArrayInput` via:
+//
+//	GetBucketCorsRuleArray{ GetBucketCorsRuleArgs{...} }
+type GetBucketCorsRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetBucketCorsRuleArrayOutput() GetBucketCorsRuleArrayOutput
+	ToGetBucketCorsRuleArrayOutputWithContext(context.Context) GetBucketCorsRuleArrayOutput
+}
+
+type GetBucketCorsRuleArray []GetBucketCorsRuleInput
+
+func (GetBucketCorsRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketCorsRule)(nil)).Elem()
+}
+
+func (i GetBucketCorsRuleArray) ToGetBucketCorsRuleArrayOutput() GetBucketCorsRuleArrayOutput {
+	return i.ToGetBucketCorsRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetBucketCorsRuleArray) ToGetBucketCorsRuleArrayOutputWithContext(ctx context.Context) GetBucketCorsRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketCorsRuleArrayOutput)
+}
+
+type GetBucketCorsRuleOutput struct{ *pulumi.OutputState }
+
+func (GetBucketCorsRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketCorsRule)(nil)).Elem()
+}
+
+func (o GetBucketCorsRuleOutput) ToGetBucketCorsRuleOutput() GetBucketCorsRuleOutput {
+	return o
+}
+
+func (o GetBucketCorsRuleOutput) ToGetBucketCorsRuleOutputWithContext(ctx context.Context) GetBucketCorsRuleOutput {
+	return o
+}
+
+// Request headers allowed in cross-origin requests
+func (o GetBucketCorsRuleOutput) AllowedHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBucketCorsRule) []string { return v.AllowedHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Allowed cross-origin request methods
+func (o GetBucketCorsRuleOutput) AllowedMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBucketCorsRule) []string { return v.AllowedMethods }).(pulumi.StringArrayOutput)
+}
+
+// Allowed origins for cross-origin requests
+func (o GetBucketCorsRuleOutput) AllowedOrigins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBucketCorsRule) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
+}
+
+// CORS response headers allowed for client access
+func (o GetBucketCorsRuleOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBucketCorsRule) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// Time for client to cache OPTIONS preflight request results, in seconds
+func (o GetBucketCorsRuleOutput) MaxAgeSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBucketCorsRule) int { return v.MaxAgeSeconds }).(pulumi.IntOutput)
+}
+
+// Whether to return the Vary: Origin response header
+func (o GetBucketCorsRuleOutput) ResponseVary() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBucketCorsRule) bool { return v.ResponseVary }).(pulumi.BoolOutput)
+}
+
+type GetBucketCorsRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBucketCorsRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketCorsRule)(nil)).Elem()
+}
+
+func (o GetBucketCorsRuleArrayOutput) ToGetBucketCorsRuleArrayOutput() GetBucketCorsRuleArrayOutput {
+	return o
+}
+
+func (o GetBucketCorsRuleArrayOutput) ToGetBucketCorsRuleArrayOutputWithContext(ctx context.Context) GetBucketCorsRuleArrayOutput {
+	return o
+}
+
+func (o GetBucketCorsRuleArrayOutput) Index(i pulumi.IntInput) GetBucketCorsRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketCorsRule {
+		return vs[0].([]GetBucketCorsRule)[vs[1].(int)]
+	}).(GetBucketCorsRuleOutput)
+}
+
+type GetBucketInventoryConfiguration struct {
+	// Storage target for inventory files
+	Destination GetBucketInventoryConfigurationDestination `pulumi:"destination"`
+	// Filter conditions for inventory objects
+	Filter GetBucketInventoryConfigurationFilter `pulumi:"filter"`
+	// Exported object versions. All: all versions; Current: current version
+	IncludedObjectVersions string `pulumi:"includedObjectVersions"`
+	// Inventory name for the bucket, unique within the current bucket
+	InventoryId string `pulumi:"inventoryId"`
+	// Whether to enable this bucket inventory configuration
+	IsEnabled bool `pulumi:"isEnabled"`
+	// Whether inventory files are not compressed
+	IsUnCompressed bool `pulumi:"isUnCompressed"`
+	// Additional object attributes exported in inventory files
+	OptionalFields GetBucketInventoryConfigurationOptionalFields `pulumi:"optionalFields"`
+	// Export interval for inventory files
+	Schedule GetBucketInventoryConfigurationSchedule `pulumi:"schedule"`
+}
+
+// GetBucketInventoryConfigurationInput is an input type that accepts GetBucketInventoryConfigurationArgs and GetBucketInventoryConfigurationOutput values.
+// You can construct a concrete instance of `GetBucketInventoryConfigurationInput` via:
+//
+//	GetBucketInventoryConfigurationArgs{...}
+type GetBucketInventoryConfigurationInput interface {
+	pulumi.Input
+
+	ToGetBucketInventoryConfigurationOutput() GetBucketInventoryConfigurationOutput
+	ToGetBucketInventoryConfigurationOutputWithContext(context.Context) GetBucketInventoryConfigurationOutput
+}
+
+type GetBucketInventoryConfigurationArgs struct {
+	// Storage target for inventory files
+	Destination GetBucketInventoryConfigurationDestinationInput `pulumi:"destination"`
+	// Filter conditions for inventory objects
+	Filter GetBucketInventoryConfigurationFilterInput `pulumi:"filter"`
+	// Exported object versions. All: all versions; Current: current version
+	IncludedObjectVersions pulumi.StringInput `pulumi:"includedObjectVersions"`
+	// Inventory name for the bucket, unique within the current bucket
+	InventoryId pulumi.StringInput `pulumi:"inventoryId"`
+	// Whether to enable this bucket inventory configuration
+	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
+	// Whether inventory files are not compressed
+	IsUnCompressed pulumi.BoolInput `pulumi:"isUnCompressed"`
+	// Additional object attributes exported in inventory files
+	OptionalFields GetBucketInventoryConfigurationOptionalFieldsInput `pulumi:"optionalFields"`
+	// Export interval for inventory files
+	Schedule GetBucketInventoryConfigurationScheduleInput `pulumi:"schedule"`
+}
+
+func (GetBucketInventoryConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (i GetBucketInventoryConfigurationArgs) ToGetBucketInventoryConfigurationOutput() GetBucketInventoryConfigurationOutput {
+	return i.ToGetBucketInventoryConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetBucketInventoryConfigurationArgs) ToGetBucketInventoryConfigurationOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketInventoryConfigurationOutput)
+}
+
+// GetBucketInventoryConfigurationArrayInput is an input type that accepts GetBucketInventoryConfigurationArray and GetBucketInventoryConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetBucketInventoryConfigurationArrayInput` via:
+//
+//	GetBucketInventoryConfigurationArray{ GetBucketInventoryConfigurationArgs{...} }
+type GetBucketInventoryConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetBucketInventoryConfigurationArrayOutput() GetBucketInventoryConfigurationArrayOutput
+	ToGetBucketInventoryConfigurationArrayOutputWithContext(context.Context) GetBucketInventoryConfigurationArrayOutput
+}
+
+type GetBucketInventoryConfigurationArray []GetBucketInventoryConfigurationInput
+
+func (GetBucketInventoryConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (i GetBucketInventoryConfigurationArray) ToGetBucketInventoryConfigurationArrayOutput() GetBucketInventoryConfigurationArrayOutput {
+	return i.ToGetBucketInventoryConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetBucketInventoryConfigurationArray) ToGetBucketInventoryConfigurationArrayOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketInventoryConfigurationArrayOutput)
+}
+
+type GetBucketInventoryConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetBucketInventoryConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (o GetBucketInventoryConfigurationOutput) ToGetBucketInventoryConfigurationOutput() GetBucketInventoryConfigurationOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationOutput) ToGetBucketInventoryConfigurationOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationOutput {
+	return o
+}
+
+// Storage target for inventory files
+func (o GetBucketInventoryConfigurationOutput) Destination() GetBucketInventoryConfigurationDestinationOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) GetBucketInventoryConfigurationDestination {
+		return v.Destination
+	}).(GetBucketInventoryConfigurationDestinationOutput)
+}
+
+// Filter conditions for inventory objects
+func (o GetBucketInventoryConfigurationOutput) Filter() GetBucketInventoryConfigurationFilterOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) GetBucketInventoryConfigurationFilter { return v.Filter }).(GetBucketInventoryConfigurationFilterOutput)
+}
+
+// Exported object versions. All: all versions; Current: current version
+func (o GetBucketInventoryConfigurationOutput) IncludedObjectVersions() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) string { return v.IncludedObjectVersions }).(pulumi.StringOutput)
+}
+
+// Inventory name for the bucket, unique within the current bucket
+func (o GetBucketInventoryConfigurationOutput) InventoryId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) string { return v.InventoryId }).(pulumi.StringOutput)
+}
+
+// Whether to enable this bucket inventory configuration
+func (o GetBucketInventoryConfigurationOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+// Whether inventory files are not compressed
+func (o GetBucketInventoryConfigurationOutput) IsUnCompressed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) bool { return v.IsUnCompressed }).(pulumi.BoolOutput)
+}
+
+// Additional object attributes exported in inventory files
+func (o GetBucketInventoryConfigurationOutput) OptionalFields() GetBucketInventoryConfigurationOptionalFieldsOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) GetBucketInventoryConfigurationOptionalFields {
+		return v.OptionalFields
+	}).(GetBucketInventoryConfigurationOptionalFieldsOutput)
+}
+
+// Export interval for inventory files
+func (o GetBucketInventoryConfigurationOutput) Schedule() GetBucketInventoryConfigurationScheduleOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfiguration) GetBucketInventoryConfigurationSchedule { return v.Schedule }).(GetBucketInventoryConfigurationScheduleOutput)
+}
+
+type GetBucketInventoryConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBucketInventoryConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketInventoryConfiguration)(nil)).Elem()
+}
+
+func (o GetBucketInventoryConfigurationArrayOutput) ToGetBucketInventoryConfigurationArrayOutput() GetBucketInventoryConfigurationArrayOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationArrayOutput) ToGetBucketInventoryConfigurationArrayOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationArrayOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationArrayOutput) Index(i pulumi.IntInput) GetBucketInventoryConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketInventoryConfiguration {
+		return vs[0].([]GetBucketInventoryConfiguration)[vs[1].(int)]
+	}).(GetBucketInventoryConfigurationOutput)
+}
+
+type GetBucketInventoryConfigurationDestination struct {
+	// TOS bucket and file configuration for saving inventory files
+	TosBucketDestination GetBucketInventoryConfigurationDestinationTosBucketDestination `pulumi:"tosBucketDestination"`
+}
+
+// GetBucketInventoryConfigurationDestinationInput is an input type that accepts GetBucketInventoryConfigurationDestinationArgs and GetBucketInventoryConfigurationDestinationOutput values.
+// You can construct a concrete instance of `GetBucketInventoryConfigurationDestinationInput` via:
+//
+//	GetBucketInventoryConfigurationDestinationArgs{...}
+type GetBucketInventoryConfigurationDestinationInput interface {
+	pulumi.Input
+
+	ToGetBucketInventoryConfigurationDestinationOutput() GetBucketInventoryConfigurationDestinationOutput
+	ToGetBucketInventoryConfigurationDestinationOutputWithContext(context.Context) GetBucketInventoryConfigurationDestinationOutput
+}
+
+type GetBucketInventoryConfigurationDestinationArgs struct {
+	// TOS bucket and file configuration for saving inventory files
+	TosBucketDestination GetBucketInventoryConfigurationDestinationTosBucketDestinationInput `pulumi:"tosBucketDestination"`
+}
+
+func (GetBucketInventoryConfigurationDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationDestination)(nil)).Elem()
+}
+
+func (i GetBucketInventoryConfigurationDestinationArgs) ToGetBucketInventoryConfigurationDestinationOutput() GetBucketInventoryConfigurationDestinationOutput {
+	return i.ToGetBucketInventoryConfigurationDestinationOutputWithContext(context.Background())
+}
+
+func (i GetBucketInventoryConfigurationDestinationArgs) ToGetBucketInventoryConfigurationDestinationOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketInventoryConfigurationDestinationOutput)
+}
+
+type GetBucketInventoryConfigurationDestinationOutput struct{ *pulumi.OutputState }
+
+func (GetBucketInventoryConfigurationDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationDestination)(nil)).Elem()
+}
+
+func (o GetBucketInventoryConfigurationDestinationOutput) ToGetBucketInventoryConfigurationDestinationOutput() GetBucketInventoryConfigurationDestinationOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationDestinationOutput) ToGetBucketInventoryConfigurationDestinationOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationDestinationOutput {
+	return o
+}
+
+// TOS bucket and file configuration for saving inventory files
+func (o GetBucketInventoryConfigurationDestinationOutput) TosBucketDestination() GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationDestination) GetBucketInventoryConfigurationDestinationTosBucketDestination {
+		return v.TosBucketDestination
+	}).(GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput)
+}
+
+type GetBucketInventoryConfigurationDestinationTosBucketDestination struct {
+	// Account ID of the target bucket owner
+	AccountId string `pulumi:"accountId"`
+	// Destination bucket for saving inventory files
+	Bucket string `pulumi:"bucket"`
+	// Inventory file format, such as CSV
+	Format string `pulumi:"format"`
+	// Storage path prefix for inventory files in the target bucket
+	Prefix string `pulumi:"prefix"`
+	// Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+	Role string `pulumi:"role"`
+}
+
+// GetBucketInventoryConfigurationDestinationTosBucketDestinationInput is an input type that accepts GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs and GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput values.
+// You can construct a concrete instance of `GetBucketInventoryConfigurationDestinationTosBucketDestinationInput` via:
+//
+//	GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs{...}
+type GetBucketInventoryConfigurationDestinationTosBucketDestinationInput interface {
+	pulumi.Input
+
+	ToGetBucketInventoryConfigurationDestinationTosBucketDestinationOutput() GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput
+	ToGetBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(context.Context) GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput
+}
+
+type GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs struct {
+	// Account ID of the target bucket owner
+	AccountId pulumi.StringInput `pulumi:"accountId"`
+	// Destination bucket for saving inventory files
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// Inventory file format, such as CSV
+	Format pulumi.StringInput `pulumi:"format"`
+	// Storage path prefix for inventory files in the target bucket
+	Prefix pulumi.StringInput `pulumi:"prefix"`
+	// Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+	Role pulumi.StringInput `pulumi:"role"`
+}
+
+func (GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationDestinationTosBucketDestination)(nil)).Elem()
+}
+
+func (i GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs) ToGetBucketInventoryConfigurationDestinationTosBucketDestinationOutput() GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return i.ToGetBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(context.Background())
+}
+
+func (i GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs) ToGetBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput)
+}
+
+type GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput struct{ *pulumi.OutputState }
+
+func (GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationDestinationTosBucketDestination)(nil)).Elem()
+}
+
+func (o GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) ToGetBucketInventoryConfigurationDestinationTosBucketDestinationOutput() GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) ToGetBucketInventoryConfigurationDestinationTosBucketDestinationOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput {
+	return o
+}
+
+// Account ID of the target bucket owner
+func (o GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationDestinationTosBucketDestination) string { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// Destination bucket for saving inventory files
+func (o GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationDestinationTosBucketDestination) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// Inventory file format, such as CSV
+func (o GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) Format() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationDestinationTosBucketDestination) string { return v.Format }).(pulumi.StringOutput)
+}
+
+// Storage path prefix for inventory files in the target bucket
+func (o GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) Prefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationDestinationTosBucketDestination) string { return v.Prefix }).(pulumi.StringOutput)
+}
+
+// Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+func (o GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationDestinationTosBucketDestination) string { return v.Role }).(pulumi.StringOutput)
+}
+
+type GetBucketInventoryConfigurationFilter struct {
+	// Name prefix for exported objects; if not set, exports all objects in the bucket
+	Prefix string `pulumi:"prefix"`
+}
+
+// GetBucketInventoryConfigurationFilterInput is an input type that accepts GetBucketInventoryConfigurationFilterArgs and GetBucketInventoryConfigurationFilterOutput values.
+// You can construct a concrete instance of `GetBucketInventoryConfigurationFilterInput` via:
+//
+//	GetBucketInventoryConfigurationFilterArgs{...}
+type GetBucketInventoryConfigurationFilterInput interface {
+	pulumi.Input
+
+	ToGetBucketInventoryConfigurationFilterOutput() GetBucketInventoryConfigurationFilterOutput
+	ToGetBucketInventoryConfigurationFilterOutputWithContext(context.Context) GetBucketInventoryConfigurationFilterOutput
+}
+
+type GetBucketInventoryConfigurationFilterArgs struct {
+	// Name prefix for exported objects; if not set, exports all objects in the bucket
+	Prefix pulumi.StringInput `pulumi:"prefix"`
+}
+
+func (GetBucketInventoryConfigurationFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationFilter)(nil)).Elem()
+}
+
+func (i GetBucketInventoryConfigurationFilterArgs) ToGetBucketInventoryConfigurationFilterOutput() GetBucketInventoryConfigurationFilterOutput {
+	return i.ToGetBucketInventoryConfigurationFilterOutputWithContext(context.Background())
+}
+
+func (i GetBucketInventoryConfigurationFilterArgs) ToGetBucketInventoryConfigurationFilterOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketInventoryConfigurationFilterOutput)
+}
+
+type GetBucketInventoryConfigurationFilterOutput struct{ *pulumi.OutputState }
+
+func (GetBucketInventoryConfigurationFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationFilter)(nil)).Elem()
+}
+
+func (o GetBucketInventoryConfigurationFilterOutput) ToGetBucketInventoryConfigurationFilterOutput() GetBucketInventoryConfigurationFilterOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationFilterOutput) ToGetBucketInventoryConfigurationFilterOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationFilterOutput {
+	return o
+}
+
+// Name prefix for exported objects; if not set, exports all objects in the bucket
+func (o GetBucketInventoryConfigurationFilterOutput) Prefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationFilter) string { return v.Prefix }).(pulumi.StringOutput)
+}
+
+type GetBucketInventoryConfigurationOptionalFields struct {
+	// List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+	Fields []string `pulumi:"fields"`
+}
+
+// GetBucketInventoryConfigurationOptionalFieldsInput is an input type that accepts GetBucketInventoryConfigurationOptionalFieldsArgs and GetBucketInventoryConfigurationOptionalFieldsOutput values.
+// You can construct a concrete instance of `GetBucketInventoryConfigurationOptionalFieldsInput` via:
+//
+//	GetBucketInventoryConfigurationOptionalFieldsArgs{...}
+type GetBucketInventoryConfigurationOptionalFieldsInput interface {
+	pulumi.Input
+
+	ToGetBucketInventoryConfigurationOptionalFieldsOutput() GetBucketInventoryConfigurationOptionalFieldsOutput
+	ToGetBucketInventoryConfigurationOptionalFieldsOutputWithContext(context.Context) GetBucketInventoryConfigurationOptionalFieldsOutput
+}
+
+type GetBucketInventoryConfigurationOptionalFieldsArgs struct {
+	// List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+	Fields pulumi.StringArrayInput `pulumi:"fields"`
+}
+
+func (GetBucketInventoryConfigurationOptionalFieldsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationOptionalFields)(nil)).Elem()
+}
+
+func (i GetBucketInventoryConfigurationOptionalFieldsArgs) ToGetBucketInventoryConfigurationOptionalFieldsOutput() GetBucketInventoryConfigurationOptionalFieldsOutput {
+	return i.ToGetBucketInventoryConfigurationOptionalFieldsOutputWithContext(context.Background())
+}
+
+func (i GetBucketInventoryConfigurationOptionalFieldsArgs) ToGetBucketInventoryConfigurationOptionalFieldsOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationOptionalFieldsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketInventoryConfigurationOptionalFieldsOutput)
+}
+
+type GetBucketInventoryConfigurationOptionalFieldsOutput struct{ *pulumi.OutputState }
+
+func (GetBucketInventoryConfigurationOptionalFieldsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationOptionalFields)(nil)).Elem()
+}
+
+func (o GetBucketInventoryConfigurationOptionalFieldsOutput) ToGetBucketInventoryConfigurationOptionalFieldsOutput() GetBucketInventoryConfigurationOptionalFieldsOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationOptionalFieldsOutput) ToGetBucketInventoryConfigurationOptionalFieldsOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationOptionalFieldsOutput {
+	return o
+}
+
+// List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+func (o GetBucketInventoryConfigurationOptionalFieldsOutput) Fields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationOptionalFields) []string { return v.Fields }).(pulumi.StringArrayOutput)
+}
+
+type GetBucketInventoryConfigurationSchedule struct {
+	// Export interval. Daily: every day; Weekly: every week; Once: one-time export
+	Frequency string `pulumi:"frequency"`
+}
+
+// GetBucketInventoryConfigurationScheduleInput is an input type that accepts GetBucketInventoryConfigurationScheduleArgs and GetBucketInventoryConfigurationScheduleOutput values.
+// You can construct a concrete instance of `GetBucketInventoryConfigurationScheduleInput` via:
+//
+//	GetBucketInventoryConfigurationScheduleArgs{...}
+type GetBucketInventoryConfigurationScheduleInput interface {
+	pulumi.Input
+
+	ToGetBucketInventoryConfigurationScheduleOutput() GetBucketInventoryConfigurationScheduleOutput
+	ToGetBucketInventoryConfigurationScheduleOutputWithContext(context.Context) GetBucketInventoryConfigurationScheduleOutput
+}
+
+type GetBucketInventoryConfigurationScheduleArgs struct {
+	// Export interval. Daily: every day; Weekly: every week; Once: one-time export
+	Frequency pulumi.StringInput `pulumi:"frequency"`
+}
+
+func (GetBucketInventoryConfigurationScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationSchedule)(nil)).Elem()
+}
+
+func (i GetBucketInventoryConfigurationScheduleArgs) ToGetBucketInventoryConfigurationScheduleOutput() GetBucketInventoryConfigurationScheduleOutput {
+	return i.ToGetBucketInventoryConfigurationScheduleOutputWithContext(context.Background())
+}
+
+func (i GetBucketInventoryConfigurationScheduleArgs) ToGetBucketInventoryConfigurationScheduleOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketInventoryConfigurationScheduleOutput)
+}
+
+type GetBucketInventoryConfigurationScheduleOutput struct{ *pulumi.OutputState }
+
+func (GetBucketInventoryConfigurationScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketInventoryConfigurationSchedule)(nil)).Elem()
+}
+
+func (o GetBucketInventoryConfigurationScheduleOutput) ToGetBucketInventoryConfigurationScheduleOutput() GetBucketInventoryConfigurationScheduleOutput {
+	return o
+}
+
+func (o GetBucketInventoryConfigurationScheduleOutput) ToGetBucketInventoryConfigurationScheduleOutputWithContext(ctx context.Context) GetBucketInventoryConfigurationScheduleOutput {
+	return o
+}
+
+// Export interval. Daily: every day; Weekly: every week; Once: one-time export
+func (o GetBucketInventoryConfigurationScheduleOutput) Frequency() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketInventoryConfigurationSchedule) string { return v.Frequency }).(pulumi.StringOutput)
+}
+
 type GetBucketInventoryDestination struct {
 	// Bucket information related to the inventory files.
 	TosBucketDestination GetBucketInventoryDestinationTosBucketDestination `pulumi:"tosBucketDestination"`
@@ -10283,7 +13379,8 @@ type GetBucketLifecycleConfig struct {
 	// Filter conditions for applying the rule
 	Filter GetBucketLifecycleConfigFilter `pulumi:"filter"`
 	// Rule ID
-	LifecycleRuleId            string                                             `pulumi:"lifecycleRuleId"`
+	LifecycleRuleId string `pulumi:"lifecycleRuleId"`
+	// Expiration and deletion configuration for historical version objects
 	NoCurrentVersionExpiration GetBucketLifecycleConfigNoCurrentVersionExpiration `pulumi:"noCurrentVersionExpiration"`
 	// Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
 	NonCurrentVersionTransitions []GetBucketLifecycleConfigNonCurrentVersionTransition `pulumi:"nonCurrentVersionTransitions"`
@@ -10316,7 +13413,8 @@ type GetBucketLifecycleConfigArgs struct {
 	// Filter conditions for applying the rule
 	Filter GetBucketLifecycleConfigFilterInput `pulumi:"filter"`
 	// Rule ID
-	LifecycleRuleId            pulumi.StringInput                                      `pulumi:"lifecycleRuleId"`
+	LifecycleRuleId pulumi.StringInput `pulumi:"lifecycleRuleId"`
+	// Expiration and deletion configuration for historical version objects
 	NoCurrentVersionExpiration GetBucketLifecycleConfigNoCurrentVersionExpirationInput `pulumi:"noCurrentVersionExpiration"`
 	// Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
 	NonCurrentVersionTransitions GetBucketLifecycleConfigNonCurrentVersionTransitionArrayInput `pulumi:"nonCurrentVersionTransitions"`
@@ -10403,6 +13501,7 @@ func (o GetBucketLifecycleConfigOutput) LifecycleRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBucketLifecycleConfig) string { return v.LifecycleRuleId }).(pulumi.StringOutput)
 }
 
+// Expiration and deletion configuration for historical version objects
 func (o GetBucketLifecycleConfigOutput) NoCurrentVersionExpiration() GetBucketLifecycleConfigNoCurrentVersionExpirationOutput {
 	return o.ApplyT(func(v GetBucketLifecycleConfig) GetBucketLifecycleConfigNoCurrentVersionExpiration {
 		return v.NoCurrentVersionExpiration
@@ -13447,6 +16546,772 @@ func (o GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleArrayOutput) 
 	}).(GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleOutput)
 }
 
+type GetBucketNotificationRule struct {
+	// Push target for event notifications
+	Destination GetBucketNotificationRuleDestination `pulumi:"destination"`
+	// List of TOS event types for triggering notifications
+	Events []string `pulumi:"events"`
+	// Object filter conditions for triggering notifications
+	Filter GetBucketNotificationRuleFilter `pulumi:"filter"`
+	// Unique event notification rule name within the bucket
+	RuleId string `pulumi:"ruleId"`
+}
+
+// GetBucketNotificationRuleInput is an input type that accepts GetBucketNotificationRuleArgs and GetBucketNotificationRuleOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleInput` via:
+//
+//	GetBucketNotificationRuleArgs{...}
+type GetBucketNotificationRuleInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleOutput() GetBucketNotificationRuleOutput
+	ToGetBucketNotificationRuleOutputWithContext(context.Context) GetBucketNotificationRuleOutput
+}
+
+type GetBucketNotificationRuleArgs struct {
+	// Push target for event notifications
+	Destination GetBucketNotificationRuleDestinationInput `pulumi:"destination"`
+	// List of TOS event types for triggering notifications
+	Events pulumi.StringArrayInput `pulumi:"events"`
+	// Object filter conditions for triggering notifications
+	Filter GetBucketNotificationRuleFilterInput `pulumi:"filter"`
+	// Unique event notification rule name within the bucket
+	RuleId pulumi.StringInput `pulumi:"ruleId"`
+}
+
+func (GetBucketNotificationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRule)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleArgs) ToGetBucketNotificationRuleOutput() GetBucketNotificationRuleOutput {
+	return i.ToGetBucketNotificationRuleOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleArgs) ToGetBucketNotificationRuleOutputWithContext(ctx context.Context) GetBucketNotificationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleOutput)
+}
+
+// GetBucketNotificationRuleArrayInput is an input type that accepts GetBucketNotificationRuleArray and GetBucketNotificationRuleArrayOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleArrayInput` via:
+//
+//	GetBucketNotificationRuleArray{ GetBucketNotificationRuleArgs{...} }
+type GetBucketNotificationRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleArrayOutput() GetBucketNotificationRuleArrayOutput
+	ToGetBucketNotificationRuleArrayOutputWithContext(context.Context) GetBucketNotificationRuleArrayOutput
+}
+
+type GetBucketNotificationRuleArray []GetBucketNotificationRuleInput
+
+func (GetBucketNotificationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRule)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleArray) ToGetBucketNotificationRuleArrayOutput() GetBucketNotificationRuleArrayOutput {
+	return i.ToGetBucketNotificationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleArray) ToGetBucketNotificationRuleArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleArrayOutput)
+}
+
+type GetBucketNotificationRuleOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRule)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleOutput) ToGetBucketNotificationRuleOutput() GetBucketNotificationRuleOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleOutput) ToGetBucketNotificationRuleOutputWithContext(ctx context.Context) GetBucketNotificationRuleOutput {
+	return o
+}
+
+// Push target for event notifications
+func (o GetBucketNotificationRuleOutput) Destination() GetBucketNotificationRuleDestinationOutput {
+	return o.ApplyT(func(v GetBucketNotificationRule) GetBucketNotificationRuleDestination { return v.Destination }).(GetBucketNotificationRuleDestinationOutput)
+}
+
+// List of TOS event types for triggering notifications
+func (o GetBucketNotificationRuleOutput) Events() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBucketNotificationRule) []string { return v.Events }).(pulumi.StringArrayOutput)
+}
+
+// Object filter conditions for triggering notifications
+func (o GetBucketNotificationRuleOutput) Filter() GetBucketNotificationRuleFilterOutput {
+	return o.ApplyT(func(v GetBucketNotificationRule) GetBucketNotificationRuleFilter { return v.Filter }).(GetBucketNotificationRuleFilterOutput)
+}
+
+// Unique event notification rule name within the bucket
+func (o GetBucketNotificationRuleOutput) RuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRule) string { return v.RuleId }).(pulumi.StringOutput)
+}
+
+type GetBucketNotificationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRule)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleArrayOutput) ToGetBucketNotificationRuleArrayOutput() GetBucketNotificationRuleArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleArrayOutput) ToGetBucketNotificationRuleArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleArrayOutput) Index(i pulumi.IntInput) GetBucketNotificationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketNotificationRule {
+		return vs[0].([]GetBucketNotificationRule)[vs[1].(int)]
+	}).(GetBucketNotificationRuleOutput)
+}
+
+type GetBucketNotificationRuleDestination struct {
+	// Event delivery target list for Kafka message queue
+	Kafkas []GetBucketNotificationRuleDestinationKafka `pulumi:"kafkas"`
+	// Event delivery target list for RocketMQ message queue
+	RocketMqs []GetBucketNotificationRuleDestinationRocketMq `pulumi:"rocketMqs"`
+	// Event delivery target list for function service
+	VeFaaS []GetBucketNotificationRuleDestinationVeFaa `pulumi:"veFaaS"`
+}
+
+// GetBucketNotificationRuleDestinationInput is an input type that accepts GetBucketNotificationRuleDestinationArgs and GetBucketNotificationRuleDestinationOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleDestinationInput` via:
+//
+//	GetBucketNotificationRuleDestinationArgs{...}
+type GetBucketNotificationRuleDestinationInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleDestinationOutput() GetBucketNotificationRuleDestinationOutput
+	ToGetBucketNotificationRuleDestinationOutputWithContext(context.Context) GetBucketNotificationRuleDestinationOutput
+}
+
+type GetBucketNotificationRuleDestinationArgs struct {
+	// Event delivery target list for Kafka message queue
+	Kafkas GetBucketNotificationRuleDestinationKafkaArrayInput `pulumi:"kafkas"`
+	// Event delivery target list for RocketMQ message queue
+	RocketMqs GetBucketNotificationRuleDestinationRocketMqArrayInput `pulumi:"rocketMqs"`
+	// Event delivery target list for function service
+	VeFaaS GetBucketNotificationRuleDestinationVeFaaArrayInput `pulumi:"veFaaS"`
+}
+
+func (GetBucketNotificationRuleDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestination)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleDestinationArgs) ToGetBucketNotificationRuleDestinationOutput() GetBucketNotificationRuleDestinationOutput {
+	return i.ToGetBucketNotificationRuleDestinationOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleDestinationArgs) ToGetBucketNotificationRuleDestinationOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleDestinationOutput)
+}
+
+type GetBucketNotificationRuleDestinationOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestination)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleDestinationOutput) ToGetBucketNotificationRuleDestinationOutput() GetBucketNotificationRuleDestinationOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationOutput) ToGetBucketNotificationRuleDestinationOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationOutput {
+	return o
+}
+
+// Event delivery target list for Kafka message queue
+func (o GetBucketNotificationRuleDestinationOutput) Kafkas() GetBucketNotificationRuleDestinationKafkaArrayOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestination) []GetBucketNotificationRuleDestinationKafka {
+		return v.Kafkas
+	}).(GetBucketNotificationRuleDestinationKafkaArrayOutput)
+}
+
+// Event delivery target list for RocketMQ message queue
+func (o GetBucketNotificationRuleDestinationOutput) RocketMqs() GetBucketNotificationRuleDestinationRocketMqArrayOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestination) []GetBucketNotificationRuleDestinationRocketMq {
+		return v.RocketMqs
+	}).(GetBucketNotificationRuleDestinationRocketMqArrayOutput)
+}
+
+// Event delivery target list for function service
+func (o GetBucketNotificationRuleDestinationOutput) VeFaaS() GetBucketNotificationRuleDestinationVeFaaArrayOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestination) []GetBucketNotificationRuleDestinationVeFaa {
+		return v.VeFaaS
+	}).(GetBucketNotificationRuleDestinationVeFaaArrayOutput)
+}
+
+type GetBucketNotificationRuleDestinationKafka struct {
+	// Kafka instance ID
+	InstanceId string `pulumi:"instanceId"`
+	// Region where the Kafka instance is located
+	Region string `pulumi:"region"`
+	// Role TRN authorized for TOS to access Kafka service
+	Role string `pulumi:"role"`
+	// Name of the Kafka topic receiving event notifications
+	Topic string `pulumi:"topic"`
+	// Kafka username
+	User string `pulumi:"user"`
+}
+
+// GetBucketNotificationRuleDestinationKafkaInput is an input type that accepts GetBucketNotificationRuleDestinationKafkaArgs and GetBucketNotificationRuleDestinationKafkaOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleDestinationKafkaInput` via:
+//
+//	GetBucketNotificationRuleDestinationKafkaArgs{...}
+type GetBucketNotificationRuleDestinationKafkaInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleDestinationKafkaOutput() GetBucketNotificationRuleDestinationKafkaOutput
+	ToGetBucketNotificationRuleDestinationKafkaOutputWithContext(context.Context) GetBucketNotificationRuleDestinationKafkaOutput
+}
+
+type GetBucketNotificationRuleDestinationKafkaArgs struct {
+	// Kafka instance ID
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Region where the Kafka instance is located
+	Region pulumi.StringInput `pulumi:"region"`
+	// Role TRN authorized for TOS to access Kafka service
+	Role pulumi.StringInput `pulumi:"role"`
+	// Name of the Kafka topic receiving event notifications
+	Topic pulumi.StringInput `pulumi:"topic"`
+	// Kafka username
+	User pulumi.StringInput `pulumi:"user"`
+}
+
+func (GetBucketNotificationRuleDestinationKafkaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleDestinationKafkaArgs) ToGetBucketNotificationRuleDestinationKafkaOutput() GetBucketNotificationRuleDestinationKafkaOutput {
+	return i.ToGetBucketNotificationRuleDestinationKafkaOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleDestinationKafkaArgs) ToGetBucketNotificationRuleDestinationKafkaOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationKafkaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleDestinationKafkaOutput)
+}
+
+// GetBucketNotificationRuleDestinationKafkaArrayInput is an input type that accepts GetBucketNotificationRuleDestinationKafkaArray and GetBucketNotificationRuleDestinationKafkaArrayOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleDestinationKafkaArrayInput` via:
+//
+//	GetBucketNotificationRuleDestinationKafkaArray{ GetBucketNotificationRuleDestinationKafkaArgs{...} }
+type GetBucketNotificationRuleDestinationKafkaArrayInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleDestinationKafkaArrayOutput() GetBucketNotificationRuleDestinationKafkaArrayOutput
+	ToGetBucketNotificationRuleDestinationKafkaArrayOutputWithContext(context.Context) GetBucketNotificationRuleDestinationKafkaArrayOutput
+}
+
+type GetBucketNotificationRuleDestinationKafkaArray []GetBucketNotificationRuleDestinationKafkaInput
+
+func (GetBucketNotificationRuleDestinationKafkaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleDestinationKafkaArray) ToGetBucketNotificationRuleDestinationKafkaArrayOutput() GetBucketNotificationRuleDestinationKafkaArrayOutput {
+	return i.ToGetBucketNotificationRuleDestinationKafkaArrayOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleDestinationKafkaArray) ToGetBucketNotificationRuleDestinationKafkaArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationKafkaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleDestinationKafkaArrayOutput)
+}
+
+type GetBucketNotificationRuleDestinationKafkaOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleDestinationKafkaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleDestinationKafkaOutput) ToGetBucketNotificationRuleDestinationKafkaOutput() GetBucketNotificationRuleDestinationKafkaOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationKafkaOutput) ToGetBucketNotificationRuleDestinationKafkaOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationKafkaOutput {
+	return o
+}
+
+// Kafka instance ID
+func (o GetBucketNotificationRuleDestinationKafkaOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationKafka) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// Region where the Kafka instance is located
+func (o GetBucketNotificationRuleDestinationKafkaOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationKafka) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// Role TRN authorized for TOS to access Kafka service
+func (o GetBucketNotificationRuleDestinationKafkaOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationKafka) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// Name of the Kafka topic receiving event notifications
+func (o GetBucketNotificationRuleDestinationKafkaOutput) Topic() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationKafka) string { return v.Topic }).(pulumi.StringOutput)
+}
+
+// Kafka username
+func (o GetBucketNotificationRuleDestinationKafkaOutput) User() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationKafka) string { return v.User }).(pulumi.StringOutput)
+}
+
+type GetBucketNotificationRuleDestinationKafkaArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleDestinationKafkaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleDestinationKafka)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleDestinationKafkaArrayOutput) ToGetBucketNotificationRuleDestinationKafkaArrayOutput() GetBucketNotificationRuleDestinationKafkaArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationKafkaArrayOutput) ToGetBucketNotificationRuleDestinationKafkaArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationKafkaArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationKafkaArrayOutput) Index(i pulumi.IntInput) GetBucketNotificationRuleDestinationKafkaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketNotificationRuleDestinationKafka {
+		return vs[0].([]GetBucketNotificationRuleDestinationKafka)[vs[1].(int)]
+	}).(GetBucketNotificationRuleDestinationKafkaOutput)
+}
+
+type GetBucketNotificationRuleDestinationRocketMq struct {
+	// AccessKey used to access RocketMQ
+	AccessKeyId string `pulumi:"accessKeyId"`
+	// RocketMQ instance ID
+	InstanceId string `pulumi:"instanceId"`
+	// Role TRN that authorizes TOS to access RocketMQ service
+	Role string `pulumi:"role"`
+	// RocketMQ Topic name for receiving event notifications
+	Topic string `pulumi:"topic"`
+}
+
+// GetBucketNotificationRuleDestinationRocketMqInput is an input type that accepts GetBucketNotificationRuleDestinationRocketMqArgs and GetBucketNotificationRuleDestinationRocketMqOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleDestinationRocketMqInput` via:
+//
+//	GetBucketNotificationRuleDestinationRocketMqArgs{...}
+type GetBucketNotificationRuleDestinationRocketMqInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleDestinationRocketMqOutput() GetBucketNotificationRuleDestinationRocketMqOutput
+	ToGetBucketNotificationRuleDestinationRocketMqOutputWithContext(context.Context) GetBucketNotificationRuleDestinationRocketMqOutput
+}
+
+type GetBucketNotificationRuleDestinationRocketMqArgs struct {
+	// AccessKey used to access RocketMQ
+	AccessKeyId pulumi.StringInput `pulumi:"accessKeyId"`
+	// RocketMQ instance ID
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Role TRN that authorizes TOS to access RocketMQ service
+	Role pulumi.StringInput `pulumi:"role"`
+	// RocketMQ Topic name for receiving event notifications
+	Topic pulumi.StringInput `pulumi:"topic"`
+}
+
+func (GetBucketNotificationRuleDestinationRocketMqArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleDestinationRocketMqArgs) ToGetBucketNotificationRuleDestinationRocketMqOutput() GetBucketNotificationRuleDestinationRocketMqOutput {
+	return i.ToGetBucketNotificationRuleDestinationRocketMqOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleDestinationRocketMqArgs) ToGetBucketNotificationRuleDestinationRocketMqOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationRocketMqOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleDestinationRocketMqOutput)
+}
+
+// GetBucketNotificationRuleDestinationRocketMqArrayInput is an input type that accepts GetBucketNotificationRuleDestinationRocketMqArray and GetBucketNotificationRuleDestinationRocketMqArrayOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleDestinationRocketMqArrayInput` via:
+//
+//	GetBucketNotificationRuleDestinationRocketMqArray{ GetBucketNotificationRuleDestinationRocketMqArgs{...} }
+type GetBucketNotificationRuleDestinationRocketMqArrayInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleDestinationRocketMqArrayOutput() GetBucketNotificationRuleDestinationRocketMqArrayOutput
+	ToGetBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(context.Context) GetBucketNotificationRuleDestinationRocketMqArrayOutput
+}
+
+type GetBucketNotificationRuleDestinationRocketMqArray []GetBucketNotificationRuleDestinationRocketMqInput
+
+func (GetBucketNotificationRuleDestinationRocketMqArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleDestinationRocketMqArray) ToGetBucketNotificationRuleDestinationRocketMqArrayOutput() GetBucketNotificationRuleDestinationRocketMqArrayOutput {
+	return i.ToGetBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleDestinationRocketMqArray) ToGetBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationRocketMqArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleDestinationRocketMqArrayOutput)
+}
+
+type GetBucketNotificationRuleDestinationRocketMqOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleDestinationRocketMqOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleDestinationRocketMqOutput) ToGetBucketNotificationRuleDestinationRocketMqOutput() GetBucketNotificationRuleDestinationRocketMqOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationRocketMqOutput) ToGetBucketNotificationRuleDestinationRocketMqOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationRocketMqOutput {
+	return o
+}
+
+// AccessKey used to access RocketMQ
+func (o GetBucketNotificationRuleDestinationRocketMqOutput) AccessKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationRocketMq) string { return v.AccessKeyId }).(pulumi.StringOutput)
+}
+
+// RocketMQ instance ID
+func (o GetBucketNotificationRuleDestinationRocketMqOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationRocketMq) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// Role TRN that authorizes TOS to access RocketMQ service
+func (o GetBucketNotificationRuleDestinationRocketMqOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationRocketMq) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// RocketMQ Topic name for receiving event notifications
+func (o GetBucketNotificationRuleDestinationRocketMqOutput) Topic() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationRocketMq) string { return v.Topic }).(pulumi.StringOutput)
+}
+
+type GetBucketNotificationRuleDestinationRocketMqArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleDestinationRocketMqArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleDestinationRocketMq)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleDestinationRocketMqArrayOutput) ToGetBucketNotificationRuleDestinationRocketMqArrayOutput() GetBucketNotificationRuleDestinationRocketMqArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationRocketMqArrayOutput) ToGetBucketNotificationRuleDestinationRocketMqArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationRocketMqArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationRocketMqArrayOutput) Index(i pulumi.IntInput) GetBucketNotificationRuleDestinationRocketMqOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketNotificationRuleDestinationRocketMq {
+		return vs[0].([]GetBucketNotificationRuleDestinationRocketMq)[vs[1].(int)]
+	}).(GetBucketNotificationRuleDestinationRocketMqOutput)
+}
+
+type GetBucketNotificationRuleDestinationVeFaa struct {
+	// Function ID receiving event notifications
+	FunctionId string `pulumi:"functionId"`
+}
+
+// GetBucketNotificationRuleDestinationVeFaaInput is an input type that accepts GetBucketNotificationRuleDestinationVeFaaArgs and GetBucketNotificationRuleDestinationVeFaaOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleDestinationVeFaaInput` via:
+//
+//	GetBucketNotificationRuleDestinationVeFaaArgs{...}
+type GetBucketNotificationRuleDestinationVeFaaInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleDestinationVeFaaOutput() GetBucketNotificationRuleDestinationVeFaaOutput
+	ToGetBucketNotificationRuleDestinationVeFaaOutputWithContext(context.Context) GetBucketNotificationRuleDestinationVeFaaOutput
+}
+
+type GetBucketNotificationRuleDestinationVeFaaArgs struct {
+	// Function ID receiving event notifications
+	FunctionId pulumi.StringInput `pulumi:"functionId"`
+}
+
+func (GetBucketNotificationRuleDestinationVeFaaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleDestinationVeFaaArgs) ToGetBucketNotificationRuleDestinationVeFaaOutput() GetBucketNotificationRuleDestinationVeFaaOutput {
+	return i.ToGetBucketNotificationRuleDestinationVeFaaOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleDestinationVeFaaArgs) ToGetBucketNotificationRuleDestinationVeFaaOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationVeFaaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleDestinationVeFaaOutput)
+}
+
+// GetBucketNotificationRuleDestinationVeFaaArrayInput is an input type that accepts GetBucketNotificationRuleDestinationVeFaaArray and GetBucketNotificationRuleDestinationVeFaaArrayOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleDestinationVeFaaArrayInput` via:
+//
+//	GetBucketNotificationRuleDestinationVeFaaArray{ GetBucketNotificationRuleDestinationVeFaaArgs{...} }
+type GetBucketNotificationRuleDestinationVeFaaArrayInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleDestinationVeFaaArrayOutput() GetBucketNotificationRuleDestinationVeFaaArrayOutput
+	ToGetBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(context.Context) GetBucketNotificationRuleDestinationVeFaaArrayOutput
+}
+
+type GetBucketNotificationRuleDestinationVeFaaArray []GetBucketNotificationRuleDestinationVeFaaInput
+
+func (GetBucketNotificationRuleDestinationVeFaaArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleDestinationVeFaaArray) ToGetBucketNotificationRuleDestinationVeFaaArrayOutput() GetBucketNotificationRuleDestinationVeFaaArrayOutput {
+	return i.ToGetBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleDestinationVeFaaArray) ToGetBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationVeFaaArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleDestinationVeFaaArrayOutput)
+}
+
+type GetBucketNotificationRuleDestinationVeFaaOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleDestinationVeFaaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleDestinationVeFaaOutput) ToGetBucketNotificationRuleDestinationVeFaaOutput() GetBucketNotificationRuleDestinationVeFaaOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationVeFaaOutput) ToGetBucketNotificationRuleDestinationVeFaaOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationVeFaaOutput {
+	return o
+}
+
+// Function ID receiving event notifications
+func (o GetBucketNotificationRuleDestinationVeFaaOutput) FunctionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleDestinationVeFaa) string { return v.FunctionId }).(pulumi.StringOutput)
+}
+
+type GetBucketNotificationRuleDestinationVeFaaArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleDestinationVeFaaArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleDestinationVeFaa)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleDestinationVeFaaArrayOutput) ToGetBucketNotificationRuleDestinationVeFaaArrayOutput() GetBucketNotificationRuleDestinationVeFaaArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationVeFaaArrayOutput) ToGetBucketNotificationRuleDestinationVeFaaArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleDestinationVeFaaArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleDestinationVeFaaArrayOutput) Index(i pulumi.IntInput) GetBucketNotificationRuleDestinationVeFaaOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketNotificationRuleDestinationVeFaa {
+		return vs[0].([]GetBucketNotificationRuleDestinationVeFaa)[vs[1].(int)]
+	}).(GetBucketNotificationRuleDestinationVeFaaOutput)
+}
+
+type GetBucketNotificationRuleFilter struct {
+	// Filter information for object names
+	TosKey GetBucketNotificationRuleFilterTosKey `pulumi:"tosKey"`
+}
+
+// GetBucketNotificationRuleFilterInput is an input type that accepts GetBucketNotificationRuleFilterArgs and GetBucketNotificationRuleFilterOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleFilterInput` via:
+//
+//	GetBucketNotificationRuleFilterArgs{...}
+type GetBucketNotificationRuleFilterInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleFilterOutput() GetBucketNotificationRuleFilterOutput
+	ToGetBucketNotificationRuleFilterOutputWithContext(context.Context) GetBucketNotificationRuleFilterOutput
+}
+
+type GetBucketNotificationRuleFilterArgs struct {
+	// Filter information for object names
+	TosKey GetBucketNotificationRuleFilterTosKeyInput `pulumi:"tosKey"`
+}
+
+func (GetBucketNotificationRuleFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleFilter)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleFilterArgs) ToGetBucketNotificationRuleFilterOutput() GetBucketNotificationRuleFilterOutput {
+	return i.ToGetBucketNotificationRuleFilterOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleFilterArgs) ToGetBucketNotificationRuleFilterOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleFilterOutput)
+}
+
+type GetBucketNotificationRuleFilterOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleFilter)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleFilterOutput) ToGetBucketNotificationRuleFilterOutput() GetBucketNotificationRuleFilterOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleFilterOutput) ToGetBucketNotificationRuleFilterOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterOutput {
+	return o
+}
+
+// Filter information for object names
+func (o GetBucketNotificationRuleFilterOutput) TosKey() GetBucketNotificationRuleFilterTosKeyOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleFilter) GetBucketNotificationRuleFilterTosKey { return v.TosKey }).(GetBucketNotificationRuleFilterTosKeyOutput)
+}
+
+type GetBucketNotificationRuleFilterTosKey struct {
+	// List of filter rules that object names must match
+	FilterRules []GetBucketNotificationRuleFilterTosKeyFilterRule `pulumi:"filterRules"`
+}
+
+// GetBucketNotificationRuleFilterTosKeyInput is an input type that accepts GetBucketNotificationRuleFilterTosKeyArgs and GetBucketNotificationRuleFilterTosKeyOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleFilterTosKeyInput` via:
+//
+//	GetBucketNotificationRuleFilterTosKeyArgs{...}
+type GetBucketNotificationRuleFilterTosKeyInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleFilterTosKeyOutput() GetBucketNotificationRuleFilterTosKeyOutput
+	ToGetBucketNotificationRuleFilterTosKeyOutputWithContext(context.Context) GetBucketNotificationRuleFilterTosKeyOutput
+}
+
+type GetBucketNotificationRuleFilterTosKeyArgs struct {
+	// List of filter rules that object names must match
+	FilterRules GetBucketNotificationRuleFilterTosKeyFilterRuleArrayInput `pulumi:"filterRules"`
+}
+
+func (GetBucketNotificationRuleFilterTosKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleFilterTosKey)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleFilterTosKeyArgs) ToGetBucketNotificationRuleFilterTosKeyOutput() GetBucketNotificationRuleFilterTosKeyOutput {
+	return i.ToGetBucketNotificationRuleFilterTosKeyOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleFilterTosKeyArgs) ToGetBucketNotificationRuleFilterTosKeyOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterTosKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleFilterTosKeyOutput)
+}
+
+type GetBucketNotificationRuleFilterTosKeyOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleFilterTosKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleFilterTosKey)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleFilterTosKeyOutput) ToGetBucketNotificationRuleFilterTosKeyOutput() GetBucketNotificationRuleFilterTosKeyOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleFilterTosKeyOutput) ToGetBucketNotificationRuleFilterTosKeyOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterTosKeyOutput {
+	return o
+}
+
+// List of filter rules that object names must match
+func (o GetBucketNotificationRuleFilterTosKeyOutput) FilterRules() GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleFilterTosKey) []GetBucketNotificationRuleFilterTosKeyFilterRule {
+		return v.FilterRules
+	}).(GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput)
+}
+
+type GetBucketNotificationRuleFilterTosKeyFilterRule struct {
+	// Matching conditions. prefix: prefix; suffix: suffix
+	Name string `pulumi:"name"`
+	// Object name prefix or suffix to match
+	Value string `pulumi:"value"`
+}
+
+// GetBucketNotificationRuleFilterTosKeyFilterRuleInput is an input type that accepts GetBucketNotificationRuleFilterTosKeyFilterRuleArgs and GetBucketNotificationRuleFilterTosKeyFilterRuleOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleFilterTosKeyFilterRuleInput` via:
+//
+//	GetBucketNotificationRuleFilterTosKeyFilterRuleArgs{...}
+type GetBucketNotificationRuleFilterTosKeyFilterRuleInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleFilterTosKeyFilterRuleOutput() GetBucketNotificationRuleFilterTosKeyFilterRuleOutput
+	ToGetBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(context.Context) GetBucketNotificationRuleFilterTosKeyFilterRuleOutput
+}
+
+type GetBucketNotificationRuleFilterTosKeyFilterRuleArgs struct {
+	// Matching conditions. prefix: prefix; suffix: suffix
+	Name pulumi.StringInput `pulumi:"name"`
+	// Object name prefix or suffix to match
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetBucketNotificationRuleFilterTosKeyFilterRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleFilterTosKeyFilterRuleArgs) ToGetBucketNotificationRuleFilterTosKeyFilterRuleOutput() GetBucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return i.ToGetBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleFilterTosKeyFilterRuleArgs) ToGetBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleFilterTosKeyFilterRuleOutput)
+}
+
+// GetBucketNotificationRuleFilterTosKeyFilterRuleArrayInput is an input type that accepts GetBucketNotificationRuleFilterTosKeyFilterRuleArray and GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput values.
+// You can construct a concrete instance of `GetBucketNotificationRuleFilterTosKeyFilterRuleArrayInput` via:
+//
+//	GetBucketNotificationRuleFilterTosKeyFilterRuleArray{ GetBucketNotificationRuleFilterTosKeyFilterRuleArgs{...} }
+type GetBucketNotificationRuleFilterTosKeyFilterRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput() GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput
+	ToGetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(context.Context) GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput
+}
+
+type GetBucketNotificationRuleFilterTosKeyFilterRuleArray []GetBucketNotificationRuleFilterTosKeyFilterRuleInput
+
+func (GetBucketNotificationRuleFilterTosKeyFilterRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (i GetBucketNotificationRuleFilterTosKeyFilterRuleArray) ToGetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput() GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return i.ToGetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetBucketNotificationRuleFilterTosKeyFilterRuleArray) ToGetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput)
+}
+
+type GetBucketNotificationRuleFilterTosKeyFilterRuleOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleFilterTosKeyFilterRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleFilterTosKeyFilterRuleOutput) ToGetBucketNotificationRuleFilterTosKeyFilterRuleOutput() GetBucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleFilterTosKeyFilterRuleOutput) ToGetBucketNotificationRuleFilterTosKeyFilterRuleOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return o
+}
+
+// Matching conditions. prefix: prefix; suffix: suffix
+func (o GetBucketNotificationRuleFilterTosKeyFilterRuleOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleFilterTosKeyFilterRule) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Object name prefix or suffix to match
+func (o GetBucketNotificationRuleFilterTosKeyFilterRuleOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketNotificationRuleFilterTosKeyFilterRule) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBucketNotificationRuleFilterTosKeyFilterRule)(nil)).Elem()
+}
+
+func (o GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) ToGetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput() GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) ToGetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutputWithContext(ctx context.Context) GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput {
+	return o
+}
+
+func (o GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput) Index(i pulumi.IntInput) GetBucketNotificationRuleFilterTosKeyFilterRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketNotificationRuleFilterTosKeyFilterRule {
+		return vs[0].([]GetBucketNotificationRuleFilterTosKeyFilterRule)[vs[1].(int)]
+	}).(GetBucketNotificationRuleFilterTosKeyFilterRuleOutput)
+}
+
 type GetBucketObjectLockConfiguration struct {
 	// Enable retention policy Only Enabled is supported, which means the retention policy is enabled
 	ObjectLockEnabled string `pulumi:"objectLockEnabled"`
@@ -13630,6 +17495,85 @@ func (o GetBucketObjectLockConfigurationRuleDefaultRetentionOutput) Mode() pulum
 // Object lock years Objects cannot be deleted or overwritten during the specified number of years. Measured in years, with one year equal to 365 days
 func (o GetBucketObjectLockConfigurationRuleDefaultRetentionOutput) Years() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBucketObjectLockConfigurationRuleDefaultRetention) int { return v.Years }).(pulumi.IntOutput)
+}
+
+type GetBucketRealTimeLog struct {
+	// Role name granting TOS permission to create log projects, log topics, and write TLS logs
+	Role string `pulumi:"role"`
+	// Log Service TLS log project ID
+	TlsProjectId string `pulumi:"tlsProjectId"`
+	// Log Service TLS log topic ID
+	TlsTopicId string `pulumi:"tlsTopicId"`
+	// Whether to use log topics created by TOS service
+	UseServiceTopic bool `pulumi:"useServiceTopic"`
+}
+
+// GetBucketRealTimeLogInput is an input type that accepts GetBucketRealTimeLogArgs and GetBucketRealTimeLogOutput values.
+// You can construct a concrete instance of `GetBucketRealTimeLogInput` via:
+//
+//	GetBucketRealTimeLogArgs{...}
+type GetBucketRealTimeLogInput interface {
+	pulumi.Input
+
+	ToGetBucketRealTimeLogOutput() GetBucketRealTimeLogOutput
+	ToGetBucketRealTimeLogOutputWithContext(context.Context) GetBucketRealTimeLogOutput
+}
+
+type GetBucketRealTimeLogArgs struct {
+	// Role name granting TOS permission to create log projects, log topics, and write TLS logs
+	Role pulumi.StringInput `pulumi:"role"`
+	// Log Service TLS log project ID
+	TlsProjectId pulumi.StringInput `pulumi:"tlsProjectId"`
+	// Log Service TLS log topic ID
+	TlsTopicId pulumi.StringInput `pulumi:"tlsTopicId"`
+	// Whether to use log topics created by TOS service
+	UseServiceTopic pulumi.BoolInput `pulumi:"useServiceTopic"`
+}
+
+func (GetBucketRealTimeLogArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketRealTimeLog)(nil)).Elem()
+}
+
+func (i GetBucketRealTimeLogArgs) ToGetBucketRealTimeLogOutput() GetBucketRealTimeLogOutput {
+	return i.ToGetBucketRealTimeLogOutputWithContext(context.Background())
+}
+
+func (i GetBucketRealTimeLogArgs) ToGetBucketRealTimeLogOutputWithContext(ctx context.Context) GetBucketRealTimeLogOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketRealTimeLogOutput)
+}
+
+type GetBucketRealTimeLogOutput struct{ *pulumi.OutputState }
+
+func (GetBucketRealTimeLogOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketRealTimeLog)(nil)).Elem()
+}
+
+func (o GetBucketRealTimeLogOutput) ToGetBucketRealTimeLogOutput() GetBucketRealTimeLogOutput {
+	return o
+}
+
+func (o GetBucketRealTimeLogOutput) ToGetBucketRealTimeLogOutputWithContext(ctx context.Context) GetBucketRealTimeLogOutput {
+	return o
+}
+
+// Role name granting TOS permission to create log projects, log topics, and write TLS logs
+func (o GetBucketRealTimeLogOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketRealTimeLog) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// Log Service TLS log project ID
+func (o GetBucketRealTimeLogOutput) TlsProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketRealTimeLog) string { return v.TlsProjectId }).(pulumi.StringOutput)
+}
+
+// Log Service TLS log topic ID
+func (o GetBucketRealTimeLogOutput) TlsTopicId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketRealTimeLog) string { return v.TlsTopicId }).(pulumi.StringOutput)
+}
+
+// Whether to use log topics created by TOS service
+func (o GetBucketRealTimeLogOutput) UseServiceTopic() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBucketRealTimeLog) bool { return v.UseServiceTopic }).(pulumi.BoolOutput)
 }
 
 type GetBucketRealtimeLogRealTimeLog struct {
@@ -14160,6 +18104,76 @@ func (o GetBucketTagArrayOutput) Index(i pulumi.IntInput) GetBucketTagOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBucketTag {
 		return vs[0].([]GetBucketTag)[vs[1].(int)]
 	}).(GetBucketTagOutput)
+}
+
+type GetBucketTlsConfig struct {
+	// Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+	Enable bool `pulumi:"enable"`
+	// Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MaxTlsVersion string `pulumi:"maxTlsVersion"`
+	// Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MinTlsVersion string `pulumi:"minTlsVersion"`
+}
+
+// GetBucketTlsConfigInput is an input type that accepts GetBucketTlsConfigArgs and GetBucketTlsConfigOutput values.
+// You can construct a concrete instance of `GetBucketTlsConfigInput` via:
+//
+//	GetBucketTlsConfigArgs{...}
+type GetBucketTlsConfigInput interface {
+	pulumi.Input
+
+	ToGetBucketTlsConfigOutput() GetBucketTlsConfigOutput
+	ToGetBucketTlsConfigOutputWithContext(context.Context) GetBucketTlsConfigOutput
+}
+
+type GetBucketTlsConfigArgs struct {
+	// Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MaxTlsVersion pulumi.StringInput `pulumi:"maxTlsVersion"`
+	// Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+	MinTlsVersion pulumi.StringInput `pulumi:"minTlsVersion"`
+}
+
+func (GetBucketTlsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketTlsConfig)(nil)).Elem()
+}
+
+func (i GetBucketTlsConfigArgs) ToGetBucketTlsConfigOutput() GetBucketTlsConfigOutput {
+	return i.ToGetBucketTlsConfigOutputWithContext(context.Background())
+}
+
+func (i GetBucketTlsConfigArgs) ToGetBucketTlsConfigOutputWithContext(ctx context.Context) GetBucketTlsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBucketTlsConfigOutput)
+}
+
+type GetBucketTlsConfigOutput struct{ *pulumi.OutputState }
+
+func (GetBucketTlsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBucketTlsConfig)(nil)).Elem()
+}
+
+func (o GetBucketTlsConfigOutput) ToGetBucketTlsConfigOutput() GetBucketTlsConfigOutput {
+	return o
+}
+
+func (o GetBucketTlsConfigOutput) ToGetBucketTlsConfigOutputWithContext(ctx context.Context) GetBucketTlsConfigOutput {
+	return o
+}
+
+// Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+func (o GetBucketTlsConfigOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBucketTlsConfig) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+func (o GetBucketTlsConfigOutput) MaxTlsVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketTlsConfig) string { return v.MaxTlsVersion }).(pulumi.StringOutput)
+}
+
+// Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+func (o GetBucketTlsConfigOutput) MinTlsVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBucketTlsConfig) string { return v.MinTlsVersion }).(pulumi.StringOutput)
 }
 
 type GetBucketWebsiteErrorDocument struct {
@@ -14929,6 +18943,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketAclOwnerPtrInput)(nil)).Elem(), BucketAclOwnerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketCorsCorsRuleInput)(nil)).Elem(), BucketCorsCorsRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketCorsCorsRuleArrayInput)(nil)).Elem(), BucketCorsCorsRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketCorsRuleInput)(nil)).Elem(), BucketCorsRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketCorsRuleArrayInput)(nil)).Elem(), BucketCorsRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationInput)(nil)).Elem(), BucketInventoryConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationArrayInput)(nil)).Elem(), BucketInventoryConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationDestinationInput)(nil)).Elem(), BucketInventoryConfigurationDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationDestinationPtrInput)(nil)).Elem(), BucketInventoryConfigurationDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationDestinationTosBucketDestinationInput)(nil)).Elem(), BucketInventoryConfigurationDestinationTosBucketDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationDestinationTosBucketDestinationPtrInput)(nil)).Elem(), BucketInventoryConfigurationDestinationTosBucketDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationFilterInput)(nil)).Elem(), BucketInventoryConfigurationFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationFilterPtrInput)(nil)).Elem(), BucketInventoryConfigurationFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationOptionalFieldsInput)(nil)).Elem(), BucketInventoryConfigurationOptionalFieldsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationOptionalFieldsPtrInput)(nil)).Elem(), BucketInventoryConfigurationOptionalFieldsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationScheduleInput)(nil)).Elem(), BucketInventoryConfigurationScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryConfigurationSchedulePtrInput)(nil)).Elem(), BucketInventoryConfigurationScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryDestinationInput)(nil)).Elem(), BucketInventoryDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryDestinationPtrInput)(nil)).Elem(), BucketInventoryDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketInventoryDestinationTosBucketDestinationInput)(nil)).Elem(), BucketInventoryDestinationTosBucketDestinationArgs{})
@@ -15007,12 +19035,30 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationNotificationRuleFilterTosKeyPtrInput)(nil)).Elem(), BucketNotificationNotificationRuleFilterTosKeyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationNotificationRuleFilterTosKeyFilterRuleInput)(nil)).Elem(), BucketNotificationNotificationRuleFilterTosKeyFilterRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationNotificationRuleFilterTosKeyFilterRuleArrayInput)(nil)).Elem(), BucketNotificationNotificationRuleFilterTosKeyFilterRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleInput)(nil)).Elem(), BucketNotificationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleArrayInput)(nil)).Elem(), BucketNotificationRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationInput)(nil)).Elem(), BucketNotificationRuleDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationPtrInput)(nil)).Elem(), BucketNotificationRuleDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationKafkaInput)(nil)).Elem(), BucketNotificationRuleDestinationKafkaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationKafkaArrayInput)(nil)).Elem(), BucketNotificationRuleDestinationKafkaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationRocketMqInput)(nil)).Elem(), BucketNotificationRuleDestinationRocketMqArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationRocketMqArrayInput)(nil)).Elem(), BucketNotificationRuleDestinationRocketMqArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationVeFaaInput)(nil)).Elem(), BucketNotificationRuleDestinationVeFaaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleDestinationVeFaaArrayInput)(nil)).Elem(), BucketNotificationRuleDestinationVeFaaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleFilterInput)(nil)).Elem(), BucketNotificationRuleFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleFilterPtrInput)(nil)).Elem(), BucketNotificationRuleFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleFilterTosKeyInput)(nil)).Elem(), BucketNotificationRuleFilterTosKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleFilterTosKeyPtrInput)(nil)).Elem(), BucketNotificationRuleFilterTosKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleFilterTosKeyFilterRuleInput)(nil)).Elem(), BucketNotificationRuleFilterTosKeyFilterRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketNotificationRuleFilterTosKeyFilterRuleArrayInput)(nil)).Elem(), BucketNotificationRuleFilterTosKeyFilterRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationInput)(nil)).Elem(), BucketObjectLockConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationPtrInput)(nil)).Elem(), BucketObjectLockConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRuleInput)(nil)).Elem(), BucketObjectLockConfigurationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRulePtrInput)(nil)).Elem(), BucketObjectLockConfigurationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionInput)(nil)).Elem(), BucketObjectLockConfigurationRuleDefaultRetentionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionPtrInput)(nil)).Elem(), BucketObjectLockConfigurationRuleDefaultRetentionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketRealTimeLogTypeInput)(nil)).Elem(), BucketRealTimeLogTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketRealTimeLogTypePtrInput)(nil)).Elem(), BucketRealTimeLogTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketRealtimeLogRealTimeLogInput)(nil)).Elem(), BucketRealtimeLogRealTimeLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketRealtimeLogRealTimeLogPtrInput)(nil)).Elem(), BucketRealtimeLogRealTimeLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationRuleInput)(nil)).Elem(), BucketReplicationRuleArgs{})
@@ -15024,6 +19070,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketReplicationRuleProgressPtrInput)(nil)).Elem(), BucketReplicationRuleProgressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketTagInput)(nil)).Elem(), BucketTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketTagArrayInput)(nil)).Elem(), BucketTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketTlsConfigInput)(nil)).Elem(), BucketTlsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketTlsConfigPtrInput)(nil)).Elem(), BucketTlsConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketWebsiteErrorDocumentInput)(nil)).Elem(), BucketWebsiteErrorDocumentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketWebsiteErrorDocumentPtrInput)(nil)).Elem(), BucketWebsiteErrorDocumentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketWebsiteIndexDocumentInput)(nil)).Elem(), BucketWebsiteIndexDocumentArgs{})
@@ -15049,6 +19097,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketAclOwnerInput)(nil)).Elem(), GetBucketAclOwnerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketCorsCorsRuleInput)(nil)).Elem(), GetBucketCorsCorsRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketCorsCorsRuleArrayInput)(nil)).Elem(), GetBucketCorsCorsRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketCorsRuleInput)(nil)).Elem(), GetBucketCorsRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketCorsRuleArrayInput)(nil)).Elem(), GetBucketCorsRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryConfigurationInput)(nil)).Elem(), GetBucketInventoryConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryConfigurationArrayInput)(nil)).Elem(), GetBucketInventoryConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryConfigurationDestinationInput)(nil)).Elem(), GetBucketInventoryConfigurationDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryConfigurationDestinationTosBucketDestinationInput)(nil)).Elem(), GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryConfigurationFilterInput)(nil)).Elem(), GetBucketInventoryConfigurationFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryConfigurationOptionalFieldsInput)(nil)).Elem(), GetBucketInventoryConfigurationOptionalFieldsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryConfigurationScheduleInput)(nil)).Elem(), GetBucketInventoryConfigurationScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryDestinationInput)(nil)).Elem(), GetBucketInventoryDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryDestinationTosBucketDestinationInput)(nil)).Elem(), GetBucketInventoryDestinationTosBucketDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketInventoryFilterInput)(nil)).Elem(), GetBucketInventoryFilterArgs{})
@@ -15102,9 +19159,23 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationNotificationRuleFilterTosKeyInput)(nil)).Elem(), GetBucketNotificationNotificationRuleFilterTosKeyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleInput)(nil)).Elem(), GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleArrayInput)(nil)).Elem(), GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleInput)(nil)).Elem(), GetBucketNotificationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleArrayInput)(nil)).Elem(), GetBucketNotificationRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleDestinationInput)(nil)).Elem(), GetBucketNotificationRuleDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleDestinationKafkaInput)(nil)).Elem(), GetBucketNotificationRuleDestinationKafkaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleDestinationKafkaArrayInput)(nil)).Elem(), GetBucketNotificationRuleDestinationKafkaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleDestinationRocketMqInput)(nil)).Elem(), GetBucketNotificationRuleDestinationRocketMqArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleDestinationRocketMqArrayInput)(nil)).Elem(), GetBucketNotificationRuleDestinationRocketMqArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleDestinationVeFaaInput)(nil)).Elem(), GetBucketNotificationRuleDestinationVeFaaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleDestinationVeFaaArrayInput)(nil)).Elem(), GetBucketNotificationRuleDestinationVeFaaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleFilterInput)(nil)).Elem(), GetBucketNotificationRuleFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleFilterTosKeyInput)(nil)).Elem(), GetBucketNotificationRuleFilterTosKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleFilterTosKeyFilterRuleInput)(nil)).Elem(), GetBucketNotificationRuleFilterTosKeyFilterRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketNotificationRuleFilterTosKeyFilterRuleArrayInput)(nil)).Elem(), GetBucketNotificationRuleFilterTosKeyFilterRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketObjectLockConfigurationInput)(nil)).Elem(), GetBucketObjectLockConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketObjectLockConfigurationRuleInput)(nil)).Elem(), GetBucketObjectLockConfigurationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketObjectLockConfigurationRuleDefaultRetentionInput)(nil)).Elem(), GetBucketObjectLockConfigurationRuleDefaultRetentionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketRealTimeLogInput)(nil)).Elem(), GetBucketRealTimeLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketRealtimeLogRealTimeLogInput)(nil)).Elem(), GetBucketRealtimeLogRealTimeLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketReplicationRuleInput)(nil)).Elem(), GetBucketReplicationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketReplicationRuleArrayInput)(nil)).Elem(), GetBucketReplicationRuleArray{})
@@ -15113,6 +19184,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketReplicationRuleProgressInput)(nil)).Elem(), GetBucketReplicationRuleProgressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketTagInput)(nil)).Elem(), GetBucketTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketTagArrayInput)(nil)).Elem(), GetBucketTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketTlsConfigInput)(nil)).Elem(), GetBucketTlsConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketWebsiteErrorDocumentInput)(nil)).Elem(), GetBucketWebsiteErrorDocumentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketWebsiteIndexDocumentInput)(nil)).Elem(), GetBucketWebsiteIndexDocumentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketWebsiteRedirectAllRequestsToInput)(nil)).Elem(), GetBucketWebsiteRedirectAllRequestsToArgs{})
@@ -15136,6 +19208,20 @@ func init() {
 	pulumi.RegisterOutputType(BucketAclOwnerPtrOutput{})
 	pulumi.RegisterOutputType(BucketCorsCorsRuleOutput{})
 	pulumi.RegisterOutputType(BucketCorsCorsRuleArrayOutput{})
+	pulumi.RegisterOutputType(BucketCorsRuleOutput{})
+	pulumi.RegisterOutputType(BucketCorsRuleArrayOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationDestinationOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationDestinationPtrOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationDestinationTosBucketDestinationOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationDestinationTosBucketDestinationPtrOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationFilterOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationFilterPtrOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationOptionalFieldsOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationOptionalFieldsPtrOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationScheduleOutput{})
+	pulumi.RegisterOutputType(BucketInventoryConfigurationSchedulePtrOutput{})
 	pulumi.RegisterOutputType(BucketInventoryDestinationOutput{})
 	pulumi.RegisterOutputType(BucketInventoryDestinationPtrOutput{})
 	pulumi.RegisterOutputType(BucketInventoryDestinationTosBucketDestinationOutput{})
@@ -15214,12 +19300,30 @@ func init() {
 	pulumi.RegisterOutputType(BucketNotificationNotificationRuleFilterTosKeyPtrOutput{})
 	pulumi.RegisterOutputType(BucketNotificationNotificationRuleFilterTosKeyFilterRuleOutput{})
 	pulumi.RegisterOutputType(BucketNotificationNotificationRuleFilterTosKeyFilterRuleArrayOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleArrayOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationPtrOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationKafkaOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationKafkaArrayOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationRocketMqOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationRocketMqArrayOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationVeFaaOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleDestinationVeFaaArrayOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleFilterOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleFilterPtrOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleFilterTosKeyOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleFilterTosKeyPtrOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleFilterTosKeyFilterRuleOutput{})
+	pulumi.RegisterOutputType(BucketNotificationRuleFilterTosKeyFilterRuleArrayOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationRuleOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationRulePtrOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationRuleDefaultRetentionOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput{})
+	pulumi.RegisterOutputType(BucketRealTimeLogTypeOutput{})
+	pulumi.RegisterOutputType(BucketRealTimeLogTypePtrOutput{})
 	pulumi.RegisterOutputType(BucketRealtimeLogRealTimeLogOutput{})
 	pulumi.RegisterOutputType(BucketRealtimeLogRealTimeLogPtrOutput{})
 	pulumi.RegisterOutputType(BucketReplicationRuleOutput{})
@@ -15231,6 +19335,8 @@ func init() {
 	pulumi.RegisterOutputType(BucketReplicationRuleProgressPtrOutput{})
 	pulumi.RegisterOutputType(BucketTagOutput{})
 	pulumi.RegisterOutputType(BucketTagArrayOutput{})
+	pulumi.RegisterOutputType(BucketTlsConfigOutput{})
+	pulumi.RegisterOutputType(BucketTlsConfigPtrOutput{})
 	pulumi.RegisterOutputType(BucketWebsiteErrorDocumentOutput{})
 	pulumi.RegisterOutputType(BucketWebsiteErrorDocumentPtrOutput{})
 	pulumi.RegisterOutputType(BucketWebsiteIndexDocumentOutput{})
@@ -15256,6 +19362,15 @@ func init() {
 	pulumi.RegisterOutputType(GetBucketAclOwnerOutput{})
 	pulumi.RegisterOutputType(GetBucketCorsCorsRuleOutput{})
 	pulumi.RegisterOutputType(GetBucketCorsCorsRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketCorsRuleOutput{})
+	pulumi.RegisterOutputType(GetBucketCorsRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketInventoryConfigurationOutput{})
+	pulumi.RegisterOutputType(GetBucketInventoryConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketInventoryConfigurationDestinationOutput{})
+	pulumi.RegisterOutputType(GetBucketInventoryConfigurationDestinationTosBucketDestinationOutput{})
+	pulumi.RegisterOutputType(GetBucketInventoryConfigurationFilterOutput{})
+	pulumi.RegisterOutputType(GetBucketInventoryConfigurationOptionalFieldsOutput{})
+	pulumi.RegisterOutputType(GetBucketInventoryConfigurationScheduleOutput{})
 	pulumi.RegisterOutputType(GetBucketInventoryDestinationOutput{})
 	pulumi.RegisterOutputType(GetBucketInventoryDestinationTosBucketDestinationOutput{})
 	pulumi.RegisterOutputType(GetBucketInventoryFilterOutput{})
@@ -15309,9 +19424,23 @@ func init() {
 	pulumi.RegisterOutputType(GetBucketNotificationNotificationRuleFilterTosKeyOutput{})
 	pulumi.RegisterOutputType(GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleOutput{})
 	pulumi.RegisterOutputType(GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleDestinationOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleDestinationKafkaOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleDestinationKafkaArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleDestinationRocketMqOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleDestinationRocketMqArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleDestinationVeFaaOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleDestinationVeFaaArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleFilterOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleFilterTosKeyOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleFilterTosKeyFilterRuleOutput{})
+	pulumi.RegisterOutputType(GetBucketNotificationRuleFilterTosKeyFilterRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketObjectLockConfigurationOutput{})
 	pulumi.RegisterOutputType(GetBucketObjectLockConfigurationRuleOutput{})
 	pulumi.RegisterOutputType(GetBucketObjectLockConfigurationRuleDefaultRetentionOutput{})
+	pulumi.RegisterOutputType(GetBucketRealTimeLogOutput{})
 	pulumi.RegisterOutputType(GetBucketRealtimeLogRealTimeLogOutput{})
 	pulumi.RegisterOutputType(GetBucketReplicationRuleOutput{})
 	pulumi.RegisterOutputType(GetBucketReplicationRuleArrayOutput{})
@@ -15320,6 +19449,7 @@ func init() {
 	pulumi.RegisterOutputType(GetBucketReplicationRuleProgressOutput{})
 	pulumi.RegisterOutputType(GetBucketTagOutput{})
 	pulumi.RegisterOutputType(GetBucketTagArrayOutput{})
+	pulumi.RegisterOutputType(GetBucketTlsConfigOutput{})
 	pulumi.RegisterOutputType(GetBucketWebsiteErrorDocumentOutput{})
 	pulumi.RegisterOutputType(GetBucketWebsiteIndexDocumentOutput{})
 	pulumi.RegisterOutputType(GetBucketWebsiteRedirectAllRequestsToOutput{})

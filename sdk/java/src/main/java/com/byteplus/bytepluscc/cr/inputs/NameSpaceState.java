@@ -75,6 +75,21 @@ public final class NameSpaceState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.registry);
     }
 
+    /**
+     * Default access level for artifact repository, only set when creating a namespace
+     * 
+     */
+    @Import(name="repositoryDefaultAccessLevel")
+    private @Nullable Output<String> repositoryDefaultAccessLevel;
+
+    /**
+     * @return Default access level for artifact repository, only set when creating a namespace
+     * 
+     */
+    public Optional<Output<String>> repositoryDefaultAccessLevel() {
+        return Optional.ofNullable(this.repositoryDefaultAccessLevel);
+    }
+
     private NameSpaceState() {}
 
     private NameSpaceState(NameSpaceState $) {
@@ -82,6 +97,7 @@ public final class NameSpaceState extends com.pulumi.resources.ResourceArgs {
         this.name = $.name;
         this.project = $.project;
         this.registry = $.registry;
+        this.repositoryDefaultAccessLevel = $.repositoryDefaultAccessLevel;
     }
 
     public static Builder builder() {
@@ -184,6 +200,27 @@ public final class NameSpaceState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder registry(String registry) {
             return registry(Output.of(registry));
+        }
+
+        /**
+         * @param repositoryDefaultAccessLevel Default access level for artifact repository, only set when creating a namespace
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repositoryDefaultAccessLevel(@Nullable Output<String> repositoryDefaultAccessLevel) {
+            $.repositoryDefaultAccessLevel = repositoryDefaultAccessLevel;
+            return this;
+        }
+
+        /**
+         * @param repositoryDefaultAccessLevel Default access level for artifact repository, only set when creating a namespace
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repositoryDefaultAccessLevel(String repositoryDefaultAccessLevel) {
+            return repositoryDefaultAccessLevel(Output.of(repositoryDefaultAccessLevel));
         }
 
         public NameSpaceState build() {

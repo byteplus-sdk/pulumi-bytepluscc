@@ -16,18 +16,12 @@ import * as utilities from "../utilities";
  * import * as bytepluscc from "@byteplus/pulumi-bytepluscc";
  *
  * const prefixlistDemo = new bytepluscc.vpc.PrefixList("PrefixlistDemo", {
- *     description: "PrefixlistDemo Example",
  *     ipVersion: "IPv4",
  *     maxEntries: 20,
  *     prefixListName: "my-prefix-list",
- *     projectName: "default",
  *     prefixListEntries: [{
- *         cidr: "192.168.0.0/*",
- *         description: "privite description",
- *     }],
- *     tags: [{
- *         key: "env",
- *         value: "test",
+ *         cidr: "192.0.2.0/24",
+ *         description: "Application subnet",
  *     }],
  * });
  * ```

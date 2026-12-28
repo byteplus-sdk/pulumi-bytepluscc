@@ -20,6 +20,13 @@ __all__ = [
     'BucketAclGrant',
     'BucketAclOwner',
     'BucketCorsCorsRule',
+    'BucketCorsRule',
+    'BucketInventoryConfiguration',
+    'BucketInventoryConfigurationDestination',
+    'BucketInventoryConfigurationDestinationTosBucketDestination',
+    'BucketInventoryConfigurationFilter',
+    'BucketInventoryConfigurationOptionalFields',
+    'BucketInventoryConfigurationSchedule',
     'BucketInventoryDestination',
     'BucketInventoryDestinationTosBucketDestination',
     'BucketInventoryFilter',
@@ -59,15 +66,25 @@ __all__ = [
     'BucketNotificationNotificationRuleFilter',
     'BucketNotificationNotificationRuleFilterTosKey',
     'BucketNotificationNotificationRuleFilterTosKeyFilterRule',
+    'BucketNotificationRule',
+    'BucketNotificationRuleDestination',
+    'BucketNotificationRuleDestinationKafka',
+    'BucketNotificationRuleDestinationRocketMq',
+    'BucketNotificationRuleDestinationVeFaa',
+    'BucketNotificationRuleFilter',
+    'BucketNotificationRuleFilterTosKey',
+    'BucketNotificationRuleFilterTosKeyFilterRule',
     'BucketObjectLockConfiguration',
     'BucketObjectLockConfigurationRule',
     'BucketObjectLockConfigurationRuleDefaultRetention',
+    'BucketRealTimeLog',
     'BucketRealtimeLogRealTimeLog',
     'BucketReplicationRule',
     'BucketReplicationRuleAccessControlTranslation',
     'BucketReplicationRuleDestination',
     'BucketReplicationRuleProgress',
     'BucketTag',
+    'BucketTlsConfig',
     'BucketWebsiteErrorDocument',
     'BucketWebsiteIndexDocument',
     'BucketWebsiteRedirectAllRequestsTo',
@@ -81,6 +98,13 @@ __all__ = [
     'GetBucketAclGrantResult',
     'GetBucketAclOwnerResult',
     'GetBucketCorsCorsRuleResult',
+    'GetBucketCorsRuleResult',
+    'GetBucketInventoryConfigurationResult',
+    'GetBucketInventoryConfigurationDestinationResult',
+    'GetBucketInventoryConfigurationDestinationTosBucketDestinationResult',
+    'GetBucketInventoryConfigurationFilterResult',
+    'GetBucketInventoryConfigurationOptionalFieldsResult',
+    'GetBucketInventoryConfigurationScheduleResult',
     'GetBucketInventoryDestinationResult',
     'GetBucketInventoryDestinationTosBucketDestinationResult',
     'GetBucketInventoryFilterResult',
@@ -120,15 +144,25 @@ __all__ = [
     'GetBucketNotificationNotificationRuleFilterResult',
     'GetBucketNotificationNotificationRuleFilterTosKeyResult',
     'GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleResult',
+    'GetBucketNotificationRuleResult',
+    'GetBucketNotificationRuleDestinationResult',
+    'GetBucketNotificationRuleDestinationKafkaResult',
+    'GetBucketNotificationRuleDestinationRocketMqResult',
+    'GetBucketNotificationRuleDestinationVeFaaResult',
+    'GetBucketNotificationRuleFilterResult',
+    'GetBucketNotificationRuleFilterTosKeyResult',
+    'GetBucketNotificationRuleFilterTosKeyFilterRuleResult',
     'GetBucketObjectLockConfigurationResult',
     'GetBucketObjectLockConfigurationRuleResult',
     'GetBucketObjectLockConfigurationRuleDefaultRetentionResult',
+    'GetBucketRealTimeLogResult',
     'GetBucketRealtimeLogRealTimeLogResult',
     'GetBucketReplicationRuleResult',
     'GetBucketReplicationRuleAccessControlTranslationResult',
     'GetBucketReplicationRuleDestinationResult',
     'GetBucketReplicationRuleProgressResult',
     'GetBucketTagResult',
+    'GetBucketTlsConfigResult',
     'GetBucketWebsiteErrorDocumentResult',
     'GetBucketWebsiteIndexDocumentResult',
     'GetBucketWebsiteRedirectAllRequestsToResult',
@@ -463,6 +497,417 @@ class BucketCorsCorsRule(dict):
 
 
 @pulumi.output_type
+class BucketCorsRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedHeaders":
+            suggest = "allowed_headers"
+        elif key == "allowedMethods":
+            suggest = "allowed_methods"
+        elif key == "allowedOrigins":
+            suggest = "allowed_origins"
+        elif key == "exposeHeaders":
+            suggest = "expose_headers"
+        elif key == "maxAgeSeconds":
+            suggest = "max_age_seconds"
+        elif key == "responseVary":
+            suggest = "response_vary"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketCorsRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketCorsRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketCorsRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_headers: Optional[Sequence[_builtins.str]] = None,
+                 allowed_methods: Optional[Sequence[_builtins.str]] = None,
+                 allowed_origins: Optional[Sequence[_builtins.str]] = None,
+                 expose_headers: Optional[Sequence[_builtins.str]] = None,
+                 max_age_seconds: Optional[_builtins.int] = None,
+                 response_vary: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] allowed_headers: Request headers allowed in cross-origin requests
+        :param Sequence[_builtins.str] allowed_methods: Allowed cross-origin request methods
+        :param Sequence[_builtins.str] allowed_origins: Allowed origins for cross-origin requests
+        :param Sequence[_builtins.str] expose_headers: CORS response headers allowed for client access
+        :param _builtins.int max_age_seconds: Time for client to cache OPTIONS preflight request results, in seconds
+        :param _builtins.bool response_vary: Whether to return the Vary: Origin response header
+        """
+        if allowed_headers is not None:
+            pulumi.set(__self__, "allowed_headers", allowed_headers)
+        if allowed_methods is not None:
+            pulumi.set(__self__, "allowed_methods", allowed_methods)
+        if allowed_origins is not None:
+            pulumi.set(__self__, "allowed_origins", allowed_origins)
+        if expose_headers is not None:
+            pulumi.set(__self__, "expose_headers", expose_headers)
+        if max_age_seconds is not None:
+            pulumi.set(__self__, "max_age_seconds", max_age_seconds)
+        if response_vary is not None:
+            pulumi.set(__self__, "response_vary", response_vary)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedHeaders")
+    def allowed_headers(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Request headers allowed in cross-origin requests
+        """
+        return pulumi.get(self, "allowed_headers")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedMethods")
+    def allowed_methods(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed cross-origin request methods
+        """
+        return pulumi.get(self, "allowed_methods")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedOrigins")
+    def allowed_origins(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowed origins for cross-origin requests
+        """
+        return pulumi.get(self, "allowed_origins")
+
+    @_builtins.property
+    @pulumi.getter(name="exposeHeaders")
+    def expose_headers(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        CORS response headers allowed for client access
+        """
+        return pulumi.get(self, "expose_headers")
+
+    @_builtins.property
+    @pulumi.getter(name="maxAgeSeconds")
+    def max_age_seconds(self) -> Optional[_builtins.int]:
+        """
+        Time for client to cache OPTIONS preflight request results, in seconds
+        """
+        return pulumi.get(self, "max_age_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="responseVary")
+    def response_vary(self) -> Optional[_builtins.bool]:
+        """
+        Whether to return the Vary: Origin response header
+        """
+        return pulumi.get(self, "response_vary")
+
+
+@pulumi.output_type
+class BucketInventoryConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "includedObjectVersions":
+            suggest = "included_object_versions"
+        elif key == "inventoryId":
+            suggest = "inventory_id"
+        elif key == "isEnabled":
+            suggest = "is_enabled"
+        elif key == "isUnCompressed":
+            suggest = "is_un_compressed"
+        elif key == "optionalFields":
+            suggest = "optional_fields"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketInventoryConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketInventoryConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketInventoryConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 destination: Optional['outputs.BucketInventoryConfigurationDestination'] = None,
+                 filter: Optional['outputs.BucketInventoryConfigurationFilter'] = None,
+                 included_object_versions: Optional[_builtins.str] = None,
+                 inventory_id: Optional[_builtins.str] = None,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 is_un_compressed: Optional[_builtins.bool] = None,
+                 optional_fields: Optional['outputs.BucketInventoryConfigurationOptionalFields'] = None,
+                 schedule: Optional['outputs.BucketInventoryConfigurationSchedule'] = None):
+        """
+        :param 'BucketInventoryConfigurationDestinationArgs' destination: Storage target for inventory files
+        :param 'BucketInventoryConfigurationFilterArgs' filter: Filter conditions for inventory objects
+        :param _builtins.str included_object_versions: Exported object versions. All: all versions; Current: current version
+        :param _builtins.str inventory_id: Inventory name for the bucket, unique within the current bucket
+        :param _builtins.bool is_enabled: Whether to enable this bucket inventory configuration
+        :param _builtins.bool is_un_compressed: Whether inventory files are not compressed
+        :param 'BucketInventoryConfigurationOptionalFieldsArgs' optional_fields: Additional object attributes exported in inventory files
+        :param 'BucketInventoryConfigurationScheduleArgs' schedule: Export interval for inventory files
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if filter is not None:
+            pulumi.set(__self__, "filter", filter)
+        if included_object_versions is not None:
+            pulumi.set(__self__, "included_object_versions", included_object_versions)
+        if inventory_id is not None:
+            pulumi.set(__self__, "inventory_id", inventory_id)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if is_un_compressed is not None:
+            pulumi.set(__self__, "is_un_compressed", is_un_compressed)
+        if optional_fields is not None:
+            pulumi.set(__self__, "optional_fields", optional_fields)
+        if schedule is not None:
+            pulumi.set(__self__, "schedule", schedule)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.BucketInventoryConfigurationDestination']:
+        """
+        Storage target for inventory files
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> Optional['outputs.BucketInventoryConfigurationFilter']:
+        """
+        Filter conditions for inventory objects
+        """
+        return pulumi.get(self, "filter")
+
+    @_builtins.property
+    @pulumi.getter(name="includedObjectVersions")
+    def included_object_versions(self) -> Optional[_builtins.str]:
+        """
+        Exported object versions. All: all versions; Current: current version
+        """
+        return pulumi.get(self, "included_object_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="inventoryId")
+    def inventory_id(self) -> Optional[_builtins.str]:
+        """
+        Inventory name for the bucket, unique within the current bucket
+        """
+        return pulumi.get(self, "inventory_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable this bucket inventory configuration
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="isUnCompressed")
+    def is_un_compressed(self) -> Optional[_builtins.bool]:
+        """
+        Whether inventory files are not compressed
+        """
+        return pulumi.get(self, "is_un_compressed")
+
+    @_builtins.property
+    @pulumi.getter(name="optionalFields")
+    def optional_fields(self) -> Optional['outputs.BucketInventoryConfigurationOptionalFields']:
+        """
+        Additional object attributes exported in inventory files
+        """
+        return pulumi.get(self, "optional_fields")
+
+    @_builtins.property
+    @pulumi.getter
+    def schedule(self) -> Optional['outputs.BucketInventoryConfigurationSchedule']:
+        """
+        Export interval for inventory files
+        """
+        return pulumi.get(self, "schedule")
+
+
+@pulumi.output_type
+class BucketInventoryConfigurationDestination(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tosBucketDestination":
+            suggest = "tos_bucket_destination"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketInventoryConfigurationDestination. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketInventoryConfigurationDestination.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketInventoryConfigurationDestination.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tos_bucket_destination: Optional['outputs.BucketInventoryConfigurationDestinationTosBucketDestination'] = None):
+        """
+        :param 'BucketInventoryConfigurationDestinationTosBucketDestinationArgs' tos_bucket_destination: TOS bucket and file configuration for saving inventory files
+        """
+        if tos_bucket_destination is not None:
+            pulumi.set(__self__, "tos_bucket_destination", tos_bucket_destination)
+
+    @_builtins.property
+    @pulumi.getter(name="tosBucketDestination")
+    def tos_bucket_destination(self) -> Optional['outputs.BucketInventoryConfigurationDestinationTosBucketDestination']:
+        """
+        TOS bucket and file configuration for saving inventory files
+        """
+        return pulumi.get(self, "tos_bucket_destination")
+
+
+@pulumi.output_type
+class BucketInventoryConfigurationDestinationTosBucketDestination(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accountId":
+            suggest = "account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketInventoryConfigurationDestinationTosBucketDestination. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketInventoryConfigurationDestinationTosBucketDestination.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketInventoryConfigurationDestinationTosBucketDestination.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 account_id: Optional[_builtins.str] = None,
+                 bucket: Optional[_builtins.str] = None,
+                 format: Optional[_builtins.str] = None,
+                 prefix: Optional[_builtins.str] = None,
+                 role: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str account_id: Account ID of the target bucket owner
+        :param _builtins.str bucket: Destination bucket for saving inventory files
+        :param _builtins.str format: Inventory file format, such as CSV
+        :param _builtins.str prefix: Storage path prefix for inventory files in the target bucket
+        :param _builtins.str role: Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+        """
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+        if bucket is not None:
+            pulumi.set(__self__, "bucket", bucket)
+        if format is not None:
+            pulumi.set(__self__, "format", format)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> Optional[_builtins.str]:
+        """
+        Account ID of the target bucket owner
+        """
+        return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> Optional[_builtins.str]:
+        """
+        Destination bucket for saving inventory files
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> Optional[_builtins.str]:
+        """
+        Inventory file format, such as CSV
+        """
+        return pulumi.get(self, "format")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        Storage path prefix for inventory files in the target bucket
+        """
+        return pulumi.get(self, "prefix")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> Optional[_builtins.str]:
+        """
+        Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+        """
+        return pulumi.get(self, "role")
+
+
+@pulumi.output_type
+class BucketInventoryConfigurationFilter(dict):
+    def __init__(__self__, *,
+                 prefix: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str prefix: Name prefix for exported objects; if not set, exports all objects in the bucket
+        """
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        Name prefix for exported objects; if not set, exports all objects in the bucket
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class BucketInventoryConfigurationOptionalFields(dict):
+    def __init__(__self__, *,
+                 fields: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] fields: List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+        """
+        if fields is not None:
+            pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+        """
+        return pulumi.get(self, "fields")
+
+
+@pulumi.output_type
+class BucketInventoryConfigurationSchedule(dict):
+    def __init__(__self__, *,
+                 frequency: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str frequency: Export interval. Daily: every day; Weekly: every week; Once: one-time export
+        """
+        if frequency is not None:
+            pulumi.set(__self__, "frequency", frequency)
+
+    @_builtins.property
+    @pulumi.getter
+    def frequency(self) -> Optional[_builtins.str]:
+        """
+        Export interval. Daily: every day; Weekly: every week; Once: one-time export
+        """
+        return pulumi.get(self, "frequency")
+
+
+@pulumi.output_type
 class BucketInventoryDestination(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -680,6 +1125,7 @@ class BucketLifecycleConfig(dict):
         :param 'BucketLifecycleConfigExpirationArgs' expiration: Expiration attribute for deleting the latest version object in the lifecycle rule based on last modified time
         :param 'BucketLifecycleConfigFilterArgs' filter: Filter conditions for applying the rule
         :param _builtins.str lifecycle_rule_id: Rule ID
+        :param 'BucketLifecycleConfigNoCurrentVersionExpirationArgs' no_current_version_expiration: Expiration and deletion configuration for historical version objects
         :param Sequence['BucketLifecycleConfigNonCurrentVersionTransitionArgs'] non_current_version_transitions: Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param _builtins.str prefix: Prefix to which the rule applies
@@ -745,6 +1191,9 @@ class BucketLifecycleConfig(dict):
     @_builtins.property
     @pulumi.getter(name="noCurrentVersionExpiration")
     def no_current_version_expiration(self) -> Optional['outputs.BucketLifecycleConfigNoCurrentVersionExpiration']:
+        """
+        Expiration and deletion configuration for historical version objects
+        """
         return pulumi.get(self, "no_current_version_expiration")
 
     @_builtins.property
@@ -2745,6 +3194,445 @@ class BucketNotificationNotificationRuleFilterTosKeyFilterRule(dict):
 
 
 @pulumi.output_type
+class BucketNotificationRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ruleId":
+            suggest = "rule_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketNotificationRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketNotificationRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketNotificationRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 destination: Optional['outputs.BucketNotificationRuleDestination'] = None,
+                 events: Optional[Sequence[_builtins.str]] = None,
+                 filter: Optional['outputs.BucketNotificationRuleFilter'] = None,
+                 rule_id: Optional[_builtins.str] = None):
+        """
+        :param 'BucketNotificationRuleDestinationArgs' destination: Push target for event notifications
+        :param Sequence[_builtins.str] events: List of TOS event types for triggering notifications
+        :param 'BucketNotificationRuleFilterArgs' filter: Object filter conditions for triggering notifications
+        :param _builtins.str rule_id: Unique event notification rule name within the bucket
+        """
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if events is not None:
+            pulumi.set(__self__, "events", events)
+        if filter is not None:
+            pulumi.set(__self__, "filter", filter)
+        if rule_id is not None:
+            pulumi.set(__self__, "rule_id", rule_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.BucketNotificationRuleDestination']:
+        """
+        Push target for event notifications
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter
+    def events(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of TOS event types for triggering notifications
+        """
+        return pulumi.get(self, "events")
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> Optional['outputs.BucketNotificationRuleFilter']:
+        """
+        Object filter conditions for triggering notifications
+        """
+        return pulumi.get(self, "filter")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> Optional[_builtins.str]:
+        """
+        Unique event notification rule name within the bucket
+        """
+        return pulumi.get(self, "rule_id")
+
+
+@pulumi.output_type
+class BucketNotificationRuleDestination(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "rocketMqs":
+            suggest = "rocket_mqs"
+        elif key == "veFaaS":
+            suggest = "ve_faa_s"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketNotificationRuleDestination. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketNotificationRuleDestination.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketNotificationRuleDestination.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 kafkas: Optional[Sequence['outputs.BucketNotificationRuleDestinationKafka']] = None,
+                 rocket_mqs: Optional[Sequence['outputs.BucketNotificationRuleDestinationRocketMq']] = None,
+                 ve_faa_s: Optional[Sequence['outputs.BucketNotificationRuleDestinationVeFaa']] = None):
+        """
+        :param Sequence['BucketNotificationRuleDestinationKafkaArgs'] kafkas: Event delivery target list for Kafka message queue
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param Sequence['BucketNotificationRuleDestinationRocketMqArgs'] rocket_mqs: Event delivery target list for RocketMQ message queue
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param Sequence['BucketNotificationRuleDestinationVeFaaArgs'] ve_faa_s: Event delivery target list for function service
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        if kafkas is not None:
+            pulumi.set(__self__, "kafkas", kafkas)
+        if rocket_mqs is not None:
+            pulumi.set(__self__, "rocket_mqs", rocket_mqs)
+        if ve_faa_s is not None:
+            pulumi.set(__self__, "ve_faa_s", ve_faa_s)
+
+    @_builtins.property
+    @pulumi.getter
+    def kafkas(self) -> Optional[Sequence['outputs.BucketNotificationRuleDestinationKafka']]:
+        """
+        Event delivery target list for Kafka message queue
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "kafkas")
+
+    @_builtins.property
+    @pulumi.getter(name="rocketMqs")
+    def rocket_mqs(self) -> Optional[Sequence['outputs.BucketNotificationRuleDestinationRocketMq']]:
+        """
+        Event delivery target list for RocketMQ message queue
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "rocket_mqs")
+
+    @_builtins.property
+    @pulumi.getter(name="veFaaS")
+    def ve_faa_s(self) -> Optional[Sequence['outputs.BucketNotificationRuleDestinationVeFaa']]:
+        """
+        Event delivery target list for function service
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "ve_faa_s")
+
+
+@pulumi.output_type
+class BucketNotificationRuleDestinationKafka(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "instanceId":
+            suggest = "instance_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketNotificationRuleDestinationKafka. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketNotificationRuleDestinationKafka.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketNotificationRuleDestinationKafka.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 instance_id: Optional[_builtins.str] = None,
+                 region: Optional[_builtins.str] = None,
+                 role: Optional[_builtins.str] = None,
+                 topic: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str instance_id: Kafka instance ID
+        :param _builtins.str region: Region where the Kafka instance is located
+        :param _builtins.str role: Role TRN authorized for TOS to access Kafka service
+        :param _builtins.str topic: Name of the Kafka topic receiving event notifications
+        :param _builtins.str user: Kafka username
+        """
+        if instance_id is not None:
+            pulumi.set(__self__, "instance_id", instance_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if topic is not None:
+            pulumi.set(__self__, "topic", topic)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> Optional[_builtins.str]:
+        """
+        Kafka instance ID
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> Optional[_builtins.str]:
+        """
+        Region where the Kafka instance is located
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> Optional[_builtins.str]:
+        """
+        Role TRN authorized for TOS to access Kafka service
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> Optional[_builtins.str]:
+        """
+        Name of the Kafka topic receiving event notifications
+        """
+        return pulumi.get(self, "topic")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        Kafka username
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class BucketNotificationRuleDestinationRocketMq(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accessKeyId":
+            suggest = "access_key_id"
+        elif key == "instanceId":
+            suggest = "instance_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketNotificationRuleDestinationRocketMq. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketNotificationRuleDestinationRocketMq.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketNotificationRuleDestinationRocketMq.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 access_key_id: Optional[_builtins.str] = None,
+                 instance_id: Optional[_builtins.str] = None,
+                 role: Optional[_builtins.str] = None,
+                 topic: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str access_key_id: AccessKey used to access RocketMQ
+        :param _builtins.str instance_id: RocketMQ instance ID
+        :param _builtins.str role: Role TRN that authorizes TOS to access RocketMQ service
+        :param _builtins.str topic: RocketMQ Topic name for receiving event notifications
+        """
+        if access_key_id is not None:
+            pulumi.set(__self__, "access_key_id", access_key_id)
+        if instance_id is not None:
+            pulumi.set(__self__, "instance_id", instance_id)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if topic is not None:
+            pulumi.set(__self__, "topic", topic)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeyId")
+    def access_key_id(self) -> Optional[_builtins.str]:
+        """
+        AccessKey used to access RocketMQ
+        """
+        return pulumi.get(self, "access_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> Optional[_builtins.str]:
+        """
+        RocketMQ instance ID
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> Optional[_builtins.str]:
+        """
+        Role TRN that authorizes TOS to access RocketMQ service
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> Optional[_builtins.str]:
+        """
+        RocketMQ Topic name for receiving event notifications
+        """
+        return pulumi.get(self, "topic")
+
+
+@pulumi.output_type
+class BucketNotificationRuleDestinationVeFaa(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "functionId":
+            suggest = "function_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketNotificationRuleDestinationVeFaa. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketNotificationRuleDestinationVeFaa.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketNotificationRuleDestinationVeFaa.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 function_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str function_id: Function ID receiving event notifications
+        """
+        if function_id is not None:
+            pulumi.set(__self__, "function_id", function_id)
+
+    @_builtins.property
+    @pulumi.getter(name="functionId")
+    def function_id(self) -> Optional[_builtins.str]:
+        """
+        Function ID receiving event notifications
+        """
+        return pulumi.get(self, "function_id")
+
+
+@pulumi.output_type
+class BucketNotificationRuleFilter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tosKey":
+            suggest = "tos_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketNotificationRuleFilter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketNotificationRuleFilter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketNotificationRuleFilter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tos_key: Optional['outputs.BucketNotificationRuleFilterTosKey'] = None):
+        """
+        :param 'BucketNotificationRuleFilterTosKeyArgs' tos_key: Filter information for object names
+        """
+        if tos_key is not None:
+            pulumi.set(__self__, "tos_key", tos_key)
+
+    @_builtins.property
+    @pulumi.getter(name="tosKey")
+    def tos_key(self) -> Optional['outputs.BucketNotificationRuleFilterTosKey']:
+        """
+        Filter information for object names
+        """
+        return pulumi.get(self, "tos_key")
+
+
+@pulumi.output_type
+class BucketNotificationRuleFilterTosKey(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "filterRules":
+            suggest = "filter_rules"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketNotificationRuleFilterTosKey. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketNotificationRuleFilterTosKey.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketNotificationRuleFilterTosKey.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 filter_rules: Optional[Sequence['outputs.BucketNotificationRuleFilterTosKeyFilterRule']] = None):
+        """
+        :param Sequence['BucketNotificationRuleFilterTosKeyFilterRuleArgs'] filter_rules: List of filter rules that object names must match
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        if filter_rules is not None:
+            pulumi.set(__self__, "filter_rules", filter_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="filterRules")
+    def filter_rules(self) -> Optional[Sequence['outputs.BucketNotificationRuleFilterTosKeyFilterRule']]:
+        """
+        List of filter rules that object names must match
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "filter_rules")
+
+
+@pulumi.output_type
+class BucketNotificationRuleFilterTosKeyFilterRule(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Matching conditions. prefix: prefix; suffix: suffix
+        :param _builtins.str value: Object name prefix or suffix to match
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Matching conditions. prefix: prefix; suffix: suffix
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Object name prefix or suffix to match
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class BucketObjectLockConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2869,6 +3757,82 @@ class BucketObjectLockConfigurationRuleDefaultRetention(dict):
         Object lock years Objects cannot be deleted or overwritten during the specified number of years. Measured in years, with one year equal to 365 days
         """
         return pulumi.get(self, "years")
+
+
+@pulumi.output_type
+class BucketRealTimeLog(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tlsProjectId":
+            suggest = "tls_project_id"
+        elif key == "tlsTopicId":
+            suggest = "tls_topic_id"
+        elif key == "useServiceTopic":
+            suggest = "use_service_topic"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketRealTimeLog. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketRealTimeLog.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketRealTimeLog.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 role: Optional[_builtins.str] = None,
+                 tls_project_id: Optional[_builtins.str] = None,
+                 tls_topic_id: Optional[_builtins.str] = None,
+                 use_service_topic: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str role: Role name granting TOS permission to create log projects, log topics, and write TLS logs
+        :param _builtins.str tls_project_id: Log Service TLS log project ID
+        :param _builtins.str tls_topic_id: Log Service TLS log topic ID
+        :param _builtins.bool use_service_topic: Whether to use log topics created by TOS service
+        """
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+        if tls_project_id is not None:
+            pulumi.set(__self__, "tls_project_id", tls_project_id)
+        if tls_topic_id is not None:
+            pulumi.set(__self__, "tls_topic_id", tls_topic_id)
+        if use_service_topic is not None:
+            pulumi.set(__self__, "use_service_topic", use_service_topic)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> Optional[_builtins.str]:
+        """
+        Role name granting TOS permission to create log projects, log topics, and write TLS logs
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsProjectId")
+    def tls_project_id(self) -> Optional[_builtins.str]:
+        """
+        Log Service TLS log project ID
+        """
+        return pulumi.get(self, "tls_project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsTopicId")
+    def tls_topic_id(self) -> Optional[_builtins.str]:
+        """
+        Log Service TLS log topic ID
+        """
+        return pulumi.get(self, "tls_topic_id")
+
+    @_builtins.property
+    @pulumi.getter(name="useServiceTopic")
+    def use_service_topic(self) -> Optional[_builtins.bool]:
+        """
+        Whether to use log topics created by TOS service
+        """
+        return pulumi.get(self, "use_service_topic")
 
 
 @pulumi.output_type
@@ -3223,6 +4187,68 @@ class BucketTag(dict):
         Tag value
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class BucketTlsConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxTlsVersion":
+            suggest = "max_tls_version"
+        elif key == "minTlsVersion":
+            suggest = "min_tls_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BucketTlsConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BucketTlsConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BucketTlsConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enable: Optional[_builtins.bool] = None,
+                 max_tls_version: Optional[_builtins.str] = None,
+                 min_tls_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enable: Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+        :param _builtins.str max_tls_version: Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        :param _builtins.str min_tls_version: Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if max_tls_version is not None:
+            pulumi.set(__self__, "max_tls_version", max_tls_version)
+        if min_tls_version is not None:
+            pulumi.set(__self__, "min_tls_version", min_tls_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> Optional[_builtins.bool]:
+        """
+        Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="maxTlsVersion")
+    def max_tls_version(self) -> Optional[_builtins.str]:
+        """
+        Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        return pulumi.get(self, "max_tls_version")
+
+    @_builtins.property
+    @pulumi.getter(name="minTlsVersion")
+    def min_tls_version(self) -> Optional[_builtins.str]:
+        """
+        Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        return pulumi.get(self, "min_tls_version")
 
 
 @pulumi.output_type
@@ -3851,6 +4877,308 @@ class GetBucketCorsCorsRuleResult(dict):
 
 
 @pulumi.output_type
+class GetBucketCorsRuleResult(dict):
+    def __init__(__self__, *,
+                 allowed_headers: Sequence[_builtins.str],
+                 allowed_methods: Sequence[_builtins.str],
+                 allowed_origins: Sequence[_builtins.str],
+                 expose_headers: Sequence[_builtins.str],
+                 max_age_seconds: _builtins.int,
+                 response_vary: _builtins.bool):
+        """
+        :param Sequence[_builtins.str] allowed_headers: Request headers allowed in cross-origin requests
+        :param Sequence[_builtins.str] allowed_methods: Allowed cross-origin request methods
+        :param Sequence[_builtins.str] allowed_origins: Allowed origins for cross-origin requests
+        :param Sequence[_builtins.str] expose_headers: CORS response headers allowed for client access
+        :param _builtins.int max_age_seconds: Time for client to cache OPTIONS preflight request results, in seconds
+        :param _builtins.bool response_vary: Whether to return the Vary: Origin response header
+        """
+        pulumi.set(__self__, "allowed_headers", allowed_headers)
+        pulumi.set(__self__, "allowed_methods", allowed_methods)
+        pulumi.set(__self__, "allowed_origins", allowed_origins)
+        pulumi.set(__self__, "expose_headers", expose_headers)
+        pulumi.set(__self__, "max_age_seconds", max_age_seconds)
+        pulumi.set(__self__, "response_vary", response_vary)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedHeaders")
+    def allowed_headers(self) -> Sequence[_builtins.str]:
+        """
+        Request headers allowed in cross-origin requests
+        """
+        return pulumi.get(self, "allowed_headers")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedMethods")
+    def allowed_methods(self) -> Sequence[_builtins.str]:
+        """
+        Allowed cross-origin request methods
+        """
+        return pulumi.get(self, "allowed_methods")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedOrigins")
+    def allowed_origins(self) -> Sequence[_builtins.str]:
+        """
+        Allowed origins for cross-origin requests
+        """
+        return pulumi.get(self, "allowed_origins")
+
+    @_builtins.property
+    @pulumi.getter(name="exposeHeaders")
+    def expose_headers(self) -> Sequence[_builtins.str]:
+        """
+        CORS response headers allowed for client access
+        """
+        return pulumi.get(self, "expose_headers")
+
+    @_builtins.property
+    @pulumi.getter(name="maxAgeSeconds")
+    def max_age_seconds(self) -> _builtins.int:
+        """
+        Time for client to cache OPTIONS preflight request results, in seconds
+        """
+        return pulumi.get(self, "max_age_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="responseVary")
+    def response_vary(self) -> _builtins.bool:
+        """
+        Whether to return the Vary: Origin response header
+        """
+        return pulumi.get(self, "response_vary")
+
+
+@pulumi.output_type
+class GetBucketInventoryConfigurationResult(dict):
+    def __init__(__self__, *,
+                 destination: 'outputs.GetBucketInventoryConfigurationDestinationResult',
+                 filter: 'outputs.GetBucketInventoryConfigurationFilterResult',
+                 included_object_versions: _builtins.str,
+                 inventory_id: _builtins.str,
+                 is_enabled: _builtins.bool,
+                 is_un_compressed: _builtins.bool,
+                 optional_fields: 'outputs.GetBucketInventoryConfigurationOptionalFieldsResult',
+                 schedule: 'outputs.GetBucketInventoryConfigurationScheduleResult'):
+        """
+        :param 'GetBucketInventoryConfigurationDestinationArgs' destination: Storage target for inventory files
+        :param 'GetBucketInventoryConfigurationFilterArgs' filter: Filter conditions for inventory objects
+        :param _builtins.str included_object_versions: Exported object versions. All: all versions; Current: current version
+        :param _builtins.str inventory_id: Inventory name for the bucket, unique within the current bucket
+        :param _builtins.bool is_enabled: Whether to enable this bucket inventory configuration
+        :param _builtins.bool is_un_compressed: Whether inventory files are not compressed
+        :param 'GetBucketInventoryConfigurationOptionalFieldsArgs' optional_fields: Additional object attributes exported in inventory files
+        :param 'GetBucketInventoryConfigurationScheduleArgs' schedule: Export interval for inventory files
+        """
+        pulumi.set(__self__, "destination", destination)
+        pulumi.set(__self__, "filter", filter)
+        pulumi.set(__self__, "included_object_versions", included_object_versions)
+        pulumi.set(__self__, "inventory_id", inventory_id)
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        pulumi.set(__self__, "is_un_compressed", is_un_compressed)
+        pulumi.set(__self__, "optional_fields", optional_fields)
+        pulumi.set(__self__, "schedule", schedule)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> 'outputs.GetBucketInventoryConfigurationDestinationResult':
+        """
+        Storage target for inventory files
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> 'outputs.GetBucketInventoryConfigurationFilterResult':
+        """
+        Filter conditions for inventory objects
+        """
+        return pulumi.get(self, "filter")
+
+    @_builtins.property
+    @pulumi.getter(name="includedObjectVersions")
+    def included_object_versions(self) -> _builtins.str:
+        """
+        Exported object versions. All: all versions; Current: current version
+        """
+        return pulumi.get(self, "included_object_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="inventoryId")
+    def inventory_id(self) -> _builtins.str:
+        """
+        Inventory name for the bucket, unique within the current bucket
+        """
+        return pulumi.get(self, "inventory_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        """
+        Whether to enable this bucket inventory configuration
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="isUnCompressed")
+    def is_un_compressed(self) -> _builtins.bool:
+        """
+        Whether inventory files are not compressed
+        """
+        return pulumi.get(self, "is_un_compressed")
+
+    @_builtins.property
+    @pulumi.getter(name="optionalFields")
+    def optional_fields(self) -> 'outputs.GetBucketInventoryConfigurationOptionalFieldsResult':
+        """
+        Additional object attributes exported in inventory files
+        """
+        return pulumi.get(self, "optional_fields")
+
+    @_builtins.property
+    @pulumi.getter
+    def schedule(self) -> 'outputs.GetBucketInventoryConfigurationScheduleResult':
+        """
+        Export interval for inventory files
+        """
+        return pulumi.get(self, "schedule")
+
+
+@pulumi.output_type
+class GetBucketInventoryConfigurationDestinationResult(dict):
+    def __init__(__self__, *,
+                 tos_bucket_destination: 'outputs.GetBucketInventoryConfigurationDestinationTosBucketDestinationResult'):
+        """
+        :param 'GetBucketInventoryConfigurationDestinationTosBucketDestinationArgs' tos_bucket_destination: TOS bucket and file configuration for saving inventory files
+        """
+        pulumi.set(__self__, "tos_bucket_destination", tos_bucket_destination)
+
+    @_builtins.property
+    @pulumi.getter(name="tosBucketDestination")
+    def tos_bucket_destination(self) -> 'outputs.GetBucketInventoryConfigurationDestinationTosBucketDestinationResult':
+        """
+        TOS bucket and file configuration for saving inventory files
+        """
+        return pulumi.get(self, "tos_bucket_destination")
+
+
+@pulumi.output_type
+class GetBucketInventoryConfigurationDestinationTosBucketDestinationResult(dict):
+    def __init__(__self__, *,
+                 account_id: _builtins.str,
+                 bucket: _builtins.str,
+                 format: _builtins.str,
+                 prefix: _builtins.str,
+                 role: _builtins.str):
+        """
+        :param _builtins.str account_id: Account ID of the target bucket owner
+        :param _builtins.str bucket: Destination bucket for saving inventory files
+        :param _builtins.str format: Inventory file format, such as CSV
+        :param _builtins.str prefix: Storage path prefix for inventory files in the target bucket
+        :param _builtins.str role: Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+        """
+        pulumi.set(__self__, "account_id", account_id)
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "format", format)
+        pulumi.set(__self__, "prefix", prefix)
+        pulumi.set(__self__, "role", role)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> _builtins.str:
+        """
+        Account ID of the target bucket owner
+        """
+        return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        Destination bucket for saving inventory files
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> _builtins.str:
+        """
+        Inventory file format, such as CSV
+        """
+        return pulumi.get(self, "format")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> _builtins.str:
+        """
+        Storage path prefix for inventory files in the target bucket
+        """
+        return pulumi.get(self, "prefix")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+        """
+        return pulumi.get(self, "role")
+
+
+@pulumi.output_type
+class GetBucketInventoryConfigurationFilterResult(dict):
+    def __init__(__self__, *,
+                 prefix: _builtins.str):
+        """
+        :param _builtins.str prefix: Name prefix for exported objects; if not set, exports all objects in the bucket
+        """
+        pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> _builtins.str:
+        """
+        Name prefix for exported objects; if not set, exports all objects in the bucket
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class GetBucketInventoryConfigurationOptionalFieldsResult(dict):
+    def __init__(__self__, *,
+                 fields: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] fields: List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+        """
+        pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> Sequence[_builtins.str]:
+        """
+        List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+        """
+        return pulumi.get(self, "fields")
+
+
+@pulumi.output_type
+class GetBucketInventoryConfigurationScheduleResult(dict):
+    def __init__(__self__, *,
+                 frequency: _builtins.str):
+        """
+        :param _builtins.str frequency: Export interval. Daily: every day; Weekly: every week; Once: one-time export
+        """
+        pulumi.set(__self__, "frequency", frequency)
+
+    @_builtins.property
+    @pulumi.getter
+    def frequency(self) -> _builtins.str:
+        """
+        Export interval. Daily: every day; Weekly: every week; Once: one-time export
+        """
+        return pulumi.get(self, "frequency")
+
+
+@pulumi.output_type
 class GetBucketInventoryDestinationResult(dict):
     def __init__(__self__, *,
                  tos_bucket_destination: 'outputs.GetBucketInventoryDestinationTosBucketDestinationResult'):
@@ -4002,6 +5330,7 @@ class GetBucketLifecycleConfigResult(dict):
         :param 'GetBucketLifecycleConfigExpirationArgs' expiration: Expiration attribute for deleting the latest version object in the lifecycle rule based on last modified time
         :param 'GetBucketLifecycleConfigFilterArgs' filter: Filter conditions for applying the rule
         :param _builtins.str lifecycle_rule_id: Rule ID
+        :param 'GetBucketLifecycleConfigNoCurrentVersionExpirationArgs' no_current_version_expiration: Expiration and deletion configuration for historical version objects
         :param Sequence['GetBucketLifecycleConfigNonCurrentVersionTransitionArgs'] non_current_version_transitions: Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
         :param _builtins.str prefix: Prefix to which the rule applies
         :param _builtins.str status: Enable rule. Includes Enabled, Disabled.
@@ -4054,6 +5383,9 @@ class GetBucketLifecycleConfigResult(dict):
     @_builtins.property
     @pulumi.getter(name="noCurrentVersionExpiration")
     def no_current_version_expiration(self) -> 'outputs.GetBucketLifecycleConfigNoCurrentVersionExpirationResult':
+        """
+        Expiration and deletion configuration for historical version objects
+        """
         return pulumi.get(self, "no_current_version_expiration")
 
     @_builtins.property
@@ -5433,6 +6765,293 @@ class GetBucketNotificationNotificationRuleFilterTosKeyFilterRuleResult(dict):
 
 
 @pulumi.output_type
+class GetBucketNotificationRuleResult(dict):
+    def __init__(__self__, *,
+                 destination: 'outputs.GetBucketNotificationRuleDestinationResult',
+                 events: Sequence[_builtins.str],
+                 filter: 'outputs.GetBucketNotificationRuleFilterResult',
+                 rule_id: _builtins.str):
+        """
+        :param 'GetBucketNotificationRuleDestinationArgs' destination: Push target for event notifications
+        :param Sequence[_builtins.str] events: List of TOS event types for triggering notifications
+        :param 'GetBucketNotificationRuleFilterArgs' filter: Object filter conditions for triggering notifications
+        :param _builtins.str rule_id: Unique event notification rule name within the bucket
+        """
+        pulumi.set(__self__, "destination", destination)
+        pulumi.set(__self__, "events", events)
+        pulumi.set(__self__, "filter", filter)
+        pulumi.set(__self__, "rule_id", rule_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> 'outputs.GetBucketNotificationRuleDestinationResult':
+        """
+        Push target for event notifications
+        """
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter
+    def events(self) -> Sequence[_builtins.str]:
+        """
+        List of TOS event types for triggering notifications
+        """
+        return pulumi.get(self, "events")
+
+    @_builtins.property
+    @pulumi.getter
+    def filter(self) -> 'outputs.GetBucketNotificationRuleFilterResult':
+        """
+        Object filter conditions for triggering notifications
+        """
+        return pulumi.get(self, "filter")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> _builtins.str:
+        """
+        Unique event notification rule name within the bucket
+        """
+        return pulumi.get(self, "rule_id")
+
+
+@pulumi.output_type
+class GetBucketNotificationRuleDestinationResult(dict):
+    def __init__(__self__, *,
+                 kafkas: Sequence['outputs.GetBucketNotificationRuleDestinationKafkaResult'],
+                 rocket_mqs: Sequence['outputs.GetBucketNotificationRuleDestinationRocketMqResult'],
+                 ve_faa_s: Sequence['outputs.GetBucketNotificationRuleDestinationVeFaaResult']):
+        """
+        :param Sequence['GetBucketNotificationRuleDestinationKafkaArgs'] kafkas: Event delivery target list for Kafka message queue
+        :param Sequence['GetBucketNotificationRuleDestinationRocketMqArgs'] rocket_mqs: Event delivery target list for RocketMQ message queue
+        :param Sequence['GetBucketNotificationRuleDestinationVeFaaArgs'] ve_faa_s: Event delivery target list for function service
+        """
+        pulumi.set(__self__, "kafkas", kafkas)
+        pulumi.set(__self__, "rocket_mqs", rocket_mqs)
+        pulumi.set(__self__, "ve_faa_s", ve_faa_s)
+
+    @_builtins.property
+    @pulumi.getter
+    def kafkas(self) -> Sequence['outputs.GetBucketNotificationRuleDestinationKafkaResult']:
+        """
+        Event delivery target list for Kafka message queue
+        """
+        return pulumi.get(self, "kafkas")
+
+    @_builtins.property
+    @pulumi.getter(name="rocketMqs")
+    def rocket_mqs(self) -> Sequence['outputs.GetBucketNotificationRuleDestinationRocketMqResult']:
+        """
+        Event delivery target list for RocketMQ message queue
+        """
+        return pulumi.get(self, "rocket_mqs")
+
+    @_builtins.property
+    @pulumi.getter(name="veFaaS")
+    def ve_faa_s(self) -> Sequence['outputs.GetBucketNotificationRuleDestinationVeFaaResult']:
+        """
+        Event delivery target list for function service
+        """
+        return pulumi.get(self, "ve_faa_s")
+
+
+@pulumi.output_type
+class GetBucketNotificationRuleDestinationKafkaResult(dict):
+    def __init__(__self__, *,
+                 instance_id: _builtins.str,
+                 region: _builtins.str,
+                 role: _builtins.str,
+                 topic: _builtins.str,
+                 user: _builtins.str):
+        """
+        :param _builtins.str instance_id: Kafka instance ID
+        :param _builtins.str region: Region where the Kafka instance is located
+        :param _builtins.str role: Role TRN authorized for TOS to access Kafka service
+        :param _builtins.str topic: Name of the Kafka topic receiving event notifications
+        :param _builtins.str user: Kafka username
+        """
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "topic", topic)
+        pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Kafka instance ID
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        Region where the Kafka instance is located
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        Role TRN authorized for TOS to access Kafka service
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> _builtins.str:
+        """
+        Name of the Kafka topic receiving event notifications
+        """
+        return pulumi.get(self, "topic")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> _builtins.str:
+        """
+        Kafka username
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class GetBucketNotificationRuleDestinationRocketMqResult(dict):
+    def __init__(__self__, *,
+                 access_key_id: _builtins.str,
+                 instance_id: _builtins.str,
+                 role: _builtins.str,
+                 topic: _builtins.str):
+        """
+        :param _builtins.str access_key_id: AccessKey used to access RocketMQ
+        :param _builtins.str instance_id: RocketMQ instance ID
+        :param _builtins.str role: Role TRN that authorizes TOS to access RocketMQ service
+        :param _builtins.str topic: RocketMQ Topic name for receiving event notifications
+        """
+        pulumi.set(__self__, "access_key_id", access_key_id)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "topic", topic)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeyId")
+    def access_key_id(self) -> _builtins.str:
+        """
+        AccessKey used to access RocketMQ
+        """
+        return pulumi.get(self, "access_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        RocketMQ instance ID
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        Role TRN that authorizes TOS to access RocketMQ service
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> _builtins.str:
+        """
+        RocketMQ Topic name for receiving event notifications
+        """
+        return pulumi.get(self, "topic")
+
+
+@pulumi.output_type
+class GetBucketNotificationRuleDestinationVeFaaResult(dict):
+    def __init__(__self__, *,
+                 function_id: _builtins.str):
+        """
+        :param _builtins.str function_id: Function ID receiving event notifications
+        """
+        pulumi.set(__self__, "function_id", function_id)
+
+    @_builtins.property
+    @pulumi.getter(name="functionId")
+    def function_id(self) -> _builtins.str:
+        """
+        Function ID receiving event notifications
+        """
+        return pulumi.get(self, "function_id")
+
+
+@pulumi.output_type
+class GetBucketNotificationRuleFilterResult(dict):
+    def __init__(__self__, *,
+                 tos_key: 'outputs.GetBucketNotificationRuleFilterTosKeyResult'):
+        """
+        :param 'GetBucketNotificationRuleFilterTosKeyArgs' tos_key: Filter information for object names
+        """
+        pulumi.set(__self__, "tos_key", tos_key)
+
+    @_builtins.property
+    @pulumi.getter(name="tosKey")
+    def tos_key(self) -> 'outputs.GetBucketNotificationRuleFilterTosKeyResult':
+        """
+        Filter information for object names
+        """
+        return pulumi.get(self, "tos_key")
+
+
+@pulumi.output_type
+class GetBucketNotificationRuleFilterTosKeyResult(dict):
+    def __init__(__self__, *,
+                 filter_rules: Sequence['outputs.GetBucketNotificationRuleFilterTosKeyFilterRuleResult']):
+        """
+        :param Sequence['GetBucketNotificationRuleFilterTosKeyFilterRuleArgs'] filter_rules: List of filter rules that object names must match
+        """
+        pulumi.set(__self__, "filter_rules", filter_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="filterRules")
+    def filter_rules(self) -> Sequence['outputs.GetBucketNotificationRuleFilterTosKeyFilterRuleResult']:
+        """
+        List of filter rules that object names must match
+        """
+        return pulumi.get(self, "filter_rules")
+
+
+@pulumi.output_type
+class GetBucketNotificationRuleFilterTosKeyFilterRuleResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Matching conditions. prefix: prefix; suffix: suffix
+        :param _builtins.str value: Object name prefix or suffix to match
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Matching conditions. prefix: prefix; suffix: suffix
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Object name prefix or suffix to match
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class GetBucketObjectLockConfigurationResult(dict):
     def __init__(__self__, *,
                  object_lock_enabled: _builtins.str,
@@ -5517,6 +7136,57 @@ class GetBucketObjectLockConfigurationRuleDefaultRetentionResult(dict):
         Object lock years Objects cannot be deleted or overwritten during the specified number of years. Measured in years, with one year equal to 365 days
         """
         return pulumi.get(self, "years")
+
+
+@pulumi.output_type
+class GetBucketRealTimeLogResult(dict):
+    def __init__(__self__, *,
+                 role: _builtins.str,
+                 tls_project_id: _builtins.str,
+                 tls_topic_id: _builtins.str,
+                 use_service_topic: _builtins.bool):
+        """
+        :param _builtins.str role: Role name granting TOS permission to create log projects, log topics, and write TLS logs
+        :param _builtins.str tls_project_id: Log Service TLS log project ID
+        :param _builtins.str tls_topic_id: Log Service TLS log topic ID
+        :param _builtins.bool use_service_topic: Whether to use log topics created by TOS service
+        """
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "tls_project_id", tls_project_id)
+        pulumi.set(__self__, "tls_topic_id", tls_topic_id)
+        pulumi.set(__self__, "use_service_topic", use_service_topic)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        Role name granting TOS permission to create log projects, log topics, and write TLS logs
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsProjectId")
+    def tls_project_id(self) -> _builtins.str:
+        """
+        Log Service TLS log project ID
+        """
+        return pulumi.get(self, "tls_project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsTopicId")
+    def tls_topic_id(self) -> _builtins.str:
+        """
+        Log Service TLS log topic ID
+        """
+        return pulumi.get(self, "tls_topic_id")
+
+    @_builtins.property
+    @pulumi.getter(name="useServiceTopic")
+    def use_service_topic(self) -> _builtins.bool:
+        """
+        Whether to use log topics created by TOS service
+        """
+        return pulumi.get(self, "use_service_topic")
 
 
 @pulumi.output_type
@@ -5779,6 +7449,46 @@ class GetBucketTagResult(dict):
         Tag value
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetBucketTlsConfigResult(dict):
+    def __init__(__self__, *,
+                 enable: _builtins.bool,
+                 max_tls_version: _builtins.str,
+                 min_tls_version: _builtins.str):
+        """
+        :param _builtins.bool enable: Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+        :param _builtins.str max_tls_version: Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        :param _builtins.str min_tls_version: Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "max_tls_version", max_tls_version)
+        pulumi.set(__self__, "min_tls_version", min_tls_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> _builtins.bool:
+        """
+        Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="maxTlsVersion")
+    def max_tls_version(self) -> _builtins.str:
+        """
+        Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        return pulumi.get(self, "max_tls_version")
+
+    @_builtins.property
+    @pulumi.getter(name="minTlsVersion")
+    def min_tls_version(self) -> _builtins.str:
+        """
+        Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+        """
+        return pulumi.get(self, "min_tls_version")
 
 
 @pulumi.output_type

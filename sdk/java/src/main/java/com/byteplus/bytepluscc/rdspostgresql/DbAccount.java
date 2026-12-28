@@ -43,11 +43,11 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var rDSPostgreSQLDBAccountNormalDemo = new DbAccount("rDSPostgreSQLDBAccountNormalDemo", DbAccountArgs.builder()
- *             .instanceId("postgres-xxxxxxx")
- *             .accountName("ccapi-test-Normal")
- *             .accountPassword("**********")
+ *             .instanceId("postgres-demo-instance")
+ *             .accountName("demo_account")
+ *             .accountPassword("DemoOnly_ChangeMe123!")
  *             .accountType("Normal")
- *             .accountPrivileges("Inherit,Login,CreateRole,CreateDB")
+ *             .accountPrivileges("Inherit,Login")
  *             .notAllowPrivileges("DDL")
  *             .build());
  * 
@@ -107,6 +107,20 @@ public class DbAccount extends com.pulumi.resources.CustomResource {
      */
     public Output<String> accountPrivileges() {
         return this.accountPrivileges;
+    }
+    /**
+     * Account Status. Unavailable: Not Available. Available: Available.
+     * 
+     */
+    @Export(name="accountStatus", refs={String.class}, tree="[0]")
+    private Output<String> accountStatus;
+
+    /**
+     * @return Account Status. Unavailable: Not Available. Available: Available.
+     * 
+     */
+    public Output<String> accountStatus() {
+        return this.accountStatus;
     }
     /**
      * Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.

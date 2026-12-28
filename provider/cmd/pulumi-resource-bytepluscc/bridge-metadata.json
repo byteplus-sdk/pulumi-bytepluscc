@@ -2621,6 +2621,14 @@
                     }
                 }
             },
+            "bytepluscc_hbase_allow_list": {
+                "current": "bytepluscc:hbase/allowList:AllowList",
+                "fields": {
+                    "instance_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_hbase_instance": {
                 "current": "bytepluscc:hbase/instance:Instance",
                 "fields": {
@@ -4203,6 +4211,39 @@
                             }
                         }
                     },
+                    "cors_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_headers": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_methods": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_origins": {
+                                    "maxItemsOne": false
+                                },
+                                "expose_headers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "inventory_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "optional_fields": {
+                                    "fields": {
+                                        "field": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "lifecycle_config": {
                         "maxItemsOne": false,
                         "elem": {
@@ -4215,6 +4256,40 @@
                                 },
                                 "transitions": {
                                     "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "notification_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "destination": {
+                                    "fields": {
+                                        "kafka": {
+                                            "maxItemsOne": false
+                                        },
+                                        "rocket_mq": {
+                                            "maxItemsOne": false
+                                        },
+                                        "ve_faa_s": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "events": {
+                                    "maxItemsOne": false
+                                },
+                                "filter": {
+                                    "fields": {
+                                        "tos_key": {
+                                            "fields": {
+                                                "filter_rules": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -9055,6 +9130,22 @@
                     }
                 }
             },
+            "bytepluscc_hbase_allow_list": {
+                "current": "bytepluscc:hbase/getAllowList:getAllowList",
+                "fields": {
+                    "instance_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bytepluscc_hbase_allow_lists": {
+                "current": "bytepluscc:hbase/getAllowLists:getAllowLists",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bytepluscc_hbase_instance": {
                 "current": "bytepluscc:hbase/getInstance:getInstance",
                 "fields": {
@@ -11588,6 +11679,39 @@
                             }
                         }
                     },
+                    "cors_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_headers": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_methods": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_origins": {
+                                    "maxItemsOne": false
+                                },
+                                "expose_headers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "inventory_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "optional_fields": {
+                                    "fields": {
+                                        "field": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "lifecycle_config": {
                         "maxItemsOne": false,
                         "elem": {
@@ -11600,6 +11724,40 @@
                                 },
                                 "transitions": {
                                     "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "notification_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "destination": {
+                                    "fields": {
+                                        "kafka": {
+                                            "maxItemsOne": false
+                                        },
+                                        "rocket_mq": {
+                                            "maxItemsOne": false
+                                        },
+                                        "ve_faa_s": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "events": {
+                                    "maxItemsOne": false
+                                },
+                                "filter": {
+                                    "fields": {
+                                        "tos_key": {
+                                            "fields": {
+                                                "filter_rules": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -13813,6 +13971,7 @@
             "bytepluscc_gtm_pool": {},
             "bytepluscc_gtm_routing": {},
             "bytepluscc_gtm_rule": {},
+            "bytepluscc_hbase_allow_list": {},
             "bytepluscc_hbase_instance": {},
             "bytepluscc_iam_accesskey": {},
             "bytepluscc_iam_allowed_ip_address": {},

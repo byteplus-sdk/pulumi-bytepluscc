@@ -32,12 +32,14 @@ class BucketArgs:
                  policy: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_class: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['BucketTagArgs']]]] = None):
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['BucketTagArgs']]]] = None,
+                 tls_config: pulumi.Input[Optional['BucketTlsConfigArgs']] = None):
         """
         The set of arguments for constructing a Bucket resource.
 
         :param pulumi.Input[_builtins.str] name: Bucket name
         :param pulumi.Input['BucketAclArgs'] acl: Bucket access control permissions
+        :param pulumi.Input['BucketAclGrantArgs'] acl_grant: Access control grant configuration for the bucket
         :param pulumi.Input[_builtins.str] az_redundancy: Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
         :param pulumi.Input[_builtins.str] bucket_type: Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
         :param pulumi.Input[_builtins.str] enable_version_status: Bucket versioning status. Enabled: Enable versioning. Suspended: Suspend versioning
@@ -49,6 +51,7 @@ class BucketArgs:
         :param pulumi.Input[_builtins.str] storage_class: Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
         :param pulumi.Input[Sequence[pulumi.Input['BucketTagArgs']]] tags: Bucket tag information
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input['BucketTlsConfigArgs'] tls_config: Bucket TLS version configuration feature.
         """
         pulumi.set(__self__, "name", name)
         if acl is not None:
@@ -73,6 +76,8 @@ class BucketArgs:
             pulumi.set(__self__, "storage_class", storage_class)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if tls_config is not None:
+            pulumi.set(__self__, "tls_config", tls_config)
 
     @_builtins.property
     @pulumi.getter
@@ -101,6 +106,9 @@ class BucketArgs:
     @_builtins.property
     @pulumi.getter(name="aclGrant")
     def acl_grant(self) -> pulumi.Input[Optional['BucketAclGrantArgs']]:
+        """
+        Access control grant configuration for the bucket
+        """
         return pulumi.get(self, "acl_grant")
 
     @acl_grant.setter
@@ -217,6 +225,18 @@ class BucketArgs:
     def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketTagArgs']]]]):
         pulumi.set(self, "tags", value)
 
+    @_builtins.property
+    @pulumi.getter(name="tlsConfig")
+    def tls_config(self) -> pulumi.Input[Optional['BucketTlsConfigArgs']]:
+        """
+        Bucket TLS version configuration feature.
+        """
+        return pulumi.get(self, "tls_config")
+
+    @tls_config.setter
+    def tls_config(self, value: pulumi.Input[Optional['BucketTlsConfigArgs']]):
+        pulumi.set(self, "tls_config", value)
+
 
 @pulumi.input_type
 class _BucketState:
@@ -225,38 +245,58 @@ class _BucketState:
                  acl_grant: pulumi.Input[Optional['BucketAclGrantArgs']] = None,
                  az_redundancy: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 cors_rules: pulumi.Input[Optional[Sequence[pulumi.Input['BucketCorsRuleArgs']]]] = None,
                  creation_date: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_version_status: pulumi.Input[Optional[_builtins.str]] = None,
                  extranet_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  intranet_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 inventory_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['BucketInventoryConfigurationArgs']]]] = None,
+                 kms_master_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  lifecycle_configs: pulumi.Input[Optional[Sequence[pulumi.Input['BucketLifecycleConfigArgs']]]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notification_rules: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleArgs']]]] = None,
                  object_lock_configuration: pulumi.Input[Optional['BucketObjectLockConfigurationArgs']] = None,
                  policy: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 real_time_log: pulumi.Input[Optional['BucketRealTimeLogArgs']] = None,
+                 sse_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_class: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['BucketTagArgs']]]] = None):
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['BucketTagArgs']]]] = None,
+                 tls_config: pulumi.Input[Optional['BucketTlsConfigArgs']] = None):
         """
         Input properties used for looking up and filtering Bucket resources.
 
         :param pulumi.Input['BucketAclArgs'] acl: Bucket access control permissions
+        :param pulumi.Input['BucketAclGrantArgs'] acl_grant: Access control grant configuration for the bucket
         :param pulumi.Input[_builtins.str] az_redundancy: Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
         :param pulumi.Input[_builtins.str] bucket_type: Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
+        :param pulumi.Input[Sequence[pulumi.Input['BucketCorsRuleArgs']]] cors_rules: Bucket cross-origin access rules
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] creation_date: Bucket creation time
         :param pulumi.Input[_builtins.str] enable_version_status: Bucket versioning status. Enabled: Enable versioning. Suspended: Suspend versioning
         :param pulumi.Input[_builtins.str] extranet_endpoint: TOS protocol public access domain name for the bucket
         :param pulumi.Input[_builtins.str] intranet_endpoint: Private network access domain name for the bucket's TOS protocol
+        :param pulumi.Input[Sequence[pulumi.Input['BucketInventoryConfigurationArgs']]] inventory_configurations: All inventory configurations for the bucket
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[_builtins.str] kms_master_key_id: KMS master key ID used for default server-side encryption of the bucket
         :param pulumi.Input[Sequence[pulumi.Input['BucketLifecycleConfigArgs']]] lifecycle_configs: Bucket lifecycle
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] location: Bucket region
         :param pulumi.Input[_builtins.str] name: Bucket name
+        :param pulumi.Input[Sequence[pulumi.Input['BucketNotificationRuleArgs']]] notification_rules: Bucket event notification rules
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input['BucketObjectLockConfigurationArgs'] object_lock_configuration: Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
         :param pulumi.Input[_builtins.str] policy: String in JSON format containing bucket policy information. The total size of all bucket policy JSONs for a single bucket must not exceed 20KB
         :param pulumi.Input[_builtins.str] project_name: Project associated with the bucket
+        :param pulumi.Input['BucketRealTimeLogArgs'] real_time_log: Bucket real-time log analysis configuration
+        :param pulumi.Input[_builtins.str] sse_algorithm: Default server-side encryption algorithm for the bucket
+        :param pulumi.Input[_builtins.str] status: Bucket access tracking status
         :param pulumi.Input[_builtins.str] storage_class: Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
         :param pulumi.Input[Sequence[pulumi.Input['BucketTagArgs']]] tags: Bucket tag information
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input['BucketTlsConfigArgs'] tls_config: Bucket TLS version configuration feature.
         """
         if acl is not None:
             pulumi.set(__self__, "acl", acl)
@@ -266,6 +306,8 @@ class _BucketState:
             pulumi.set(__self__, "az_redundancy", az_redundancy)
         if bucket_type is not None:
             pulumi.set(__self__, "bucket_type", bucket_type)
+        if cors_rules is not None:
+            pulumi.set(__self__, "cors_rules", cors_rules)
         if creation_date is not None:
             pulumi.set(__self__, "creation_date", creation_date)
         if enable_version_status is not None:
@@ -274,22 +316,36 @@ class _BucketState:
             pulumi.set(__self__, "extranet_endpoint", extranet_endpoint)
         if intranet_endpoint is not None:
             pulumi.set(__self__, "intranet_endpoint", intranet_endpoint)
+        if inventory_configurations is not None:
+            pulumi.set(__self__, "inventory_configurations", inventory_configurations)
+        if kms_master_key_id is not None:
+            pulumi.set(__self__, "kms_master_key_id", kms_master_key_id)
         if lifecycle_configs is not None:
             pulumi.set(__self__, "lifecycle_configs", lifecycle_configs)
         if location is not None:
             pulumi.set(__self__, "location", location)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if notification_rules is not None:
+            pulumi.set(__self__, "notification_rules", notification_rules)
         if object_lock_configuration is not None:
             pulumi.set(__self__, "object_lock_configuration", object_lock_configuration)
         if policy is not None:
             pulumi.set(__self__, "policy", policy)
         if project_name is not None:
             pulumi.set(__self__, "project_name", project_name)
+        if real_time_log is not None:
+            pulumi.set(__self__, "real_time_log", real_time_log)
+        if sse_algorithm is not None:
+            pulumi.set(__self__, "sse_algorithm", sse_algorithm)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
         if storage_class is not None:
             pulumi.set(__self__, "storage_class", storage_class)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if tls_config is not None:
+            pulumi.set(__self__, "tls_config", tls_config)
 
     @_builtins.property
     @pulumi.getter
@@ -306,6 +362,9 @@ class _BucketState:
     @_builtins.property
     @pulumi.getter(name="aclGrant")
     def acl_grant(self) -> pulumi.Input[Optional['BucketAclGrantArgs']]:
+        """
+        Access control grant configuration for the bucket
+        """
         return pulumi.get(self, "acl_grant")
 
     @acl_grant.setter
@@ -335,6 +394,19 @@ class _BucketState:
     @bucket_type.setter
     def bucket_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bucket_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="corsRules")
+    def cors_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketCorsRuleArgs']]]]:
+        """
+        Bucket cross-origin access rules
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "cors_rules")
+
+    @cors_rules.setter
+    def cors_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketCorsRuleArgs']]]]):
+        pulumi.set(self, "cors_rules", value)
 
     @_builtins.property
     @pulumi.getter(name="creationDate")
@@ -385,6 +457,31 @@ class _BucketState:
         pulumi.set(self, "intranet_endpoint", value)
 
     @_builtins.property
+    @pulumi.getter(name="inventoryConfigurations")
+    def inventory_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketInventoryConfigurationArgs']]]]:
+        """
+        All inventory configurations for the bucket
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "inventory_configurations")
+
+    @inventory_configurations.setter
+    def inventory_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketInventoryConfigurationArgs']]]]):
+        pulumi.set(self, "inventory_configurations", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kmsMasterKeyId")
+    def kms_master_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        KMS master key ID used for default server-side encryption of the bucket
+        """
+        return pulumi.get(self, "kms_master_key_id")
+
+    @kms_master_key_id.setter
+    def kms_master_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kms_master_key_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="lifecycleConfigs")
     def lifecycle_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketLifecycleConfigArgs']]]]:
         """
@@ -420,6 +517,19 @@ class _BucketState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notificationRules")
+    def notification_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleArgs']]]]:
+        """
+        Bucket event notification rules
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "notification_rules")
+
+    @notification_rules.setter
+    def notification_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketNotificationRuleArgs']]]]):
+        pulumi.set(self, "notification_rules", value)
 
     @_builtins.property
     @pulumi.getter(name="objectLockConfiguration")
@@ -458,6 +568,42 @@ class _BucketState:
         pulumi.set(self, "project_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="realTimeLog")
+    def real_time_log(self) -> pulumi.Input[Optional['BucketRealTimeLogArgs']]:
+        """
+        Bucket real-time log analysis configuration
+        """
+        return pulumi.get(self, "real_time_log")
+
+    @real_time_log.setter
+    def real_time_log(self, value: pulumi.Input[Optional['BucketRealTimeLogArgs']]):
+        pulumi.set(self, "real_time_log", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sseAlgorithm")
+    def sse_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default server-side encryption algorithm for the bucket
+        """
+        return pulumi.get(self, "sse_algorithm")
+
+    @sse_algorithm.setter
+    def sse_algorithm(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sse_algorithm", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Bucket access tracking status
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -482,6 +628,18 @@ class _BucketState:
     def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['BucketTagArgs']]]]):
         pulumi.set(self, "tags", value)
 
+    @_builtins.property
+    @pulumi.getter(name="tlsConfig")
+    def tls_config(self) -> pulumi.Input[Optional['BucketTlsConfigArgs']]:
+        """
+        Bucket TLS version configuration feature.
+        """
+        return pulumi.get(self, "tls_config")
+
+    @tls_config.setter
+    def tls_config(self, value: pulumi.Input[Optional['BucketTlsConfigArgs']]):
+        pulumi.set(self, "tls_config", value)
+
 
 @pulumi.type_token("bytepluscc:tos/bucket:Bucket")
 class Bucket(pulumi.CustomResource):
@@ -501,6 +659,7 @@ class Bucket(pulumi.CustomResource):
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_class: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketTagArgs', 'BucketTagArgsDict']]]]] = None,
+                 tls_config: pulumi.Input[Optional[Union['BucketTlsConfigArgs', 'BucketTlsConfigArgsDict']]] = None,
                  __props__=None):
         """
         A bucket is a container for storing objects. All objects must belong to a bucket. Buckets have various configuration properties, including region and access permissions. You can create different types of buckets to store different data based on your needs.
@@ -513,37 +672,9 @@ class Bucket(pulumi.CustomResource):
 
         example = bytepluscc.tos.Bucket("Example",
             name="example-bucket",
-            storage_class="STANDARD",
-            enable_version_status="Enabled",
             bucket_type="fns",
-            tags=[{
-                "key": "env",
-                "value": "test",
-            }],
-            policy="{\\"Version\\":\\"1.0\\",\\"Statement\\":[{\\"Sid\\":\\"example\\",\\"Effect\\":\\"Allow\\",\\"Principal\\":[\\"replace-with-account-id\\"],\\"Action\\":[\\"tos:Get*\\",\\"tos:List*\\",\\"tos:HeadBucket\\"],\\"Resource\\":[\\"replace-with-bucket-resource-id\\",\\"replace-with-bucket-resource-id/*\\"]}]}",
-            lifecycle_configs=[{
-                "expiration": {
-                    "date": "2027-01-18T00:00:00Z",
-                },
-                "filter": {
-                    "greater_than_include_equal": "Disabled",
-                    "less_than_include_equal": "Disabled",
-                    "object_size_greater_than": 123,
-                    "object_size_less_than": 789,
-                },
-                "lifecycle_rule_id": "example-rule",
-                "prefix": "prefix",
-                "status": "Enabled",
-            }],
-            object_lock_configuration={
-                "object_lock_enabled": "Enabled",
-                "rule": {
-                    "default_retention": {
-                        "mode": "COMPLIANCE",
-                        "days": 21,
-                    },
-                },
-            })
+            storage_class="STANDARD",
+            enable_version_status="Enabled")
         ```
 
         ## Import
@@ -556,6 +687,7 @@ class Bucket(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['BucketAclArgs', 'BucketAclArgsDict']] acl: Bucket access control permissions
+        :param pulumi.Input[Union['BucketAclGrantArgs', 'BucketAclGrantArgsDict']] acl_grant: Access control grant configuration for the bucket
         :param pulumi.Input[_builtins.str] az_redundancy: Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
         :param pulumi.Input[_builtins.str] bucket_type: Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
         :param pulumi.Input[_builtins.str] enable_version_status: Bucket versioning status. Enabled: Enable versioning. Suspended: Suspend versioning
@@ -568,6 +700,7 @@ class Bucket(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] storage_class: Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketTagArgs', 'BucketTagArgsDict']]]] tags: Bucket tag information
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[Union['BucketTlsConfigArgs', 'BucketTlsConfigArgsDict']] tls_config: Bucket TLS version configuration feature.
         """
         ...
     @overload
@@ -586,37 +719,9 @@ class Bucket(pulumi.CustomResource):
 
         example = bytepluscc.tos.Bucket("Example",
             name="example-bucket",
-            storage_class="STANDARD",
-            enable_version_status="Enabled",
             bucket_type="fns",
-            tags=[{
-                "key": "env",
-                "value": "test",
-            }],
-            policy="{\\"Version\\":\\"1.0\\",\\"Statement\\":[{\\"Sid\\":\\"example\\",\\"Effect\\":\\"Allow\\",\\"Principal\\":[\\"replace-with-account-id\\"],\\"Action\\":[\\"tos:Get*\\",\\"tos:List*\\",\\"tos:HeadBucket\\"],\\"Resource\\":[\\"replace-with-bucket-resource-id\\",\\"replace-with-bucket-resource-id/*\\"]}]}",
-            lifecycle_configs=[{
-                "expiration": {
-                    "date": "2027-01-18T00:00:00Z",
-                },
-                "filter": {
-                    "greater_than_include_equal": "Disabled",
-                    "less_than_include_equal": "Disabled",
-                    "object_size_greater_than": 123,
-                    "object_size_less_than": 789,
-                },
-                "lifecycle_rule_id": "example-rule",
-                "prefix": "prefix",
-                "status": "Enabled",
-            }],
-            object_lock_configuration={
-                "object_lock_enabled": "Enabled",
-                "rule": {
-                    "default_retention": {
-                        "mode": "COMPLIANCE",
-                        "days": 21,
-                    },
-                },
-            })
+            storage_class="STANDARD",
+            enable_version_status="Enabled")
         ```
 
         ## Import
@@ -653,6 +758,7 @@ class Bucket(pulumi.CustomResource):
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_class: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketTagArgs', 'BucketTagArgsDict']]]]] = None,
+                 tls_config: pulumi.Input[Optional[Union['BucketTlsConfigArgs', 'BucketTlsConfigArgsDict']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -676,10 +782,18 @@ class Bucket(pulumi.CustomResource):
             __props__.__dict__["project_name"] = project_name
             __props__.__dict__["storage_class"] = storage_class
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["tls_config"] = tls_config
+            __props__.__dict__["cors_rules"] = None
             __props__.__dict__["creation_date"] = None
             __props__.__dict__["extranet_endpoint"] = None
             __props__.__dict__["intranet_endpoint"] = None
+            __props__.__dict__["inventory_configurations"] = None
+            __props__.__dict__["kms_master_key_id"] = None
             __props__.__dict__["location"] = None
+            __props__.__dict__["notification_rules"] = None
+            __props__.__dict__["real_time_log"] = None
+            __props__.__dict__["sse_algorithm"] = None
+            __props__.__dict__["status"] = None
         super(Bucket, __self__).__init__(
             'bytepluscc:tos/bucket:Bucket',
             resource_name,
@@ -694,18 +808,26 @@ class Bucket(pulumi.CustomResource):
             acl_grant: pulumi.Input[Optional[Union['BucketAclGrantArgs', 'BucketAclGrantArgsDict']]] = None,
             az_redundancy: pulumi.Input[Optional[_builtins.str]] = None,
             bucket_type: pulumi.Input[Optional[_builtins.str]] = None,
+            cors_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketCorsRuleArgs', 'BucketCorsRuleArgsDict']]]]] = None,
             creation_date: pulumi.Input[Optional[_builtins.str]] = None,
             enable_version_status: pulumi.Input[Optional[_builtins.str]] = None,
             extranet_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             intranet_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            inventory_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketInventoryConfigurationArgs', 'BucketInventoryConfigurationArgsDict']]]]] = None,
+            kms_master_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             lifecycle_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketLifecycleConfigArgs', 'BucketLifecycleConfigArgsDict']]]]] = None,
             location: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            notification_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketNotificationRuleArgs', 'BucketNotificationRuleArgsDict']]]]] = None,
             object_lock_configuration: pulumi.Input[Optional[Union['BucketObjectLockConfigurationArgs', 'BucketObjectLockConfigurationArgsDict']]] = None,
             policy: pulumi.Input[Optional[_builtins.str]] = None,
             project_name: pulumi.Input[Optional[_builtins.str]] = None,
+            real_time_log: pulumi.Input[Optional[Union['BucketRealTimeLogArgs', 'BucketRealTimeLogArgsDict']]] = None,
+            sse_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
             storage_class: pulumi.Input[Optional[_builtins.str]] = None,
-            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketTagArgs', 'BucketTagArgsDict']]]]] = None) -> 'Bucket':
+            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketTagArgs', 'BucketTagArgsDict']]]]] = None,
+            tls_config: pulumi.Input[Optional[Union['BucketTlsConfigArgs', 'BucketTlsConfigArgsDict']]] = None) -> 'Bucket':
         """
         Get an existing Bucket resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -714,22 +836,34 @@ class Bucket(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['BucketAclArgs', 'BucketAclArgsDict']] acl: Bucket access control permissions
+        :param pulumi.Input[Union['BucketAclGrantArgs', 'BucketAclGrantArgsDict']] acl_grant: Access control grant configuration for the bucket
         :param pulumi.Input[_builtins.str] az_redundancy: Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
         :param pulumi.Input[_builtins.str] bucket_type: Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BucketCorsRuleArgs', 'BucketCorsRuleArgsDict']]]] cors_rules: Bucket cross-origin access rules
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] creation_date: Bucket creation time
         :param pulumi.Input[_builtins.str] enable_version_status: Bucket versioning status. Enabled: Enable versioning. Suspended: Suspend versioning
         :param pulumi.Input[_builtins.str] extranet_endpoint: TOS protocol public access domain name for the bucket
         :param pulumi.Input[_builtins.str] intranet_endpoint: Private network access domain name for the bucket's TOS protocol
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BucketInventoryConfigurationArgs', 'BucketInventoryConfigurationArgsDict']]]] inventory_configurations: All inventory configurations for the bucket
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[_builtins.str] kms_master_key_id: KMS master key ID used for default server-side encryption of the bucket
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketLifecycleConfigArgs', 'BucketLifecycleConfigArgsDict']]]] lifecycle_configs: Bucket lifecycle
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[_builtins.str] location: Bucket region
         :param pulumi.Input[_builtins.str] name: Bucket name
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BucketNotificationRuleArgs', 'BucketNotificationRuleArgsDict']]]] notification_rules: Bucket event notification rules
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         :param pulumi.Input[Union['BucketObjectLockConfigurationArgs', 'BucketObjectLockConfigurationArgsDict']] object_lock_configuration: Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
         :param pulumi.Input[_builtins.str] policy: String in JSON format containing bucket policy information. The total size of all bucket policy JSONs for a single bucket must not exceed 20KB
         :param pulumi.Input[_builtins.str] project_name: Project associated with the bucket
+        :param pulumi.Input[Union['BucketRealTimeLogArgs', 'BucketRealTimeLogArgsDict']] real_time_log: Bucket real-time log analysis configuration
+        :param pulumi.Input[_builtins.str] sse_algorithm: Default server-side encryption algorithm for the bucket
+        :param pulumi.Input[_builtins.str] status: Bucket access tracking status
         :param pulumi.Input[_builtins.str] storage_class: Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
         :param pulumi.Input[Sequence[pulumi.Input[Union['BucketTagArgs', 'BucketTagArgsDict']]]] tags: Bucket tag information
                Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[Union['BucketTlsConfigArgs', 'BucketTlsConfigArgsDict']] tls_config: Bucket TLS version configuration feature.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -739,18 +873,26 @@ class Bucket(pulumi.CustomResource):
         __props__.__dict__["acl_grant"] = acl_grant
         __props__.__dict__["az_redundancy"] = az_redundancy
         __props__.__dict__["bucket_type"] = bucket_type
+        __props__.__dict__["cors_rules"] = cors_rules
         __props__.__dict__["creation_date"] = creation_date
         __props__.__dict__["enable_version_status"] = enable_version_status
         __props__.__dict__["extranet_endpoint"] = extranet_endpoint
         __props__.__dict__["intranet_endpoint"] = intranet_endpoint
+        __props__.__dict__["inventory_configurations"] = inventory_configurations
+        __props__.__dict__["kms_master_key_id"] = kms_master_key_id
         __props__.__dict__["lifecycle_configs"] = lifecycle_configs
         __props__.__dict__["location"] = location
         __props__.__dict__["name"] = name
+        __props__.__dict__["notification_rules"] = notification_rules
         __props__.__dict__["object_lock_configuration"] = object_lock_configuration
         __props__.__dict__["policy"] = policy
         __props__.__dict__["project_name"] = project_name
+        __props__.__dict__["real_time_log"] = real_time_log
+        __props__.__dict__["sse_algorithm"] = sse_algorithm
+        __props__.__dict__["status"] = status
         __props__.__dict__["storage_class"] = storage_class
         __props__.__dict__["tags"] = tags
+        __props__.__dict__["tls_config"] = tls_config
         return Bucket(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -764,6 +906,9 @@ class Bucket(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="aclGrant")
     def acl_grant(self) -> pulumi.Output['outputs.BucketAclGrant']:
+        """
+        Access control grant configuration for the bucket
+        """
         return pulumi.get(self, "acl_grant")
 
     @_builtins.property
@@ -781,6 +926,15 @@ class Bucket(pulumi.CustomResource):
         Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
         """
         return pulumi.get(self, "bucket_type")
+
+    @_builtins.property
+    @pulumi.getter(name="corsRules")
+    def cors_rules(self) -> pulumi.Output[Sequence['outputs.BucketCorsRule']]:
+        """
+        Bucket cross-origin access rules
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "cors_rules")
 
     @_builtins.property
     @pulumi.getter(name="creationDate")
@@ -815,6 +969,23 @@ class Bucket(pulumi.CustomResource):
         return pulumi.get(self, "intranet_endpoint")
 
     @_builtins.property
+    @pulumi.getter(name="inventoryConfigurations")
+    def inventory_configurations(self) -> pulumi.Output[Sequence['outputs.BucketInventoryConfiguration']]:
+        """
+        All inventory configurations for the bucket
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "inventory_configurations")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsMasterKeyId")
+    def kms_master_key_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        KMS master key ID used for default server-side encryption of the bucket
+        """
+        return pulumi.get(self, "kms_master_key_id")
+
+    @_builtins.property
     @pulumi.getter(name="lifecycleConfigs")
     def lifecycle_configs(self) -> pulumi.Output[Sequence['outputs.BucketLifecycleConfig']]:
         """
@@ -838,6 +1009,15 @@ class Bucket(pulumi.CustomResource):
         Bucket name
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="notificationRules")
+    def notification_rules(self) -> pulumi.Output[Sequence['outputs.BucketNotificationRule']]:
+        """
+        Bucket event notification rules
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "notification_rules")
 
     @_builtins.property
     @pulumi.getter(name="objectLockConfiguration")
@@ -864,6 +1044,30 @@ class Bucket(pulumi.CustomResource):
         return pulumi.get(self, "project_name")
 
     @_builtins.property
+    @pulumi.getter(name="realTimeLog")
+    def real_time_log(self) -> pulumi.Output['outputs.BucketRealTimeLog']:
+        """
+        Bucket real-time log analysis configuration
+        """
+        return pulumi.get(self, "real_time_log")
+
+    @_builtins.property
+    @pulumi.getter(name="sseAlgorithm")
+    def sse_algorithm(self) -> pulumi.Output[_builtins.str]:
+        """
+        Default server-side encryption algorithm for the bucket
+        """
+        return pulumi.get(self, "sse_algorithm")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Output[_builtins.str]:
+        """
+        Bucket access tracking status
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> pulumi.Output[_builtins.str]:
         """
@@ -879,4 +1083,12 @@ class Bucket(pulumi.CustomResource):
         Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
         """
         return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsConfig")
+    def tls_config(self) -> pulumi.Output['outputs.BucketTlsConfig']:
+        """
+        Bucket TLS version configuration feature.
+        """
+        return pulumi.get(self, "tls_config")
 

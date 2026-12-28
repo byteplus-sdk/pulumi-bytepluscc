@@ -22,8 +22,8 @@ class DbAccountArgs:
                  account_name: pulumi.Input[_builtins.str],
                  account_password: pulumi.Input[_builtins.str],
                  account_type: pulumi.Input[_builtins.str],
+                 instance_id: pulumi.Input[_builtins.str],
                  account_privileges: pulumi.Input[Optional[_builtins.str]] = None,
-                 instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  not_allow_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a DbAccount resource.
@@ -31,17 +31,16 @@ class DbAccountArgs:
         :param pulumi.Input[_builtins.str] account_name: Database account name. The account name rules are as follows: Length must be 2–63 characters. Can contain letters, numbers, underscores (*), or hyphens (-). Must start with a letter and end with a letter or number. Cannot start with pg*. Reserved keywords cannot be used. For all disabled keywords, see Disabled Keywords.
         :param pulumi.Input[_builtins.str] account_password: Database account password. The password rules are as follows: Length must be 8–32 characters. Must contain any three of the following: uppercase letters, lowercase letters, numbers, special characters. Supported special characters: !@#$%^*()&_+-=.
         :param pulumi.Input[_builtins.str] account_type: Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
-        :param pulumi.Input[_builtins.str] account_privileges: Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
+        :param pulumi.Input[_builtins.str] account_privileges: Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] not_allow_privileges: Permissions disabled for the account. Currently, only DDL is supported. Note: This field can only be provided for high privilege or normal accounts, that is, when AccountType is set to Super or Normal.
         """
         pulumi.set(__self__, "account_name", account_name)
         pulumi.set(__self__, "account_password", account_password)
         pulumi.set(__self__, "account_type", account_type)
+        pulumi.set(__self__, "instance_id", instance_id)
         if account_privileges is not None:
             pulumi.set(__self__, "account_privileges", account_privileges)
-        if instance_id is not None:
-            pulumi.set(__self__, "instance_id", instance_id)
         if not_allow_privileges is not None:
             pulumi.set(__self__, "not_allow_privileges", not_allow_privileges)
 
@@ -82,6 +81,18 @@ class DbAccountArgs:
         pulumi.set(self, "account_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Instance ID
+        """
+        return pulumi.get(self, "instance_id")
+
+    @instance_id.setter
+    def instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "instance_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="accountPrivileges")
     def account_privileges(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -92,18 +103,6 @@ class DbAccountArgs:
     @account_privileges.setter
     def account_privileges(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_privileges", value)
-
-    @_builtins.property
-    @pulumi.getter(name="instanceId")
-    def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Instance ID
-        """
-        return pulumi.get(self, "instance_id")
-
-    @instance_id.setter
-    def instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "instance_id", value)
 
     @_builtins.property
     @pulumi.getter(name="notAllowPrivileges")
@@ -124,6 +123,7 @@ class _DbAccountState:
                  account_name: pulumi.Input[Optional[_builtins.str]] = None,
                  account_password: pulumi.Input[Optional[_builtins.str]] = None,
                  account_privileges: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_status: pulumi.Input[Optional[_builtins.str]] = None,
                  account_type: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  not_allow_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
@@ -133,6 +133,7 @@ class _DbAccountState:
         :param pulumi.Input[_builtins.str] account_name: Database account name. The account name rules are as follows: Length must be 2–63 characters. Can contain letters, numbers, underscores (*), or hyphens (-). Must start with a letter and end with a letter or number. Cannot start with pg*. Reserved keywords cannot be used. For all disabled keywords, see Disabled Keywords.
         :param pulumi.Input[_builtins.str] account_password: Database account password. The password rules are as follows: Length must be 8–32 characters. Must contain any three of the following: uppercase letters, lowercase letters, numbers, special characters. Supported special characters: !@#$%^*()&_+-=.
         :param pulumi.Input[_builtins.str] account_privileges: Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
+        :param pulumi.Input[_builtins.str] account_status: Account Status. Unavailable: Not Available. Available: Available.
         :param pulumi.Input[_builtins.str] account_type: Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] not_allow_privileges: Permissions disabled for the account. Currently, only DDL is supported. Note: This field can only be provided for high privilege or normal accounts, that is, when AccountType is set to Super or Normal.
@@ -143,6 +144,8 @@ class _DbAccountState:
             pulumi.set(__self__, "account_password", account_password)
         if account_privileges is not None:
             pulumi.set(__self__, "account_privileges", account_privileges)
+        if account_status is not None:
+            pulumi.set(__self__, "account_status", account_status)
         if account_type is not None:
             pulumi.set(__self__, "account_type", account_type)
         if instance_id is not None:
@@ -185,6 +188,18 @@ class _DbAccountState:
     @account_privileges.setter
     def account_privileges(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_privileges", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accountStatus")
+    def account_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Account Status. Unavailable: Not Available. Available: Available.
+        """
+        return pulumi.get(self, "account_status")
+
+    @account_status.setter
+    def account_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_status", value)
 
     @_builtins.property
     @pulumi.getter(name="accountType")
@@ -246,11 +261,11 @@ class DbAccount(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         r_ds_postgre_sqldb_account_normal_demo = bytepluscc.rdspostgresql.DbAccount("RDSPostgreSQLDBAccountNormalDemo",
-            instance_id="postgres-xxxxxxx",
-            account_name="ccapi-test-Normal",
-            account_password="**********",
+            instance_id="postgres-demo-instance",
+            account_name="demo_account",
+            account_password="DemoOnly_ChangeMe123!",
             account_type="Normal",
-            account_privileges="Inherit,Login,CreateRole,CreateDB",
+            account_privileges="Inherit,Login",
             not_allow_privileges=["DDL"])
         ```
 
@@ -286,11 +301,11 @@ class DbAccount(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         r_ds_postgre_sqldb_account_normal_demo = bytepluscc.rdspostgresql.DbAccount("RDSPostgreSQLDBAccountNormalDemo",
-            instance_id="postgres-xxxxxxx",
-            account_name="ccapi-test-Normal",
-            account_password="**********",
+            instance_id="postgres-demo-instance",
+            account_name="demo_account",
+            account_password="DemoOnly_ChangeMe123!",
             account_type="Normal",
-            account_privileges="Inherit,Login,CreateRole,CreateDB",
+            account_privileges="Inherit,Login",
             not_allow_privileges=["DDL"])
         ```
 
@@ -341,8 +356,11 @@ class DbAccount(pulumi.CustomResource):
             if account_type is None and not opts.urn:
                 raise TypeError("Missing required property 'account_type'")
             __props__.__dict__["account_type"] = account_type
+            if instance_id is None and not opts.urn:
+                raise TypeError("Missing required property 'instance_id'")
             __props__.__dict__["instance_id"] = instance_id
             __props__.__dict__["not_allow_privileges"] = not_allow_privileges
+            __props__.__dict__["account_status"] = None
         super(DbAccount, __self__).__init__(
             'bytepluscc:rdspostgresql/dbAccount:DbAccount',
             resource_name,
@@ -356,6 +374,7 @@ class DbAccount(pulumi.CustomResource):
             account_name: pulumi.Input[Optional[_builtins.str]] = None,
             account_password: pulumi.Input[Optional[_builtins.str]] = None,
             account_privileges: pulumi.Input[Optional[_builtins.str]] = None,
+            account_status: pulumi.Input[Optional[_builtins.str]] = None,
             account_type: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             not_allow_privileges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'DbAccount':
@@ -369,6 +388,7 @@ class DbAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_name: Database account name. The account name rules are as follows: Length must be 2–63 characters. Can contain letters, numbers, underscores (*), or hyphens (-). Must start with a letter and end with a letter or number. Cannot start with pg*. Reserved keywords cannot be used. For all disabled keywords, see Disabled Keywords.
         :param pulumi.Input[_builtins.str] account_password: Database account password. The password rules are as follows: Length must be 8–32 characters. Must contain any three of the following: uppercase letters, lowercase letters, numbers, special characters. Supported special characters: !@#$%^*()&_+-=.
         :param pulumi.Input[_builtins.str] account_privileges: Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
+        :param pulumi.Input[_builtins.str] account_status: Account Status. Unavailable: Not Available. Available: Available.
         :param pulumi.Input[_builtins.str] account_type: Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] not_allow_privileges: Permissions disabled for the account. Currently, only DDL is supported. Note: This field can only be provided for high privilege or normal accounts, that is, when AccountType is set to Super or Normal.
@@ -380,6 +400,7 @@ class DbAccount(pulumi.CustomResource):
         __props__.__dict__["account_name"] = account_name
         __props__.__dict__["account_password"] = account_password
         __props__.__dict__["account_privileges"] = account_privileges
+        __props__.__dict__["account_status"] = account_status
         __props__.__dict__["account_type"] = account_type
         __props__.__dict__["instance_id"] = instance_id
         __props__.__dict__["not_allow_privileges"] = not_allow_privileges
@@ -408,6 +429,14 @@ class DbAccount(pulumi.CustomResource):
         Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
         """
         return pulumi.get(self, "account_privileges")
+
+    @_builtins.property
+    @pulumi.getter(name="accountStatus")
+    def account_status(self) -> pulumi.Output[_builtins.str]:
+        """
+        Account Status. Unavailable: Not Available. Available: Available.
+        """
+        return pulumi.get(self, "account_status")
 
     @_builtins.property
     @pulumi.getter(name="accountType")

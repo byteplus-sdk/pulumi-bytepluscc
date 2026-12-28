@@ -32525,6 +32525,119 @@ export namespace tos {
         responseVary: boolean;
     }
 
+    export interface BucketCorsRule {
+        /**
+         * Request headers allowed in cross-origin requests
+         */
+        allowedHeaders: string[];
+        /**
+         * Allowed cross-origin request methods
+         */
+        allowedMethods: string[];
+        /**
+         * Allowed origins for cross-origin requests
+         */
+        allowedOrigins: string[];
+        /**
+         * CORS response headers allowed for client access
+         */
+        exposeHeaders: string[];
+        /**
+         * Time for client to cache OPTIONS preflight request results, in seconds
+         */
+        maxAgeSeconds: number;
+        /**
+         * Whether to return the Vary: Origin response header
+         */
+        responseVary: boolean;
+    }
+
+    export interface BucketInventoryConfiguration {
+        /**
+         * Storage target for inventory files
+         */
+        destination: outputs.tos.BucketInventoryConfigurationDestination;
+        /**
+         * Filter conditions for inventory objects
+         */
+        filter: outputs.tos.BucketInventoryConfigurationFilter;
+        /**
+         * Exported object versions. All: all versions; Current: current version
+         */
+        includedObjectVersions: string;
+        /**
+         * Inventory name for the bucket, unique within the current bucket
+         */
+        inventoryId: string;
+        /**
+         * Whether to enable this bucket inventory configuration
+         */
+        isEnabled: boolean;
+        /**
+         * Whether inventory files are not compressed
+         */
+        isUnCompressed: boolean;
+        /**
+         * Additional object attributes exported in inventory files
+         */
+        optionalFields: outputs.tos.BucketInventoryConfigurationOptionalFields;
+        /**
+         * Export interval for inventory files
+         */
+        schedule: outputs.tos.BucketInventoryConfigurationSchedule;
+    }
+
+    export interface BucketInventoryConfigurationDestination {
+        /**
+         * TOS bucket and file configuration for saving inventory files
+         */
+        tosBucketDestination: outputs.tos.BucketInventoryConfigurationDestinationTosBucketDestination;
+    }
+
+    export interface BucketInventoryConfigurationDestinationTosBucketDestination {
+        /**
+         * Account ID of the target bucket owner
+         */
+        accountId: string;
+        /**
+         * Destination bucket for saving inventory files
+         */
+        bucket: string;
+        /**
+         * Inventory file format, such as CSV
+         */
+        format: string;
+        /**
+         * Storage path prefix for inventory files in the target bucket
+         */
+        prefix: string;
+        /**
+         * Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+         */
+        role: string;
+    }
+
+    export interface BucketInventoryConfigurationFilter {
+        /**
+         * Name prefix for exported objects; if not set, exports all objects in the bucket
+         */
+        prefix: string;
+    }
+
+    export interface BucketInventoryConfigurationOptionalFields {
+        /**
+         * List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+         */
+        fields: string[];
+    }
+
+    export interface BucketInventoryConfigurationSchedule {
+        /**
+         * Export interval. Daily: every day; Weekly: every week; Once: one-time export
+         */
+        frequency: string;
+    }
+
     export interface BucketInventoryDestination {
         /**
          * Bucket information related to the inventory files.
@@ -32593,6 +32706,9 @@ export namespace tos {
          * Rule ID
          */
         lifecycleRuleId: string;
+        /**
+         * Expiration and deletion configuration for historical version objects
+         */
         noCurrentVersionExpiration: outputs.tos.BucketLifecycleConfigNoCurrentVersionExpiration;
         /**
          * Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
@@ -33131,6 +33247,118 @@ export namespace tos {
         value: string;
     }
 
+    export interface BucketNotificationRule {
+        /**
+         * Push target for event notifications
+         */
+        destination: outputs.tos.BucketNotificationRuleDestination;
+        /**
+         * List of TOS event types for triggering notifications
+         */
+        events: string[];
+        /**
+         * Object filter conditions for triggering notifications
+         */
+        filter: outputs.tos.BucketNotificationRuleFilter;
+        /**
+         * Unique event notification rule name within the bucket
+         */
+        ruleId: string;
+    }
+
+    export interface BucketNotificationRuleDestination {
+        /**
+         * Event delivery target list for Kafka message queue
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        kafkas: outputs.tos.BucketNotificationRuleDestinationKafka[];
+        /**
+         * Event delivery target list for RocketMQ message queue
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        rocketMqs: outputs.tos.BucketNotificationRuleDestinationRocketMq[];
+        /**
+         * Event delivery target list for function service
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        veFaaS: outputs.tos.BucketNotificationRuleDestinationVeFaa[];
+    }
+
+    export interface BucketNotificationRuleDestinationKafka {
+        /**
+         * Kafka instance ID
+         */
+        instanceId: string;
+        /**
+         * Region where the Kafka instance is located
+         */
+        region: string;
+        /**
+         * Role TRN authorized for TOS to access Kafka service
+         */
+        role: string;
+        /**
+         * Name of the Kafka topic receiving event notifications
+         */
+        topic: string;
+        /**
+         * Kafka username
+         */
+        user: string;
+    }
+
+    export interface BucketNotificationRuleDestinationRocketMq {
+        /**
+         * AccessKey used to access RocketMQ
+         */
+        accessKeyId: string;
+        /**
+         * RocketMQ instance ID
+         */
+        instanceId: string;
+        /**
+         * Role TRN that authorizes TOS to access RocketMQ service
+         */
+        role: string;
+        /**
+         * RocketMQ Topic name for receiving event notifications
+         */
+        topic: string;
+    }
+
+    export interface BucketNotificationRuleDestinationVeFaa {
+        /**
+         * Function ID receiving event notifications
+         */
+        functionId: string;
+    }
+
+    export interface BucketNotificationRuleFilter {
+        /**
+         * Filter information for object names
+         */
+        tosKey: outputs.tos.BucketNotificationRuleFilterTosKey;
+    }
+
+    export interface BucketNotificationRuleFilterTosKey {
+        /**
+         * List of filter rules that object names must match
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        filterRules: outputs.tos.BucketNotificationRuleFilterTosKeyFilterRule[];
+    }
+
+    export interface BucketNotificationRuleFilterTosKeyFilterRule {
+        /**
+         * Matching conditions. prefix: prefix; suffix: suffix
+         */
+        name: string;
+        /**
+         * Object name prefix or suffix to match
+         */
+        value: string;
+    }
+
     export interface BucketObjectLockConfiguration {
         /**
          * Enable retention policy Only Enabled is supported, which means the retention policy is enabled
@@ -33162,6 +33390,25 @@ export namespace tos {
          * Object lock years Objects cannot be deleted or overwritten during the specified number of years. Measured in years, with one year equal to 365 days
          */
         years: number;
+    }
+
+    export interface BucketRealTimeLog {
+        /**
+         * Role name granting TOS permission to create log projects, log topics, and write TLS logs
+         */
+        role: string;
+        /**
+         * Log Service TLS log project ID
+         */
+        tlsProjectId: string;
+        /**
+         * Log Service TLS log topic ID
+         */
+        tlsTopicId: string;
+        /**
+         * Whether to use log topics created by TOS service
+         */
+        useServiceTopic: boolean;
     }
 
     export interface BucketRealtimeLogRealTimeLog {
@@ -33260,6 +33507,21 @@ export namespace tos {
          * Tag value
          */
         value: string;
+    }
+
+    export interface BucketTlsConfig {
+        /**
+         * Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+         */
+        enable: boolean;
+        /**
+         * Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+         */
+        maxTlsVersion: string;
+        /**
+         * Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+         */
+        minTlsVersion: string;
     }
 
     export interface BucketWebsiteErrorDocument {
@@ -33416,6 +33678,119 @@ export namespace tos {
         responseVary: boolean;
     }
 
+    export interface GetBucketCorsRule {
+        /**
+         * Request headers allowed in cross-origin requests
+         */
+        allowedHeaders: string[];
+        /**
+         * Allowed cross-origin request methods
+         */
+        allowedMethods: string[];
+        /**
+         * Allowed origins for cross-origin requests
+         */
+        allowedOrigins: string[];
+        /**
+         * CORS response headers allowed for client access
+         */
+        exposeHeaders: string[];
+        /**
+         * Time for client to cache OPTIONS preflight request results, in seconds
+         */
+        maxAgeSeconds: number;
+        /**
+         * Whether to return the Vary: Origin response header
+         */
+        responseVary: boolean;
+    }
+
+    export interface GetBucketInventoryConfiguration {
+        /**
+         * Storage target for inventory files
+         */
+        destination: outputs.tos.GetBucketInventoryConfigurationDestination;
+        /**
+         * Filter conditions for inventory objects
+         */
+        filter: outputs.tos.GetBucketInventoryConfigurationFilter;
+        /**
+         * Exported object versions. All: all versions; Current: current version
+         */
+        includedObjectVersions: string;
+        /**
+         * Inventory name for the bucket, unique within the current bucket
+         */
+        inventoryId: string;
+        /**
+         * Whether to enable this bucket inventory configuration
+         */
+        isEnabled: boolean;
+        /**
+         * Whether inventory files are not compressed
+         */
+        isUnCompressed: boolean;
+        /**
+         * Additional object attributes exported in inventory files
+         */
+        optionalFields: outputs.tos.GetBucketInventoryConfigurationOptionalFields;
+        /**
+         * Export interval for inventory files
+         */
+        schedule: outputs.tos.GetBucketInventoryConfigurationSchedule;
+    }
+
+    export interface GetBucketInventoryConfigurationDestination {
+        /**
+         * TOS bucket and file configuration for saving inventory files
+         */
+        tosBucketDestination: outputs.tos.GetBucketInventoryConfigurationDestinationTosBucketDestination;
+    }
+
+    export interface GetBucketInventoryConfigurationDestinationTosBucketDestination {
+        /**
+         * Account ID of the target bucket owner
+         */
+        accountId: string;
+        /**
+         * Destination bucket for saving inventory files
+         */
+        bucket: string;
+        /**
+         * Inventory file format, such as CSV
+         */
+        format: string;
+        /**
+         * Storage path prefix for inventory files in the target bucket
+         */
+        prefix: string;
+        /**
+         * Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+         */
+        role: string;
+    }
+
+    export interface GetBucketInventoryConfigurationFilter {
+        /**
+         * Name prefix for exported objects; if not set, exports all objects in the bucket
+         */
+        prefix: string;
+    }
+
+    export interface GetBucketInventoryConfigurationOptionalFields {
+        /**
+         * List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+         */
+        fields: string[];
+    }
+
+    export interface GetBucketInventoryConfigurationSchedule {
+        /**
+         * Export interval. Daily: every day; Weekly: every week; Once: one-time export
+         */
+        frequency: string;
+    }
+
     export interface GetBucketInventoryDestination {
         /**
          * Bucket information related to the inventory files.
@@ -33484,6 +33859,9 @@ export namespace tos {
          * Rule ID
          */
         lifecycleRuleId: string;
+        /**
+         * Expiration and deletion configuration for historical version objects
+         */
         noCurrentVersionExpiration: outputs.tos.GetBucketLifecycleConfigNoCurrentVersionExpiration;
         /**
          * Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
@@ -34011,6 +34389,114 @@ export namespace tos {
         value: string;
     }
 
+    export interface GetBucketNotificationRule {
+        /**
+         * Push target for event notifications
+         */
+        destination: outputs.tos.GetBucketNotificationRuleDestination;
+        /**
+         * List of TOS event types for triggering notifications
+         */
+        events: string[];
+        /**
+         * Object filter conditions for triggering notifications
+         */
+        filter: outputs.tos.GetBucketNotificationRuleFilter;
+        /**
+         * Unique event notification rule name within the bucket
+         */
+        ruleId: string;
+    }
+
+    export interface GetBucketNotificationRuleDestination {
+        /**
+         * Event delivery target list for Kafka message queue
+         */
+        kafkas: outputs.tos.GetBucketNotificationRuleDestinationKafka[];
+        /**
+         * Event delivery target list for RocketMQ message queue
+         */
+        rocketMqs: outputs.tos.GetBucketNotificationRuleDestinationRocketMq[];
+        /**
+         * Event delivery target list for function service
+         */
+        veFaaS: outputs.tos.GetBucketNotificationRuleDestinationVeFaa[];
+    }
+
+    export interface GetBucketNotificationRuleDestinationKafka {
+        /**
+         * Kafka instance ID
+         */
+        instanceId: string;
+        /**
+         * Region where the Kafka instance is located
+         */
+        region: string;
+        /**
+         * Role TRN authorized for TOS to access Kafka service
+         */
+        role: string;
+        /**
+         * Name of the Kafka topic receiving event notifications
+         */
+        topic: string;
+        /**
+         * Kafka username
+         */
+        user: string;
+    }
+
+    export interface GetBucketNotificationRuleDestinationRocketMq {
+        /**
+         * AccessKey used to access RocketMQ
+         */
+        accessKeyId: string;
+        /**
+         * RocketMQ instance ID
+         */
+        instanceId: string;
+        /**
+         * Role TRN that authorizes TOS to access RocketMQ service
+         */
+        role: string;
+        /**
+         * RocketMQ Topic name for receiving event notifications
+         */
+        topic: string;
+    }
+
+    export interface GetBucketNotificationRuleDestinationVeFaa {
+        /**
+         * Function ID receiving event notifications
+         */
+        functionId: string;
+    }
+
+    export interface GetBucketNotificationRuleFilter {
+        /**
+         * Filter information for object names
+         */
+        tosKey: outputs.tos.GetBucketNotificationRuleFilterTosKey;
+    }
+
+    export interface GetBucketNotificationRuleFilterTosKey {
+        /**
+         * List of filter rules that object names must match
+         */
+        filterRules: outputs.tos.GetBucketNotificationRuleFilterTosKeyFilterRule[];
+    }
+
+    export interface GetBucketNotificationRuleFilterTosKeyFilterRule {
+        /**
+         * Matching conditions. prefix: prefix; suffix: suffix
+         */
+        name: string;
+        /**
+         * Object name prefix or suffix to match
+         */
+        value: string;
+    }
+
     export interface GetBucketObjectLockConfiguration {
         /**
          * Enable retention policy Only Enabled is supported, which means the retention policy is enabled
@@ -34042,6 +34528,25 @@ export namespace tos {
          * Object lock years Objects cannot be deleted or overwritten during the specified number of years. Measured in years, with one year equal to 365 days
          */
         years: number;
+    }
+
+    export interface GetBucketRealTimeLog {
+        /**
+         * Role name granting TOS permission to create log projects, log topics, and write TLS logs
+         */
+        role: string;
+        /**
+         * Log Service TLS log project ID
+         */
+        tlsProjectId: string;
+        /**
+         * Log Service TLS log topic ID
+         */
+        tlsTopicId: string;
+        /**
+         * Whether to use log topics created by TOS service
+         */
+        useServiceTopic: boolean;
     }
 
     export interface GetBucketRealtimeLogRealTimeLog {
@@ -34140,6 +34645,21 @@ export namespace tos {
          * Tag value
          */
         value: string;
+    }
+
+    export interface GetBucketTlsConfig {
+        /**
+         * Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+         */
+        enable: boolean;
+        /**
+         * Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+         */
+        maxTlsVersion: string;
+        /**
+         * Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+         */
+        minTlsVersion: string;
     }
 
     export interface GetBucketWebsiteErrorDocument {

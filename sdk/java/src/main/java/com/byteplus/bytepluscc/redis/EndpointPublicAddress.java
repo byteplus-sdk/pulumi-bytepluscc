@@ -44,9 +44,9 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var redisEndpointPublicAddressDemo = new EndpointPublicAddress("redisEndpointPublicAddressDemo", EndpointPublicAddressArgs.builder()
- *             .instanceId("redis-cnlfii2cw1xxxxxx")
+ *             .instanceId("redis-demo-instance")
+ *             .eipId("eip-demo-address")
  *             .port(6379)
- *             .eipId("eip-w08rcc38bsw0865yxxxxx")
  *             .build());
  * 
  *     }
@@ -58,7 +58,7 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example &#34;instance_id|eip_id&#34;
+ * $ pulumi import bytepluscc:redis/endpointPublicAddress:EndpointPublicAddress example &#34;instance_id&#34;
  * ```
  * 
  */

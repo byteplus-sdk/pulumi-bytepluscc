@@ -15959,6 +15959,119 @@ export namespace tos {
         responseVary?: pulumi.Input<boolean | undefined>;
     }
 
+    export interface BucketCorsRule {
+        /**
+         * Request headers allowed in cross-origin requests
+         */
+        allowedHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Allowed cross-origin request methods
+         */
+        allowedMethods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Allowed origins for cross-origin requests
+         */
+        allowedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * CORS response headers allowed for client access
+         */
+        exposeHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Time for client to cache OPTIONS preflight request results, in seconds
+         */
+        maxAgeSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to return the Vary: Origin response header
+         */
+        responseVary?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface BucketInventoryConfiguration {
+        /**
+         * Storage target for inventory files
+         */
+        destination?: pulumi.Input<inputs.tos.BucketInventoryConfigurationDestination | undefined>;
+        /**
+         * Filter conditions for inventory objects
+         */
+        filter?: pulumi.Input<inputs.tos.BucketInventoryConfigurationFilter | undefined>;
+        /**
+         * Exported object versions. All: all versions; Current: current version
+         */
+        includedObjectVersions?: pulumi.Input<string | undefined>;
+        /**
+         * Inventory name for the bucket, unique within the current bucket
+         */
+        inventoryId?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable this bucket inventory configuration
+         */
+        isEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether inventory files are not compressed
+         */
+        isUnCompressed?: pulumi.Input<boolean | undefined>;
+        /**
+         * Additional object attributes exported in inventory files
+         */
+        optionalFields?: pulumi.Input<inputs.tos.BucketInventoryConfigurationOptionalFields | undefined>;
+        /**
+         * Export interval for inventory files
+         */
+        schedule?: pulumi.Input<inputs.tos.BucketInventoryConfigurationSchedule | undefined>;
+    }
+
+    export interface BucketInventoryConfigurationDestination {
+        /**
+         * TOS bucket and file configuration for saving inventory files
+         */
+        tosBucketDestination?: pulumi.Input<inputs.tos.BucketInventoryConfigurationDestinationTosBucketDestination | undefined>;
+    }
+
+    export interface BucketInventoryConfigurationDestinationTosBucketDestination {
+        /**
+         * Account ID of the target bucket owner
+         */
+        accountId?: pulumi.Input<string | undefined>;
+        /**
+         * Destination bucket for saving inventory files
+         */
+        bucket?: pulumi.Input<string | undefined>;
+        /**
+         * Inventory file format, such as CSV
+         */
+        format?: pulumi.Input<string | undefined>;
+        /**
+         * Storage path prefix for inventory files in the target bucket
+         */
+        prefix?: pulumi.Input<string | undefined>;
+        /**
+         * Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+         */
+        role?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BucketInventoryConfigurationFilter {
+        /**
+         * Name prefix for exported objects; if not set, exports all objects in the bucket
+         */
+        prefix?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BucketInventoryConfigurationOptionalFields {
+        /**
+         * List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+         */
+        fields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface BucketInventoryConfigurationSchedule {
+        /**
+         * Export interval. Daily: every day; Weekly: every week; Once: one-time export
+         */
+        frequency?: pulumi.Input<string | undefined>;
+    }
+
     export interface BucketInventoryDestination {
         /**
          * Bucket information related to the inventory files.
@@ -16027,6 +16140,9 @@ export namespace tos {
          * Rule ID
          */
         lifecycleRuleId?: pulumi.Input<string | undefined>;
+        /**
+         * Expiration and deletion configuration for historical version objects
+         */
         noCurrentVersionExpiration?: pulumi.Input<inputs.tos.BucketLifecycleConfigNoCurrentVersionExpiration | undefined>;
         /**
          * Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time
@@ -16565,6 +16681,118 @@ export namespace tos {
         value?: pulumi.Input<string | undefined>;
     }
 
+    export interface BucketNotificationRule {
+        /**
+         * Push target for event notifications
+         */
+        destination?: pulumi.Input<inputs.tos.BucketNotificationRuleDestination | undefined>;
+        /**
+         * List of TOS event types for triggering notifications
+         */
+        events?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Object filter conditions for triggering notifications
+         */
+        filter?: pulumi.Input<inputs.tos.BucketNotificationRuleFilter | undefined>;
+        /**
+         * Unique event notification rule name within the bucket
+         */
+        ruleId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BucketNotificationRuleDestination {
+        /**
+         * Event delivery target list for Kafka message queue
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        kafkas?: pulumi.Input<pulumi.Input<inputs.tos.BucketNotificationRuleDestinationKafka>[] | undefined>;
+        /**
+         * Event delivery target list for RocketMQ message queue
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        rocketMqs?: pulumi.Input<pulumi.Input<inputs.tos.BucketNotificationRuleDestinationRocketMq>[] | undefined>;
+        /**
+         * Event delivery target list for function service
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        veFaaS?: pulumi.Input<pulumi.Input<inputs.tos.BucketNotificationRuleDestinationVeFaa>[] | undefined>;
+    }
+
+    export interface BucketNotificationRuleDestinationKafka {
+        /**
+         * Kafka instance ID
+         */
+        instanceId?: pulumi.Input<string | undefined>;
+        /**
+         * Region where the Kafka instance is located
+         */
+        region?: pulumi.Input<string | undefined>;
+        /**
+         * Role TRN authorized for TOS to access Kafka service
+         */
+        role?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the Kafka topic receiving event notifications
+         */
+        topic?: pulumi.Input<string | undefined>;
+        /**
+         * Kafka username
+         */
+        user?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BucketNotificationRuleDestinationRocketMq {
+        /**
+         * AccessKey used to access RocketMQ
+         */
+        accessKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * RocketMQ instance ID
+         */
+        instanceId?: pulumi.Input<string | undefined>;
+        /**
+         * Role TRN that authorizes TOS to access RocketMQ service
+         */
+        role?: pulumi.Input<string | undefined>;
+        /**
+         * RocketMQ Topic name for receiving event notifications
+         */
+        topic?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BucketNotificationRuleDestinationVeFaa {
+        /**
+         * Function ID receiving event notifications
+         */
+        functionId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BucketNotificationRuleFilter {
+        /**
+         * Filter information for object names
+         */
+        tosKey?: pulumi.Input<inputs.tos.BucketNotificationRuleFilterTosKey | undefined>;
+    }
+
+    export interface BucketNotificationRuleFilterTosKey {
+        /**
+         * List of filter rules that object names must match
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         */
+        filterRules?: pulumi.Input<pulumi.Input<inputs.tos.BucketNotificationRuleFilterTosKeyFilterRule>[] | undefined>;
+    }
+
+    export interface BucketNotificationRuleFilterTosKeyFilterRule {
+        /**
+         * Matching conditions. prefix: prefix; suffix: suffix
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Object name prefix or suffix to match
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
     export interface BucketObjectLockConfiguration {
         /**
          * Enable retention policy Only Enabled is supported, which means the retention policy is enabled
@@ -16596,6 +16824,25 @@ export namespace tos {
          * Object lock years Objects cannot be deleted or overwritten during the specified number of years. Measured in years, with one year equal to 365 days
          */
         years?: pulumi.Input<number | undefined>;
+    }
+
+    export interface BucketRealTimeLog {
+        /**
+         * Role name granting TOS permission to create log projects, log topics, and write TLS logs
+         */
+        role?: pulumi.Input<string | undefined>;
+        /**
+         * Log Service TLS log project ID
+         */
+        tlsProjectId?: pulumi.Input<string | undefined>;
+        /**
+         * Log Service TLS log topic ID
+         */
+        tlsTopicId?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to use log topics created by TOS service
+         */
+        useServiceTopic?: pulumi.Input<boolean | undefined>;
     }
 
     export interface BucketRealtimeLogRealTimeLog {
@@ -16694,6 +16941,21 @@ export namespace tos {
          * Tag value
          */
         value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BucketTlsConfig {
+        /**
+         * Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+         */
+        enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+         */
+        maxTlsVersion?: pulumi.Input<string | undefined>;
+        /**
+         * Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+         */
+        minTlsVersion?: pulumi.Input<string | undefined>;
     }
 
     export interface BucketWebsiteErrorDocument {

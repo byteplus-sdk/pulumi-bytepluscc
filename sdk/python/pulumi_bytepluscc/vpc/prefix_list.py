@@ -407,18 +407,12 @@ class PrefixList(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         prefixlist_demo = bytepluscc.vpc.PrefixList("PrefixlistDemo",
-            description="PrefixlistDemo Example",
             ip_version="IPv4",
             max_entries=20,
             prefix_list_name="my-prefix-list",
-            project_name="default",
             prefix_list_entries=[{
-                "cidr": "192.168.0.0/*",
-                "description": "privite description",
-            }],
-            tags=[{
-                "key": "env",
-                "value": "test",
+                "cidr": "192.0.2.0/24",
+                "description": "Application subnet",
             }])
         ```
 
@@ -457,18 +451,12 @@ class PrefixList(pulumi.CustomResource):
         import pulumi_bytepluscc as bytepluscc
 
         prefixlist_demo = bytepluscc.vpc.PrefixList("PrefixlistDemo",
-            description="PrefixlistDemo Example",
             ip_version="IPv4",
             max_entries=20,
             prefix_list_name="my-prefix-list",
-            project_name="default",
             prefix_list_entries=[{
-                "cidr": "192.168.0.0/*",
-                "description": "privite description",
-            }],
-            tags=[{
-                "key": "env",
-                "value": "test",
+                "cidr": "192.0.2.0/24",
+                "description": "Application subnet",
             }])
         ```
 

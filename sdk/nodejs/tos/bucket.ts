@@ -17,37 +17,9 @@ import * as utilities from "../utilities";
  *
  * const example = new bytepluscc.tos.Bucket("Example", {
  *     name: "example-bucket",
+ *     bucketType: "fns",
  *     storageClass: "STANDARD",
  *     enableVersionStatus: "Enabled",
- *     bucketType: "fns",
- *     tags: [{
- *         key: "env",
- *         value: "test",
- *     }],
- *     policy: "{\"Version\":\"1.0\",\"Statement\":[{\"Sid\":\"example\",\"Effect\":\"Allow\",\"Principal\":[\"replace-with-account-id\"],\"Action\":[\"tos:Get*\",\"tos:List*\",\"tos:HeadBucket\"],\"Resource\":[\"replace-with-bucket-resource-id\",\"replace-with-bucket-resource-id/*\"]}]}",
- *     lifecycleConfigs: [{
- *         expiration: {
- *             date: "2027-01-18T00:00:00Z",
- *         },
- *         filter: {
- *             greaterThanIncludeEqual: "Disabled",
- *             lessThanIncludeEqual: "Disabled",
- *             objectSizeGreaterThan: 123,
- *             objectSizeLessThan: 789,
- *         },
- *         lifecycle_rule_id: "example-rule",
- *         prefix: "prefix",
- *         status: "Enabled",
- *     }],
- *     objectLockConfiguration: {
- *         object_lock_enabled: "Enabled",
- *         rule: {
- *             defaultRetention: {
- *                 mode: "COMPLIANCE",
- *                 days: 21,
- *             },
- *         },
- *     },
  * });
  * ```
  *
@@ -89,6 +61,9 @@ export class Bucket extends pulumi.CustomResource {
      * Bucket access control permissions
      */
     declare public readonly acl: pulumi.Output<outputs.tos.BucketAcl>;
+    /**
+     * Access control grant configuration for the bucket
+     */
     declare public readonly aclGrant: pulumi.Output<outputs.tos.BucketAclGrant>;
     /**
      * Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
@@ -98,6 +73,11 @@ export class Bucket extends pulumi.CustomResource {
      * Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
      */
     declare public readonly bucketType: pulumi.Output<string>;
+    /**
+     * Bucket cross-origin access rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    declare public /*out*/ readonly corsRules: pulumi.Output<outputs.tos.BucketCorsRule[]>;
     /**
      * Bucket creation time
      */
@@ -115,6 +95,15 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly intranetEndpoint: pulumi.Output<string>;
     /**
+     * All inventory configurations for the bucket
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    declare public /*out*/ readonly inventoryConfigurations: pulumi.Output<outputs.tos.BucketInventoryConfiguration[]>;
+    /**
+     * KMS master key ID used for default server-side encryption of the bucket
+     */
+    declare public /*out*/ readonly kmsMasterKeyId: pulumi.Output<string>;
+    /**
      * Bucket lifecycle
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
@@ -128,6 +117,11 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * Bucket event notification rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    declare public /*out*/ readonly notificationRules: pulumi.Output<outputs.tos.BucketNotificationRule[]>;
+    /**
      * Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
      */
     declare public readonly objectLockConfiguration: pulumi.Output<outputs.tos.BucketObjectLockConfiguration>;
@@ -140,6 +134,18 @@ export class Bucket extends pulumi.CustomResource {
      */
     declare public readonly projectName: pulumi.Output<string>;
     /**
+     * Bucket real-time log analysis configuration
+     */
+    declare public /*out*/ readonly realTimeLog: pulumi.Output<outputs.tos.BucketRealTimeLog>;
+    /**
+     * Default server-side encryption algorithm for the bucket
+     */
+    declare public /*out*/ readonly sseAlgorithm: pulumi.Output<string>;
+    /**
+     * Bucket access tracking status
+     */
+    declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
      * Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
      */
     declare public readonly storageClass: pulumi.Output<string>;
@@ -148,6 +154,10 @@ export class Bucket extends pulumi.CustomResource {
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
     declare public readonly tags: pulumi.Output<outputs.tos.BucketTag[]>;
+    /**
+     * Bucket TLS version configuration feature.
+     */
+    declare public readonly tlsConfig: pulumi.Output<outputs.tos.BucketTlsConfig>;
 
     /**
      * Create a Bucket resource with the given unique name, arguments, and options.
@@ -166,18 +176,26 @@ export class Bucket extends pulumi.CustomResource {
             resourceInputs["aclGrant"] = state?.aclGrant;
             resourceInputs["azRedundancy"] = state?.azRedundancy;
             resourceInputs["bucketType"] = state?.bucketType;
+            resourceInputs["corsRules"] = state?.corsRules;
             resourceInputs["creationDate"] = state?.creationDate;
             resourceInputs["enableVersionStatus"] = state?.enableVersionStatus;
             resourceInputs["extranetEndpoint"] = state?.extranetEndpoint;
             resourceInputs["intranetEndpoint"] = state?.intranetEndpoint;
+            resourceInputs["inventoryConfigurations"] = state?.inventoryConfigurations;
+            resourceInputs["kmsMasterKeyId"] = state?.kmsMasterKeyId;
             resourceInputs["lifecycleConfigs"] = state?.lifecycleConfigs;
             resourceInputs["location"] = state?.location;
             resourceInputs["name"] = state?.name;
+            resourceInputs["notificationRules"] = state?.notificationRules;
             resourceInputs["objectLockConfiguration"] = state?.objectLockConfiguration;
             resourceInputs["policy"] = state?.policy;
             resourceInputs["projectName"] = state?.projectName;
+            resourceInputs["realTimeLog"] = state?.realTimeLog;
+            resourceInputs["sseAlgorithm"] = state?.sseAlgorithm;
+            resourceInputs["status"] = state?.status;
             resourceInputs["storageClass"] = state?.storageClass;
             resourceInputs["tags"] = state?.tags;
+            resourceInputs["tlsConfig"] = state?.tlsConfig;
         } else {
             const args = argsOrState as BucketArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
@@ -195,10 +213,18 @@ export class Bucket extends pulumi.CustomResource {
             resourceInputs["projectName"] = args?.projectName;
             resourceInputs["storageClass"] = args?.storageClass;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["tlsConfig"] = args?.tlsConfig;
+            resourceInputs["corsRules"] = undefined /*out*/;
             resourceInputs["creationDate"] = undefined /*out*/;
             resourceInputs["extranetEndpoint"] = undefined /*out*/;
             resourceInputs["intranetEndpoint"] = undefined /*out*/;
+            resourceInputs["inventoryConfigurations"] = undefined /*out*/;
+            resourceInputs["kmsMasterKeyId"] = undefined /*out*/;
             resourceInputs["location"] = undefined /*out*/;
+            resourceInputs["notificationRules"] = undefined /*out*/;
+            resourceInputs["realTimeLog"] = undefined /*out*/;
+            resourceInputs["sseAlgorithm"] = undefined /*out*/;
+            resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Bucket.__pulumiType, name, resourceInputs, opts);
@@ -213,6 +239,9 @@ export interface BucketState {
      * Bucket access control permissions
      */
     acl?: pulumi.Input<inputs.tos.BucketAcl | undefined>;
+    /**
+     * Access control grant configuration for the bucket
+     */
     aclGrant?: pulumi.Input<inputs.tos.BucketAclGrant | undefined>;
     /**
      * Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
@@ -222,6 +251,11 @@ export interface BucketState {
      * Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
      */
     bucketType?: pulumi.Input<string | undefined>;
+    /**
+     * Bucket cross-origin access rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    corsRules?: pulumi.Input<pulumi.Input<inputs.tos.BucketCorsRule>[] | undefined>;
     /**
      * Bucket creation time
      */
@@ -239,6 +273,15 @@ export interface BucketState {
      */
     intranetEndpoint?: pulumi.Input<string | undefined>;
     /**
+     * All inventory configurations for the bucket
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    inventoryConfigurations?: pulumi.Input<pulumi.Input<inputs.tos.BucketInventoryConfiguration>[] | undefined>;
+    /**
+     * KMS master key ID used for default server-side encryption of the bucket
+     */
+    kmsMasterKeyId?: pulumi.Input<string | undefined>;
+    /**
      * Bucket lifecycle
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
@@ -252,6 +295,11 @@ export interface BucketState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * Bucket event notification rules
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     */
+    notificationRules?: pulumi.Input<pulumi.Input<inputs.tos.BucketNotificationRule>[] | undefined>;
+    /**
      * Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time
      */
     objectLockConfiguration?: pulumi.Input<inputs.tos.BucketObjectLockConfiguration | undefined>;
@@ -264,6 +312,18 @@ export interface BucketState {
      */
     projectName?: pulumi.Input<string | undefined>;
     /**
+     * Bucket real-time log analysis configuration
+     */
+    realTimeLog?: pulumi.Input<inputs.tos.BucketRealTimeLog | undefined>;
+    /**
+     * Default server-side encryption algorithm for the bucket
+     */
+    sseAlgorithm?: pulumi.Input<string | undefined>;
+    /**
+     * Bucket access tracking status
+     */
+    status?: pulumi.Input<string | undefined>;
+    /**
      * Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT*TIERING: Intelligent tiering storage. ARCHIVE*FR: Archive flashback storage. ARCHIVE: Archive storage. COLD*ARCHIVE: Cold archive storage. DEEP*COLD_ARCHIVE: Deep cold archive storage
      */
     storageClass?: pulumi.Input<string | undefined>;
@@ -272,6 +332,10 @@ export interface BucketState {
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
     tags?: pulumi.Input<pulumi.Input<inputs.tos.BucketTag>[] | undefined>;
+    /**
+     * Bucket TLS version configuration feature.
+     */
+    tlsConfig?: pulumi.Input<inputs.tos.BucketTlsConfig | undefined>;
 }
 
 /**
@@ -282,6 +346,9 @@ export interface BucketArgs {
      * Bucket access control permissions
      */
     acl?: pulumi.Input<inputs.tos.BucketAcl | undefined>;
+    /**
+     * Access control grant configuration for the bucket
+     */
     aclGrant?: pulumi.Input<inputs.tos.BucketAclGrant | undefined>;
     /**
      * Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
@@ -325,4 +392,8 @@ export interface BucketArgs {
      * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
      */
     tags?: pulumi.Input<pulumi.Input<inputs.tos.BucketTag>[] | undefined>;
+    /**
+     * Bucket TLS version configuration feature.
+     */
+    tlsConfig?: pulumi.Input<inputs.tos.BucketTlsConfig | undefined>;
 }

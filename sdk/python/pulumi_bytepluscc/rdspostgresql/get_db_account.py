@@ -26,7 +26,7 @@ class GetDbAccountResult:
     """
     A collection of values returned by getDbAccount.
     """
-    def __init__(__self__, account_name=None, account_password=None, account_privileges=None, account_type=None, id=None, instance_id=None, not_allow_privileges=None):
+    def __init__(__self__, account_name=None, account_password=None, account_privileges=None, account_status=None, account_type=None, id=None, instance_id=None, not_allow_privileges=None):
         if account_name and not isinstance(account_name, str):
             raise TypeError("Expected argument 'account_name' to be a str")
         pulumi.set(__self__, "account_name", account_name)
@@ -36,6 +36,9 @@ class GetDbAccountResult:
         if account_privileges and not isinstance(account_privileges, str):
             raise TypeError("Expected argument 'account_privileges' to be a str")
         pulumi.set(__self__, "account_privileges", account_privileges)
+        if account_status and not isinstance(account_status, str):
+            raise TypeError("Expected argument 'account_status' to be a str")
+        pulumi.set(__self__, "account_status", account_status)
         if account_type and not isinstance(account_type, str):
             raise TypeError("Expected argument 'account_type' to be a str")
         pulumi.set(__self__, "account_type", account_type)
@@ -72,6 +75,14 @@ class GetDbAccountResult:
         Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.
         """
         return pulumi.get(self, "account_privileges")
+
+    @_builtins.property
+    @pulumi.getter(name="accountStatus")
+    def account_status(self) -> _builtins.str:
+        """
+        Account Status. Unavailable: Not Available. Available: Available.
+        """
+        return pulumi.get(self, "account_status")
 
     @_builtins.property
     @pulumi.getter(name="accountType")
@@ -115,6 +126,7 @@ class AwaitableGetDbAccountResult(GetDbAccountResult):
             account_name=self.account_name,
             account_password=self.account_password,
             account_privileges=self.account_privileges,
+            account_status=self.account_status,
             account_type=self.account_type,
             id=self.id,
             instance_id=self.instance_id,
@@ -138,6 +150,7 @@ def get_db_account(id: Optional[_builtins.str] = None,
         account_name=pulumi.get(__ret__, 'account_name'),
         account_password=pulumi.get(__ret__, 'account_password'),
         account_privileges=pulumi.get(__ret__, 'account_privileges'),
+        account_status=pulumi.get(__ret__, 'account_status'),
         account_type=pulumi.get(__ret__, 'account_type'),
         id=pulumi.get(__ret__, 'id'),
         instance_id=pulumi.get(__ret__, 'instance_id'),
@@ -158,6 +171,7 @@ def get_db_account_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         account_name=pulumi.get(__response__, 'account_name'),
         account_password=pulumi.get(__response__, 'account_password'),
         account_privileges=pulumi.get(__response__, 'account_privileges'),
+        account_status=pulumi.get(__response__, 'account_status'),
         account_type=pulumi.get(__response__, 'account_type'),
         id=pulumi.get(__response__, 'id'),
         instance_id=pulumi.get(__response__, 'instance_id'),

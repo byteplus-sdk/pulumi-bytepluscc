@@ -25,9 +25,9 @@ namespace Byteplus.Pulumi.Bytepluscc.Cr
     /// {
     ///     var namespaceDemo = new Bytepluscc.Cr.NameSpace("NamespaceDemo", new()
     ///     {
-    ///         Registry = "test",
-    ///         Name = "testnamespace",
-    ///         Project = "default",
+    ///         Registry = "demo-registry",
+    ///         Name = "demo-namespace",
+    ///         RepositoryDefaultAccessLevel = "Private",
     ///     });
     /// 
     /// });
@@ -65,6 +65,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Cr
         /// </summary>
         [Output("registry")]
         public Output<string> Registry { get; private set; } = null!;
+
+        /// <summary>
+        /// Default access level for artifact repository, only set when creating a namespace
+        /// </summary>
+        [Output("repositoryDefaultAccessLevel")]
+        public Output<string> RepositoryDefaultAccessLevel { get; private set; } = null!;
 
 
         /// <summary>
@@ -131,6 +137,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Cr
         [Input("registry", required: true)]
         public Input<string> Registry { get; set; } = null!;
 
+        /// <summary>
+        /// Default access level for artifact repository, only set when creating a namespace
+        /// </summary>
+        [Input("repositoryDefaultAccessLevel")]
+        public Input<string>? RepositoryDefaultAccessLevel { get; set; }
+
         public NameSpaceArgs()
         {
         }
@@ -162,6 +174,12 @@ namespace Byteplus.Pulumi.Bytepluscc.Cr
         /// </summary>
         [Input("registry")]
         public Input<string>? Registry { get; set; }
+
+        /// <summary>
+        /// Default access level for artifact repository, only set when creating a namespace
+        /// </summary>
+        [Input("repositoryDefaultAccessLevel")]
+        public Input<string>? RepositoryDefaultAccessLevel { get; set; }
 
         public NameSpaceState()
         {

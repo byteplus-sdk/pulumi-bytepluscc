@@ -26,7 +26,7 @@ class GetNameSpaceResult:
     """
     A collection of values returned by getNameSpace.
     """
-    def __init__(__self__, created_time=None, id=None, name=None, project=None, registry=None):
+    def __init__(__self__, created_time=None, id=None, name=None, project=None, registry=None, repository_default_access_level=None):
         if created_time and not isinstance(created_time, str):
             raise TypeError("Expected argument 'created_time' to be a str")
         pulumi.set(__self__, "created_time", created_time)
@@ -42,6 +42,9 @@ class GetNameSpaceResult:
         if registry and not isinstance(registry, str):
             raise TypeError("Expected argument 'registry' to be a str")
         pulumi.set(__self__, "registry", registry)
+        if repository_default_access_level and not isinstance(repository_default_access_level, str):
+            raise TypeError("Expected argument 'repository_default_access_level' to be a str")
+        pulumi.set(__self__, "repository_default_access_level", repository_default_access_level)
 
     @_builtins.property
     @pulumi.getter(name="createdTime")
@@ -83,6 +86,14 @@ class GetNameSpaceResult:
         """
         return pulumi.get(self, "registry")
 
+    @_builtins.property
+    @pulumi.getter(name="repositoryDefaultAccessLevel")
+    def repository_default_access_level(self) -> _builtins.str:
+        """
+        Default access level for artifact repository, only set when creating a namespace
+        """
+        return pulumi.get(self, "repository_default_access_level")
+
 
 class AwaitableGetNameSpaceResult(GetNameSpaceResult):
     # pylint: disable=using-constant-test
@@ -94,7 +105,8 @@ class AwaitableGetNameSpaceResult(GetNameSpaceResult):
             id=self.id,
             name=self.name,
             project=self.project,
-            registry=self.registry)
+            registry=self.registry,
+            repository_default_access_level=self.repository_default_access_level)
 
 
 def get_name_space(id: Optional[_builtins.str] = None,
@@ -115,7 +127,8 @@ def get_name_space(id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         project=pulumi.get(__ret__, 'project'),
-        registry=pulumi.get(__ret__, 'registry'))
+        registry=pulumi.get(__ret__, 'registry'),
+        repository_default_access_level=pulumi.get(__ret__, 'repository_default_access_level'))
 def get_name_space_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNameSpaceResult]:
     """
@@ -133,4 +146,5 @@ def get_name_space_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         project=pulumi.get(__response__, 'project'),
-        registry=pulumi.get(__response__, 'registry')))
+        registry=pulumi.get(__response__, 'registry'),
+        repository_default_access_level=pulumi.get(__response__, 'repository_default_access_level')))
